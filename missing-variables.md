@@ -161,10 +161,57 @@ Nachtrag 04.11.2026:
 | Französisch | Deutsch |
 |---|---|
 | **passer au tribunal** | vor Gericht erscheinen, vor Gericht kommen |
-| **avec sursis** | auf Bewährung, mit Bewährung (bei einer Strafe) |
 | **entendre dire (que …)** | hören, dass …; vom Hörensagen erfahren |
 | **une taupe** | Maulwurf; auch: Spitzel, eingeschleuste Person |
 | **effacer (un tableau)** | (eine Tafel) abwischen, etwas löschen |
 | **une éponge** | Schwamm |
 | **la rougeole** | Masern |
 | **un camarade de classe / une camarade de classe** | Klassenkamerad / Klassenkameradin |
+
+## Gefängnis und Strafrecht
+
+| Französisch | Deutsch |
+|---|---|
+| **un surveillant / une surveillante** | ein Aufseher / eine Aufseherin |
+| **un gardien / une gardienne** | ein Wärter / eine Wärterin |
+| **un détenu / une détenue** | ein Häftling |
+| **carcéral / carcérale** | das Gefängnis betreffend |
+| **la réinsertion sociale** | die Resozialisierung |
+| **récidiviste** | rückfällig |
+| **la récidive** | der Rückfall, die erneute Straffälligkeit |
+| **récidiver** | rückfällig werden |
+| **un bracelet électronique** | eine elektronische Fußfessel |
+| **la garde à vue** | der Polizeigewahrsam |
+| **un hold-up** | ein Raubüberfall |
+| **un cambriolage** | ein Einbruch |
+| **un délit** | ein Vergehen, ein Delikt |
+| **avec sursis** | auf Bewährung, mit Bewährung (bei einer Strafe) |
+| **une cellule** | eine Gefängniszelle |
+| **les menottes (f.)** | die Handschellen |
+| **étrangler quelqu’un** | jemanden würgen, erwürgen |
+
+## Allgemeine Vokabeln
+
+| Französisch | Deutsch |
+|---|---|
+| **soigner quelqu’un** | jemanden verarzten, pflegen |
+| **pour des raisons de sécurité** | aus Sicherheitsgründen |
+| **nourri, logé et blanchi** | mit kostenloser Verpflegung, Unterkunft und Wäscheversorgung |
+| **devenir fou / folle** | verrückt werden |
+| **être honnête** | ehrlich sein |
+| **l’honnêteté (f.)** | die Ehrlichkeit |
+| **un crayon à papier** | ein Bleistift |
+| **une canne à pêche** | eine Angelrute |
+| **un réverbère** | eine Straßenlaterne |
+| **un lampadaire** | eine Straßenlaterne, eine Stehlampe |
+| **un moustique** | eine Stechmücke |
+| **une mite** | eine Motte (Kleidermotte) |
+| **un costume** | ein Anzug, ein Kostüm |
+| **un lit superposé** | ein Etagenbett |
+
+## Sprichwörter
+
+| Französisch | Deutsch |
+|---|---|
+| **Qui vole un œuf vole un bœuf.** | Wer ein Ei stiehlt, stiehlt auch einen Ochsen. (Wer im Kleinen stiehlt, wird auch im Großen stehlen.) |
+| **Mieux vaut tard que jamais.** | Besser spät als nie. |
