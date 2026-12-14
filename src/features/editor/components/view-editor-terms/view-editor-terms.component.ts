@@ -1,13 +1,13 @@
 import {CommonModule} from '@angular/common';
-import {Component, computed, ElementRef, HostListener, inject, signal, ViewChild} from '@angular/core';
+import {Component, computed, ElementRef, HostListener, inject, signal, output, ViewChild} from '@angular/core';
 import {FormsModule} from '@angular/forms';
 
+import {EditorAutosave} from '../../services/editor-autosave';
 import {EditorStore} from '../../services/editor-store.service';
 import {Lang, TermRow} from '../../../../shared/contract/contract';
-import {getArticle} from '../../../app/helpers/utils';
-import {getSortableText, parseTermDisplayMarkup} from '../../../../shared/helpers/term-display-markup';
-import {normalizeForCheck} from '../../../app/helpers/normalize';
-import {MatIcon} from '@angular/material/icon';
+import {getSortableText} from '../../../../shared/helpers/term-display-markup';
+import {label, languages, fold, relationKinds} from '../../../../shared/course';
+import {GapPreview} from '../gap-preview';
 import {TermEditorComponent} from '../shared/term-editor/term-editor.component';
 
 type SortKey = 'id' | 'display' | 'count';
@@ -15,90 +15,66 @@ type SortKey = 'id' | 'display' | 'count';
 @Component({
   standalone: true,
   selector: 'app-all-terms-translations',
-  imports: [CommonModule, FormsModule, TermEditorComponent, MatIcon],
+  imports: [CommonModule, FormsModule, TermEditorComponent, GapPreview],
   templateUrl: './view-editor-terms.component.html',
 })
 export class ViewEditorTermsComponent {
-  private readonly store = inject(EditorStore);
-
-  // filters
+  readonly store = inject(EditorStore);
+  private readonly autosave = inject(EditorAutosave);
+  openSentence = output<number>();
+  selectedTermId = this.store.selectedTerm;
+  selected = computed(() => this.store.termById().get(this.selectedTermId() ?? -1));
+  languages = languages;
+  kinds = relationKinds;
+  label = label;
+  adding = signal(false);
+  relatedQuery = signal('');
   query = signal('');
-  showMissingTranslationOnly = signal(false);
-  showMissingAudioOnly = signal(false);
-  showIncompleteOnly = signal(false);
+  quality = signal('');
+  category = signal('');
+  topic = signal('');
+  categories = ['noun','verb','adjective','expression','other'];
+  checks = ['Ohne Übersetzung','Ohne Beispiel','Ohne Übung','Audio fehlt oder veraltet','Angaben fehlen','Mögliche Dubletten','Ohne Thema'];
   languageFilter = signal<Lang | 'all'>('all');
   sortKey = signal<SortKey>('display');
-
-  selectedTermId = signal<number | null>(null);
-
-  hasAudio(termRow: TermRow): boolean {
-    return this.store.hasTermAudio(termRow.lang as any, termRow.id);
-  }
-
-  isNoun(termRow: TermRow): boolean {
-    return (termRow.category ?? '') === 'noun';
-  }
-
-  getTermArticle(termRow: TermRow): string {
-    if (!this.isNoun(termRow) || !termRow.genus) {
-      return '';
-    }
-    return getArticle(termRow.lang, termRow.genus, termRow.needsVowelArticle ?? false);
-  }
-
-  readonly terms = this.store.terms;
-
   @ViewChild('searchInput') searchInput?: ElementRef<HTMLInputElement>;
 
-  private normalizeSearchText(value: string): string {
-    return normalizeForCheck(value);
-  }
-
-  getTranslationCount(termRow: TermRow): number {
-    return this.store.getTranslationCount(termRow.id, termRow.lang);
-  }
-
-  isInvalidTerm(termRow: TermRow): boolean {
-    const categoryMissing = !(termRow.category ?? '').trim();
-    const isNoun = (termRow.category ?? '') === 'noun';
-    const genusMissing = isNoun && !(termRow.genus ?? '').trim();
-    return categoryMissing || genusMissing;
+  suggestions = computed(() => {
+    const t = this.selected();
+    if (!t || !this.relatedQuery().trim()) return [];
+    return this.store.course().search(this.relatedQuery()).filter(o => o.lang === t.lang && o.id !== t.id).slice(0,8);
+  });
+  translation(t:TermRow) {return this.store.course().translations.get(t.id)?.map(label).join(' · ');}
+  getTranslationCount(t:TermRow) {return this.store.getTranslationCount(t.id,t.lang);}
+  create(lang:string,text:string) {
+    if (!text.trim()) return;
+    const term = this.store.createTerm({lang:lang === 'fr' ? 'fr' : 'de',term_text:text.trim(),has_audio:false});
+    this.selectedTermId.set(term.id);
+    this.adding.set(false);
   }
 
   filteredTerms = computed(() => {
-    const selectedLanguage = this.languageFilter();
-    const normalizedQuery = this.normalizeSearchText(this.query());
-    const missingOnly = this.showMissingTranslationOnly();
-    const missingAudioOnly = this.showMissingAudioOnly();
-    const incompleteOnly = this.showIncompleteOnly();
-
-    let visibleTerms = this.terms();
-
-    if (selectedLanguage !== 'all') {
-      visibleTerms = visibleTerms.filter((termRow) => termRow.lang === selectedLanguage);
-    }
-
-    if (missingOnly) {
-      visibleTerms = visibleTerms.filter((termRow) => this.getTranslationCount(termRow) === 0);
-    }
-
-    if (missingAudioOnly) {
-      visibleTerms = visibleTerms.filter((termRow) => !this.hasAudio(termRow));
-    }
-
-    if (incompleteOnly) {
-      visibleTerms = visibleTerms.filter((termRow) => this.isInvalidTerm(termRow));
-    }
-
-    if (normalizedQuery.length > 0) {
-      visibleTerms = visibleTerms.filter((termRow) => {
-        const searchableText = this.normalizeSearchText(
-          `${termRow.term_text} ${(termRow.tags ?? []).join(' ')}`
-        );
-        return searchableText.includes(normalizedQuery);
-      });
-    }
-
+    const course = this.store.course();
+    const eligible = new Set(course.gaps.filter(g => !g.disabled).map(g => g.term.id));
+    const key = (t:TermRow) => t.lang + fold(t.term_text);
+    const counts = new Map<string,number>();
+    for (const t of this.store.terms()) counts.set(key(t),(counts.get(key(t)) ?? 0)+1);
+    const visibleTerms = course.search(this.query()).filter(t => {
+      if (this.languageFilter() !== 'all' && this.languageFilter() !== t.lang) return false;
+      if (this.category() && this.category() !== t.category) return false;
+      if (this.topic() && !course.topics.get(t.id)?.includes(this.topic())) return false;
+      switch (this.quality()) {
+        case 'Ohne Übersetzung': return !course.translations.has(t.id);
+        case 'Ohne Thema': return !course.topics.get(t.id)?.length;
+        case 'Ohne Beispiel': return !course.examples.has(t.id);
+        case 'Ohne Übung': return !eligible.has(t.id);
+        case 'Audio fehlt oder veraltet': return !t.has_audio;
+        case 'Angaben fehlen': return !t.category || (t.category === 'noun' && !t.genus);
+        case 'Mögliche Dubletten': return counts.get(key(t))! > 1;
+        default: return true;
+      }
+    });
+    if (this.query().trim() && this.sortKey() === 'display') return visibleTerms;
     const selectedSortKey = this.sortKey();
     return [...visibleTerms].sort((leftTermRow, rightTermRow) => {
       if (selectedSortKey === 'id') {
@@ -154,7 +130,7 @@ export class ViewEditorTermsComponent {
   @HostListener('document:keydown', ['$event'])
   onDocumentKeydown(keyboardEvent: KeyboardEvent) {
     const target = keyboardEvent.target as HTMLElement | null;
-    const isTyping = !!target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.getAttribute('contenteditable') === 'true');
+    const isTyping = !!target && (['BUTTON','SELECT','INPUT'].includes(target.tagName) || target.tagName === 'TEXTAREA' || target.getAttribute('contenteditable') === 'true');
     if (isTyping) {
       return;
     }
@@ -214,41 +190,11 @@ export class ViewEditorTermsComponent {
   async mergeSelectedTerms() {
     const ids = Array.from(this.selectedTermIds());
     if (ids.length < 2) return;
-    if (!confirm(`Merge ${ids.length} terms? This cannot be undone.`)) return;
-    const response = await fetch('http://localhost:3001/merge/terms', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ term_ids: ids }),
-    });
-    if (response.ok) {
-      await this.store.loadAll();
-      this.clearTermSelection();
-      alert('Terms merged!');
-    } else {
-      alert('Merge failed: ' + (await response.text()));
+    if (new Set(ids.map(id => this.store.termById().get(id)?.lang)).size !== 1) {
+      alert('Nur Einträge derselben Sprache können zusammengeführt werden.');
+      return;
     }
+    if (!confirm(`${ids.length} Einträge zusammenführen?`)) return;
+    if (await this.autosave.merge(ids)) this.clearTermSelection();
   }
-
-  areAllFilteredTermsSelected(): boolean {
-    const filtered = this.filteredTerms();
-    if (filtered.length === 0) return false;
-    const selected = this.selectedTermIds();
-    return filtered.every(term => selected.has(term.id));
-  }
-
-  toggleSelectAllFilteredTerms(checked: boolean) {
-    if (checked) {
-      const set = new Set(this.filteredTerms().map(term => term.id));
-      this.selectedTermIds.set(set);
-    } else {
-      this.selectedTermIds.set(new Set());
-    }
-  }
-
-  handleSelectAllCheckboxChange(event: Event) {
-    const checked = (event.target && (event.target as HTMLInputElement).checked) || false;
-    this.toggleSelectAllFilteredTerms(checked);
-  }
-
-  protected readonly parseTermDisplayMarkup = parseTermDisplayMarkup;
 }

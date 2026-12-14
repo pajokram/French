@@ -1,0 +1,104 @@
+@let data = chart();
+<div class="mb-3 flex items-baseline [@media(max-height:700px)]:mb-1 justify-between gap-2">
+  <h2 class="text-lg font-bold">Lernverlauf</h2>
+  <span class="text-xs tabular-nums text-neutral-600">{{ data.range }}</span>
+</div>
+<div
+  role="group"
+  aria-label="Zeitraum"
+  [appSelection]="period()"
+  class="isolate grid grid-cols-3 gap-1 rounded-xl bg-neutral-100 p-1"
+>
+  @for (option of periods; track option.id) {
+    <button
+      class="group relative min-h-8 rounded-lg text-xs font-semibold not-aria-pressed:hover:bg-amber-100 motion-safe:transition-colors sm:text-sm"
+      [attr.aria-pressed]="period() === option.id"
+      (click)="changePeriod(option.id)"
+    >
+      <span data-marker aria-hidden="true" class="invisible absolute inset-0 -z-10 rounded-lg bg-amber-300 group-aria-pressed:visible"></span>
+      {{ option.label }}
+    </button>
+  }
+</div>
+<div
+  class="mt-3 flex items-baseline [@media(max-height:700px)]:mt-1 justify-between gap-2 text-sm tabular-nums"
+  aria-live="polite"
+>
+  <span
+    ><b class="text-2xl">{{ data.attempts }}</b>
+    {{ data.attempts === 1 ? 'Aufgabe' : 'Aufgaben' }}</span
+  >
+  @if (data.accuracy !== null) {
+    <span
+      ><b>{{ data.accuracy }} %</b> direkt richtig</span
+    >
+  }
+</div>
+<div class="relative mt-3 mb-1 pl-7" role="group" aria-label="Bearbeitete Aufgaben im Zeitraum">
+  <div
+    class="pointer-events-none absolute inset-x-0 top-0 flex h-[clamp(52px,calc(34dvh-120px),192px)] flex-col justify-between"
+    aria-hidden="true"
+  >
+    @for (value of [data.scale, data.scale / 2, 0]; track value) {
+      <div class="flex h-0 items-center text-[11px] tabular-nums text-neutral-500">
+        <span class="w-7">{{ value }}</span
+        ><span class="flex-1 border-t border-neutral-200"></span>
+      </div>
+    }
+  </div>
+  <div class="relative flex">
+    @for (bar of data.bars; track $index) {
+      <button
+        class="group flex min-w-0 flex-1 flex-col items-center rounded-md hover:bg-neutral-100/60"
+        [attr.aria-pressed]="selected() === bar"
+        [attr.aria-label]="
+          bar.title + ' · ' + bar.correct + ' von ' + bar.attempts + ' direkt richtig'
+        "
+        (click)="selection.set($index)"
+      >
+        <span
+          [appEnter]="period()" enterAs="chart" class="flex origin-bottom h-[clamp(52px,calc(34dvh-120px),192px)] w-3/5 max-w-7 flex-col justify-end overflow-hidden"
+          aria-hidden="true"
+        >
+          <span
+            class="rounded-t bg-neutral-950"
+            [style.height.%]="(100 * (bar.attempts - bar.correct)) / data.scale"
+          ></span>
+          <span
+            class="bg-amber-300"
+            [class.rounded-t]="bar.correct === bar.attempts"
+            [style.height.%]="(100 * bar.correct) / data.scale"
+          ></span>
+        </span>
+        <span
+          class="mt-2 text-[10px] leading-5 text-neutral-600 group-aria-pressed:font-bold group-aria-pressed:text-black group-aria-pressed:underline group-aria-pressed:decoration-amber-400 group-aria-pressed:decoration-2 group-aria-pressed:underline-offset-4"
+        >
+          {{ period() === 'months' ? bar.label.slice(0, 1) : bar.label }}
+        </span>
+      </button>
+    }
+  </div>
+</div>
+<div class="flex flex-wrap gap-x-4 gap-y-1 text-xs">
+  <span class="flex items-center gap-1.5"
+    ><i class="size-3 rounded-sm bg-amber-300"></i>Direkt richtig</span
+  >
+  <span class="flex items-center gap-1.5"
+    ><i class="size-3 rounded-sm bg-neutral-950"></i>Fehler oder aufgedeckt</span
+  >
+</div>
+<p
+  class="mt-3 [@media(max-height:700px)]:mt-1 rounded-xl bg-neutral-100 px-3 py-1 text-xs leading-5"
+  aria-live="polite"
+>
+  @if (data.attempts) {
+    <b>{{ selected().title }}</b> ·
+    @if (selected().attempts) {
+      {{ selected().correct }} von {{ selected().attempts }} direkt richtig
+    } @else {
+      Keine Aufgaben
+    }
+  } @else {
+    Keine Aufgaben in diesem Zeitraum.
+  }
+</p>

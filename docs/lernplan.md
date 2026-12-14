@@ -1,0 +1,41 @@
+# Wortschatz im Kontext
+
+Ziel ist eine kurze Übung per Buchstabenauswahl oder Tastatur. Eine Aufgabe entsteht aus einer markierten Wortform. Die Grundform verbindet Wörterbuch, Verwaltung und Wiederholung.
+
+## Tickets in Umsetzungsreihenfolge
+
+- [x] FC-01 · Gemeinsamer Wortschatzindex. Sprachübergreifende Suche findet Grundformen, Artikel und gebeugte Formen. Beispiele und Übersetzungen sind in beiden Richtungen erreichbar.
+- [x] FC-02 · Redaktion. Von der Vokabel zu den Beispielen und zurück wechseln, Text markieren und verknüpfen, verwandte Wörter pflegen, Lücken testen und abwählen. Änderungen automatisch über den lokalen Datenserver sichern.
+- [x] FC-03 · Datenqualität. Lektionen, fehlende Übersetzungen, Beispiele, Aufgaben und Audios sowie fehlerhafte Verweise und mögliche Dubletten gezielt bearbeiten.
+- [x] FC-04 · Einzelwortübung. Pro Aufgabe genau eine Lücke, beide Sprachrichtungen, gemischte Buchstaben inklusive Wiederholungen, Rücknahme, Hilfe, Auswertung und Audio. Vorschau ohne Lernbuchung.
+- [x] FC-05 · Suche. Wörterbuch mit Beispielen, Audio, eigener Sammlung, Querverweisen und direktem Übungsstart. PDF für das ausgewählte Pack bereitstellen.
+- [x] FC-06 · Lernfortschritt. Lokal pro Zielvokabel und Form speichern, pro Aufgabe genau einmal werten, fällige Wörter und wechselnde Kontexte priorisieren. Ergebnisse und Termine sichtbar machen.
+- [x] FC-07 · Abnahme. Automatisierte Tests, Produktionsbuild und Browserprüfung mit realen Kursdaten. Bedienung und Grenzen dokumentieren.
+- [x] FC-08 · Lernpacks. Freischaltung pro Richtung, Fortsetzen im Pack und Wiederholen abgeschlossener Packs. Die Packfreischaltung bleibt von selbst gewählten Wörtern unabhängig.
+- [x] FC-09 · Themengebiete. Optionale Stichwörter in der vorhandenen Tag-Spalte pflegen und bei Übersetzungen anzeigen. Semesterangaben ins Kursarchiv verschieben.
+- [x] FC-10 · Karten. Schwarz, Weiß und Gelb mit Tailwind, kompakte Karte und Fortschrittsanzeige.
+- [x] FC-11 · Lernverlauf. Tageswerte lokal speichern, als interaktive Balken nach Zeitraum anzeigen und undatierte Altwerte getrennt ausweisen.
+- [x] FC-12 · Eigene Vokabeln. Direkte Suchtreffer bündeln, per Plus hinzufügen und zusammen mit durchgearbeiteten Packwörtern üben. Frühere Favoriten übernehmen.
+- [x] FC-13 · Tastatureingabe und Klicks gemeinsam auswerten. Fehlende Aufnahmen deaktivieren. Ausschließlich hinterlegte MP3s abspielen.
+- [x] FC-14 · Lokaler Editor mit automatischem Speichern. Änderungen an Kursdateien ohne Seitenreload übernehmen und die Verwaltung aus dem Webbuild ausschließen.
+- [x] FC-15 · Stabile Übungskarten mit reserviertem Platz für die Lösung. GSAP blendet die Auflösung ein und respektiert die Systemeinstellung für reduzierte Bewegung.
+
+## Abgrenzung
+
+Die erste Version verwendet ausschließlich die Buchstaben der Lösung. Zusätzliche Ablenkbuchstaben und ein eigener Diktatmodus bleiben Ideen für spätere Versionen. Persönliche Ergebnisse gehören ins Browserprofil und werden nicht mit den Kursdateien exportiert.
+
+## Lernregeln
+
+Ein Pack enthält je Richtung bis zu acht verschiedene Zielvokabeln, geordnet nach ID. Die App merkt sich durchgearbeitete Ziel-IDs unabhängig von der Fehlerstatistik. Eine gelöste oder aufgedeckte Karte zählt für die Freischaltung, eine noch unkorrigierte Falschantwort nicht. Einzelübungen, eigene Runden und Wiederholungen zählen nur für die Statistik. Der ältere Lernstand bleibt erhalten. Neue oder deaktivierte Lücken können die Einteilung ändern.
+
+Innerhalb einer Runde gilt die bisherige Priorisierung. Überfällige Wörter kommen zuerst, danach neue Wörter und bei Bedarf bereits geübte Wörter. Gibt es mehrere geeignete Beispiele, wird beim nächsten Mal ein anderes gewählt. Die separate Wiederholungsrunde im Fortschritt enthält fällige Wörter aus den bisherigen Übungen.
+
+Als richtig gilt eine beim ersten vollständigen Versuch gelöste Aufgabe. Eine Korrektur vor dem letzten Buchstaben ist frei. Ein falscher Versuch oder Aufdecken setzt die Serie zurück und plant eine Wiederholung nach zehn Minuten. Erfolg verlängert den Abstand auf 1, 3, 7, 14 und maximal 30 Tage. Der Termin gilt für das Zielwort. Die Statistik unterscheidet zusätzlich die tatsächlich eingesetzten Formen.
+
+## Abnahme
+
+- Der gemeinsame Index liefert 926 französische und 1.079 deutsche Einzelwortlücken aus dem geprüften Datenstand. Die ursprüngliche Wortform setzt jede Lücke wieder zum vollständigen Satz zusammen.
+- Mindestens drei Buchstaben, genau ein Vorkommen der Ziel-ID und genau eine passende Übersetzungsstelle in der anderen Sprachfassung sind erforderlich. Satzvarianten und mehrteilige Ziele bleiben im Wörterbuch verfügbar. Bindestriche und Apostrophe stehen fest.
+- Die Kursdateien enthalten 2.160 eindeutige Vokabel-IDs und 861 Satzpaare. Die doppelt belegten IDs 1146 und 1147 wurden für das Wärmepumpen-Paar durch 1747 und 1748 ersetzt. Für die intransitive Bedeutung von „pousser“ und „wachsen“ sind 1749 und 1750 hinzugekommen.
+- Manuell geprüft wurden die mobile Buchstabenauswahl, Suche, eigene Vokabeln, Direktstart, Fortschritt nach Neuladen und der Wechsel von der Editorvorschau zum Beispielsatz. Speichern und Zusammenführen liefen auf einer Datenkopie.
+- Die technische Prüfung bewertet die Verknüpfungen und die Lösbarkeit. Eine sprachliche Durchsicht jeder Aufgabe steht noch aus.

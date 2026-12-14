@@ -171,3 +171,33 @@ export function replaceFirstExact(haystack: string, needle: string, replacement:
   }
   return haystack.slice(0, index) + replacement + haystack.slice(index + needle.length);
 }
+
+// Map visible offsets back to the CSV source. An edit inside an annotation
+// removes that link, while untouched spans keep their original identifiers.
+export function editableSentence(raw:string) {
+  const spans: {start:number;end:number;raw:string}[] = [];
+  let hidden = 0;
+  const text = raw.replace(/\{([^{}|]+)(?:\|#\d+)?\}/g, (full,surface:string,index:number) => {
+    const start = index-hidden;
+    spans.push({start,end:start+surface.length,raw:full});
+    hidden += full.length-surface.length;
+    return surface;
+  });
+  const replace = (start:number,end:number,value:string) => {
+    let result = text.slice(0,start)+value+text.slice(end);
+    for (const span of [...spans].reverse()) {
+      if (span.start < end && span.end > start) continue;
+      const offset = span.start >= end ? value.length - (end-start) : 0;
+      result = result.slice(0,span.start+offset)+span.raw+result.slice(span.end+offset);
+    }
+    return result;
+  };
+  function edit(next:string) {
+    if (text === next) return raw;
+    let left = 0, right = 0;
+    while (text[left] === next[left]) left++;
+    while (right < Math.min(text.length,next.length)-left && text.at(-1-right) === next.at(-1-right)) right++;
+    return replace(left,text.length-right,next.slice(left,next.length-right));
+  }
+  return {text,edit,replace};
+}

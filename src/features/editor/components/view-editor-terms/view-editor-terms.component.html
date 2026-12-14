@@ -1,197 +1,89 @@
-<div class="h-full w-full flex-1 min-h-0 flex flex-row gap-3 overflow-hidden">
-  <!-- LEFT -->
-  <div class="min-h-0 min-w-0 flex-1 overflow-hidden rounded-2xl border border-slate-200 bg-white p-3 flex flex-col">
-    <div class="mb-3 flex flex-wrap items-center gap-2">
-      <div class="text-sm font-extrabold text-slate-900">All Terms</div>
-
-      <span
-        class="ml-2 inline-block rounded-full bg-slate-200 px-2 py-1 text-xs font-semibold text-slate-700"
-        title="Number of filtered terms"
-      >
-        {{ filteredTerms().length }}
-      </span>
-
-      <div class="flex-1"></div>
-
-      <label class="flex items-center gap-2 text-xs text-slate-600">
-        <input
-          type="checkbox"
-          class="h-4 w-4"
-          [ngModel]="showMissingTranslationOnly()"
-          (ngModelChange)="showMissingTranslationOnly.set(!!$event)"
-        />
-        Missing Translation only
-      </label>
-
-      <label class="flex items-center gap-2 text-xs text-slate-600">
-        <input
-          type="checkbox"
-          class="h-4 w-4"
-          [ngModel]="showMissingAudioOnly()"
-          (ngModelChange)="showMissingAudioOnly.set(!!$event)"
-        />
-        Missing Audio only
-      </label>
-
-      <label class="flex items-center gap-2 text-xs text-slate-600">
-        <input
-          type="checkbox"
-          class="h-4 w-4"
-          [ngModel]="showIncompleteOnly()"
-          (ngModelChange)="showIncompleteOnly.set(!!$event)"
-        />
-        Incomplete only
-      </label>
-
-      <select
-        class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-slate-400"
-        [ngModel]="languageFilter()"
-        (ngModelChange)="languageFilter.set($event)"
-      >
-        <option value="all">All</option>
-        <option value="fr">FR</option>
-        <option value="de">DE</option>
-      </select>
-
-      <select
-        class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-slate-400"
-        [ngModel]="sortKey()"
-        (ngModelChange)="sortKey.set($event)"
-      >
-        <option value="count">Sort: #Translations</option>
-        <option value="display">Sort: Display</option>
-        <option value="id">Sort: Id</option>
-      </select>
-
-      <input #searchInput
-             class="w-[260px] rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none focus:border-slate-400 placeholder:text-slate-400"
-             placeholder="Search terms…"
-             [ngModel]="query()"
-             (ngModelChange)="query.set($event)"
-      />
+<div class="flex h-full gap-3 overflow-auto text-sm text-neutral-900 [&>section]:min-w-[330px] [&>section]:flex-1 [&>section]:overflow-auto [&>section]:rounded-2xl [&>section]:border [&>section]:border-neutral-300 [&>section]:bg-white [&>section]:p-4 [&_h2]:text-base [&_h2]:font-bold [&_select]:rounded-xl [&_select]:border [&_select]:border-neutral-300 [&_select]:p-2 [&_input:not([type=checkbox])]:rounded-xl [&_input:not([type=checkbox])]:border [&_input:not([type=checkbox])]:border-neutral-300 [&_input:not([type=checkbox])]:p-2 [&_button]:font-semibold">
+  <section class="flex flex-col">
+    <div class="flex justify-between items-center mb-3">
+      <h2>Vokabeln · {{ filteredTerms().length }}</h2>
+      <button (click)="adding.set(!adding())">+ Neue Vokabel</button>
     </div>
-
-    <div class="min-h-0 flex-1 overflow-auto rounded-2xl border border-slate-200">
-      <table class="w-full table-fixed text-sm">
-        <thead class="sticky top-0 z-10 bg-slate-50">
-        <tr class="text-left text-xs font-extrabold uppercase tracking-wide text-slate-500">
-          <th class="w-8 px-2 py-2 text-center">
-            <input type="checkbox"
-                   [checked]="areAllFilteredTermsSelected()"
-                   (change)="handleSelectAllCheckboxChange($event)"
-                   title="Select all visible terms" />
-          </th>
-          <th class="w-16 px-3 py-2 text-right">ID</th>
-          <th class="w-16 px-3 py-2">Lang</th>
-          <th class="px-3 py-2">Display</th>
-          <th class="w-20 px-3 py-2 text-center">#Links</th>
-          <th class="w-20 px-3 py-2 text-center">Audio</th>
-        </tr>
-        </thead>
-
-        <tbody>
-          @if (filteredTerms().length === 0) {
-            <tr>
-              <td colspan="6" class="px-3 py-6">
-                <div class="rounded-xl border border-dashed border-slate-300 p-3 text-sm text-slate-600">
-                  No terms match your filter.
-                </div>
-              </td>
-            </tr>
-          } @else {
-            @for (termRow of filteredTerms(); track termRow.id) {
-              <tr
-                [attr.data-term-row]="termRow.id"
-                class="border-t cursor-pointer"
-                [ngClass]="{
-                    'bg-rose-50 border-rose-200': isInvalidTerm(termRow),
-                    'border-slate-100 hover:bg-slate-50': !isInvalidTerm(termRow),
-                    'bg-slate-100': selectedTermId() === termRow.id
-                  }"
-                (click)="selectTerm(termRow.id)"
-              >
-                <td class="px-2 py-2 text-center">
-                  <input type="checkbox"
-                         [checked]="selectedTermIds().has(termRow.id)"
-                         (click)="$event.stopPropagation()"
-                         (change)="toggleTermSelection(termRow.id)"
-                         title="Select for merge" />
-                </td>
-
-                <td class="px-3 py-2 font-mono text-xs text-slate-500 text-right">{{ termRow.id }}</td>
-
-                <td class="px-3 py-2">
-                  <span
-                    class="rounded-md border border-slate-200 bg-white px-2 py-0.5 text-xs font-semibold text-slate-700">
-                    {{ termRow.lang.toUpperCase() }}
-                  </span>
-                </td>
-
-                <td class="px-3 py-2">
-                  <div class="font-semibold text-slate-900">
-                    @if (isNoun(termRow) && getTermArticle(termRow)) {
-                      <span class="text-slate-400 mr-0.5">{{ getTermArticle(termRow) }}</span>
-                    }
-                    @for (segment of parseTermDisplayMarkup(termRow.term_text); track $index) {
-                      @if (segment.kind === 'text') {
-                        <span>{{ segment.text }}</span>
-                      } @else {
-                        <span class="text-slate-400">{{ segment.text }}</span>
-                      }
-                    }
-                  </div>
-                </td>
-
-                <td class="px-3 py-2 text-center">
-                  <span
-                    class="inline-flex items-center rounded-lg border px-2 py-1 text-xs font-semibold"
-                    [ngClass]="getTranslationCount(termRow) === 0
-                      ? 'border-rose-200 bg-rose-50 text-rose-700'
-                      : 'border-slate-200 bg-white text-slate-700'"
-                  >
-                    {{ getTranslationCount(termRow) }}
-                  </span>
-                </td>
-
-                <td class="px-3 py-2 text-center">
-                  @if (hasAudio(termRow)) {
-                    <mat-icon style="color: #22c55e;" title="Audio vorhanden">check</mat-icon>
-                  } @else {
-                    <mat-icon style="color: #ef4444;" title="Kein Audio vorhanden">close</mat-icon>
-                  }
-                </td>
-              </tr>
-            }
+    @if (adding()) {
+      <div class="flex gap-2 my-3">
+        <select #language aria-label="Sprache"><option>fr</option><option>de</option></select>
+        <input #newTerm class="min-w-0 flex-1" placeholder="Grundform" (keydown.enter)="create(language.value,newTerm.value)">
+        <button (click)="create(language.value,newTerm.value)">Anlegen</button>
+      </div>
+    }
+    <input #searchInput type="search" class="w-full" placeholder="Wort, Übersetzung oder Wortform" [(ngModel)]="query">
+    <div class="flex flex-wrap gap-2 my-2">
+      <select aria-label="Sprache filtern" [(ngModel)]="languageFilter">
+        <option value="all">DE + FR</option><option value="fr">FR</option><option value="de">DE</option>
+      </select>
+      <select aria-label="Datenqualität" [(ngModel)]="quality">
+        <option value="">Datenqualität · Alle</option>
+        @for (q of checks; track q) {<option [value]="q">{{ q }}</option>}
+      </select>
+      <select aria-label="Themengebiet" [(ngModel)]="topic">
+        <option value="">Themengebiete</option>
+        @for (name of store.course().topicNames; track name) {<option>{{ name }}</option>}
+      </select>
+      <select aria-label="Wortart" [(ngModel)]="category">
+        <option value="">Alle Wortarten</option>
+        @for (c of categories; track c) {<option>{{ c }}</option>}
+      </select>
+      <select aria-label="Sortierung" [(ngModel)]="sortKey">
+        <option value="display">A–Z</option><option value="count">Übersetzungen</option><option value="id">ID</option>
+      </select>
+    </div>
+    <div class="overflow-auto min-h-0 flex-1">
+      @for (t of filteredTerms(); track t.id) {
+        <div class="flex items-center gap-2 border-t border-slate-100 px-2 hover:bg-amber-50" [class.bg-amber-200]="selectedTermId() === t.id" [attr.data-term-row]="t.id">
+          <input type="checkbox" [checked]="selectedTermIds().has(t.id)" (change)="toggleTermSelection(t.id)" title="Zum Zusammenführen auswählen">
+          <button class="flex-1 py-2 text-left" (click)="selectTerm(t.id)">
+            <small>{{ t.lang.toUpperCase() }} · #{{ t.id }}</small>
+            <b class="block text-slate-900">{{ label(t) }}</b>
+            <span class="text-neutral-500">{{ translation(t) }}</span>
+            @if (store.course().topics.get(t.id)?.length) {<small class="block text-neutral-600">{{ store.course().topics.get(t.id)?.join(' · ') }}</small>}
+          </button>
+          <span class="text-xs text-amber-800">{{ !t.has_audio ? 'Audio fehlt' : '' }}</span>
+        </div>
+      } @empty {<p>Keine passenden Einträge</p>}
+    </div>
+  </section>
+  @if (selected(); as t) {
+    <section>
+      <div class="flex justify-between mb-3"><h2>Details · #{{ t.id }}</h2><button (click)="selectedTermId.set(null)">Schließen</button></div>
+      <app-term-editor [termId]="t.id" (navigate)="selectedTermId.set($event)"/>
+    </section>
+    <section>
+      <h2>Verwandte Wörter</h2>
+      @for (r of store.course().related.get(t.id); track $index) {
+        <div class="flex justify-between my-2">
+          <button (click)="selectedTermId.set(r.term.id)">{{ r.relation.kind }} · {{ label(r.term) }}</button>
+          <button (click)="store.unlink(r.relation)" aria-label="Verknüpfung entfernen">×</button>
+        </div>
+      }
+      <div class="flex flex-wrap my-3 gap-2">
+        <select #kind aria-label="Beziehung">@for (k of kinds; track k) {<option>{{ k }}</option>}</select>
+        <input class="flex-1 min-w-0" type="search" placeholder="Verknüpfen …" [(ngModel)]="relatedQuery">
+      </div>
+      @for (other of suggestions(); track other.id) {
+        <button class="block mb-2" (click)="store.relate(t.id,other.id,kind.value); relatedQuery.set('')">+ {{ label(other) }} · #{{ other.id }}</button>
+      }
+      <div class="flex items-center justify-between mt-4">
+        <h2>Verwendung</h2><button (click)="openSentence.emit(0)">+ Beispielsatz</button>
+      </div>
+      @for (ex of store.course().examples.get(t.id); track ex.row.id) {
+        <article class="border-t border-slate-200 mt-4 py-3">
+          <button (click)="openSentence.emit(ex.row.id)">Satz #{{ ex.row.id }} bearbeiten →</button>
+          @for (lang of languages; track lang) {
+            <p class="my-2">
+              @for (part of ex[lang].parts; track $index) {
+                @if (part.id) {<button [class.bg-amber-200]="part.id === t.id" (click)="selectedTermId.set(part.id)">{{ part.text }}</button>}
+                @else {<span>{{ part.text }}</span>}
+              }
+            </p>
           }
-        </tbody>
-      </table>
-    </div>
-  </div>
-
-  <div
-    class="min-h-0 rounded-2xl border border-slate-200 bg-white transition-[width] duration-300 ease-out flex flex-col overflow-hidden"
-    [class.w-0]="!selectedTermId()"
-    [class.w-104]="!!selectedTermId()"
-    [class.p-0]="!selectedTermId()"
-    [class.p-3]="!!selectedTermId()"
-    [class.border-transparent]="!selectedTermId()"
-  >
-    <div class="w-96 min-h-0 flex flex-col" [class.hidden]="!selectedTermId()">
-      <div class="mb-2 flex items-center justify-between">
-        <div class="text-sm font-extrabold text-slate-900">Term details</div>
-
-        <button
-          type="button"
-          class="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold hover:bg-slate-50"
-          (click)="selectedTermId.set(null)"
-        >
-          ✕
-        </button>
-      </div>
-
-      <div class="flex-1 min-h-0 overflow-auto">
-        <app-term-editor [termId]="selectedTermId()"></app-term-editor>
-      </div>
-    </div>
-  </div>
+          <gap-preview [sentence]="ex.row.id" [term]="t.id"/>
+        </article>
+      } @empty {<p class="my-4 text-slate-500">Noch kein Beispiel verknüpft.</p>}
+    </section>
+  }
 </div>

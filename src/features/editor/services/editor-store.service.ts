@@ -1,9 +1,10 @@
+import {parseSentenceMarkup,representativeText} from '../helpers/sentence-markup';
 import { parseCSV, toBool, toCSV, toNum } from '../helpers/csv-utils';
 import { computed, Injectable, signal } from '@angular/core';
 import { GroupRow, Lang, SentenceRow, TermLinkRow, TermRow, UnitRow } from '../../../shared/contract/contract';
-import { normalizeForCheck } from '../../app/helpers/normalize';
+import { buildCourse, Extras, loadExtras, exportExtras, Relation } from '../../../shared/course';
 
-const TTS_SERVER_URL = 'http://localhost:3001';
+export const DATA_SERVER = 'http://localhost:3001';
 
 type AudioLang = 'fr' | 'de';
 
@@ -14,6 +15,25 @@ export class EditorStore {
   readonly terms = signal<TermRow[]>([]);
   readonly links = signal<TermLinkRow[]>([]);
   readonly sentences = signal<SentenceRow[]>([]);
+
+  readonly extras = signal<Extras>({relations:[],disabled:[]});
+  readonly course = computed(() => buildCourse(this.terms(),this.links(),this.sentences(),this.extras()));
+  readonly selectedTerm = signal<number|null>(null);
+  readonly selectedSentence = signal<number|null>(null);
+
+  toggleGap(key:string) {
+    this.extras.update(data => ({...data,disabled:data.disabled.includes(key) ?
+      data.disabled.filter(k => k !== key) : [...data.disabled,key]}));
+  }
+
+  relate(source:number,target:number,kind:string) {
+    if (source === target || this.course().related.get(source)?.some(r => r.term.id === target && r.relation.kind === kind)) return;
+    this.extras.update(data => ({...data,relations:[...data.relations,{source,target,kind}]}));
+  }
+
+  unlink(relation:Relation) {
+    this.extras.update(data => ({...data,relations:data.relations.filter(r => r !== relation)}));
+  }
 
   readonly termById = computed(() => {
     const termMap = new Map<number, TermRow>();
@@ -108,7 +128,7 @@ export class EditorStore {
 
   markSentenceHasAudio(lang: AudioLang, sentenceId: number, hasAudio: boolean) {
     this.sentences.set(
-      (this.sentences() as any[]).map((sentence) => {
+      this.sentences().map((sentence) => {
         if (sentence.id !== sentenceId) {
           return sentence;
         }
@@ -124,7 +144,7 @@ export class EditorStore {
 
   markTermHasAudio(lang: AudioLang, termId: number, hasAudio: boolean) {
     this.terms.set(
-      (this.terms() as any[]).map((term) => {
+      this.terms().map((term) => {
         if (term.id !== termId || term.lang !== lang) {
           return term;
         }
@@ -134,77 +154,23 @@ export class EditorStore {
   }
 
   async loadAll(): Promise<void> {
-    const ttsServerAvailable = await this.checkTTSServer();
-
-    if (ttsServerAvailable) {
-      console.log('[EditorStore] Loading from TTS server...');
-      await this.loadFromTTSServer();
-      return;
-    }
-    console.log('[EditorStore] TTS server not available, loading from Angular...');
-    await this.loadFromAngular();
-  }
-
-  private async checkTTSServer(): Promise<boolean> {
-    try {
-      const response = await fetch(`${TTS_SERVER_URL}/health`, { method: 'GET' });
-      return response.ok;
-    } catch {
-      return false;
-    }
-  }
-
-  private async loadFromTTSServer(): Promise<void> {
-    const [groupResponse, unitsResponse, termsResponse, linksResponse, sentencesResponse] = await Promise.all([
-      fetch(`${TTS_SERVER_URL}/data/groups.csv`),
-      fetch(`${TTS_SERVER_URL}/data/units.csv`),
-      fetch(`${TTS_SERVER_URL}/data/terms.csv`),
-      fetch(`${TTS_SERVER_URL}/data/term_links.csv`),
-      fetch(`${TTS_SERVER_URL}/data/sentences.csv`),
+    const base = DATA_SERVER + '/data/';
+    const read = async (file: string) => {
+      const response = await fetch(base + file, {cache: 'no-store'});
+      if (!response.ok) throw new Error('Nicht verfügbar: ' + file);
+      return response.text();
+    };
+    // Publish only a complete snapshot, never a mix of old and freshly loaded tables.
+    const [groups, units, terms, links, sentences, extras] = await Promise.all([
+      read('groups.csv'), read('units.csv'), read('terms.csv'),
+      read('term_links.csv'), read('sentences.csv'), loadExtras(base)
     ]);
-
-    if (!groupResponse.ok || !unitsResponse.ok || !termsResponse.ok || !linksResponse.ok || !sentencesResponse.ok) {
-      throw new Error('Failed to load CSVs from TTS server');
-    }
-
-    this.groups.set(this.parseGroups(await groupResponse.text()));
-    this.units.set(this.parseUnits(await unitsResponse.text()));
-    this.terms.set(this.parseTerms(await termsResponse.text()));
-    this.links.set(this.parseLinks(await linksResponse.text()));
-    this.sentences.set(this.parseSentences(await sentencesResponse.text()));
-    // IMPORTANT: no audio existence checks here; CSV flags are the truth.
-  }
-
-  private async loadFromAngular(): Promise<void> {
-    const [groupResponse, unitsResponse, termsResponse, linksResponse, sentencesResponse] = await Promise.all([
-      fetch('data/groups.csv'),
-      fetch('data/units.csv'),
-      fetch('data/terms.csv'),
-      fetch('data/term_links.csv'),
-      fetch('data/sentences.csv'),
-    ]);
-
-    if (!groupResponse.ok) {
-      throw new Error('Failed to load groups.csv');
-    }
-    if (!unitsResponse.ok) {
-      throw new Error('Failed to load units.csv');
-    }
-    if (!termsResponse.ok) {
-      throw new Error('Failed to load terms.csv');
-    }
-    if (!linksResponse.ok) {
-      throw new Error('Failed to load term_links.csv');
-    }
-    if (!sentencesResponse.ok) {
-      throw new Error('Failed to load sentences.csv');
-    }
-
-    this.groups.set(this.parseGroups(await groupResponse.text()));
-    this.units.set(this.parseUnits(await unitsResponse.text()));
-    this.terms.set(this.parseTerms(await termsResponse.text()));
-    this.links.set(this.parseLinks(await linksResponse.text()));
-    this.sentences.set(this.parseSentences(await sentencesResponse.text()));
+    this.groups.set(this.parseGroups(groups));
+    this.units.set(this.parseUnits(units));
+    this.terms.set(this.parseTerms(terms));
+    this.links.set(this.parseLinks(links));
+    this.sentences.set(this.parseSentences(sentences));
+    this.extras.set(extras);
   }
 
   private parseGroups(csv: string): GroupRow[] {
@@ -276,7 +242,7 @@ export class EditorStore {
       const lang = (row['lang'] || '').trim() as Lang;
       const term_text = (row['term_text'] || '').trim();
 
-      if (!id || (lang !== 'fr' && lang !== 'de') || !term_text) {
+      if (!id || (lang !== 'fr' && lang !== 'de')) {
         continue;
       }
 
@@ -337,7 +303,8 @@ export class EditorStore {
       const fr = (row['fr'] || '').trim();
       const de = (row['de'] || '').trim();
 
-      if (!id || !unitId || !fr || !de) {
+      // Partially written examples must survive an autosave and reload.
+      if (!id || !unitId) {
         continue;
       }
 
@@ -359,19 +326,36 @@ export class EditorStore {
     return parsedSentences;
   }
 
+  createSentence(unitId:number, term?:TermRow) {
+    const id = Math.max(0,...this.sentences().map(s => s.id)) + 1;
+    const row:SentenceRow = {id,unitId,fr:'',de:''};
+    if (term) {
+      const surface = term.term_text.replace(/\{[^{}]*\}/g,'').trim();
+      if (surface) row[term.lang] = '{' + surface + '|#' + term.id + '}';
+    }
+    this.sentences.update(rows => [...rows,row]);
+    this.selectedSentence.set(id);
+  }
+
   updateSentenceText(sentenceId: number, lang: Lang, text: string) {
     this.sentences.set(
       this.sentences().map((sentence) => {
         if (sentence.id !== sentenceId) {
           return sentence;
         }
-        return (lang === 'fr') ? { ...sentence, fr: text } : { ...sentence, de: text };
+        const changed = representativeText(parseSentenceMarkup(sentence[lang])) !== representativeText(parseSentenceMarkup(text));
+        return lang === 'fr' ? { ...sentence, fr:text, has_audio_fr:!changed && sentence.has_audio_fr }
+          : { ...sentence, de:text, has_audio_de:!changed && sentence.has_audio_de };
       }),
     );
   }
 
   updateTerm(id: number, patch: Partial<TermRow>) {
-    this.terms.set(this.terms().map((term) => (term.id === id ? { ...term, ...patch } : term)));
+    const old = this.termById().get(id);
+    const changed = old && ['term_text','genus','needsVowelArticle','category'].some(key =>
+      key in patch && patch[key as keyof TermRow] !== old[key as keyof TermRow]);
+    this.terms.update(terms => terms.map(term => term.id === id ?
+      { ...term, ...patch, has_audio: changed ? false : term.has_audio } : term));
   }
 
   createTerm(partial: Omit<TermRow, 'id'>): TermRow {
@@ -382,28 +366,7 @@ export class EditorStore {
   }
 
   searchTerms(lang: Lang, query: string, limit = 50): TermRow[] {
-    const searchTerm = normalizeForCheck(query);
-    const languageTerms = this.terms().filter((termRow) => termRow.lang === lang);
-
-    if (!searchTerm) {
-      return languageTerms.slice(0, limit);
-    }
-
-    const scoredTerms = languageTerms
-      .map((termRow) => {
-        const tagsText = termRow.tags?.join(' ') ?? '';
-        const searchableText = `${normalizeForCheck(termRow.term_text)} ${normalizeForCheck(tagsText)}`.trim();
-        const score =
-          (searchableText === searchTerm) ? 100 :
-            (searchableText.startsWith(searchTerm)) ? 80 :
-              (searchableText.includes(searchTerm)) ? 60 : 0;
-
-        return { termRow, score };
-      })
-      .filter((entry) => entry.score > 0)
-      .sort((a, b) => b.score - a.score || a.termRow.id - b.termRow.id);
-
-    return scoredTerms.slice(0, limit).map((entry) => entry.termRow);
+    return this.course().search(query).filter(t => t.lang === lang).slice(0,limit);
   }
 
   addLink(frenchId: number, germanId: number, priority?: number) {
@@ -553,6 +516,7 @@ export class EditorStore {
     );
 
     return {
+      ...exportExtras(this.extras()),
       'groups.csv': groupsCsv,
       'units.csv': unitsCsv,
       'terms.csv': termsCsv,

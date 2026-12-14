@@ -1,4 +1,5 @@
-import { Component, inject, computed, signal, HostListener } from '@angular/core';
+import {GapPreview} from '../gap-preview';
+import { Component, inject, computed, signal, output, HostListener } from '@angular/core';
 import { EditorStore } from '../../services/editor-store.service';
 import { SentenceRow } from '../../../../shared/contract/contract';
 import {FormsModule} from '@angular/forms';
@@ -10,28 +11,35 @@ import {TermEditorComponent} from '../shared/term-editor/term-editor.component';
   selector: 'app-sentences-view',
   templateUrl: './view-editor-sentences.component.html',
   imports: [
-    TermEditorComponent,
+    GapPreview, TermEditorComponent,
     SentencePairsTableComponent,
     FormsModule,
     SentenceSideEditorComponent
   ],
 })
 export class ViewEditorSentencesComponent {
-  private readonly store = inject(EditorStore);
+  readonly store = inject(EditorStore);
 
   // Lokale States für Filter und Auswahl
   filter = signal('');
   selectedGroupId = signal<number>(-1);
   selectedUnitId = signal<number>(-1);
-  selectedSentenceId = signal<number | null>(null);
-  selectedTermId = signal<number | null>(null);
+  selectedSentenceId = this.store.selectedSentence;
+  selectedTermId = this.store.selectedTerm;
+  openTerm = output<void>();
+  quality = signal('');
+  topic = signal('');
+
+  changeLesson(id:number) {
+    this.sentences.update(rows => rows.map(s => s.id === this.selectedSentenceId() ? {...s,unitId:id} : s));
+  }
 
   groups = this.store.groups;
   units = this.store.units;
   sentences = this.store.sentences;
 
   groupOptions = computed(() => {
-    const options: Array<{ id: number; label: string }> = [{ id: -1, label: 'All' }];
+    const options: Array<{ id: number; label: string }> = [{ id: -1, label: 'Alle' }];
     const allGroups = this.groups();
     for (const group of allGroups) {
       options.push({ id: group.id, label: group.name?.trim() || `Group ${group.id}` });
@@ -41,7 +49,7 @@ export class ViewEditorSentencesComponent {
 
   unitOptions = computed(() => {
     const selectedGroupId = this.selectedGroupId();
-    const options: Array<{ id: number; label: string }> = [{ id: -1, label: 'All' }];
+    const options: Array<{ id: number; label: string }> = [{ id: -1, label: 'Alle' }];
     const allUnitsInGroup = selectedGroupId === -1
       ? this.units()
       : this.units().filter(unit => unit.group_id === selectedGroupId);
@@ -57,7 +65,23 @@ export class ViewEditorSentencesComponent {
   filteredSentences = computed((): SentenceRow[] => {
     const searchQuery = this.normalize(this.filter());
     const selectedUnit = this.selectedUnitId();
-    let sentenceList = this.sentences();
+    const course = this.store.course();
+    const topic = this.topic();
+    const matches = new Set<number>();
+    if (topic) {
+      for (const [id,examples] of course.examples) {
+        if (course.topics.get(id)?.includes(topic)) examples.forEach(ex => matches.add(ex.row.id));
+      }
+    }
+    let sentenceList = this.sentences().filter(s => {
+      if (topic && !matches.has(s.id)) return false;
+      switch (this.quality()) {
+        case 'invalid': return course.invalid.has(s.id);
+        case 'unresolved': return course.unresolved.has(s.id) || !s.fr.includes('|#') || !s.de.includes('|#');
+        case 'audio': return !s.has_audio_fr || !s.has_audio_de;
+        default: return true;
+      }
+    });
     // Filterlogik: Wenn Group gesetzt ist und Unit auf 'All', dann alle Sätze der Gruppe anzeigen
     const selectedGroup = this.selectedGroupId();
     if (selectedGroup !== -1 && (selectedUnit === -1 || selectedUnit == null)) {
@@ -132,20 +156,13 @@ export class ViewEditorSentencesComponent {
   }
 
   createSentence() {
-    const unitId = this.selectedUnitId();
+    const unitId = this.selectedUnitId() > 0 ? this.selectedUnitId() : this.unitOptions()[1]?.id;
     if (!unitId) {
       return;
     }
-    const nextId = Math.max(0, ...this.sentences().map(sentence => sentence.id)) + 1;
-    const newSentence: SentenceRow = {
-      id: nextId,
-      unitId,
-      fr: '',
-      de: '',
-      note: undefined,
-    };
-    this.store.sentences.set([newSentence, ...this.sentences()].sort((a, b) => a.id - b.id));
-    this.selectedSentenceId.set(newSentence.id);
+    this.quality.set('');
+    this.topic.set('');
+    this.store.createSentence(unitId);
     this.filter.set('');
     this.selectedUnitId.set(unitId);
   }
@@ -169,7 +186,7 @@ export class ViewEditorSentencesComponent {
   @HostListener('document:keydown', ['$event'])
   onDocumentKeydown(keyboardEvent: KeyboardEvent) {
     const target = keyboardEvent.target as HTMLElement | null;
-    const isTyping = !!target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.getAttribute('contenteditable') === 'true');
+    const isTyping = !!target && (['BUTTON','SELECT','INPUT'].includes(target.tagName) || target.tagName === 'TEXTAREA' || target.getAttribute('contenteditable') === 'true');
     if (isTyping) {
       return;
     }

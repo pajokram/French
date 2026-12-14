@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { MatIcon } from '@angular/material/icon';
 import { TTSService } from '../../../services/tts.service';
 import { Lang } from '../../../../../shared/contract/contract';
-import { EditorStore } from '../../../services/editor-store.service';
+import { DATA_SERVER, EditorStore } from '../../../services/editor-store.service';
 
 @Component({
   selector: 'app-sentence-audio-button',
@@ -18,7 +18,6 @@ export class SentenceAudioButtonComponent {
   private readonly ttsService = inject(TTSService);
   private readonly editorStore = inject(EditorStore);
 
-  private readonly TTS_SERVER_URL = 'http://localhost:3001';
 
   isPlaying = signal(false);
   isGenerating = signal(false);
@@ -31,7 +30,7 @@ export class SentenceAudioButtonComponent {
   });
 
   private getAudioPath(): string {
-    return `${this.TTS_SERVER_URL}/sounds/${this.lang}${this.sentenceId}.mp3`;
+    return `${DATA_SERVER}/sounds/${this.lang}${this.sentenceId}.mp3`;
   }
 
   private canPlay(): boolean {
@@ -83,14 +82,11 @@ export class SentenceAudioButtonComponent {
     this.isGenerating.set(false);
 
     if (result.success) {
-      this.editorStore.markSentenceAudioGenerated(this.lang as any, this.sentenceId);
-      setTimeout(() => this.playAudio(), 100);
+      this.playAudio();
     } else {
       this.generateError.set(result.error ?? 'Unbekannter Fehler');
     }
   }
 
-  get ttsServerAvailable() {
-    return this.ttsService.serverAvailable();
-  }
+
 }

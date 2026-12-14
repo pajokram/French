@@ -26,7 +26,7 @@
   } @else {
     <button type="button"
             class="h-7 w-7 rounded-full bg-neutral-100 hover:bg-neutral-200 transition-colors flex items-center justify-center p-0"
-            [disabled]="isGenerating() || !ttsServerAvailable"
+            [disabled]="isGenerating()"
             title="Audio generieren"
             (click)="$event.stopPropagation(); generateAudio()">
       <span class="flex items-center justify-center w-full h-full" style="height: 100%;">

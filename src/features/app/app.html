@@ -1,39 +1,63 @@
-@if (!loading()) {
-  <div class="flex flex-col items-center justify-center h-full max-w-[960px] p-6">
-    <header class="w-full">
-      <div class="w-full flex items-center justify-between gap-3">
-        <app-icon-button
-          [iconName]="practiceKind() === 'sentence' ? 'edit' : 'menu_book'"
-          [label]="practiceKind() === 'sentence' ? 'Sätze' : 'Wörter'"
-          [chevron]="true"
-          tooltip="Übungsmodus"
-          tooltipPosition="bottom"
-          (onClick)="togglePanel()"
-        />
-
-        <app-practice-direction-toggle
-          [mode]="practiceMode()"
-          (modeChange)="onPracticeModeChange($event)"
-        />
-      </div>
-    </header>
-
-    <app-practice-panel
-      [open]="panelOpen()"
-      [practiceKind]="practiceKind()"
-      (close)="closePanel()"
-      (practiceKindChange)="onPracticeKindChange($event)"
-      (lessonChange)="onLessonChange($event)"
-      (exportPdf)="exportPdf()"
-    />
-
-    <main class="grow w-full">
-        <app-practice-host
-          [practiceKind]="practiceKind()"
-          [selectedLesson]="selectedLesson()"
-        />
-    </main>
+<header
+  class="mx-auto flex w-full max-w-4xl shrink-0 items-center justify-between gap-2 px-4 py-2 sm:py-3 [@media(max-height:600px)]:py-0"
+>
+  <div class="flex items-center gap-2 font-bold tracking-tight sm:text-lg">
+    <span class="grid size-8 place-items-center rounded-xl bg-amber-300"
+      ><mat-icon>style</mat-icon></span
+    >
+    Französisch
   </div>
-} @else {
-  <div class="flex items-center justify-center h-screen">Lade Vokabeln…</div>
-}
+  <nav
+    aria-label="Hauptmenü"
+    [appSelection]="trainer.tab()"
+    class="fixed isolate inset-x-0 bottom-0 z-10 flex justify-around gap-1 border-t border-neutral-200 bg-white pt-1.5 pb-[max(6px,env(safe-area-inset-bottom))] sm:static sm:border-none sm:py-0"
+  >
+    @for (item of tabs; track item.name) {
+      <button
+        class="relative group flex flex-col items-center gap-0.5 rounded-xl px-2 py-1.5 text-[11px] font-semibold not-aria-[current=page]:hover:bg-amber-100 motion-safe:transition-colors sm:flex-row sm:gap-1.5 sm:py-2 sm:text-sm md:px-3"
+        [attr.aria-current]="trainer.tab() === item.name ? 'page' : null"
+        (click)="trainer.navigate(item.name)"
+      >
+        <span aria-hidden="true" data-marker class="invisible absolute inset-0 -z-10 rounded-xl bg-amber-300 group-aria-[current=page]:visible"></span>
+        <mat-icon>{{ item.icon }}</mat-icon
+        >{{ item.name }}
+      </button>
+    }
+  </nav>
+  @if (trainer.editor; as editor) {
+    <a
+      class="inline-flex h-9 shrink-0 items-center gap-1 rounded-xl px-2 text-sm font-semibold text-neutral-700 hover:bg-amber-100"
+      [href]="editor.href"
+      [title]="editor.title"
+      [attr.aria-label]="editor.title"
+    >
+      <mat-icon>settings</mat-icon>
+      <span class="sm:max-md:hidden">{{ editor.title }}</span>
+    </a>
+  }
+</header>
+<main
+  [appEnter]="trainer.loading() ? null : trainer.tab()"
+  class="relative mx-auto flex min-h-0 w-full max-w-xl flex-1 flex-col px-4 pt-1 pb-[calc(4.5rem+env(safe-area-inset-bottom))] sm:px-5 sm:pb-4 [@media(max-height:600px)]:pt-0"
+>
+  @if (trainer.loading()) {
+    <course-loader animate.leave="opacity-0">Wortschatz wird geladen …</course-loader>
+  } @else if (trainer.error()) {
+    <p role="alert">Kursdaten konnten nicht geladen werden. <a href="./">Erneut versuchen</a></p>
+  } @else {
+    @if (trainer.learning.unavailable()) {
+      <p role="alert">Dein Fortschritt bleibt nur in dieser Sitzung erhalten.</p>
+    }
+    @if (trainer.voice.error()) {
+      <p role="status">Die Aufnahme konnte nicht abgespielt werden.</p>
+    }
+    <app-practice [hidden]="trainer.tab() !== 'Üben'" (openWord)="detail.open($event)" />
+    @if (trainer.tab() === 'Suche' || trainer.tab() === 'Meine Vokabeln') {
+      <app-vocabulary [searching]="trainer.tab() === 'Suche'" (openWord)="detail.open($event)" />
+    }
+    @if (trainer.tab() === 'Fortschritt') {
+      <app-progress />
+    }
+  }
+</main>
+<word-dialog #detail />

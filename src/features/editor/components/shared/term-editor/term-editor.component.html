@@ -4,7 +4,7 @@
       <div class="min-w-0 flex-1">
         <div class="flex items-center justify-between gap-2">
           <div class="text-xs font-extrabold uppercase tracking-wide text-slate-500">
-            Term #{{ currentTerm.id }}
+            Vokabel #{{ currentTerm.id }}
           </div>
 
           <!-- Audio Button (oben) -->
@@ -24,12 +24,11 @@
                   <span>Stop</span>
                 } @else {
                   <mat-icon>play_arrow</mat-icon>
-                  <span>Play</span>
+                  <span>Anhören</span>
                 }
               </button>
 
-              @if (ttsServerAvailable) {
-                <button
+              <button
                   type="button"
                   class="flex items-center gap-1 rounded-lg border border-dashed border-slate-300 px-2 py-1 text-xs text-slate-500 hover:border-slate-400 hover:bg-slate-50 transition"
                   [disabled]="isGenerating()"
@@ -41,13 +40,11 @@
                     <span>Generiere…</span>
                   } @else {
                     <mat-icon fontIcon="autorenew"></mat-icon>
-                    <span>Regenerate</span>
+                    <span>Erneuern</span>
                   }
                 </button>
-              }
             } @else {
-              @if (ttsServerAvailable) {
-                <button
+              <button
                   type="button"
                   class="flex items-center gap-1 rounded-lg border border-dashed border-slate-300 px-2 py-1 text-xs text-slate-500 hover:border-slate-400 hover:bg-slate-50 transition"
                   [disabled]="isGenerating()"
@@ -59,16 +56,9 @@
                     <span>Generiere…</span>
                   } @else {
                     <mat-icon fontIcon="mic"></mat-icon>
-                    <span>Generate</span>
+                    <span>Erstellen</span>
                   }
                 </button>
-              } @else {
-                <span
-                  class="flex items-center gap-1 rounded-lg border border-dashed border-slate-300 px-2 py-1 text-xs text-slate-400"
-                  title="TTS Server nicht verfügbar">
-                  <mat-icon fontIcon="volume_off"></mat-icon>
-                </span>
-              }
             }
 
             @if (generateError()) {
@@ -102,9 +92,9 @@
 
         @if (isTermInvalid()) {
           <div class="mt-2 inline-flex items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3 py-1 text-xs font-semibold text-rose-700">
-            Missing required fields
+            Pflichtfelder fehlen
             @if (isCategoryMissing()) {
-              <span class="rounded-md bg-white px-2 py-0.5">Category</span>
+              <span class="rounded-md bg-white px-2 py-0.5">Wortart</span>
             }
             @if (isGenusMissing()) {
               <span class="rounded-md bg-white px-2 py-0.5">Genus</span>
@@ -120,7 +110,7 @@
     <div class="mt-4 rounded-2xl border border-slate-200 bg-slate-50 p-3">
       <div class="flex items-center justify-between gap-2">
         <div class="text-xs font-extrabold uppercase tracking-wide text-slate-600">
-          Translations ({{ linkedTerms().length }})
+          Übersetzungen ({{ linkedTerms().length }})
         </div>
 
         <button
@@ -128,7 +118,7 @@
           class="rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs font-semibold hover:bg-slate-50"
           (click)="openTranslationOverlay($event)"
         >
-          + Add translation
+          + Übersetzung hinzufügen
         </button>
       </div>
 
@@ -149,8 +139,7 @@
                   <mat-icon>{{ isLinkedTermPlaying(linkedTermRow.id) ? 'stop' : 'play_arrow' }}</mat-icon>
                 </button>
 
-                @if (ttsServerAvailable) {
-                  <button
+                <button
                     type="button"
                     class="rounded text-slate-400 hover:text-slate-600 hover:bg-slate-50 transition flex items-center"
                     [disabled]="isLinkedTermGenerating(linkedTermRow.id)"
@@ -159,8 +148,7 @@
                   >
                     <mat-icon>{{ isLinkedTermGenerating(linkedTermRow.id) ? 'hourglass_empty' : 'autorenew' }}</mat-icon>
                   </button>
-                }
-              } @else if (ttsServerAvailable) {
+              } @else {
                 <button
                   type="button"
                   class="rounded text-slate-400 hover:text-slate-600 hover:bg-slate-50 transition flex items-center"
@@ -173,7 +161,7 @@
               }
             </span>
 
-            <span class="font-semibold text-slate-900">
+            <button class="font-semibold text-neutral-950" (click)="navigate.emit(linkedTermRow.id)">
               @if (linkedTermRow.isNoun && linkedTermRow.article) {
                 <span class="text-slate-400">{{ linkedTermRow.article }} </span>
               }
@@ -184,7 +172,7 @@
                   <span class="text-slate-400">{{ segment.text }}</span>
                 }
               }
-            </span>
+            </button>
 
             <span class="text-xs text-slate-500 font-mono">#{{ linkedTermRow.id }}</span>
 
@@ -201,7 +189,7 @@
 
         @if (linkedTerms().length === 0) {
           <div class="rounded-xl border border-dashed border-slate-300 p-3 text-sm text-slate-600">
-            No translations linked yet.
+            Noch keine Übersetzung verknüpft.
           </div>
         }
       </div>
@@ -212,7 +200,7 @@
     <!-- ========================= -->
     <div class="mt-4 space-y-3">
       <label class="block">
-        <div class="mb-1 text-xs font-semibold text-slate-600">Term Text</div>
+        <div class="mb-1 text-xs font-semibold text-slate-600">Grundform</div>
         <input
           class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none focus:border-slate-400"
           [ngModel]="currentTerm.term_text"
@@ -222,11 +210,11 @@
 
       <label class="block">
         <div class="mb-1 text-xs font-semibold text-slate-600">
-          Category
+          Wortart
           @if (isCategoryMissing()) {
             <span
               class="ml-2 rounded-md bg-rose-50 px-2 py-0.5 text-xs font-semibold text-rose-700 border border-rose-200">
-              required
+              Pflichtfeld
             </span>
           }
         </div>
@@ -239,7 +227,7 @@
           [ngModel]="currentTerm.category ?? ''"
           (ngModelChange)="onCategoryChanged($event)"
         >
-          <option value="">(none)</option>
+          <option value="">Keine Angabe</option>
           @for (category of categories; track category) {
             <option [value]="category">{{ categoryLabel[category] }}</option>
           }
@@ -248,14 +236,14 @@
 
       <label class="block">
         <div class="mb-1 text-xs font-semibold text-slate-600">
-          Gender
+          Geschlecht
           @if (!isNoun()) {
             <span class="ml-1 text-xs text-slate-400">(only for nouns)</span>
           }
           @if (isNoun() && isGenusMissing()) {
             <span
               class="ml-2 rounded-md bg-rose-50 px-2 py-0.5 text-xs font-semibold text-rose-700 border border-rose-200">
-              required
+              Pflichtfeld
             </span>
           }
         </div>
@@ -269,7 +257,7 @@
           [ngModel]="currentTerm.genus ?? ''"
           (ngModelChange)="updateTerm({ genus: $event || undefined })"
         >
-          <option value="">(none)</option>
+          <option value="">Keine Angabe</option>
           @for (genusOption of availableGenusOptions(); track genusOption) {
             <option [value]="genusOption">
               {{ genusLabel[genusOption] }}
@@ -281,8 +269,8 @@
       @if (currentTerm.lang === 'fr' && isNoun()) {
         <div class="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2">
           <div>
-            <div class="text-sm font-semibold text-slate-900">Begins with vowel</div>
-            <div class="text-xs text-slate-600">l’ … instead of le/la …</div>
+            <div class="text-sm font-semibold text-slate-900">Artikel vor Vokal</div>
+            <div class="text-xs text-slate-600">l’ … anstelle von le/la …</div>
           </div>
 
           <div class="flex items-center gap-2">
@@ -304,32 +292,31 @@
         </div>
       }
 
-      <!-- Tags / Context -->
-      <label class="block">
-        <div class="mb-1 text-xs font-semibold text-slate-600">
-          Kontext / Tags
-          <span class="ml-1 text-xs text-slate-400">(komma-separiert)</span>
+      <div>
+        <label class="text-xs font-semibold text-neutral-700" for="topic-input">Themengebiete · optional</label>
+        <div class="mt-1 flex gap-2">
+          <input #topicInput id="topic-input" list="topic-options" class="min-w-0 flex-1 rounded-xl border border-neutral-300 px-3 py-2 text-sm"
+                 placeholder="Thema wählen oder anlegen" (keydown.enter)="addTopics(topicInput)" (blur)="addTopics(topicInput)">
+          <button type="button" class="rounded-xl border bg-amber-200 px-3" aria-label="Thema hinzufügen" (click)="addTopics(topicInput)">+</button>
         </div>
-        <input
-          class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none
-          focus:border-slate-400 placeholder:text-slate-200"
-          [ngModel]="tagsDisplay()"
-          (ngModelChange)="onTagsChanged($event)"
-          placeholder="z.B. Science, Slang"
-        />
-      </label>
-
+        <datalist id="topic-options">
+          @for (topic of topics(); track topic) {<option [value]="topic"></option>}
+        </datalist>
+        @if (inherited()?.length) {
+          <p class="mt-2 text-xs text-neutral-600">Über Übersetzungen · {{ inherited()?.join(' · ') }}</p>
+        }
+      </div>
       @if (currentTerm.tags && currentTerm.tags.length > 0) {
         <div class="flex flex-wrap gap-1.5">
           @for (tag of currentTerm.tags; track tag) {
             <span
-              class="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700">
+              class="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-medium text-slate-700">
               {{ tag }}
               <button
                 type="button"
                 class="ml-0.5 rounded-full hover:bg-slate-200 p-0.5 text-slate-500 hover:text-slate-700"
                 (click)="removeTag(tag)"
-                title="Tag entfernen"
+                title="Thema entfernen"
               >
                 ✕
               </button>
@@ -358,7 +345,7 @@
         <div class="rounded-2xl border border-slate-200 bg-white p-3 shadow-2xl">
           <div class="mb-2 flex items-center justify-between gap-2">
             <div class="truncate text-sm font-semibold text-slate-900">
-              Add translation ({{ oppositeLanguage()?.toUpperCase() }})
+              Übersetzung hinzufügen ({{ oppositeLanguage()?.toUpperCase() }})
             </div>
 
             <button
@@ -385,6 +372,6 @@
   }
 } @else {
   <div class="rounded-2xl border border-dashed border-slate-300 bg-white p-4 text-sm text-slate-600">
-    Select a term to edit it here.
+    Wähle ein Wort im Satz.
   </div>
 }

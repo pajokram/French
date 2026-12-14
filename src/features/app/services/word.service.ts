@@ -16,8 +16,9 @@ export class WordService {
 
   readonly mode = signal<PracticeMode>('de-fr');
 
-  readonly words = computed<WordCard[]>(() => {
-    const currentMode = this.mode();
+  readonly words = computed(() => this.forDirection(this.mode()));
+
+  forDirection(currentMode:PracticeMode): WordCard[] {
     const allowedIds = this.allowedTermsService.allowedTermIds();
 
     const allTerms = this.termsService.terms();
@@ -80,5 +81,5 @@ export class WordService {
     });
 
     return cards;
-  });
+  }
 }

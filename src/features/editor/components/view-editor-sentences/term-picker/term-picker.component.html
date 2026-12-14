@@ -5,14 +5,14 @@
       [ngModel]="query()"
       (ngModelChange)="onQueryChange($event)"
       class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none placeholder:text-slate-400 focus:border-slate-400"
-      placeholder="Search terms…"
+      placeholder="Vokabel suchen …"
     />
     <select
       [ngModel]="category()"
       (ngModelChange)="category.set($event)"
       class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-slate-400"
     >
-      <option value="">(any)</option>
+      <option value="">Alle</option>
       @for (cat of categories; track cat) {
         <option [value]="cat">{{ cat }}</option>
       }
@@ -37,7 +37,7 @@
 
   <!-- Quick create -->
   <div class="space-y-2">
-    <div class="text-xs font-semibold uppercase tracking-wide text-slate-500">Quick create</div>
+    <div class="text-xs font-semibold uppercase tracking-wide text-slate-500">Neu anlegen</div>
 
     <input
       class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none placeholder:italic placeholder:text-slate-300 focus:border-slate-400"
@@ -52,7 +52,7 @@
         (ngModelChange)="newCategory.set($event)"
         class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-slate-400"
       >
-        <option value="">(empty)</option>
+        <option value="">Wortart</option>
         @for (cat of categories; track cat) {
           <option [value]="cat">{{ cat }}</option>
         }
@@ -64,7 +64,7 @@
         (click)="create()"
         [disabled]="!quickCreateDisplay().trim()"
       >
-        Create
+        Anlegen
       </button>
     </div>
   </div>

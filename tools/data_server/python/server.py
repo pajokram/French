@@ -78,7 +78,7 @@ class TTSHandler(BaseHTTPRequestHandler):
 
     def _serve_csv_file(self, filename: str):
         # Sicherheit: Nur erlaubte CSV-Dateien, keine Pfad-Traversal
-        allowed_files = ["sentences.csv", "terms.csv", "term_links.csv", "units.csv", "groups.csv"]
+        allowed_files = ["sentences.csv", "terms.csv", "term_links.csv", "units.csv", "groups.csv", "term_relations.csv", "exercise_overrides.csv"]
         if ".." in filename or "/" in filename or filename not in allowed_files:
             self.send_response(400)
             self.end_headers()
@@ -146,7 +146,7 @@ class TTSHandler(BaseHTTPRequestHandler):
                 data = json.loads(body.decode('utf-8'))
                 filename = data.get("filename", "")
                 content = data.get("content", "")
-                allowed_files = ["sentences.csv", "terms.csv", "term_links.csv", "units.csv", "groups.csv"]
+                allowed_files = ["sentences.csv", "terms.csv", "term_links.csv", "units.csv", "groups.csv", "term_relations.csv", "exercise_overrides.csv"]
                 if filename not in allowed_files:
                     self._send_json({"success": False, "error": f"File not allowed: {filename}"}, 400)
                     return
@@ -171,7 +171,7 @@ class TTSHandler(BaseHTTPRequestHandler):
                         lang = row.get("lang", "fr")
                         term_id = row.get("id", "")
                         audiofile = OUTPUT_BASE / f"term_{lang}{term_id}.mp3"
-                        exists = audiofile.exists()
+                        exists = audiofile.exists() and row.get("has_audio") != "false"
                         row["has_audio"] = "true" if exists else "false"
                         if not exists:
                             print(f"[Check] Kein Audio für Term: {audiofile} (lang={lang}, id={term_id})")
@@ -198,8 +198,8 @@ class TTSHandler(BaseHTTPRequestHandler):
                         sentence_id = row.get("id", "")
                         audiofile_fr = OUTPUT_BASE / f"fr{sentence_id}.mp3"
                         audiofile_de = OUTPUT_BASE / f"de{sentence_id}.mp3"
-                        exists_fr = audiofile_fr.exists()
-                        exists_de = audiofile_de.exists()
+                        exists_fr = audiofile_fr.exists() and row.get("has_audio_fr") != "false"
+                        exists_de = audiofile_de.exists() and row.get("has_audio_de") != "false"
                         row["has_audio_fr"] = "true" if exists_fr else "false"
                         row["has_audio_de"] = "true" if exists_de else "false"
                         if not exists_fr:
@@ -292,6 +292,30 @@ class TTSHandler(BaseHTTPRequestHandler):
                         writer.writeheader()
                         for row in rows:
                             writer.writerow(row)
+                # Keep symmetric relations and per-sentence opt-outs attached to the merged ID.
+                for filename, columns in (("term_relations.csv", ("source", "target")),
+                                          ("exercise_overrides.csv", ("term",))):
+                    path = terms_path.parent / filename
+                    if not path.exists():
+                        continue
+                    shutil.copy(path, path.with_suffix(".csv.bak"))
+                    with open(path, encoding="utf-8") as f:
+                        reader = csv.DictReader(f, delimiter=";")
+                        fields = reader.fieldnames
+                        unique = {}
+                        for row in reader:
+                            for column in columns:
+                                if row[column] in term_ids:
+                                    row[column] = target_id
+                            if "source" in row:
+                                if row["source"] == row["target"]:
+                                    continue
+                                row["source"], row["target"] = sorted((row["source"], row["target"]))
+                            unique[tuple(row.values())] = row
+                    with open(path, "w", encoding="utf-8", newline="") as f:
+                        writer = csv.DictWriter(f, fieldnames=fields, delimiter=";", lineterminator="\n")
+                        writer.writeheader()
+                        writer.writerows(unique.values())
                 write_csv(terms_path, terms_new)
                 write_csv(sentences_path, sentences)
                 write_csv(term_links_path, term_links_new)

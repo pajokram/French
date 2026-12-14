@@ -1,6 +1,6 @@
 import {Injectable, signal} from '@angular/core';
 import {SentenceRow} from '../shared/contract/contract';
-import {parseCSV, toNum} from '../features/editor/helpers/csv-utils';
+import {parseCSV, toBool, toNum} from '../features/editor/helpers/csv-utils';
 
 @Injectable({ providedIn: 'root' })
 export class SentencesService {
@@ -37,6 +37,8 @@ export class SentencesService {
         unitId,
         fr,
         de,
+        has_audio_fr: toBool(row['has_audio_fr']),
+        has_audio_de: toBool(row['has_audio_de']),
         note: (row['note'] || '').trim() || undefined,
       });
     }

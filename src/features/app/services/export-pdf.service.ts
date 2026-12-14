@@ -7,7 +7,7 @@ import {withArticle} from '../helpers/utils';
 
 @Injectable({providedIn: 'root'})
 export class ExportPdfService {
-  exportVocab(cards: WordCard[], selected: LessonOption): void {
+  exportVocab(cards: WordCard[], selected: LessonOption | {type:'pack'; id:number; label:string}): void {
     if (!cards || cards.length === 0) return;
 
     const sorted = [...cards].sort((a, b) =>
@@ -58,7 +58,7 @@ export class ExportPdfService {
       body,
       startY: startY + 20,
       styles: {fontSize: 10, cellPadding: 6, overflow: 'linebreak'},
-      headStyles: {fillColor: [25, 118, 210], textColor: 255},
+      headStyles: {fillColor: [30, 30, 30], textColor: 255},
       bodyStyles: {valign: 'top'},
       columnStyles: {0: {cellWidth: 50}, 1: {cellWidth: 235}, 2: {cellWidth: 235}},
       margin: {left: marginLeft, right: marginLeft},

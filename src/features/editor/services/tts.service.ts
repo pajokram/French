@@ -1,6 +1,8 @@
-import { Injectable, signal } from '@angular/core';
-
-const TTS_SERVER_URL = 'http://localhost:3001';
+import { inject, Injectable, signal } from '@angular/core';
+import { Lang } from '../../../shared/contract/contract';
+import { label } from '../../../shared/course';
+import { EditorAutosave } from './editor-autosave';
+import { DATA_SERVER, EditorStore } from './editor-store.service';
 
 export type TTSResult = {
   success: boolean;
@@ -8,75 +10,59 @@ export type TTSResult = {
   error?: string;
 };
 
-@Injectable({
-  providedIn: 'root',
-})
+@Injectable()
 export class TTSService {
+  private readonly store = inject(EditorStore);
+  private readonly autosave = inject(EditorAutosave);
+  readonly busy = signal(false);
 
-  serverAvailable = signal<boolean | null>(null);
-
-  constructor() {
-    this.checkServerHealth();
+  generateSentenceAudio(id: number, lang: Lang) {
+    return this.generate(
+      `sentence?id=${id}&lang=${lang}`,
+      () => this.store.sentences().find((row) => row.id === id)?.[lang],
+      () => this.store.markSentenceAudioGenerated(lang, id),
+    );
   }
 
-  async checkServerHealth(): Promise<boolean> {
+  generateTermAudio(id: number) {
+    const term = this.store.termById().get(id);
+    return this.generate(
+      `term?id=${id}`,
+      () => {
+        const current = this.store.termById().get(id);
+        return current && label(current);
+      },
+      () => {
+        if (term) this.store.markTermAudioGenerated(term.lang, id);
+      },
+    );
+  }
+
+  // Invoked only by an explicit microphone click. Retries apply to CSV writes only.
+  private async generate(
+    endpoint: string,
+    text: () => string | undefined,
+    mark: () => void,
+  ): Promise<TTSResult> {
+    if (this.busy()) return { success: false, error: 'Eine Aufnahme wird bereits erstellt.' };
+    this.busy.set(true);
     try {
-      const response = await fetch(`${TTS_SERVER_URL}/health`, {
-        method: 'GET',
-      });
-      const available = response.ok;
-      this.serverAvailable.set(available);
-      return available;
+      if (!(await this.autosave.flush()))
+        return { success: false, error: 'Änderungen noch nicht gespeichert.' };
+      const source = text();
+      if (!source?.trim()) return { success: false, error: 'Kein Text vorhanden.' };
+      const response = await fetch(DATA_SERVER + '/generate/' + endpoint, { cache: 'no-store' });
+      const result: TTSResult = await response.json();
+      if (!response.ok || !result.success) return { success: false, error: result.error };
+      if (text() !== source)
+        return { success: false, error: 'Text inzwischen geändert. Aufnahme ist veraltet.' };
+      mark();
+      await this.autosave.flush();
+      return result;
     } catch {
-      this.serverAvailable.set(false);
-      return false;
-    }
-  }
-
-  async generateSentenceAudio(sentenceId: number, lang: 'fr' | 'de'): Promise<TTSResult> {
-    try {
-      const response = await fetch(
-        `${TTS_SERVER_URL}/generate/sentence?id=${sentenceId}&lang=${lang}`
-      );
-      return await response.json();
-    } catch (error) {
-      return {
-        success: false,
-        error: 'TTS Server nicht erreichbar. Starte den Server mit: python tts_generate.py server',
-      };
-    }
-  }
-
-  async generateTermAudio(termId: number): Promise<TTSResult> {
-    try {
-      const response = await fetch(
-        `${TTS_SERVER_URL}/generate/term?id=${termId}`
-      );
-      return await response.json();
-    } catch (error) {
-      return {
-        success: false,
-        error: 'TTS Server nicht erreichbar. Starte den Server mit: python tts_generate.py server',
-      };
-    }
-  }
-
-  async saveCSV(filename: string, content: string): Promise<TTSResult> {
-    try {
-      const response = await fetch(`${TTS_SERVER_URL}/save/csv`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ filename, content }),
-      });
-      return await response.json();
-    } catch (error) {
-      return {
-        success: false,
-        error: 'Server nicht erreichbar. Starte den Server mit: ./generators/generate-tts/start_server.sh',
-      };
+      return { success: false, error: 'Aufnahme fehlgeschlagen. Prüfe den lokalen Datenserver.' };
+    } finally {
+      this.busy.set(false);
     }
   }
 }
-

@@ -1,5 +1,5 @@
 <div class="flex flex-wrap items-center gap-2 mb-3">
-  <div class="text-sm font-extrabold text-slate-900">Sentences</div>
+  <div class="text-sm font-extrabold text-slate-900">Beispielsätze</div>
   <span
     class="ml-2 inline-block rounded-full bg-slate-200 px-2 py-1 text-xs font-semibold text-slate-700"
     title="Number of filtered sentences"
@@ -10,7 +10,7 @@
 
   <label class="flex items-center gap-2 text-xs text-slate-600">
     <input type="checkbox" class="h-4 w-4" [ngModel]="onlyIssues()" (ngModelChange)="onlyIssues.set(!!$event)" />
-    Issues
+    Prüfen
   </label>
 
   <label class="flex items-center gap-2 text-xs text-slate-600">
@@ -21,7 +21,7 @@
   <input
     #searchInput
     class="w-[280px] rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none focus:border-slate-400 placeholder:text-slate-400"
-    placeholder="Search (FR/DE/note)…"
+    placeholder="Satz oder Notiz suchen …"
     [ngModel]="query()"
     (ngModelChange)="query.set($event)"
   />
@@ -31,12 +31,12 @@
   <table class="w-full table-fixed text-sm">
     <thead class="sticky top-0 z-10 bg-slate-50">
     <tr class="text-left text-xs font-extrabold uppercase tracking-wide text-slate-500">
-      <th class="w-16 px-3 py-2 text-right">ID</th>
-      <th class="w-16 px-3 py-2 text-center">FR</th>
-      <th class="w-16 px-3 py-2 text-center">DE</th>
-      <th class="w-18 px-3 py-2 text-center">Unlinked</th>
-      <th class="w-18 px-3 py-2 text-center">Linked</th>
-      <th class="w-18 px-3 py-2 text-center">Invalid</th>
+      <th class="w-14 px-1 py-2 text-right">ID</th>
+      <th class="w-14 px-1 py-2 text-center">FR</th>
+      <th class="w-14 px-1 py-2 text-center">DE</th>
+      <th class="w-14 px-1 py-2 text-center">Offen</th>
+      <th class="w-14 px-1 py-2 text-center">Links</th>
+      <th class="w-14 px-1 py-2 text-center">Prüfen</th>
     </tr>
     </thead>
 
@@ -45,7 +45,7 @@
         <tr>
           <td colspan="7" class="px-3 py-6">
             <div class="rounded-xl border border-dashed border-slate-300 p-3 text-sm text-slate-600">
-              No sentences match your filter.
+              Keine passenden Sätze.
             </div>
           </td>
         </tr>
@@ -98,6 +98,11 @@
                 {{ row.stats.invalidLinkedCount }}
               </span>
             </td>
+          </tr>
+          <tr [class.bg-slate-100]="selectedSentenceId() === row.sentence.id">
+            <td colspan="6"><button class="block text-left px-3 pb-3 w-full" (click)="onRowClick(row.sentence.id)">
+              {{ row.stats.frRep }}<br><span class="text-slate-500">{{ row.stats.deRep }}</span>
+            </button></td>
           </tr>
         }
       }

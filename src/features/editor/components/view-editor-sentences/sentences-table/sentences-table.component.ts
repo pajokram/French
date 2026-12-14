@@ -201,7 +201,7 @@ export class SentencePairsTableComponent {
     const target = keyboardEvent.target as HTMLElement | null;
     const isTyping =
       !!target &&
-      (target.tagName === 'INPUT' ||
+      (['BUTTON','SELECT','INPUT'].includes(target.tagName) ||
         target.tagName === 'TEXTAREA' ||
         target.getAttribute('contenteditable') === 'true');
     if (isTyping) {

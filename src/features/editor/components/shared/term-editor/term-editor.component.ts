@@ -1,9 +1,9 @@
 import { CommonModule } from '@angular/common';
-import { Component, computed, HostListener, inject, input, OnDestroy, signal } from '@angular/core';
+import { Component, computed, HostListener, inject, input, output, OnDestroy, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
 import { MatIcon } from '@angular/material/icon';
-import { EditorStore } from '../../../services/editor-store.service';
+import { DATA_SERVER, EditorStore } from '../../../services/editor-store.service';
 import { TTSService } from '../../../services/tts.service';
 import { TermPickerComponent } from '../../view-editor-sentences/term-picker/term-picker.component';
 import { parseTermDisplayMarkup, TermDisplaySeg } from '../../../../../shared/helpers/term-display-markup';
@@ -23,6 +23,7 @@ export class TermEditorComponent implements OnDestroy {
   private readonly editorStore = inject(EditorStore);
   private readonly ttsService = inject(TTSService);
 
+  navigate = output<number>();
   termId = input<number | null>(null);
 
   translationOverlayOpen = signal(false);
@@ -34,8 +35,6 @@ export class TermEditorComponent implements OnDestroy {
   isGenerating = signal(false);
   generateError = signal<string | null>(null);
 
-  // TTS Server URL für Audio-Dateien (umgeht Angular's File-Watcher)
-  private readonly TTS_SERVER_URL = 'http://localhost:3001';
 
   // Audio state for linked terms
   private linkedAudioElement: HTMLAudioElement | null = null;
@@ -52,10 +51,10 @@ export class TermEditorComponent implements OnDestroy {
 
   categoryLabel: Record<TermCategory, string> = {
     verb: 'Verb',
-    noun: 'Noun',
-    expression: 'Expression',
-    adjective: 'Adjective',
-    other: 'Other',
+    noun: 'Substantiv',
+    expression: 'Ausdruck',
+    adjective: 'Adjektiv',
+    other: 'Sonstiges',
   };
 
   readonly genusOptionsByLanguage: Record<Lang, Genus[]> = {
@@ -64,13 +63,13 @@ export class TermEditorComponent implements OnDestroy {
   };
 
   readonly genusLabel: Record<Genus, string> = {
-    m: 'Masculine',
-    f: 'Feminine',
-    n: 'Neuter',
-    mpl: 'Plural masculine',
-    fpl: 'Plural feminine',
+    m: 'Maskulin',
+    f: 'Feminin',
+    n: 'Neutrum',
+    mpl: 'Plural maskulin',
+    fpl: 'Plural feminin',
     pl: 'Plural (genderless)',
-    npl: 'Plural neuter',
+    npl: 'Plural neutrum',
     'm/f': 'Masculine or feminine',
   };
 
@@ -113,7 +112,7 @@ export class TermEditorComponent implements OnDestroy {
     if (!filename) {
       return null;
     }
-    return `${this.TTS_SERVER_URL}/sounds/${filename}`;
+    return `${DATA_SERVER}/sounds/${filename}`;
   }
 
   ngOnDestroy() {
@@ -182,20 +181,17 @@ export class TermEditorComponent implements OnDestroy {
     this.isGenerating.set(false);
 
     if (result.success) {
-      this.editorStore.markTermAudioGenerated(term.lang as any, currentTermId);
-      setTimeout(() => this.playAudio(), 100);
+      if (this.termId() === currentTermId) this.playAudio();
     } else {
       this.generateError.set(result.error ?? 'Unbekannter Fehler');
     }
   }
 
-  get ttsServerAvailable() {
-    return this.ttsService.serverAvailable();
-  }
+
 
   getLinkedTermAudioPath(termId: number, lang: string): string {
     const filename = `term_${lang}${termId}.mp3`;
-    return `${this.TTS_SERVER_URL}/sounds/${filename}`;
+    return `${DATA_SERVER}/sounds/${filename}`;
   }
 
   isLinkedTermAudioExists(termId: number): boolean {
@@ -260,8 +256,9 @@ export class TermEditorComponent implements OnDestroy {
     this.linkedTermGenerating.set(null);
 
     if (result.success) {
-      this.editorStore.markTermAudioGenerated(lang as any, termId);
-      setTimeout(() => this.playLinkedTermAudio(termId, lang), 100);
+      this.playLinkedTermAudio(termId, lang);
+    } else {
+      this.generateError.set(result.error ?? "Aufnahme fehlgeschlagen.");
     }
   }
 
@@ -335,12 +332,10 @@ export class TermEditorComponent implements OnDestroy {
     return this.isCategoryMissing() || this.isGenusMissing();
   });
 
-  readonly tagsDisplay = computed(() => {
-    const termRow = this.selectedTerm();
-    if (!termRow?.tags) {
-      return '';
-    }
-    return termRow.tags.join(', ');
+  readonly topics = computed(() => this.editorStore.course().topicNames);
+  readonly inherited = computed(() => {
+    const term = this.selectedTerm();
+    return term ? this.editorStore.course().topics.get(term.id)?.filter(t => !term.tags?.includes(t)) : [];
   });
 
   updateTerm(patch: Partial<TermRow>) {
@@ -351,12 +346,15 @@ export class TermEditorComponent implements OnDestroy {
     this.editorStore.updateTerm(selectedTermId, patch);
   }
 
-  onTagsChanged(value: string) {
-    const tags = value
-      .split(',')
-      .map((tag) => tag.trim())
-      .filter((tag) => tag.length > 0);
-    this.updateTerm({ tags: tags.length > 0 ? tags : undefined });
+  addTopics(input:HTMLInputElement) {
+    const values = input.value.split(',').map(t => t.trim()).filter(Boolean);
+    const tags = [...this.selectedTerm()?.tags ?? []];
+    for (const value of values) {
+      const match = this.topics().find(name => name.toLowerCase() === value.toLowerCase());
+      if (!tags.includes(match ?? value)) tags.push(match ?? value);
+    }
+    if (values.length) this.updateTerm({tags});
+    input.value = '';
   }
 
   removeTag(tagToRemove: string) {

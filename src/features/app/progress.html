@@ -1,0 +1,32 @@
+<app-activity-chart [activity]="learning.activity()" [now]="trainer.now()" />
+<section aria-label="Gesamtstatistik" class="shrink-0">
+  <h2 class="mb-2 text-sm font-semibold text-neutral-600 [@media(max-height:600px)]:sr-only">
+    Gesamter Lernstand
+  </h2>
+  <div
+    class="grid grid-cols-3 gap-1 rounded-xl bg-neutral-100 px-2 py-3 text-center text-xs tabular-nums sm:py-4 [&_b]:block [&_b]:text-xl"
+  >
+    <span
+      ><b>{{ totals().studied }}</b
+      >Wörter geübt</span
+    >
+    <span
+      ><b>{{ dueCount() }}</b
+      >Fällig</span
+    >
+    <span
+      ><b>{{ totals().accuracy }} %</b>Direkt richtig</span
+    >
+  </div>
+  @if (learning.hasUndated()) {
+    <p class="mt-1 text-xs text-neutral-600">Gesamtwerte inklusive Aufgaben ohne Datum.</p>
+  }
+</section>
+@if (dueCount()) {
+  <button
+    class="shrink-0 rounded-xl bg-black py-3 text-sm font-semibold text-white hover:bg-neutral-800"
+    (click)="trainer.review()"
+  >
+    Fällige Wörter üben
+  </button>
+}

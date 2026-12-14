@@ -4,13 +4,13 @@ import { FormsModule } from '@angular/forms';
 import { TermPickerComponent } from '../term-picker/term-picker.component';
 import { MatIcon } from '@angular/material/icon';
 import {
-  parseSentenceMarkup,
+  editableSentence, parseSentenceMarkup,
   PreviewSeg,
   previewSegments,
   replaceFirstExact,
   representativeText
 } from '../../../helpers/sentence-markup';
-import { EditorStore } from '../../../services/editor-store.service';
+import { DATA_SERVER, EditorStore } from '../../../services/editor-store.service';
 import { TTSService } from '../../../services/tts.service';
 import { Lang, TermRow } from '../../../../../shared/contract/contract';
 
@@ -47,8 +47,6 @@ export class SentenceSideEditorComponent implements OnDestroy {
 
   hasAudio = computed(() => this.store.hasSentenceAudio(this.lang() as any, this.sentenceId()));
 
-  // TTS Server URL für Audio-Dateien (umgeht Angular's File-Watcher)
-  private readonly TTS_SERVER_URL = 'http://localhost:3001';
 
   // Derived
   sentence = computed(() => {
@@ -65,6 +63,25 @@ export class SentenceSideEditorComponent implements OnDestroy {
     return this.lang() === 'fr' ? currentSentence.fr : currentSentence.de;
   });
 
+  markup = signal(false);
+  plain = computed(() => editableSentence(this.rawText()));
+  selection: {start:number;end:number;id:number;raw:string}|null = null;
+  message = signal('');
+
+  selectText(area:HTMLTextAreaElement,event:MouseEvent) {
+    const text = area.value.slice(area.selectionStart,area.selectionEnd);
+    const surface = text.trim();
+    if (!surface || /[{}|\[\]]/.test(surface)) {
+      this.message.set('Bitte markiere ein Wort oder eine Wortgruppe im Satz.');
+      return;
+    }
+    this.message.set('');
+    const start = area.selectionStart + text.indexOf(surface);
+    this.selection = {start,end:start+surface.length,id:this.sentenceId(),raw:this.rawText()};
+    this.pendingSurface.set(surface);
+    this.openOverlayAtClick(event);
+  }
+
   ast = computed(() => parseSentenceMarkup(this.rawText()));
   rep = computed(() => representativeText(this.ast()));
   segs = computed(() => previewSegments(this.ast()));
@@ -80,7 +97,7 @@ export class SentenceSideEditorComponent implements OnDestroy {
   private getAudioPath(): string {
     const filename = this.audioFilename();
     // Im Editor immer TTS-Server verwenden
-    return `${this.TTS_SERVER_URL}/sounds/${filename}`;
+    return `${DATA_SERVER}/sounds/${filename}`;
   }
 
   ngOnDestroy() {
@@ -134,24 +151,20 @@ export class SentenceSideEditorComponent implements OnDestroy {
     this.isGenerating.set(true);
     this.generateError.set(null);
 
-    const result = await this.ttsService.generateSentenceAudio(
-      this.sentenceId(),
-      this.lang()
-    );
+    const id = this.sentenceId();
+    const lang = this.lang();
+    const result = await this.ttsService.generateSentenceAudio(id, lang);
 
     this.isGenerating.set(false);
 
     if (result.success) {
-      this.store.markSentenceAudioGenerated(this.lang() as any, this.sentenceId());
-      setTimeout(() => this.playAudio(), 100);
+      if (this.sentenceId() === id && this.lang() === lang) this.playAudio();
     } else {
       this.generateError.set(result.error ?? 'Unbekannter Fehler');
     }
   }
 
-  get ttsServerAvailable() {
-    return this.ttsService.serverAvailable();
-  }
+
 
   // =========================================================
   // Global listeners
@@ -174,7 +187,7 @@ export class SentenceSideEditorComponent implements OnDestroy {
       return;
     }
 
-    this.store.updateSentenceText(currentSentence.id, this.lang(), nextText);
+    this.store.updateSentenceText(currentSentence.id, this.lang(), this.markup() ? nextText : this.plain().edit(nextText));
     this.closeOverlay();
   }
 
@@ -201,7 +214,7 @@ export class SentenceSideEditorComponent implements OnDestroy {
     const pendingRaw = this.pendingAnnRaw();
     const pendingSurface = this.pendingSurface();
 
-    if (!pendingRaw || !pendingSurface) {
+    if ((!pendingRaw && !this.selection) || !pendingSurface) {
       return;
     }
 
@@ -212,7 +225,13 @@ export class SentenceSideEditorComponent implements OnDestroy {
 
     // Replace first exact "{surface}" with "{surface|#id}"
     const replacement = `{${pendingSurface}|#${selectedTerm.id}}`;
-    const updatedText = replaceFirstExact(this.rawText(), pendingRaw, replacement);
+    const range = this.selection;
+    if (range && (range.id !== this.sentenceId() || range.raw !== this.rawText())) {
+      this.closeOverlay();
+      return;
+    }
+    const updatedText = range ? this.plain().replace(range.start,range.end,replacement)
+      : replaceFirstExact(this.rawText(),pendingRaw!,replacement);
 
     this.store.updateSentenceText(currentSentence.id, this.lang(), updatedText);
     this.editTerm.emit(selectedTerm.id);
@@ -258,6 +277,7 @@ export class SentenceSideEditorComponent implements OnDestroy {
 
   closeOverlay() {
     this.overlayOpen.set(false);
+    this.selection = null;
     this.pendingAnnRaw.set(null);
     this.pendingSurface.set(null);
   }

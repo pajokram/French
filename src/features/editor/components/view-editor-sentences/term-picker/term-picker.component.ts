@@ -44,6 +44,7 @@ export class TermPickerComponent {
         return;
       }
       this.lastAppliedSuggestion.set(suggestedValue);
+      if (!this.isSearchDirty()) this.query.set(suggestedValue);
 
       if (!this.isQuickCreateDirty() && !(this.quickCreateDisplay() ?? '').trim()) {
         this.quickCreateDisplay.set(suggestedValue);

@@ -22,17 +22,16 @@
             "inlineStyleLanguage": "scss",
             "assets": [
               {
-                "glob": "**/*",
-                "input": "public",
-                "ignore": ["data/**", "sounds/**"]
+                "glob": "favicon.png",
+                "input": "public"
               },
               {
-                "glob": "**/*",
+                "glob": "*.csv",
                 "input": "public/data",
                 "output": "data"
               },
               {
-                "glob": "**/*",
+                "glob": "*.mp3",
                 "input": "public/sounds",
                 "output": "sounds"
               }
@@ -57,6 +56,15 @@
               ],
               "outputHashing": "all"
             },
+            "local": {
+              "assets": [{ "glob": "favicon.png", "input": "public" }],
+              "fileReplacements": [
+                {
+                  "replace": "src/shell/editor-routes.ts",
+                  "with": "src/shell/editor-routes.local.ts"
+                }
+              ]
+            },
             "development": {
               "optimization": false,
               "extractLicenses": false,
@@ -68,16 +76,16 @@
         "serve": {
           "builder": "@angular/build:dev-server",
           "options": {
-            "liveReload": true,
-            "watch": true,
-            "buildTarget": "FrenchCourse:build:development"
+            "host": "localhost",
+            "watch": true
           },
           "configurations": {
             "production": {
               "buildTarget": "FrenchCourse:build:production"
             },
             "development": {
-              "buildTarget": "FrenchCourse:build:development"
+              "buildTarget": "FrenchCourse:build:development,local",
+              "proxyConfig": "tools/local-assets.cjs"
             }
           },
           "defaultConfiguration": "development"

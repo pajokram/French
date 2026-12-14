@@ -187,9 +187,9 @@ id;unit_id;fr;de;note;has_audio_fr;has_audio_de
 188;3;Une {méduse|#1134} {flotte|#1136} près de la {plage|#448}.;Eine {Qualle|#1135} {treibt|#1137} in der Nähe des {Strands|#451}.;;true;false
 189;3;Un {double vitrage|#1138} améliore l'{isolation|#1140}.;Eine {Doppelverglasung|#1139} verbessert die {Dämmung|#1141}.;;true;false
 190;3;Le {kérosène|#1142} est utilisé comme {carburant d'avion|#1144}.;{Kerosin|#1143} wird als {Flugzeugtreibstoff|#1145} verwendet.;;true;false
-191;3;Une {pompe à chaleur|#1146} {chauffe|#1148} la maison.;Eine {Wärmepumpe|#1147} {heizt|#1149} das Haus.;;true;false
+191;3;Une {pompe à chaleur|#1747} {chauffe|#1148} la maison.;Eine {Wärmepumpe|#1748} {heizt|#1149} das Haus.;;true;false
 192;3;Il faut {enlever|#1150} des arbres pour construire la route.;Man muss Bäume {entfernen|#1151}, um die Straße zu bauen.;;true;false
-193;3;Un {arbuste|#1152} {pousse|#242} près de la {haie|#1154}.;Ein {Strauch|#1153} {wächst|#278} neben der {Hecke|#1155}.;;true;false
+193;3;Un {arbuste|#1152} {pousse|#1749} près de la {haie|#1154}.;Ein {Strauch|#1153} {wächst|#1750} neben der {Hecke|#1155}.;;true;false
 194;3;La {verdure|#1156} du parc est {magnifique|#406}.;Das {Grün|#1157} des Parks ist {wunderschön|#405}.;;true;false
 195;3;La {couronne|#1158} de l'arbre est très {large|#486}.;Die {Baumkrone|#1159} ist sehr {ausladend|#1160}.;;true;false
 196;3;La {rivière|#528} a {débordé|#1161} après la {pluie|#1054}.;Der {Fluss|#531} ist nach dem {Regen|#1055} {über die Ufer getreten|#1162}.;;true;false
@@ -237,7 +237,7 @@ id;unit_id;fr;de;note;has_audio_fr;has_audio_de
 239;4;L'{acheminement|#1273} du {courrier|#1275} prend deux jours.;Der {Transport|#1274} der {Post|#1276} dauert zwei Tage.;;true;false
 240;4;Il faut {équilibrer|#1277} le {budget|#1279}.;Man muss das {Budget|#1280} {ausgleichen|#1278}.;;true;false
 241;4;Du {sommet|#1110}, la {vue|#1282} est {magnifique|#406}.;Vom {Gipfel|#1111} aus ist die {Aussicht|#1283} {wunderschön|#405}.;;true;false
-242;4;Les fleurs {poussent|#242} en {abondance|#1284} au {printemps|#1063}.;Im {Frühling|#1064} {wachsen|#278} die Blumen im {Überfluss|#1285}.;;true;false
+242;4;Les fleurs {poussent|#1749} en {abondance|#1284} au {printemps|#1063}.;Im {Frühling|#1064} {wachsen|#1750} die Blumen im {Überfluss|#1285}.;;true;false
 243;5;J'ai pris {rendez-vous|#1286} chez l'{otorhino|#1288}.;Ich habe einen {Termin|#1287} beim {HNO-Arzt|#1289}.;;true;false
 244;5;L'{eau de pluie|#1290} est utilisable après {filtration|#1292}.;{Regenwasser|#1291} ist nach der {Filterung|#1293} verwendbar.;;true;false
 245;5;L'{héliportage|#1294} permet d'apporter du matériel en altitude.;Der {Helikoptertransport|#1295} ermöglicht den Materialtransport in der Höhe.;;true;false
@@ -273,7 +273,7 @@ id;unit_id;fr;de;note;has_audio_fr;has_audio_de
 275;5;Les {gaz à effet de serre|#1389} augmentent la {température|#1391}.;Die {Treibhausgase|#1390} erhöhen die {Temperatur|#1392}.;;true;false
 276;5;La France {fait figure de|#1393} bon élève en matière d'{écologie|#1395}.;Frankreich {gilt als|#1394} Musterschüler in Sachen {Ökologie|#1396}.;;true;false
 277;5;Une {éolienne|#1397} produit de l'{électricité|#1167} grâce au {vent|#1342}.;Eine {Windkraftanlage|#1398} erzeugt {Strom|#1168} durch {Wind|#1344}.;;true;false
-278;5;Les fleurs {poussent|#242} vite au {printemps|#1063}.;Die Blumen {wachsen|#278} im {Frühling|#1064} schnell.;;true;false
+278;5;Les fleurs {poussent|#1749} vite au {printemps|#1063}.;Die Blumen {wachsen|#1750} im {Frühling|#1064} schnell.;;true;false
 279;6;Ses {grands-parents|#1399} aiment le {gâter|#1401} à Noël.;Seine {Großeltern|#1400} {verwöhnen|#1402} ihn gern zu Weihnachten.;;true;false
 280;6;Ce {fromage|#1405} est produit de façon {artisanale|#1407}.;Dieser {Käse|#1406} wird {handwerklich|#1408} hergestellt.;;true;false
 281;6;Elle est {fille unique|#1409} et vit seule.;Sie ist {Einzelkind|#1410} und lebt allein.;;true;false
@@ -582,3 +582,282 @@ id;unit_id;fr;de;note;has_audio_fr;has_audio_de
 584;15;La voiture doit {reculer|#291} pour sortir.;Das Auto muss {zurückfahren|#292}, um herauszukommen.;;true;true
 585;15;Il utilise un [{flang|#287}|{lance-pierre|#288}] pour tirer des petites pierres.;Er benutzt eine [{Flitsche|#289}|{Steinschleuder|#290}], um kleine Steine zu schießen.;;true;true
 586;15;Elle veut {militer|#283} pour la {protection de l’environnement|#284}.;Sie möchte {sich für|#285} den {Umweltschutz|#286} {engagieren|#285}.;;true;true
+587;16;Les deux étagères sont {à la même hauteur|#1751}.;Die beiden Regale hängen {auf derselben Höhe|#1752}.;;false;false
+588;16;Tu peux {allumer|#1753} la {lampe|#661} ?;Kannst du die {Lampe|#660} {einschalten|#1754}?;;false;false
+589;16;Je vais {allumer|#1753} une bougie.;Ich werde eine Kerze {anzünden|#1755}.;;false;false
+590;16;Le climat est {aride|#1756} ici.;Das Klima ist hier {trocken|#938}.;;false;false
+591;16;Le sol est {aride|#1756}.;Der Boden ist {karg|#1757}.;;false;false
+592;16;Un {arceau à vélos|#1758} se trouve devant la gare.;Vor dem Bahnhof steht ein {Fahrradbügel|#1759}.;;false;false
+593;16;J'attache mon {vélo|#422} à cet {arceau à vélos|#1758}.;Ich schließe mein {Fahrrad|#423} an diesem {Fahrradständer|#1760} an.;;false;false
+594;16;Chaque saison a son {attrait|#1761}.;Jede Jahreszeit hat ihren {Reiz|#1762}.;;false;false
+595;16;Cette {ville|#86} exerce un grand {attrait|#1761} sur moi.;Diese {Stadt|#90} hat eine große {Anziehungskraft|#1763} auf mich.;;false;false
+596;16;Le premier tour a abouti à un {ballotage|#1764}.;Der erste Wahlgang führte zu einer {Stichwahlsituation|#1765}.;Ein weiterer Wahlgang ist nötig.;false;false
+597;16;J'achète une {baguette|#1766} à la boulangerie.;Ich kaufe ein {Baguette|#1767} in der Bäckerei.;;false;false
+598;16;La {béquille|#1768} de mon {vélo|#422} est cassée.;Der {Fahrradständer|#1760} an meinem {Fahrrad|#423} ist kaputt.;;false;false
+599;16;Il marche avec une {béquille|#1768}.;Er geht mit einer {Krücke|#1769}.;;false;false
+600;16;La {boucherie|#1770} ferme à midi.;Die {Metzgerei|#1771} schließt um zwölf.;;false;false
+601;16;Il faut {bouger|#1772} un peu.;Man sollte sich ein bisschen {bewegen|#1773}.;;false;false
+602;16;Ce soir, on mange du {cassoulet en boîte|#1774}.;Heute Abend essen wir {Cassoulet aus der Dose|#1775}.;;false;false
+603;16;{Ça fait bizarre|#1776} de revenir ici.;{Es fühlt sich komisch an|#1777}, wieder hier zu sein.;;false;false
+604;16;{Ça fait bizarre|#1776}, non ?;{Das ist komisch|#1778}, oder?;;false;false
+605;16;Ce week-end, on va {changer d'heure|#1779}.;Dieses Wochenende werden wir {die Uhr umstellen|#1780}.;;false;false
+606;16;L'école va {changer de nom|#1781}.;Die Schule wird {den Namen ändern|#1782}.;;false;false
+607;16;Je voudrais {changer de|#1783} travail.;Ich möchte den Job {wechseln|#1784}.;Nach « changer de » steht hier ein Substantiv ohne Artikel.;false;false
+608;16;Ce marché propose de la {charcuterie|#1785} locale.;Dieser Markt bietet regionale {Wurstwaren|#1786} an.;;false;false
+609;16;La {charcuterie|#1785} est en face de la {boucherie|#1770}.;Das {Feinkostgeschäft|#1787} liegt gegenüber der {Metzgerei|#1771}.;;false;false
+610;16;Le {tableau|#119} représente un {char d'assaut|#1788}.;Das {Gemälde|#477} zeigt einen {Panzer|#1789}.;;false;false
+611;16;Sur la photo, on voit un {char|#1790}.;Auf dem Foto sieht man einen {Panzer|#1789}.;;false;false
+612;16;Tu {aimes|#1874} le {chou-rave|#1791} cru ?;{Magst|#1875} du rohen {Kohlrabi|#1792}?;;false;false
+613;16;On peut {allumer|#1753} la {climatisation|#1793} ?;Können wir die {Klimaanlage|#1794} {einschalten|#1754}?;;false;false
+614;16;La {ville|#86} veut {commémorer|#1795} cet événement.;Die {Stadt|#90} möchte dieses Ereignisses {gedenken|#1796}.;;false;false
+615;16;Vous voulez déjà {commander|#1797} ?;Möchten Sie schon {bestellen|#1798}?;;false;false
+616;16;Votre commande vous attend au {comptoir à emporter|#1799}.;Ihre Bestellung liegt an der {Abholtheke|#1800} bereit.;;false;false
+617;16;Le {comptoir à emporter|#1799} ouvre à midi.;Die {Take-away-Theke|#1801} öffnet um zwölf.;;false;false
+618;16;Pendant le {confinement|#1351}, on a appris à faire du pain.;Im {Lockdown|#1352} haben wir gelernt, Brot zu backen.;;false;false
+619;16;La fin du {confinement|#1351} est annoncée pour lundi.;Für Montag ist das Ende der {Ausgangsbeschränkung|#1802} angekündigt.;;false;false
+620;16;Le pain est encore {congelé|#1803}.;Das Brot ist noch {gefroren|#1804}.;;false;false
+621;16;Les légumes sont vendus {congelés|#1803}.;Das Gemüse wird {tiefgekühlt|#1805} verkauft.;;false;false
+622;16;Le {conseil municipal|#1806} se réunit demain.;Der {Gemeinderat|#1807} tagt morgen.;;false;false
+623;16;Le {conseil municipal|#1806} examine le projet.;Der {Stadtrat|#1808} prüft das Vorhaben.;;false;false
+624;16;Paul est {conseiller municipal|#1809} depuis peu.;Paul ist seit Kurzem {Gemeinderatsmitglied|#1810}.;;false;false
+625;16;La {conseillère municipale|#1811} répond aux questions.;Die {Stadträtin|#1812} beantwortet die Fragen.;;false;false
+626;16;Le {conseiller municipal|#1809} habite ici.;Der {Stadtrat|#1808} wohnt hier.;Hier ist eine einzelne Person gemeint.;false;false
+627;16;Anne est {conseillère municipale|#1811} depuis mai.;Anne ist seit Mai {Gemeinderatsmitglied|#1810}.;;false;false
+628;16;Le {cours de soutien|#1813} a lieu le mercredi.;Der {Förderunterricht|#1814} findet mittwochs statt.;;false;false
+629;16;Elle donne des {cours de soutien|#1813} en maths.;Sie gibt {Nachhilfe|#1815} in Mathe.;;false;false
+630;16;Le {couvre-feu|#1816} commence à vingt heures.;Die {Ausgangssperre|#1817} beginnt um zwanzig Uhr.;;false;false
+631;16;À l'auberge, le {couvre-feu|#1816} est fixé à minuit.;In der Herberge ist um Mitternacht {Sperrstunde|#1818}.;;false;false
+632;16;Ce {crochet|#1819} nous coûte une heure.;Dieser {Umweg|#1820} kostet uns eine Stunde.;;false;false
+633;16;Un petit {crochet|#1819} par Lyon vaut la peine.;Ein kleiner {Abstecher|#1821} nach Lyon lohnt sich.;;false;false
+634;16;On doit {faire un crochet|#1822} à cause des travaux.;Wir müssen wegen der Baustelle {einen Umweg machen|#1823}.;;false;false
+635;16;On pourrait {faire un crochet|#1822}.;Wir könnten {einen Abstecher machen|#1824}.;;false;false
+636;16;On va {cuisiner à la crème|#1825}.;Wir werden {mit Sahne kochen|#1826}.;;false;false
+637;16;Je sers des {crudités|#1827} en entrée.;Als Vorspeise serviere ich {Rohkost|#1828}.;;false;false
+638;16;Peut-on {déduire ces frais des impôts|#1829} ?;Kann man {diese Kosten von der Steuer absetzen|#1830}?;;false;false
+639;16;Le {dépouillement|#1831} commence à dix-huit heures.;Die {Auszählung der Stimmen|#1832} beginnt um achtzehn Uhr.;;false;false
+640;16;Il reste à {dépouiller les bulletins|#1833}.;Wir müssen noch {die Stimmzettel auszählen|#1834}.;;false;false
+641;16;On va maintenant {dépouiller les votes|#1835}.;Wir werden jetzt {die Stimmen auszählen|#1836}.;;false;false
+642;16;Dans le roman, on a {dépouillé|#1837} un voyageur.;Im Roman wurde ein Reisender {ausgeraubt|#1838}.;;false;false
+643;16;Dans ce récit, le chasseur doit {dépouiller un animal|#1839}.;In dieser Erzählung muss der Jäger {einem Tier das Fell abziehen|#1840}.;;false;false
+644;16;Il veut {se dépouiller de|#1841} ses biens.;Er möchte sich seines Besitzes {entledigen|#1842}.;;false;false
+645;16;En automne, les arbres {se dépouillent de|#1841} leurs feuilles.;Im Herbst {legen|#1843} die Bäume ihr Laub {ab|#1843}.;;false;false
+646;16;Elle vit avec le {diabète|#1844} depuis dix ans.;Sie lebt seit zehn Jahren mit {Diabetes|#1845}.;;false;false
+647;16;Nous longeons la {digue|#1846} à vélo.;Wir fahren mit dem Rad am {Deich|#1847} entlang.;;false;false
+648;16;Une {digue|#1846} sépare les deux bassins.;Ein {Damm|#1848} trennt die beiden Becken.;;false;false
+649;16;Les nuages vont bientôt {disparaître|#1849}.;Die Wolken werden bald {verschwinden|#1850}.;;false;false
+650;16;Tout a changé {d'un jour à l'autre|#1851}.;Alles hat sich {von einem Tag auf den anderen|#1852} geändert.;;false;false
+651;16;J'ai encore des {doutes|#1853}.;Ich habe noch {Zweifel|#1854}.;;false;false
+652;16;Le {drapeau|#1855} flotte au vent.;Die {Flagge|#1856} weht im Wind.;;false;false
+653;16;Le {défilé|#1857} traverse la vieille ville.;Der {Umzug|#1858} zieht durch die Altstadt.;;false;false
+654;16;La foule applaudit au passage du {défilé|#1857}.;Die Menge klatscht, als die {Parade|#1859} vorbeizieht.;;false;false
+655;16;La conductrice est {éblouie|#1860} par le {soleil|#802}.;Die Fahrerin wird von der {Sonne|#803} {geblendet|#1861}.;;false;false
+656;16;L'{écart|#1862} entre les deux coureurs diminue.;Der {Abstand|#1863} zwischen den beiden Läufern wird kleiner.;;false;false
+657;16;L'{écart|#1862} par rapport à la moyenne est faible.;Die {Abweichung|#1864} vom Durchschnitt ist gering.;;false;false
+658;16;L'{écart|#1862} est de trois {voix|#2095}.;Der {Unterschied|#1865} beträgt drei {Stimmen|#2096}.;;false;false
+659;16;Nous allons {élire|#1866} une présidente.;Wir werden eine Vorsitzende {wählen|#1867}.;;false;false
+660;16;La prochaine {élection municipale|#1868} aura lieu en mars.;Die nächste {Kommunalwahl|#1869} findet im März statt.;;false;false
+661;16;Chaque {électeur|#1870} reçoit une enveloppe.;Jeder {Wähler|#1871} bekommt einen Umschlag.;;false;false
+662;16;Cette {électrice|#1872} a déjà {voté|#2097}.;Diese {Wählerin|#1873} hat schon {gewählt|#2099}.;;false;false
+663;16;Elle ne l'{aimait|#1874} pas.;Sie {mochte|#1875} ihn nicht.;Je nach Bezug steht l’ für ihn, sie oder es.;false;false
+664;16;Je peux {emporter|#808} le reste ?;Kann ich den Rest {mitnehmen|#1876}?;;false;false
+665;16;Le {vélo|#422} est {endommagé|#1877}.;Das {Fahrrad|#423} ist {beschädigt|#1878}.;;false;false
+666;16;Ils parlent tous {en même temps|#1879}.;Alle reden {gleichzeitig|#1880}.;;false;false
+667;16;Nous sommes arrivés {en même temps|#1879}.;Wir sind {zur selben Zeit|#1881} angekommen.;;false;false
+668;16;Cette équipe est bien {entraînée|#1882}.;Diese Mannschaft ist gut {trainiert|#1883}.;;false;false
+669;16;Il faut un œil {entraîné|#1882} pour voir la différence.;Man braucht ein {geübtes|#1884} Auge, um den Unterschied zu sehen.;;false;false
+670;16;Le canot a été {entraîné|#1882} par le courant.;Das Boot wurde von der Strömung {mitgerissen|#1885}.;;false;false
+671;16;J'ai un {ennui|#1886} avec ma {voiture|#376}.;Ich habe ein {Problem|#1887} mit meinem {Auto|#377}.;;false;false
+672;16;Je ne veux pas d'{ennuis|#1886}.;Ich will keinen {Ärger|#1888}.;;false;false
+673;16;On visite un {élevage de poissons|#1889}.;Wir besuchen eine {Fischzucht|#1890}.;;false;false
+674;16;Le vendeur porte son {éventaire|#1891} autour du cou.;Der Verkäufer trägt seinen {Bauchladen|#1892} um den Hals.;;false;false
+675;16;Les fruits sont disposés sur l'{éventaire|#1891}.;Die Früchte liegen in der {Auslage|#1893}.;;false;false
+676;16;Elle installe son {éventaire|#1891} sur la place.;Sie baut ihren {Verkaufsstand|#1894} auf dem Platz auf.;;false;false
+677;16;Que signifie « {être obèse|#1895} » ?;Was bedeutet „{adipös sein|#1896}“?;;false;false
+678;16;Dans le texte, le personnage principal est {obèse|#1897}.;Im Text ist die Hauptfigur {stark übergewichtig|#1898}.;;false;false
+679;16;Tu peux {éteindre|#1899} la {lampe|#661} ?;Kannst du die {Lampe|#660} {ausschalten|#1900}?;;false;false
+680;16;Pense à {éteindre|#1899} les bougies.;Denk daran, die Kerzen zu {löschen|#1901}.;;false;false
+681;16;Elle semble {fâchée|#1491}.;Sie wirkt {verärgert|#1902}.;;false;false
+682;16;Tu es encore {fâché|#1491} ?;Bist du noch {sauer|#1903}?;;false;false
+683;16;Dans le film, ils veulent {faire sauter|#1904} le pont.;Im Film wollen sie die Brücke {sprengen|#1905}.;;false;false
+684;16;Dans ce roman, quelqu'un veut {faire sauter|#1904} un vieux tunnel.;In diesem Roman will jemand einen alten Tunnel {in die Luft jagen|#1906}.;;false;false
+685;16;Personne ne peut te {forcer|#1907} à {rester|#2103}.;Niemand kann dich {zwingen|#1908}, zu {bleiben|#2104}.;;false;false
+686;16;Mon {gendre|#1909} joue du piano.;Mein {Schwiegersohn|#1910} spielt Klavier.;;false;false
+687;16;Il porte un {gilet|#1911} jaune.;Er trägt eine gelbe {Weste|#1912}.;;false;false
+688;16;On peut {grignoter|#1913} des noix.;Man kann Nüsse {knabbern|#1914}.;;false;false
+689;16;Je pourrais {grignoter|#1913} toute la journée.;Ich könnte den ganzen Tag {snacken|#1915}.;;false;false
+690;16;Un grand {hêtre|#535} pousse devant la maison.;Vor dem Haus wächst eine große {Buche|#532}.;;false;false
+691;16;Une {hirondelle|#1916} niche sous le toit.;Eine {Schwalbe|#1917} nistet unter dem Dach.;;false;false
+692;16;Ajoute un peu d'{huile|#1918}.;Gib etwas {Öl|#1919} dazu.;;false;false
+693;16;L'{instructrice|#1920} explique le geste.;Die {Ausbilderin|#1921} erklärt die Bewegung.;;false;false
+694;16;Notre {instructrice|#1920} nous montre l'exercice.;Unsere {Lehrerin|#1922} zeigt uns die Übung.;;false;false
+695;16;Parler devant un public peut être {intimidant|#1923}.;Vor Publikum zu sprechen kann {einschüchternd|#1924} sein.;;false;false
+696;16;J'ai {grandi|#1503} à Lille.;Ich bin in Lille {aufgewachsen|#1504}.;;false;false
+697;16;J'ai {grandi|#1503} de trois centimètres.;Ich bin drei Zentimeter {größer geworden|#1925}.;;false;false
+698;16;J'ai {voté pour|#1926} M. X.;Ich habe {für Herrn X gestimmt|#1927}.;;false;false
+699;16;Je {mets|#1928} 30 minutes pour aller à Düsseldorf.;Ich {brauche|#1929} 30 Minuten, um nach Düsseldorf zu kommen.;;false;false
+700;16;Le {lave-linge|#1930} est en panne.;Die {Waschmaschine|#1931} ist kaputt.;;false;false
+701;16;Que fais-tu pendant tes {loisirs|#1932} ?;Was machst du in deiner {Freizeit|#1933}?;;false;false
+702;16;Quels sont tes {loisirs|#1932} préférés ?;Was sind deine liebsten {Freizeitbeschäftigungen|#1934}?;;false;false
+703;16;Le médecin a diagnostiqué une {maladie cardiaque|#1935}.;Der Arzt hat eine {Herzerkrankung|#1936} festgestellt.;;false;false
+704;16;Le rapport traite des {maladies cardiovasculaires|#1937}.;Der Bericht behandelt {Herz-Kreislauf-Erkrankungen|#1938}.;;false;false
+705;16;L'air de cette pièce est {malsain|#1939}.;Die Luft in diesem Raum ist {ungesund|#1940}.;;false;false
+706;16;Le {maire|#622} ouvre la séance.;Der {Bürgermeister|#623} eröffnet die Sitzung.;;false;false
+707;16;La {maire|#622} présente le budget.;Die {Bürgermeisterin|#1941} stellt den Haushalt vor.;Le maire oder la maire, je nach Person.;false;false
+708;16;Un {mémorial|#1942} rappelle cet événement.;Ein {Denkmal|#1943} erinnert an dieses Ereignis.;;false;false
+709;16;Nous visitons le {mémorial|#1942} demain.;Wir besuchen morgen die {Gedenkstätte|#1944}.;;false;false
+710;16;Mon {médecin de famille|#1945} est en vacances.;Mein {Hausarzt|#212} ist im Urlaub.;;false;false
+711;16;Ma {médecin de famille|#1945} me rappelle demain.;Meine {Hausärztin|#1946} ruft mich morgen zurück.;;false;false
+712;16;Je vous présente {mes sincères condoléances|#1947}.;Ich spreche Ihnen {mein aufrichtiges Beileid|#1948} aus.;;false;false
+713;16;La {mie|#1949} de cette {baguette|#1766} est très tendre.;Die {Brotkrume|#1950} dieses {Baguettes|#1767} ist sehr weich.;Gemeint ist das weiche Innere des Brotes.;false;false
+714;16;Mes chaussures sont {mouillées|#1951}.;Meine Schuhe sind {nass|#1952}.;;false;false
+715;16;Pourquoi {narguer|#1953} les perdants ?;Warum die Verlierer {verspotten|#1954}?;;false;false
+716;16;Ils continuent à {narguer|#1953} leurs adversaires.;Sie {verhöhnen|#1955} ihre Gegner weiterhin.;;false;false
+717;16;Un {nénuphar|#1956} fleurit sur l'étang.;Auf dem Teich blüht eine {Seerose|#1957}.;;false;false
+718;16;J'ai mal à la {nuque|#1958}.;Mir tut der {Nacken|#1959} weh.;;false;false
+719;16;Le cours porte sur l'{obésité|#1960}.;Im Kurs geht es um {Adipositas|#1961}.;;false;false
+720;16;L'article traite de l'{obésité|#1960}.;Der Artikel handelt von {Fettleibigkeit|#1962}.;;false;false
+721;16;Le contrat nous {oblige|#1963} à garder le silence.;Der Vertrag {verpflichtet|#1964} uns, zu schweigen.;;false;false
+722;16;La {pluie|#1054} nous {oblige|#1963} à rentrer.;Der {Regen|#1055} {zwingt|#1908} uns, nach Hause zu gehen.;;false;false
+723;16;Je préfère les {olives|#1965} vertes.;Ich mag grüne {Oliven|#1966} lieber.;;false;false
+724;16;J'ai oublié mon {ordinateur portable|#1967}.;Ich habe meinen {Laptop|#1968} vergessen.;;false;false
+725;16;Son {ordinateur portable|#1967} est très léger.;Ihr {Notebook|#1969} ist sehr leicht.;;false;false
+726;16;L'{ossuaire|#1970} se trouve près de l'église.;Das {Beinhaus|#1971} liegt neben der Kirche.;;false;false
+727;16;L'{ossuaire|#1970} est fermé au public.;Das {Ossarium|#1972} ist für die Öffentlichkeit geschlossen.;;false;false
+728;16;Il reste deux tranches de {pain de mie|#1973}.;Es sind noch zwei Scheiben {Toastbrot|#1974} übrig.;Weiches Weißbrot, meist in Scheiben.;false;false
+729;16;Le schéma montre le {pancréas|#1975}.;Die Zeichnung zeigt die {Bauchspeicheldrüse|#1976}.;;false;false
+730;16;Tu as un {pansement|#1977} pour mon doigt ?;Hast du ein {Pflaster|#1978} für meinen Finger?;;false;false
+731;16;L'infirmier change le {pansement|#1977}.;Der Pfleger wechselt den {Verband|#1979}.;;false;false
+732;16;Le loyer est élevé {par rapport à|#1980} mon salaire.;Die Miete ist {im Verhältnis zu|#1981} meinem Gehalt hoch.;;false;false
+733;16;{Par rapport à|#1980} hier, il fait chaud.;{Verglichen mit|#1982} gestern ist es warm.;;false;false
+734;16;La chambre n'a {pas de climatisation|#1983}.;Das Zimmer hat {keine Klimaanlage|#1984}.;;false;false
+735;16;Il faut {pédaler|#1985} plus fort.;Man muss kräftiger {in die Pedale treten|#1986}.;;false;false
+736;16;J'aime {pédaler|#1985} le long du fleuve.;Ich mag es, am Fluss entlang {Rad zu fahren|#1987}.;;false;false
+737;16;Elle a perdu sa {peluche|#1988}.;Sie hat ihr {Plüschtier|#1989} verloren.;;false;false
+738;16;Cette {peluche|#1988} dort dans mon lit.;Dieses {Kuscheltier|#1990} schläft in meinem Bett.;;false;false
+739;16;La région connaît une {pénurie d'essence|#1991}.;In der Region herrscht {Benzinmangel|#1992}.;;false;false
+740;16;La {pénurie d'essence|#1991} inquiète les automobilistes.;Der {Kraftstoffmangel|#1993} beunruhigt die Autofahrer.;;false;false
+741;16;Ma {période d'essai|#1994} se termine demain.;Meine {Probezeit|#1995} endet morgen.;;false;false
+742;16;Ce billet {permet|#1996} l'accès au musée.;Dieses Ticket {ermöglicht|#1997} den Zugang zum Museum.;;false;false
+743;16;Cet horaire me {permet|#1998} de rentrer tôt.;Dieser Zeitplan {ermöglicht|#1997} es mir, früh nach Hause zu kommen.;;false;false
+744;16;Que prenez-vous comme {plat de résistance|#1999} ?;Was nehmen Sie als {Hauptgericht|#2000}?;;false;false
+745;16;Quel est le {plat du jour|#2001} ?;Was ist das {Tagesgericht|#2002}?;;false;false
+746;16;Le {plat du jour|#2001} est un {poisson à la crème|#2003}.;Das {Tagesgericht|#2002} ist {Fisch in Sahnesoße|#2004}.;;false;false
+747;16;Je coupe un {poivron|#2005} rouge.;Ich schneide eine rote {Paprika|#2006}.;;false;false
+748;16;Je voudrais des {pommes sautées|#2007}.;Ich hätte gern {Bratkartoffeln|#2008}.;In der Pfanne gebratene Kartoffeln.;false;false
+749;16;Le yoga a changé ma {posture|#2009}.;Yoga hat meine {Körperhaltung|#2010} verändert.;;false;false
+750;16;Garde cette {posture|#2009} quelques secondes.;Halte diese {Haltung|#2011} ein paar Sekunden.;;false;false
+751;16;Le riz est déjà {précuit|#2012}.;Der Reis ist schon {vorgegart|#2013}.;;false;false
+752;16;Le {prince|#2014} de Monaco prononce un discours.;Der {Fürst|#2015} von Monaco hält eine Rede.;;false;false
+753;16;Dans le conte, le {prince|#2014} se perd.;Im Märchen verirrt sich der {Prinz|#2016}.;;false;false
+754;16;J'ajoute des {radis|#2017} à la salade.;Ich gebe {Radieschen|#2018} in den Salat.;;false;false
+755;16;Le {ramassage des ordures|#2019} a lieu le lundi.;Die {Müllabfuhr|#2020} kommt montags.;;false;false
+756;16;Le {ramassage des déchets|#2021} est reporté à vendredi.;Die {Müllabfuhr|#2020} wird auf Freitag verschoben.;;false;false
+757;16;Peut-on {rayer des noms|#2022} sur cette liste ?;Darf man auf dieser Liste {Namen streichen|#2023}?;;false;false
+758;16;Le projet est enfin {rentable|#2024}.;Das Projekt ist endlich {rentabel|#2025}.;;false;false
+759;16;Cette activité reste {rentable|#2024}.;Diese Tätigkeit bleibt {profitabel|#2026}.;;false;false
+760;16;La {salle de réunion|#2027} est libre.;Der {Besprechungsraum|#2028} ist frei.;;false;false
+761;16;Je vais à la {salle de sport|#2029} après le {travail|#98}.;Ich gehe nach der {Arbeit|#101} ins {Fitnessstudio|#2030}.;;false;false
+762;16;L'hôtel dispose d'une petite {salle de sport|#2029}.;Das Hotel hat einen kleinen {Sportraum|#2031}.;;false;false
+763;16;Le chien a été très {sage|#2032}.;Der Hund war sehr {brav|#2033}.;;false;false
+764;16;Il serait {sage|#2032} d'attendre.;Es wäre {vernünftig|#2034}, zu warten.;;false;false
+765;16;Dans la légende, la reine est {sage|#2032}.;In der Legende ist die Königin {weise|#2035}.;;false;false
+766;16;Ce repas est {sain|#2036} et délicieux.;Diese Mahlzeit ist {gesund|#2037} und lecker.;;false;false
+767;16;On peut aussi {s'abstenir|#2038}.;Man kann sich auch {enthalten|#2039}.;;false;false
+768;16;Elle écoute de la musique pour se {décontracter|#2040}.;Sie hört Musik, um sich zu {entspannen|#525}.;;false;false
+769;16;Je voyage {seul|#2041}.;Ich reise {allein|#2042}.;;false;false
+770;16;Ce chat est plutôt {solitaire|#2043}.;Diese Katze ist eher {einzelgängerisch|#2044}.;;false;false
+771;16;Il mène une vie {solitaire|#2043}.;Er lebt sehr {zurückgezogen|#1730}.;;false;false
+772;16;Les {services municipaux|#2045} recrutent.;Die {städtischen Dienste|#2046} stellen ein.;Auch kommunale Dienste.;false;false
+773;16;{Si j'ai de la chance|#2047}, je trouve une place.;{Wenn ich Glück habe|#2048}, finde ich einen Platz.;;false;false
+774;16;Un nom est gravé {sur la croix|#2049}.;Ein Name ist {auf dem Kreuz|#2050} eingraviert.;;false;false
+775;16;Le {tableau|#119} représente le Christ {sur la croix|#2049}.;Das {Gemälde|#477} zeigt Christus {am Kreuz|#2051}.;;false;false
+776;16;Une branche est {sur les rails|#2052}.;Ein Ast liegt {auf den Schienen|#2053}.;;false;false
+777;16;Le projet est de nouveau {sur les rails|#2052}.;Das Projekt ist wieder {auf Kurs|#2054}.;Bildlich für einen Verlauf in geregelten Bahnen.;false;false
+778;16;Je cherche une {table réglable|#2055}.;Ich suche einen {verstellbaren Tisch|#2056}.;;false;false
+779;16;Vérifiez la {taille du masque|#2057}.;Prüfen Sie die {Maskengröße|#2058}.;;false;false
+780;16;Elle aime {taquiner|#2059} son frère.;Sie liebt es, ihren Bruder zu {necken|#2060}.;;false;false
+781;16;L'{entreprise|#178} encourage le {télétravail|#2061}.;Die {Firma|#1213} fördert die {Telearbeit|#2062}.;;false;false
+782;16;Demain, je suis en {télétravail|#2061}.;Morgen bin ich im {Homeoffice|#2063}.;;false;false
+783;16;Peux-tu lui {transmettre|#2064} ce message ?;Kannst du diese Nachricht an sie {weitergeben|#2065}?;;false;false
+784;16;Le câble peut {transmettre|#2064} des données.;Das Kabel kann Daten {übertragen|#2066}.;;false;false
+785;16;Je préférerais {travailler assis|#2067}.;Ich würde lieber {im Sitzen arbeiten|#2068}.;;false;false
+786;16;En été, on va {travailler dans les champs|#2069}.;Im Sommer werden wir {auf den Feldern arbeiten|#2070}.;;false;false
+787;16;On peut aussi {travailler debout|#2071}.;Man kann auch {im Stehen arbeiten|#2072}.;;false;false
+788;16;Une {truite|#2073} nage dans le ruisseau.;Eine {Forelle|#2074} schwimmt im Bach.;;false;false
+789;16;Le dessin montre une {vertèbre cervicale|#2075}.;Die Zeichnung zeigt einen {Halswirbel|#2076}.;;false;false
+790;16;Cette {huile|#1918} est {végétale|#2077}.;Dieses {Öl|#1919} ist {pflanzlich|#2078}.;;false;false
+791;16;Le {plat de résistance|#1999} est {végétarien|#2079}.;Das {Hauptgericht|#2000} ist {vegetarisch|#2080}.;;false;false
+792;16;Mon frère est {végétarien|#2081}.;Mein Bruder ist {Vegetarier|#2082}.;;false;false
+793;16;Ma sœur est {végétarienne|#2083}.;Meine Schwester ist {Vegetarierin|#2084}.;;false;false
+794;16;La {victime|#2085} demande de l'aide.;Das {Opfer|#2086} bittet um Hilfe.;;false;false
+795;16;Le débat était {vif|#735}.;Die Debatte war {lebhaft|#2087}.;;false;false
+796;16;La proposition suscite un {vif|#735} intérêt.;Der Vorschlag weckt {reges|#2088} Interesse.;;false;false
+797;16;La {vitre|#2089} est sale.;Die {Fensterscheibe|#2090} ist schmutzig.;;false;false
+798;16;Une {vitre|#2089} protège le dessin.;Eine {Glasscheibe|#2091} schützt die Zeichnung.;;false;false
+799;16;La {truite|#2073} est encore {vivante|#2092}.;Die {Forelle|#2074} ist noch {lebendig|#2093}.;;false;false
+800;16;On observe des animaux {vivants|#2092}.;Wir beobachten {lebende|#2094} Tiere.;;false;false
+801;16;Chaque {voix|#2095} compte.;Jede {Stimme|#2096} zählt.;;false;false
+802;16;Nous allons {voter|#2097} sur cette proposition.;Wir werden über diesen Vorschlag {abstimmen|#2098}.;;false;false
+803;16;Tu vas {voter|#2097} dimanche ?;Gehst du am Sonntag {wählen|#2099}?;;false;false
+804;16;Je rentre plus tôt {que d'habitude|#2100}.;Ich komme früher nach Hause {als sonst|#2101}.;;false;false
+805;16;Il fait plus chaud {que d'habitude|#2100}.;Es ist wärmer {als gewöhnlich|#2102}.;;false;false
+806;16;C'est important qu'on {bouge|#1772}.;Es ist wichtig, dass man sich {bewegt|#1773}.;;false;false
+807;16;C'est {resté|#2103} comme ça.;Es ist so {geblieben|#2104}.;;false;false
+808;16;Ils ont {élu|#1866} le {conseil municipal|#1806}.;Sie haben den {Gemeinderat|#1807} {gewählt|#1867}.;;false;false
+809;17;Le prévenu doit {passer au tribunal|#2105} demain.;Der Angeklagte muss morgen {vor Gericht erscheinen|#2106}.;;false;false
+810;17;Cette affaire va {passer au tribunal|#2105}.;Dieser Fall wird {vor Gericht kommen|#2107}.;;false;false
+811;17;J'ai {entendu dire que|#2108} tu déménageais.;Ich habe {gehört, dass|#2109} du umziehst.;Die Information stammt vom Hörensagen.;false;false
+812;17;Une {taupe|#2110} creuse dans le {jardin|#1608}.;Ein {Maulwurf|#2111} gräbt im {Garten|#1609}.;;false;false
+813;17;Dans ce roman, une {taupe|#2110} travaille au ministère.;In diesem Roman arbeitet ein {Spitzel|#2112} im Ministerium.;Hier ist eine eingeschleuste Person gemeint.;false;false
+814;17;Qui veut {effacer|#2113} le {tableau|#119} ?;Wer möchte die {Tafel|#2115} {abwischen|#2114}?;;false;false
+815;17;Tu peux {effacer|#2113} ce fichier.;Du kannst diese Datei {löschen|#1901}.;;false;false
+816;17;Le {tableau|#119} est propre.;Die {Tafel|#2115} ist sauber.;;false;false
+817;17;J'utilise une {éponge|#2116} pour {effacer|#2113} le {tableau|#119}.;Ich benutze einen {Schwamm|#2117}, um die {Tafel|#2115} {abzuwischen|#2114}.;;false;false
+818;17;J'ai eu la {rougeole|#2118} à six ans.;Mit sechs Jahren hatte ich {Masern|#2119}.;;false;false
+819;17;Un {camarade de classe|#2120} m'a prêté son livre.;Ein {Klassenkamerad|#2121} hat mir sein Buch geliehen.;;false;false
+820;17;Ma {camarade de classe|#2120} habite ici.;Meine {Klassenkameradin|#2122} wohnt hier.;;false;false
+821;17;Le {surveillant|#2123} commence son service.;Der {Aufseher|#2124} tritt seinen Dienst an.;;false;false
+822;17;La {surveillante|#2125} répond au téléphone.;Die {Aufseherin|#2126} geht ans Telefon.;;false;false
+823;17;Le {gardien|#2127} ouvre la porte.;Der {Wärter|#2128} öffnet die Tür.;;false;false
+824;17;La {gardienne|#2129} accueille les visiteurs.;Die {Wärterin|#2130} begrüßt die Besucher.;;false;false
+825;17;Le {détenu|#2131} écrit une lettre.;Der {Häftling|#2132} schreibt einen Brief.;;false;false
+826;17;La {détenue|#2133} reçoit une visite.;Die {Inhaftierte|#2134} bekommt Besuch.;;false;false
+827;17;Le rapport traite de questions {carcérales|#2135}.;Der Bericht behandelt Fragen, {die das Gefängnis betreffen|#2136}.;;false;false
+828;17;Le programme favorise la {réinsertion sociale|#2137}.;Das Programm fördert die {Resozialisierung|#2138}.;;false;false
+829;17;Le juge évoque le cas d'un délinquant {récidiviste|#2139}.;Der Richter spricht über den Fall eines {rückfälligen|#2140} Straftäters.;;false;false
+830;17;Le projet vise à prévenir la {récidive|#2141}.;Das Projekt soll einen {Rückfall|#2142} verhindern.;Im Strafrecht ist damit erneute Straffälligkeit gemeint.;false;false
+831;17;Il a peur de {récidiver|#2143}.;Er hat Angst, {rückfällig zu werden|#2144}.;;false;false
+832;17;Le personnage porte un {bracelet électronique|#2145}.;Die Figur trägt eine {elektronische Fußfessel|#2146}.;;false;false
+833;17;La {garde à vue|#2147} a pris fin hier.;Der {Polizeigewahrsam|#2148} endete gestern.;;false;false
+834;17;Le journal parle d'un {hold-up|#2149}.;Die Zeitung berichtet über einen {Raubüberfall|#2150}.;;false;false
+835;17;Les voisins ont signalé un {cambriolage|#2151}.;Die Nachbarn haben einen {Einbruch|#2152} gemeldet.;;false;false
+836;17;Le texte décrit un {délit|#2153}.;Der Text beschreibt ein {Vergehen|#2154}.;;false;false
+837;17;De quel {délit|#2153} s'agit-il ?;Um welches {Delikt|#2155} geht es?;;false;false
+838;17;Il a été condamné à six mois de prison {avec sursis|#2156}.;Er wurde zu sechs Monaten Haft {auf Bewährung|#2157} verurteilt.;;false;false
+839;17;La {cellule|#2158} a une petite {fenêtre|#303}.;Die {Gefängniszelle|#2159} hat ein kleines {Fenster|#304}.;;false;false
+840;17;Dans le film, le suspect porte des {menottes|#2160}.;Im Film trägt der Verdächtige {Handschellen|#2161}.;;false;false
+841;17;Le témoin affirme que l'homme a {étranglé|#2162} la {victime|#2085}.;Der Zeuge sagt, der Mann habe das {Opfer|#2086} {gewürgt|#2163}.;;false;false
+842;17;Dans le polar, on a {étranglé|#2162} la {victime|#2085}.;Im Krimi wurde das {Opfer|#2086} {erwürgt|#2164}.;;false;false
+843;17;Le médecin va {soigner|#2165} le blessé.;Der Arzt wird den Verletzten {verarzten|#2166}.;;false;false
+844;17;Elle aide à {soigner|#2165} sa grand-mère.;Sie hilft, ihre Großmutter zu {pflegen|#1479}.;;false;false
+845;17;Le parc est fermé {pour des raisons de sécurité|#2167}.;Der Park ist {aus Sicherheitsgründen|#2168} geschlossen.;;false;false
+846;17;C'est un poste où l'on est {nourri, logé et blanchi|#2169}.;Das ist eine Stelle {mit kostenloser Verpflegung, Unterkunft und Wäscheversorgung|#2170}.;;false;false
+847;17;Avec ce bruit, on pourrait {devenir fou|#2171} !;Bei diesem Lärm könnte man {verrückt werden|#2172}!;;false;false
+848;17;Elle a peur de {devenir folle|#2171}.;Sie hat Angst, {verrückt zu werden|#2172}.;;false;false
+849;17;Je veux {être honnête|#2173}.;Ich möchte {ehrlich sein|#2174}.;;false;false
+850;17;Sa réponse est {honnête|#2175}.;Ihre Antwort ist {ehrlich|#1415}.;;true;true
+851;17;Merci pour ton {honnêteté|#2176}.;Danke für deine {Ehrlichkeit|#1417}.;;true;true
+852;17;Je dessine au {crayon à papier|#2177}.;Ich zeichne mit einem {Bleistift|#2178}.;;true;true
+853;17;Il a oublié sa {canne à pêche|#2179}.;Er hat seine {Angelrute|#2180} vergessen.;;true;true
+854;17;Le {réverbère|#2181} éclaire la {rue|#488}.;Die {Straßenlaterne|#2182} beleuchtet die {Straße|#487}.;;true;true
+855;17;Le {lampadaire|#2183} devant chez nous est en panne.;Die {Straßenlaterne|#2182} vor unserem Haus ist kaputt.;;true;true
+856;17;Le {lampadaire|#2183} est à côté du canapé.;Die {Stehlampe|#2184} steht neben dem Sofa.;;true;true
+857;17;Un {moustique|#2185} tourne autour de la {lampe|#661}.;Eine {Stechmücke|#2186} schwirrt um die {Lampe|#660}.;;true;true
+858;17;Une {mite|#2187} est sortie du placard.;Eine {Motte|#2188} ist aus dem Schrank geflogen.;;true;true
+859;17;Il y a des {mites|#2187} dans l'armoire.;Im Schrank sind {Motten|#2189}.;;true;true
+860;17;Il porte un {costume|#2190} au bureau.;Im Büro trägt er einen {Anzug|#2191}.;;true;true
+861;17;J'ai trouvé un {costume|#2190} pour le carnaval.;Ich habe ein {Kostüm|#2192} für Karneval gefunden.;;true;true
+862;17;Les enfants partagent un {lit superposé|#2193}.;Die Kinder teilen sich ein {Etagenbett|#2194}.;;true;true
+863;17;{Qui vole un œuf vole un bœuf.|#2195};{Wer ein Ei stiehlt, stiehlt auch einen Ochsen.|#2196};Wer im Kleinen stiehlt, wird auch im Großen stehlen.;true;true
+864;17;{Mieux vaut tard que jamais.|#2197};{Besser spät als nie.|#2198};;true;true
+865;1;;;;false;false

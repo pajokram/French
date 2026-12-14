@@ -1,0 +1,155 @@
+@let g = gap();
+@let ex = g.example;
+<div
+  class="grid min-h-0 grid-rows-[minmax(min-content,0.8fr)_minmax(0,1.2fr)_auto] gap-4 text-left [container-type:size] [@media(max-height:740px)]:gap-2"
+  [class]="preview() ? 'h-[440px]' : 'h-full'"
+>
+  <div
+    class="flex max-h-[50cqh] flex-col justify-center-safe gap-3 overflow-y-auto [@media(max-height:740px)]:gap-1.5"
+  >
+    @for (lang of [source(), target()]; track lang) {
+      <div class="flex shrink-0 items-center justify-between gap-2" [attr.lang]="lang">
+        <div
+          class="min-w-0 wrap-anywhere text-pretty leading-snug"
+          [class]="
+            lang === target()
+              ? 'text-lg font-semibold sm:text-xl [@media(max-height:740px)]:text-base'
+              : 'text-neutral-700 [@media(max-height:740px)]:text-sm'
+          "
+        >
+          @for (part of ex[lang].parts; track $index) {
+            @if (part.id === g.term.id) {
+              <button
+                #answer
+                class="relative inline-block max-w-[calc(100%-0.7em)] rounded-lg bg-amber-300 px-1.5 align-baseline wrap-anywhere"
+                [disabled]="!done() || preview()"
+                [attr.aria-label]="done() ? null : 'Lücke'"
+                (click)="openWord.emit(g.term.id)"
+              >
+                <span [class.invisible]="!done()">{{ part.text }}</span>
+                @if (!done()) {
+                  <span
+                    class="absolute inset-0 grid place-items-center text-sm tracking-widest"
+                    aria-hidden="true"
+                    >•••</span
+                  >
+                }
+              </button>
+            } @else if (part.id) {
+              <button
+                class="max-w-full rounded-md px-0.5 text-left align-baseline enabled:hover:bg-amber-300"
+                [class.bg-amber-200]="part.id === g.cue.id"
+                [class.bg-amber-100]="done() && part.id !== g.cue.id"
+                [disabled]="!done() || preview()"
+                (click)="openWord.emit(part.id)"
+              >
+                {{ part.text }}
+              </button>
+            } @else {
+              <span>{{ part.text }}</span>
+            }
+          }
+        </div>
+        <div class="size-9 shrink-0">
+          @if (lang === source() || done()) {
+            <recording-button
+              [src]="sentenceRecording(ex.row, lang)"
+              [label]="'Satz anhören ' + lang"
+            />
+          }
+        </div>
+      </div>
+    }
+  </div>
+  @if (!done()) {
+    <div class="flex min-h-0 flex-col gap-2">
+      <div
+        class="flex min-h-8 shrink-0 flex-wrap items-center justify-center gap-1 text-lg font-semibold"
+        aria-live="polite"
+      >
+        @for (slot of slots(); track $index) {
+          @if (slot.index < 0) {
+            <span>{{ slot.value }}</span>
+          } @else {
+            <button
+              class="min-w-3 max-w-6 flex-1 border-b hover:enabled:bg-amber-100 disabled:border-neutral-400"
+              [class.border-rose-600]="complete()"
+              [class.text-rose-700]="complete()"
+              [class]="
+                tiles().length > 16 ? 'h-6 text-base' : 'h-10 [@media(max-height:740px)]:h-8'
+              "
+              [disabled]="!slot.value"
+              (click)="undo(slot.index)"
+              [attr.aria-label]="slot.value ? slot.value + ' entfernen' : 'Leer'"
+            >
+              {{ slot.value }}
+            </button>
+          }
+        }
+      </div>
+      <div
+        class="mx-auto grid min-h-0 w-full flex-1 auto-rows-[minmax(0,48px)] content-center justify-items-center pb-1"
+        [class]="tileLayout().grid"
+      >
+        @for (tile of tiles(); track $index) {
+          <button
+            [style.grid-column-start]="
+              $index === tileLayout().firstInLastRow ? tileLayout().start : null
+            "
+            class="col-span-2 h-full min-h-0 w-full touch-manipulation rounded-xl bg-amber-300 text-xl font-semibold leading-none motion-safe:transition motion-safe:duration-150 motion-safe:enabled:active:scale-95 enabled:hover:bg-amber-200 enabled:active:bg-amber-400 disabled:bg-neutral-100 disabled:text-neutral-400"
+            [disabled]="selected().includes($index)"
+            (click)="pick($index)"
+          >
+            {{ tile }}
+          </button>
+        }
+      </div>
+    </div>
+    <div
+      class="flex h-11 items-center justify-between gap-1 text-sm font-semibold [&>button]:inline-flex [&>button]:h-full [&>button]:items-center [&>button]:gap-1 [&>button]:rounded-xl [&>button]:px-3"
+    >
+      <button
+        class="border border-neutral-300 disabled:opacity-40"
+        (click)="undo(selected().length - 1)"
+        [disabled]="!selected().length"
+      >
+        <mat-icon>undo</mat-icon> {{ complete() ? 'Korrigieren' : 'Zurück' }}
+      </button>
+      @if (complete()) {
+        <span role="status" class="sr-only">Noch nicht richtig. Korrigiere das Wort.</span>
+      }
+      <button class="bg-neutral-950 text-white hover:bg-neutral-800" (click)="reveal()">
+        Lösung zeigen
+      </button>
+    </div>
+  } @else {
+    <div
+      #feedback
+      class="flex min-h-0 flex-col items-center justify-center-safe gap-2 overflow-y-auto rounded-xl bg-neutral-100 px-4 py-2 text-center wrap-anywhere"
+      role="status"
+    >
+      <span class="flex items-center gap-1 text-sm font-semibold">
+        <mat-icon>{{ revealed() ? 'visibility' : 'check_circle' }}</mat-icon>
+        {{ revealed() ? 'Aufgelöst' : result() ? 'Richtig!' : 'Jetzt stimmt’s!' }}
+      </span>
+      <div>
+        <strong class="text-xl">{{ label(g.term) }}</strong>
+        <recording-button [src]="termRecording(g.term)" />
+        <div class="text-sm text-neutral-700">{{ label(g.cue) }}</div>
+      </div>
+      @if (!preview() && !result()) {
+        <small>Zur Wiederholung in 10 Minuten vorgemerkt.</small>
+      }
+    </div>
+    @if (!preview()) {
+      <button
+        class="flex h-11 items-center justify-center gap-2 rounded-xl bg-neutral-950 px-4 font-semibold text-white hover:bg-neutral-800"
+        (click)="advance.emit()"
+      >
+        {{ last() ? 'Auswertung' : 'Weiter' }} <mat-icon>arrow_forward</mat-icon>
+      </button>
+    } @else {
+      <div class="h-11"></div>
+    }
+  }
+</div>
