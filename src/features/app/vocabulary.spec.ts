@@ -2,16 +2,26 @@ import { TestBed } from '@angular/core/testing';
 import { Trainer } from './services/trainer';
 import { VocabularyComponent } from './vocabulary';
 import { ProgressComponent } from './progress';
+import { ExportPdfService, vocabularyRows } from './services/export-pdf.service';
 
 describe('Meine Vokabeln', () => {
-  function collection(size: number) {
+  function collection(size: number, history = {}) {
     const words = Array.from({ length: size }, (_, i) => ({
       id: i + 1,
       lang: 'fr',
       term_text: i === 6 ? 'légume' : 'mot ' + (i + 1),
     }));
-    const translations = new Map([[7, [{ lang: 'de', term_text: 'Gemüse' }]]]);
+    const vegetable = { id: 100, lang: 'de', term_text: 'Gemüse' };
+    const shared = { id: 101, lang: 'de', term_text: 'Wort' };
+    const translations = new Map([
+      [7, [vegetable]],
+      [vegetable.id, words.slice(6, 7)],
+      [1, [shared]],
+      [2, [shared]],
+      [shared.id, words.slice(0, 2)],
+    ]);
     const trainer = {
+      learning: { history: () => history },
       vocabulary: () => ({ words, gaps: [] }),
       course: () => ({ translations }),
     };
@@ -33,6 +43,52 @@ describe('Meine Vokabeln', () => {
     };
     return { root, next, filter, find };
   }
+
+  it('zählt richtige Antworten beider Richtungen auch nach einem Fehler und beim Filtern', () => {
+    const { find, filter } = collection(7, {
+      7: { attempts: 4, correct: 2, streak: 0 },
+      100: { attempts: 1, correct: 1 },
+    });
+    expect(find('li').textContent).toContain('0× richtig');
+    filter('Gemüse');
+    expect(find('li').textContent).toContain('3× richtig');
+  });
+
+  it('ordnet eine gemeinsame Übersetzung nur dem jeweils geübten Wort zu', () => {
+    const { root } = collection(2, {
+      101: { correct: 5, correctByCue: { 1: 2, 2: 1 } },
+    });
+    const rows = root.querySelectorAll('li');
+    expect(rows[0].textContent).toContain('2× richtig');
+    expect(rows[1].textContent).toContain('1× richtig');
+  });
+
+  it('füllt sechs Segmente und behält den Haken und die Gesamtzahl nach dem sechsten Treffer', () => {
+    const { root } = collection(4, {
+      2: { correct: 5 },
+      3: { correct: 6 },
+      4: { correct: 8 },
+    });
+    const rings = Array.from(root.querySelectorAll('word-progress svg'));
+    expect(rings.map((r) => r.querySelectorAll('.stroke-amber-400').length)).toEqual([0, 5, 6, 6]);
+    expect(rings.map((r) => r.querySelectorAll('path').length)).toEqual([6, 6, 7, 7]);
+    expect(root.querySelector('li:last-child')?.textContent).toContain('8× richtig');
+  });
+
+  it('exportiert die ganze Sammlung unabhängig von Filter und Seite', () => {
+    const { filter, find } = collection(13);
+    const pdf = spyOn(TestBed.inject(ExportPdfService), 'exportVocab').and.resolveTo();
+    filter('Gemüse');
+    find('[aria-label="Meine Vokabeln als PDF"]').click();
+    const [words, translations] = pdf.calls.first().args;
+    expect(words.length).toBe(13);
+    expect(vocabularyRows(words, translations)).toContain(['légume', 'Gemüse']);
+    expect(vocabularyRows(translations.get(7)!, translations)).toEqual([['légume', 'Gemüse']]);
+  });
+
+  it('bietet für eine leere Sammlung keinen PDF-Export an', () => {
+    expect(collection(0).root.querySelector('[aria-label*="PDF"]')).toBeNull();
+  });
 
   it('blättert in Sechsergruppen und begrenzt die Navigation an beiden Enden', () => {
     const { root, next, find } = collection(13);

@@ -1,11 +1,12 @@
 import { computed, Injectable, signal } from '@angular/core';
 import { Activity, recordActivity } from './activity';
-import { packSize } from './packs';
+import { exampleKey, groupByWord, packSize } from './packs';
 import { Gap } from '../../../shared/course';
 
 export interface RecordCard {
   attempts: number;
   correct: number;
+  correctByCue?: Record<number, number>;
   streak: number;
   due: number;
   lastSentence: number;
@@ -46,6 +47,8 @@ export function grade(
   now: number,
 ): RecordCard {
   const streak = ok ? (previous?.streak ?? 0) + 1 : 0;
+  const correctByCue = { ...previous?.correctByCue };
+  if (ok) correctByCue[gap.cue.id] = (correctByCue[gap.cue.id] ?? 0) + 1;
   const forms = [...(previous?.forms ?? [])];
   const word = gap.answer.toLowerCase();
   const i = forms.findIndex((form) => form.word === word);
@@ -58,6 +61,7 @@ export function grade(
   return {
     attempts: (previous?.attempts ?? 0) + 1,
     correct: (previous?.correct ?? 0) + Number(ok),
+    correctByCue,
     streak,
     forms,
     lastSentence: gap.example.row.id,
@@ -74,20 +78,42 @@ export function shuffled<T>(items: T[]): T[] {
   return result;
 }
 
-// One task per headword. Freeze the queue so that grading cannot move the current task.
+// Mixed rounds (collection and reviews) can also contain both directions of the same sentence.
 export function planRound(pool: Gap[], history: History, now: number) {
-  const chosen = new Map<number, Gap>();
-  for (const gap of shuffled(pool)) {
-    const id = gap.term.id;
-    if (gap.disabled) continue;
-    if (!chosen.has(id) || chosen.get(id)?.example.row.id === history[id]?.lastSentence)
-      chosen.set(id, gap);
+  const options = groupByWord(shuffled(pool));
+  const priority = (id: number) => history[id]?.due ?? now;
+  const ids = [...options.keys()].sort((a, b) => priority(a) - priority(b));
+  const assigned = new Map<string, Gap>();
+
+  // If a word has no free example, try moving the current owner to another sentence.
+  // Earlier, higher-priority words always keep a place in the round.
+  function assign(id: number, visited: Set<string>): boolean {
+    const candidates = options.get(id)!;
+    const last = history[id]?.lastSentence;
+    const repeated = (gap: Gap) => Number(gap.example.row.id === last);
+    candidates.sort((a, b) => repeated(a) - repeated(b));
+    const free = candidates.find((gap) => !assigned.has(exampleKey(gap)));
+    if (free) {
+      assigned.set(exampleKey(free), free);
+      return true;
+    }
+    for (const gap of candidates) {
+      const key = exampleKey(gap);
+      if (visited.has(key)) continue;
+      visited.add(key);
+      if (assign(assigned.get(key)!.term.id, visited)) {
+        assigned.set(key, gap);
+        return true;
+      }
+    }
+    return false;
   }
-  function priority(gap: Gap) {
-    const card = history[gap.term.id];
-    return card ? card.due - now : 0;
+
+  for (const id of ids) {
+    assign(id, new Set());
+    if (assigned.size === packSize) break;
   }
-  return [...chosen.values()].sort((a, b) => priority(a) - priority(b)).slice(0, packSize);
+  return [...assigned.values()].sort((a, b) => priority(a.term.id) - priority(b.term.id));
 }
 
 @Injectable({ providedIn: 'root' })

@@ -12,26 +12,15 @@ import {
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { SentenceRow, TermRow } from '../../../../../shared/contract/contract';
-import { parseSentenceMarkup, representativeText } from '../../../helpers/sentence-markup';
+import { CdkVirtualScrollViewport, ScrollingModule } from '@angular/cdk/scrolling';
+import { revealRow } from '../../editor-list';
 import { EditorStore } from '../../../services/editor-store.service';
 import { SentenceAudioButtonComponent } from '../../shared/audio-button/sentence-audio-button.component';
-
-type AudioState = boolean;
-
-type SentenceStats = {
-  frRep: string;
-  deRep: string;
-  unlinkedCount: number;
-  linkedCount: number;
-  invalidLinkedCount: number;
-  frAudio: AudioState;
-  deAudio: AudioState;
-};
 
 @Component({
   standalone: true,
   selector: 'app-sentences-table',
-  imports: [CommonModule, FormsModule, SentenceAudioButtonComponent],
+  imports: [ScrollingModule, CommonModule, FormsModule, SentenceAudioButtonComponent],
   templateUrl: './sentences-table.component.html',
 })
 export class SentencePairsTableComponent {
@@ -43,6 +32,10 @@ export class SentencePairsTableComponent {
 
   // Outputs
   selectSentence = output<number>();
+  clearSelection = output<void>();
+  @ViewChild(CdkVirtualScrollViewport) viewport!: CdkVirtualScrollViewport;
+  readonly rowHeight = 136;
+  readonly trackRow = (_: number, row: { sentence: SentenceRow }) => row.sentence.id;
 
   // UI
   query = signal('');
@@ -61,111 +54,35 @@ export class SentencePairsTableComponent {
     return categoryMissing || genusMissing;
   }
 
-  private collectAnnotationTermIds(text: string): { linkedIds: number[]; unlinkedCount: number } {
-    const ast = parseSentenceMarkup(text ?? '');
-    let unlinkedCount = 0;
-    const linkedIds: number[] = [];
+  private readonly rows = computed(() => {
+    const { bySentence, byId } = this.store.course();
+    return this.sentences().map((sentence) => {
+      const { fr, de } = bySentence.get(sentence.id)!;
+      const refs = [...fr.refs, ...de.refs];
+      return {
+        sentence,
+        search: [sentence.fr, sentence.de, sentence.note].join(' ').toLowerCase(),
+        stats: {
+          frRep: fr.text || '—',
+          deRep: de.text || '—',
+          linkedCount: refs.length,
+          unlinkedCount: fr.unlinkedCount + de.unlinkedCount,
+          invalidLinkedCount: refs.filter((ref) => this.isInvalidTerm(byId.get(ref.id))).length,
+          missingAudio: !sentence.has_audio_fr || !sentence.has_audio_de,
+        },
+      };
+    });
+  });
 
-    const walk = (nodes: any[]) => {
-      for (const n of nodes) {
-        if (!n) {
-          continue;
-        }
-        if (n.kind === 'ann') {
-          if (n.termId) {
-            linkedIds.push(n.termId);
-          } else {
-            unlinkedCount += 1;
-          }
-        } else if (n.kind === 'alt') {
-          for (const option of (n.options ?? [])) {
-            walk(option);
-          }
-        }
-      }
-    };
-
-    walk(ast as any[]);
-    return { linkedIds, unlinkedCount };
-  }
-
-  private computeStats(sentence: SentenceRow): SentenceStats {
-    const frAst = parseSentenceMarkup(sentence.fr ?? '');
-    const deAst = parseSentenceMarkup(sentence.de ?? '');
-
-    const frRep = representativeText(frAst);
-    const deRep = representativeText(deAst);
-
-    const frAnn = this.collectAnnotationTermIds(sentence.fr ?? '');
-    const deAnn = this.collectAnnotationTermIds(sentence.de ?? '');
-
-    const linkedIds = [...frAnn.linkedIds, ...deAnn.linkedIds];
-    const linkedCount = linkedIds.length;
-    const unlinkedCount = frAnn.unlinkedCount + deAnn.unlinkedCount;
-
-    const termById = this.store.termById();
-    let invalidLinkedCount = 0;
-    for (const termId of linkedIds) {
-      const term = termById.get(termId) ?? null;
-      if (this.isInvalidTerm(term)) {
-        invalidLinkedCount += 1;
-      }
-    }
-
-    const frAudio = this.store.hasSentenceAudio('fr' as any, sentence.id);
-    const deAudio = this.store.hasSentenceAudio('de' as any, sentence.id);
-
-    return {
-      frRep: frRep || '—',
-      deRep: deRep || '—',
-      unlinkedCount,
-      linkedCount,
-      invalidLinkedCount,
-      frAudio,
-      deAudio,
-    };
-  }
-
-  // Filtered list + stats
-  filteredRows = computed(() => {
-    const searchQuery = (this.query() ?? '').trim().toLowerCase();
-    const onlyShowIssues = this.onlyIssues();
-    const onlyMissingAudio = this.onlyMissingAudio();
-
-    let filteredSentences = this.sentences();
-
-    if (searchQuery) {
-      filteredSentences = filteredSentences.filter((sentence) => {
-        const searchableText =
-          `${sentence.fr ?? ''} ${sentence.de ?? ''} ${sentence.note ?? ''}`.toLowerCase();
-        return searchableText.includes(searchQuery);
-      });
-    }
-
-    // newest first (like your current list)
-    filteredSentences = [...filteredSentences].sort((a, b) => b.id - a.id);
-
-    let sentenceRows = filteredSentences.map((sentence) => ({
-      sentence,
-      stats: this.computeStats(sentence),
-    }));
-
-    if (onlyShowIssues) {
-      sentenceRows = sentenceRows.filter((row) => {
-        return (
-          row.stats.unlinkedCount > 0 ||
-          row.stats.invalidLinkedCount > 0 ||
-          !row.stats.frAudio ||
-          !row.stats.deAudio
-        );
-      });
-    }
-
-    if (onlyMissingAudio) {
-      sentenceRows = sentenceRows.filter((row) => !row.stats.frAudio || !row.stats.deAudio);
-    }
-
-    return sentenceRows;
+  readonly filteredRows = computed(() => {
+    const query = this.query().trim().toLowerCase();
+    const issues = this.onlyIssues();
+    const missingAudio = this.onlyMissingAudio();
+    return this.rows().filter(({ stats, search }) => {
+      if (query && !search.includes(query)) return false;
+      if (missingAudio && !stats.missingAudio) return false;
+      return !issues || stats.unlinkedCount || stats.invalidLinkedCount || stats.missingAudio;
+    });
   });
 
   onRowClick(id: number) {
@@ -174,26 +91,21 @@ export class SentencePairsTableComponent {
 
   // keyboard workflow (like your term table)
   private setSelectionByOffset(offset: number) {
-    const list = this.filteredRows().map((r) => r.sentence);
+    const list = this.filteredRows();
     if (!list.length) {
       return;
     }
 
     const currentId = this.selectedSentenceId();
-    const currentIndex = currentId == null ? -1 : list.findIndex((s) => s.id === currentId);
+    const currentIndex =
+      currentId == null ? -1 : list.findIndex((s) => s.sentence.id === currentId);
 
     const nextIndexUnclamped =
       currentIndex < 0 ? (offset > 0 ? 0 : list.length - 1) : currentIndex + offset;
     const nextIndex = Math.max(0, Math.min(list.length - 1, nextIndexUnclamped));
 
-    const nextId = list[nextIndex]?.id ?? null;
-    if (nextId != null) {
-      this.selectSentence.emit(nextId);
-      requestAnimationFrame(() => {
-        const el = document.querySelector(`[data-sentence-row="${nextId}"]`) as HTMLElement | null;
-        el?.scrollIntoView({ block: 'nearest' });
-      });
-    }
+    this.selectSentence.emit(list[nextIndex].sentence.id);
+    revealRow(this.viewport, nextIndex, this.rowHeight);
   }
 
   @HostListener('document:keydown', ['$event'])
@@ -201,26 +113,38 @@ export class SentencePairsTableComponent {
     const target = keyboardEvent.target as HTMLElement | null;
     const isTyping =
       !!target &&
-      (['BUTTON','SELECT','INPUT'].includes(target.tagName) ||
+      (['BUTTON', 'SELECT', 'INPUT'].includes(target.tagName) ||
         target.tagName === 'TEXTAREA' ||
         target.getAttribute('contenteditable') === 'true');
     if (isTyping) {
       return;
     }
 
-    if (keyboardEvent.key === 'ArrowDown') {
+    if (
+      keyboardEvent.key === 'Escape' ||
+      (keyboardEvent.key === 'Enter' && this.selectedSentenceId() != null)
+    ) {
+      this.clearSelection.emit();
+      return;
+    }
+    const key = keyboardEvent.key.toLowerCase();
+    if ((keyboardEvent.metaKey || keyboardEvent.ctrlKey) && key !== 'f') return;
+    if (key === 'arrowdown' || key === 's' || key === 'enter') {
       keyboardEvent.preventDefault();
       this.setSelectionByOffset(+1);
       return;
     }
 
-    if (keyboardEvent.key === 'ArrowUp') {
+    if (key === 'arrowup' || key === 'w') {
       keyboardEvent.preventDefault();
       this.setSelectionByOffset(-1);
       return;
     }
 
-    if ((keyboardEvent.ctrlKey || keyboardEvent.metaKey) && keyboardEvent.key.toLowerCase() === 'f') {
+    if (
+      (keyboardEvent.ctrlKey || keyboardEvent.metaKey) &&
+      keyboardEvent.key.toLowerCase() === 'f'
+    ) {
       keyboardEvent.preventDefault();
       this.searchInput?.nativeElement?.focus();
       this.searchInput?.nativeElement?.select();

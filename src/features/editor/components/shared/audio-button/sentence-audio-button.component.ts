@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { MatIcon } from '@angular/material/icon';
 import { TTSService } from '../../../services/tts.service';
 import { Lang } from '../../../../../shared/contract/contract';
-import { DATA_SERVER, EditorStore } from '../../../services/editor-store.service';
+import { EditorStore } from '../../../services/editor-store.service';
 
 @Component({
   selector: 'app-sentence-audio-button',
@@ -30,7 +30,7 @@ export class SentenceAudioButtonComponent {
   });
 
   private getAudioPath(): string {
-    return `${DATA_SERVER}/sounds/${this.lang}${this.sentenceId}.mp3`;
+    return `/sounds/${this.lang}${this.sentenceId}.mp3`;
   }
 
   private canPlay(): boolean {

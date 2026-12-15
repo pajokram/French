@@ -9,12 +9,22 @@
   <div class="flex-1"></div>
 
   <label class="flex items-center gap-2 text-xs text-slate-600">
-    <input type="checkbox" class="h-4 w-4" [ngModel]="onlyIssues()" (ngModelChange)="onlyIssues.set(!!$event)" />
+    <input
+      type="checkbox"
+      class="h-4 w-4"
+      [ngModel]="onlyIssues()"
+      (ngModelChange)="onlyIssues.set(!!$event)"
+    />
     Prüfen
   </label>
 
   <label class="flex items-center gap-2 text-xs text-slate-600">
-    <input type="checkbox" class="h-4 w-4" [checked]="onlyMissingAudio()" (change)="onlyMissingAudio.set(!!$event)" />
+    <input
+      type="checkbox"
+      class="h-4 w-4"
+      [checked]="onlyMissingAudio()"
+      (change)="onlyMissingAudio.set(!!$event)"
+    />
     Audio fehlt
   </label>
 
@@ -23,89 +33,61 @@
     class="w-[280px] rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none focus:border-slate-400 placeholder:text-slate-400"
     placeholder="Satz oder Notiz suchen …"
     [ngModel]="query()"
-    (ngModelChange)="query.set($event)"
+    (ngModelChange)="query.set($event); viewport.scrollToIndex(0)"
   />
 </div>
 
-<div class="min-h-0 flex-1 overflow-auto rounded-2xl border border-slate-200">
-  <table class="w-full table-fixed text-sm">
-    <thead class="sticky top-0 z-10 bg-slate-50">
-    <tr class="text-left text-xs font-extrabold uppercase tracking-wide text-slate-500">
-      <th class="w-14 px-1 py-2 text-right">ID</th>
-      <th class="w-14 px-1 py-2 text-center">FR</th>
-      <th class="w-14 px-1 py-2 text-center">DE</th>
-      <th class="w-14 px-1 py-2 text-center">Offen</th>
-      <th class="w-14 px-1 py-2 text-center">Links</th>
-      <th class="w-14 px-1 py-2 text-center">Prüfen</th>
-    </tr>
-    </thead>
-
-    <tbody>
-      @if (filteredRows().length === 0) {
-        <tr>
-          <td colspan="7" class="px-3 py-6">
-            <div class="rounded-xl border border-dashed border-slate-300 p-3 text-sm text-slate-600">
-              Keine passenden Sätze.
-            </div>
-          </td>
-        </tr>
-      } @else {
-        @for (row of filteredRows(); track row.sentence.id) {
-          <tr
-            [attr.data-sentence-row]="row.sentence.id"
-            class="border-t cursor-pointer"
-            [ngClass]="{
-              'bg-slate-100': selectedSentenceId() === row.sentence.id,
-              'border-slate-100 hover:bg-slate-50': selectedSentenceId() !== row.sentence.id
-            }"
-            (click)="onRowClick(row.sentence.id)"
-          >
-            <td class="px-3 py-2 font-mono text-xs text-slate-500 text-right">{{ row.sentence.id }}</td>
-
-            <td class="px-3 py-2 text-center">
-              <app-sentence-audio-button [sentenceId]="row.sentence.id" lang="fr"></app-sentence-audio-button>
-            </td>
-
-            <td class="px-3 py-2 text-center">
-              <app-sentence-audio-button [sentenceId]="row.sentence.id" lang="de"></app-sentence-audio-button>
-            </td>
-
-            <td class="px-3 py-2 text-center">
-              <span
-                class="inline-flex items-center rounded-lg border px-2 py-1 text-xs font-semibold"
-                [ngClass]="row.stats.unlinkedCount > 0
-                  ? 'border-rose-200 bg-rose-50 text-rose-700'
-                  : 'border-slate-200 bg-white text-slate-700'"
-              >
-                {{ row.stats.unlinkedCount }}
-              </span>
-            </td>
-
-            <td class="px-3 py-2 text-center">
-              <span class="inline-flex items-center rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs font-semibold text-slate-700">
-                {{ row.stats.linkedCount }}
-              </span>
-            </td>
-
-            <td class="px-3 py-2 text-center">
-              <span
-                class="inline-flex items-center rounded-lg border px-2 py-1 text-xs font-semibold"
-                [ngClass]="row.stats.invalidLinkedCount > 0
-                  ? 'border-amber-200 bg-amber-50 text-amber-800'
-                  : 'border-slate-200 bg-white text-slate-700'"
-                [title]="row.stats.invalidLinkedCount > 0 ? 'Referenced terms with missing category/genus' : ''"
-              >
-                {{ row.stats.invalidLinkedCount }}
-              </span>
-            </td>
-          </tr>
-          <tr [class.bg-slate-100]="selectedSentenceId() === row.sentence.id">
-            <td colspan="6"><button class="block text-left px-3 pb-3 w-full" (click)="onRowClick(row.sentence.id)">
-              {{ row.stats.frRep }}<br><span class="text-slate-500">{{ row.stats.deRep }}</span>
-            </button></td>
-          </tr>
-        }
-      }
-    </tbody>
-  </table>
+<div
+  class="flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border border-slate-200 text-sm"
+>
+  <div
+    class="grid grid-cols-[40px_64px_64px_repeat(3,1fr)] bg-slate-50 py-2 text-center text-xs font-bold text-slate-500"
+  >
+    <span>ID</span><span>FR</span><span>DE</span><span>Offen</span><span>Links</span
+    ><span>Prüfen</span>
+  </div>
+  @if (!filteredRows().length) {
+    <p class="p-3 text-slate-600">Keine passenden Sätze.</p>
+  }
+  <cdk-virtual-scroll-viewport
+    class="min-h-0 flex-1"
+    [itemSize]="rowHeight"
+    role="list"
+    aria-label="Beispielsätze"
+  >
+    <div
+      *cdkVirtualFor="let row of filteredRows(); trackBy: trackRow; templateCacheSize: 0"
+      role="listitem"
+      [style.height.px]="rowHeight"
+      [attr.data-sentence-row]="row.sentence.id"
+      class="cursor-pointer border-t border-slate-100 hover:bg-slate-50"
+      [class.bg-slate-100]="selectedSentenceId() === row.sentence.id"
+      (click)="onRowClick(row.sentence.id)"
+    >
+      <div
+        class="grid h-11 grid-cols-[40px_64px_64px_repeat(3,1fr)] items-center justify-items-center text-xs text-slate-700"
+      >
+        <span class="font-mono">{{ row.sentence.id }}</span>
+        <app-sentence-audio-button [sentenceId]="row.sentence.id" lang="fr" />
+        <app-sentence-audio-button [sentenceId]="row.sentence.id" lang="de" />
+        <span class="rounded-lg px-2 py-1" [class.bg-rose-100]="row.stats.unlinkedCount > 0">{{
+          row.stats.unlinkedCount
+        }}</span>
+        <span>{{ row.stats.linkedCount }}</span>
+        <span
+          class="rounded-lg px-2 py-1"
+          [class.bg-amber-100]="row.stats.invalidLinkedCount > 0"
+          title="Verweise mit fehlender Wortart oder fehlendem Genus"
+          >{{ row.stats.invalidLinkedCount }}</span
+        >
+      </div>
+      <button
+        class="block w-full px-3 text-left leading-5"
+        [title]="row.stats.frRep + ' · ' + row.stats.deRep"
+      >
+        <span class="line-clamp-2" lang="fr">{{ row.stats.frRep }}</span>
+        <span class="line-clamp-2 text-slate-500" lang="de">{{ row.stats.deRep }}</span>
+      </button>
+    </div>
+  </cdk-virtual-scroll-viewport>
 </div>

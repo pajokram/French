@@ -61,6 +61,7 @@
         [sentences]="filteredSentences()"
         [selectedSentenceId]="selectedSentenceId()"
         (selectSentence)="selectSentence($event)"
+        (clearSelection)="selectedSentenceId.set(null)"
       ></app-sentences-table>
     </div>
   </div>

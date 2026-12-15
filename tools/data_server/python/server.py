@@ -1,16 +1,23 @@
 from http.server import HTTPServer, BaseHTTPRequestHandler
 import json
+import shutil
+import tempfile
 import urllib.parse
+from pathlib import Path
 from .config import OUTPUT_BASE, PROJECT_ROOT
 from .csv_utils import load_rows, load_terms
 from .tts_core import tts_client, synthesize, save_wav, convert_to_mp3, generate_single_sentence, generate_single_term
 from .audio_utils import smart_trim_start
 
-# Server für TTS-Requests (Flask/FastAPI)
-
-def start_tts_server(config):
-    # TODO: Implementiere Server-Start
-    pass
+def publish_csv(path: Path, content: str):
+    """Keep the previous snapshot readable by the dev server until the new one is complete."""
+    with tempfile.TemporaryDirectory(dir=path.parent) as directory:
+        temporary = Path(directory) / path.name
+        with temporary.open("w", encoding="utf-8", newline="") as output:
+            output.write(content)
+        if path.exists():
+            shutil.copymode(path, temporary)
+        temporary.replace(path)
 
 class TTSHandler(BaseHTTPRequestHandler):
     """HTTP handler for TTS generation requests from the editor."""
@@ -154,7 +161,6 @@ class TTSHandler(BaseHTTPRequestHandler):
                 # Backup erstellen
                 backup_path = public_path.with_suffix(".csv.bak")
                 if public_path.exists():
-                    import shutil
                     shutil.copy(public_path, backup_path)
                     print(f"[Save] Backup erstellt: {backup_path}")
                 # --- has_audio-Spalte setzen, falls terms.csv oder sentences.csv ---
@@ -173,8 +179,6 @@ class TTSHandler(BaseHTTPRequestHandler):
                         audiofile = OUTPUT_BASE / f"term_{lang}{term_id}.mp3"
                         exists = audiofile.exists() and row.get("has_audio") != "false"
                         row["has_audio"] = "true" if exists else "false"
-                        if not exists:
-                            print(f"[Check] Kein Audio für Term: {audiofile} (lang={lang}, id={term_id})")
                     f_out = io.StringIO()
                     writer = csv.DictWriter(f_out, fieldnames=fieldnames, delimiter=";", lineterminator="\n")
                     writer.writeheader()
@@ -202,10 +206,6 @@ class TTSHandler(BaseHTTPRequestHandler):
                         exists_de = audiofile_de.exists() and row.get("has_audio_de") != "false"
                         row["has_audio_fr"] = "true" if exists_fr else "false"
                         row["has_audio_de"] = "true" if exists_de else "false"
-                        if not exists_fr:
-                            print(f"[Check] Kein französisches Audio für Satz: {audiofile_fr} (id={sentence_id})")
-                        if not exists_de:
-                            print(f"[Check] Kein deutsches Audio für Satz: {audiofile_de} (id={sentence_id})")
                         if "has_audio" in row:
                             del row["has_audio"]
                     f_out = io.StringIO()
@@ -214,9 +214,7 @@ class TTSHandler(BaseHTTPRequestHandler):
                     for row in rows:
                         writer.writerow(row)
                     content = f_out.getvalue()
-                # Direkt in public/data speichern
-                with open(public_path, "w", encoding="utf-8", newline="") as f:
-                    f.write(content)
+                publish_csv(public_path, content)
                 print(f"[Save] ✅ Gespeichert: {public_path}")
                 self._send_json({"success": True, "path": str(public_path)})
             except Exception as e:
@@ -241,7 +239,6 @@ class TTSHandler(BaseHTTPRequestHandler):
                 # Backup
                 for p in [terms_path, sentences_path, term_links_path]:
                     if p.exists():
-                        import shutil
                         shutil.copy(p, p.with_suffix(".csv.bak"))
                 # Terms laden
                 with open(terms_path, encoding="utf-8") as f:

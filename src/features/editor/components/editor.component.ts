@@ -16,7 +16,15 @@ type LoadState = 'idle' | 'loading' | 'ready' | 'error';
   standalone: true,
   selector: 'app-bilingual-sentence-editor',
   providers: [EditorStore, EditorAutosave, TTSService],
-  imports: [CourseLoader, EnterMotion, NgClass, FormsModule, MatIcon, ViewEditorTermsComponent, ViewEditorSentencesComponent],
+  imports: [
+    CourseLoader,
+    EnterMotion,
+    NgClass,
+    FormsModule,
+    MatIcon,
+    ViewEditorTermsComponent,
+    ViewEditorSentencesComponent,
+  ],
   templateUrl: './editor.component.html',
   host: { class: 'w-full h-full flex items-center justify-center' },
 })

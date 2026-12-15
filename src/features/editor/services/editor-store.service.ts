@@ -2,7 +2,7 @@ import {parseSentenceMarkup,representativeText} from '../helpers/sentence-markup
 import { parseCSV, toBool, toCSV, toNum } from '../helpers/csv-utils';
 import { computed, Injectable, signal } from '@angular/core';
 import { GroupRow, Lang, SentenceRow, TermLinkRow, TermRow, UnitRow } from '../../../shared/contract/contract';
-import { buildCourse, Extras, loadExtras, exportExtras, Relation } from '../../../shared/course';
+import { buildCourse, Example, Extras, loadExtras, exportExtras, Relation } from '../../../shared/course';
 
 export const DATA_SERVER = 'http://localhost:3001';
 
@@ -17,7 +17,11 @@ export class EditorStore {
   readonly sentences = signal<SentenceRow[]>([]);
 
   readonly extras = signal<Extras>({relations:[],disabled:[]});
-  readonly course = computed(() => buildCourse(this.terms(),this.links(),this.sentences(),this.extras()));
+  // Edits replace individual rows, so unchanged sentences can reuse both parsed sides.
+  private readonly parsed = new WeakMap<SentenceRow, Example>();
+  readonly course = computed(() =>
+    buildCourse(this.terms(), this.links(), this.sentences(), this.extras(), this.parsed),
+  );
   readonly selectedTerm = signal<number|null>(null);
   readonly selectedSentence = signal<number|null>(null);
 
@@ -154,10 +158,14 @@ export class EditorStore {
   }
 
   async loadAll(): Promise<void> {
-    const base = DATA_SERVER + '/data/';
+    // The local Angular server serves the same files as the learner app, without
+    // making seven parallel requests to the Python process that handles TTS.
+    const base = '/data/';
     const read = async (file: string) => {
       const response = await fetch(base + file, {cache: 'no-store'});
-      if (!response.ok) throw new Error('Nicht verfügbar: ' + file);
+      if (!response.ok || response.headers.get('content-type')?.includes('text/html')) {
+        throw new Error('Datei nicht verfügbar: ' + file);
+      }
       return response.text();
     };
     // Publish only a complete snapshot, never a mix of old and freshly loaded tables.

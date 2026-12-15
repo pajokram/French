@@ -3,6 +3,59 @@ import { EditorAutosave } from './editor-autosave';
 import { EditorStore } from './editor-store.service';
 import { TTSService } from './tts.service';
 
+describe('Kursdaten im lokalen Editor', () => {
+  const files: Record<string, string> = {
+    '/data/groups.csv': 'id;name',
+    '/data/units.csv': 'id;group_id;name',
+    '/data/terms.csv': 'id;lang;term_text;has_audio\n4;fr;jour;true',
+    '/data/term_links.csv': 'fr_id;de_id',
+    '/data/sentences.csv': 'id;unit_id;fr;de\n2;1;Bonjour.;Guten Tag.',
+    '/data/term_relations.csv': 'source;target;kind',
+    '/data/exercise_overrides.csv': 'sentence;term',
+  };
+
+  it('öffnet alle Tabellen auch ohne Verbindung zu Port 3001', async () => {
+    const request = spyOn(window, 'fetch').and.callFake(async (url) => {
+      const csv = files[String(url)];
+      if (!csv) throw new TypeError('Failed to fetch');
+      return new Response(csv);
+    });
+    const store = TestBed.inject(EditorStore);
+    await store.loadAll();
+    expect(request).toHaveBeenCalledTimes(7);
+    expect(store.hasTermAudio('fr', 4)).toBeTrue();
+    expect(store.sentences()[0].fr).toBe('Bonjour.');
+  });
+
+  it('verwendet unveränderte Sätze erneut und aktualisiert Verweise nur im bearbeiteten Satz', () => {
+    const store = TestBed.inject(EditorStore);
+    store.sentences.set([
+      { id: 1, unitId: 1, fr: 'Le {chat}.', de: 'Die Katze.' },
+      { id: 2, unitId: 1, fr: 'Bonjour.', de: 'Guten Tag.' },
+    ]);
+    const before = store.course().bySentence;
+    expect(before.get(1)?.fr.unlinkedCount).toBe(1);
+    store.updateSentenceText(1, 'fr', 'Le {chat|#42}.');
+    const after = store.course().bySentence;
+    expect(after.get(2)).toBe(before.get(2));
+    expect(after.get(1)?.fr.unlinkedCount).toBe(0);
+    expect(after.get(1)?.fr.refs[0].id).toBe(42);
+    expect(store.course().invalid.has(1)).toBeTrue();
+  });
+
+  it('verwirft eine HTML-Fehlerseite, ohne den vorhandenen Datenstand zu ersetzen', async () => {
+    spyOn(window, 'fetch').and.callFake(async (url) =>
+      String(url) === '/data/terms.csv'
+        ? new Response('<html></html>', { headers: { 'Content-Type': 'text/html' } })
+        : new Response(files[String(url)]),
+    );
+    const store = TestBed.inject(EditorStore);
+    store.terms.set([{ id: 5, lang: 'de', term_text: 'Tag', has_audio: false }]);
+    await expectAsync(store.loadAll()).toBeRejectedWithError(/terms.csv/);
+    expect(store.terms()[0].term_text).toBe('Tag');
+  });
+});
+
 describe('Automatisches Speichern im lokalen Editor', () => {
   let store: EditorStore;
   let save: EditorAutosave;
@@ -72,6 +125,7 @@ describe('Automatisches Speichern im lokalen Editor', () => {
   }));
 
   it('sichert den Text vor der manuellen TTS-Aktion und danach den Audiostatus', async () => {
+    store.selectedSentence.set(2);
     store.updateSentenceText(2, 'fr', 'Bonsoir.');
     const result = await TestBed.inject(TTSService).generateSentenceAudio(2, 'fr');
     expect(result.success).toBeTrue();
@@ -83,6 +137,8 @@ describe('Automatisches Speichern im lokalen Editor', () => {
     ]);
     expect(String(calls[0][1]?.body)).toContain('Bonsoir.');
     expect(String(calls[2][1]?.body)).toContain(';true;false');
+    expect(store.loadAll).toHaveBeenCalledTimes(1);
+    expect(store.selectedSentence()).toBe(2);
     expect(save.dirty()).toEqual([]);
   });
 

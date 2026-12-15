@@ -10,7 +10,7 @@ import {
   replaceFirstExact,
   representativeText
 } from '../../../helpers/sentence-markup';
-import { DATA_SERVER, EditorStore } from '../../../services/editor-store.service';
+import { EditorStore } from '../../../services/editor-store.service';
 import { TTSService } from '../../../services/tts.service';
 import { Lang, TermRow } from '../../../../../shared/contract/contract';
 
@@ -93,11 +93,8 @@ export class SentenceSideEditorComponent implements OnDestroy {
     return `${lang}${id}.mp3`;
   });
 
-  // Audio path - im Editor immer TTS-Server verwenden (umgeht Angular's File-Watcher)
   private getAudioPath(): string {
-    const filename = this.audioFilename();
-    // Im Editor immer TTS-Server verwenden
-    return `${DATA_SERVER}/sounds/${filename}`;
+    return `/sounds/${this.audioFilename()}`;
   }
 
   ngOnDestroy() {

@@ -843,8 +843,8 @@ id;unit_id;fr;de;note;has_audio_fr;has_audio_de
 845;17;Le parc est fermé {pour des raisons de sécurité|#2167}.;Der Park ist {aus Sicherheitsgründen|#2168} geschlossen.;;false;false
 846;17;C'est un poste où l'on est {nourri, logé et blanchi|#2169}.;Das ist eine Stelle {mit kostenloser Verpflegung, Unterkunft und Wäscheversorgung|#2170}.;;false;false
 847;17;Avec ce bruit, on pourrait {devenir fou|#2171} !;Bei diesem Lärm könnte man {verrückt werden|#2172}!;;false;false
-848;17;Elle a peur de {devenir folle|#2171}.;Sie hat Angst, {verrückt zu werden|#2172}.;;false;false
-849;17;Je veux {être honnête|#2173}.;Ich möchte {ehrlich sein|#2174}.;;false;false
+848;17;Elle a peur de {devenir folle|#2171}.;Sie hat Angst, {verrückt zu werden|#2172}.;;true;true
+849;17;Je veux {être honnête|#2173}.;Ich möchte {ehrlich sein|#2174}.;;true;true
 850;17;Sa réponse est {honnête|#2175}.;Ihre Antwort ist {ehrlich|#1415}.;;true;true
 851;17;Merci pour ton {honnêteté|#2176}.;Danke für deine {Ehrlichkeit|#1417}.;;true;true
 852;17;Je dessine au {crayon à papier|#2177}.;Ich zeichne mit einem {Bleistift|#2178}.;;true;true

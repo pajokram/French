@@ -7,21 +7,41 @@ export interface Pack {
   gaps: Gap[];
 }
 
-// Group by target, not by sentence. Editing topics or adding more examples
-// for an existing word must never move that word into another pack.
-export function makePacks(gaps: Gap[], lang: Lang): Pack[] {
+// Compare the visible sentence pair, including when two rows use different markup or IDs.
+export function exampleKey({ example }: Gap): string {
+  const normalize = (text: string) =>
+    text.normalize('NFC').trim().toLowerCase().replace(/’/g, "'").replace(/\s+/g, ' ');
+  return normalize(example.fr.text) + '\n' + normalize(example.de.text);
+}
+
+export function groupByWord(gaps: Gap[], lang?: Lang) {
   const byWord = new Map<number, Gap[]>();
   for (const gap of gaps) {
-    if (gap.disabled || gap.term.lang !== lang) continue;
+    if (gap.disabled || (lang && gap.term.lang !== lang)) continue;
     const entries = byWord.get(gap.term.id) ?? [];
     entries.push(gap);
     byWord.set(gap.term.id, entries);
   }
-  const words = [...byWord.keys()].sort((a, b) => a - b);
+  return byWord;
+}
+
+export function makePacks(gaps: Gap[], lang: Lang): Pack[] {
+  const byWord = groupByWord(gaps, lang);
   const packs: Pack[] = [];
-  for (let i = 0; i < words.length; i += packSize) {
-    const ids = words.slice(i, i + packSize);
-    packs.push({ ids, gaps: ids.flatMap((id) => byWord.get(id)!) });
+  const open: { pack: Pack; reserved: Set<string> }[] = [];
+  for (const [id, options] of [...byWord].sort(([a], [b]) => a - b)) {
+    // Reserve all variants together so even a resumed pack cannot reuse an earlier sentence.
+    const keys = options.map(exampleKey);
+    let slot = open.find(({ reserved }) => keys.every((key) => !reserved.has(key)));
+    if (!slot) {
+      slot = { pack: { ids: [], gaps: [] }, reserved: new Set() };
+      packs.push(slot.pack);
+      open.push(slot);
+    }
+    slot.pack.ids.push(id);
+    slot.pack.gaps.push(...options);
+    for (const key of keys) slot.reserved.add(key);
+    if (slot.pack.ids.length === packSize) open.splice(open.indexOf(slot), 1);
   }
   return packs;
 }

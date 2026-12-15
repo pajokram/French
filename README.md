@@ -22,7 +22,7 @@ npm ci
 npm start
 ```
 
-Zum Lernen reicht dieser eine Prozess. Zum Bearbeiten starte zusätzlich in einem zweiten Terminal den **Datenserver**. Das Startskript benötigt Python 3 mit `venv` und `ffmpeg`. Es legt die virtuelle Umgebung selbst an und installiert die Python-Pakete.
+Die Lern-App und der Editor laden Kursdaten und vorhandene Aufnahmen direkt über den Entwicklungsserver. Zum Speichern, Zusammenführen und manuellen Erzeugen von Audio starte zusätzlich in einem zweiten Terminal den **Datenserver**. Das Startskript benötigt Python 3 mit `venv` und `ffmpeg`. Es legt die virtuelle Umgebung selbst an und installiert die Python-Pakete.
 
 ```bash
 ./tools/data_server/start_server.sh
@@ -35,9 +35,9 @@ Lass beide Terminals geöffnet. Unter [localhost:3001/health](http://localhost:3
 | Bereich | So verwendest du ihn |
 | --- | --- |
 | **Üben** | Wähle Deutsch → Französisch oder Französisch → Deutsch. Ergänze die markierte Lücke mit den angebotenen Buchstaben. Nach dem Lösen kannst du verknüpfte Wörter im Satz öffnen. |
-| **Packs** | Pro Richtung enthält ein Pack bis zu acht Zielwörter. Löse jedes Wort im Pack oder decke es auf, um das nächste Pack freizuschalten. Nach einer Pause geht es mit den offenen Wörtern weiter. In der Packauswahl kannst du ein Pack wiederholen oder als PDF exportieren. |
+| **Packs** | Du startest direkt mit bis zu acht Wörtern und unterschiedlichen Beispielsätzen. Nach einer Pause geht es mit den offenen Wörtern weiter. Sobald du alle Wörter gelöst oder aufgedeckt hast, kannst du das Pack wiederholen oder zum nächsten wechseln. |
 | **Suche** | Tippe ein Wort oder eine Satzform ein. Auch „les legumes“ findet „le légume“. Unter jedem Treffer steht die Übersetzung. Mit **+** übernimmst du das Wort in deine Sammlung. Ein Häkchen zeigt bereits enthaltene Wörter an. |
-| **Meine Vokabeln** | Hier stehen deine selbst gewählten und die im Pack bearbeiteten Wörter. Blättere durch jeweils sechs Einträge oder filtere größere Sammlungen nach Wort oder Übersetzung. Ein Klick öffnet Beispiele, Verknüpfungen und geübte Formen. Über **Üben** startest du eine Runde aus der Sammlung. |
+| **Meine Vokabeln** | Hier stehen deine selbst gewählten und die im Pack bearbeiteten Wörter. **3× richtig** bedeutet, dass du das Wort dreimal auf Anhieb gelöst hast. Beide Lernrichtungen zählen. Jeder Treffer füllt ein Kreissegment. Ab sechs Treffern erscheint ein Haken, der Zähler läuft weiter. Das PDF-Symbol exportiert die gesamte Sammlung mit Übersetzungen. Blättere durch jeweils sechs Einträge oder filtere nach Wort oder Übersetzung. Ein Klick öffnet Beispiele, Verknüpfungen und geübte Formen. Über **Üben** startest du eine Runde aus der Sammlung. |
 | **Fortschritt** | Vergleiche die letzten 7 Tage, 8 Kalenderwochen oder 12 Kalendermonate einschließlich des aktuellen Zeitabschnitts. Tippe auf einen Balken für Details. Darunter siehst du die Gesamtstatistik und kannst fällige Wörter wiederholen. |
 
 **Tastatur.** Tippe direkt los. Die Rücktaste entfernt den letzten Buchstaben, Enter geht nach dem Lösen weiter. Für „é“ kannst du auch „e“ tippen. Bindestriche und Apostrophe stehen schon an der richtigen Stelle.

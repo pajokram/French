@@ -1,11 +1,11 @@
 @let g = gap();
 @let ex = g.example;
 <div
-  class="grid min-h-0 grid-rows-[minmax(min-content,0.8fr)_minmax(0,1.2fr)_auto] gap-4 text-left [container-type:size] [@media(max-height:740px)]:gap-2"
+  class="grid min-h-0 grid-rows-[minmax(min-content,0.95fr)_minmax(0,1.05fr)_auto] gap-4 text-left [container-type:size] [@media(max-height:740px)]:gap-2"
   [class]="preview() ? 'h-[440px]' : 'h-full'"
 >
   <div
-    class="flex max-h-[50cqh] flex-col justify-center-safe gap-3 overflow-y-auto [@media(max-height:740px)]:gap-1.5"
+    class="flex max-h-[50cqh] flex-col justify-center-safe gap-4 overflow-y-auto [@media(max-height:740px)]:gap-1.5"
   >
     @for (lang of [source(), target()]; track lang) {
       <div class="flex shrink-0 items-center justify-between gap-2" [attr.lang]="lang">
@@ -37,7 +37,7 @@
               </button>
             } @else if (part.id) {
               <button
-                class="max-w-full rounded-md px-0.5 text-left align-baseline enabled:hover:bg-amber-300"
+                class="max-w-full rounded-md px-0.5 text-left align-baseline enabled:hover:underline"
                 [class.bg-amber-200]="part.id === g.cue.id"
                 [class.bg-amber-100]="done() && part.id !== g.cue.id"
                 [disabled]="!done() || preview()"
@@ -72,7 +72,7 @@
             <span>{{ slot.value }}</span>
           } @else {
             <button
-              class="min-w-3 max-w-6 flex-1 border-b hover:enabled:bg-amber-100 disabled:border-neutral-400"
+              class="min-w-3 max-w-6 flex-1 border-b hover:enabled:bg-neutral-100 disabled:border-neutral-400"
               [class.border-rose-600]="complete()"
               [class.text-rose-700]="complete()"
               [class]="
@@ -125,7 +125,7 @@
   } @else {
     <div
       #feedback
-      class="flex min-h-0 flex-col items-center justify-center-safe gap-2 overflow-y-auto rounded-xl bg-neutral-100 px-4 py-2 text-center wrap-anywhere"
+      class="flex max-h-full min-h-0 flex-col items-center justify-center-safe gap-1 self-center overflow-y-auto rounded-xl bg-neutral-100 px-3 py-3 text-center wrap-anywhere [@media(max-height:740px)]:py-1"
       role="status"
     >
       <span class="flex items-center gap-1 text-sm font-semibold">
@@ -133,7 +133,7 @@
         {{ revealed() ? 'Aufgelöst' : result() ? 'Richtig!' : 'Jetzt stimmt’s!' }}
       </span>
       <div>
-        <strong class="text-xl">{{ label(g.term) }}</strong>
+        <strong class="text-lg">{{ label(g.term) }}</strong>
         <recording-button [src]="termRecording(g.term)" />
         <div class="text-sm text-neutral-700">{{ label(g.cue) }}</div>
       </div>

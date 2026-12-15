@@ -44,7 +44,7 @@ export function tileForKey(key: string, tiles: string[], selected: number[], exp
   imports: [MatIcon, RecordingButton],
   templateUrl: './gap-card.html',
   host: {
-    class: 'block w-full min-h-0 flex-1',
+    class: 'block w-full min-h-0 flex-1 touch-manipulation focus:outline-none',
     tabindex: '-1',
     '(document:keydown)': 'onKey($event)',
   },
@@ -124,8 +124,7 @@ export class GapCard {
     afterRenderEffect((onCleanup) => {
       const feedback = this.feedback()?.nativeElement;
       const answer = this.answer()?.nativeElement;
-      if (!feedback || !answer || reducedMotion())
-        return;
+      if (!feedback || !answer || reducedMotion()) return;
       const reveal = gsap.timeline({
         defaults: { ease: 'power2.out', clearProps: 'opacity,transform' },
       });

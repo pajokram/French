@@ -1,11 +1,11 @@
 @if (searching()) {
   <div class="h-[42%] shrink-0" aria-hidden="true"></div>
   <label
-    class="flex shrink-0 items-center gap-3 rounded-2xl border border-neutral-300 bg-white px-4 py-3 focus-within:border-neutral-700 focus-within:ring-2 focus-within:ring-amber-200"
+    class="flex shrink-0 items-center gap-3 rounded-2xl border border-neutral-300 bg-white px-4 py-3 focus-within:border-neutral-700"
   >
     <mat-icon class="shrink-0">search</mat-icon>
     <input
-      class="min-w-0 flex-1 focus-visible:!outline-none"
+      class="min-w-0 flex-1 text-base focus-visible:outline-none!"
       type="search"
       placeholder="Deutsch oder Französisch"
       aria-label="Wort suchen"
@@ -19,7 +19,8 @@
   @if (results().length) {
     <cdk-virtual-scroll-viewport
       [itemSize]="68"
-      [appEnter]="true" class="mt-3 min-h-0 flex-1 overscroll-contain"
+      [appEnter]="true"
+      class="mt-3 min-h-0 flex-1 overscroll-contain"
       role="list"
       aria-label="Suchergebnisse"
     >
@@ -36,27 +37,43 @@
   }
 } @else {
   <div class="flex shrink-0 items-center justify-between gap-2 py-3">
-    <h1 class="text-xl font-bold">
+    <h1 class="mr-auto text-xl font-bold max-[380px]:text-base">
       Meine Vokabeln <span class="text-sm text-neutral-500">{{ words().length }}</span>
     </h1>
+    @if (words().length) {
+      <button
+        class="grid size-10 shrink-0 place-items-center rounded-xl text-neutral-600 hover:bg-neutral-100 disabled:opacity-40"
+        aria-label="Meine Vokabeln als PDF"
+        title="Gesamte Sammlung als PDF"
+        [disabled]="exporting()"
+        (click)="exportPdf()"
+      >
+        <mat-icon>picture_as_pdf</mat-icon>
+      </button>
+    }
     @if (trainer.vocabulary().gaps.length) {
       <button
         class="flex items-center gap-1 rounded-xl bg-black px-3 py-2 text-sm font-semibold text-white hover:bg-neutral-800"
         (click)="trainer.practiceVocabulary()"
       >
-        Üben <mat-icon>arrow_forward</mat-icon>
+        Üben <mat-icon class="max-[380px]:hidden!">arrow_forward</mat-icon>
       </button>
     }
   </div>
+  @if (exportFailed()) {
+    <p role="alert" class="text-sm text-rose-700">
+      PDF konnte nicht erstellt werden. Bitte versuche es erneut.
+    </p>
+  }
   @if (words().length) {
     @if (words().length > pageSize) {
       <label
-        class="mb-2 flex shrink-0 items-center gap-2 rounded-xl bg-neutral-100 px-3 py-2 focus-within:ring-2 focus-within:ring-amber-300"
+        class="mb-2 flex shrink-0 items-center gap-2 rounded-xl bg-neutral-100 px-3 py-2 focus-within:ring focus-within:ring-neutral-600"
       >
         <mat-icon>search</mat-icon>
         <input
           type="search"
-          class="min-w-0 flex-1 focus-visible:!outline-none"
+          class="min-w-0 flex-1 text-base focus-visible:outline-none!"
           #collectionField
           placeholder="Meine Vokabeln durchsuchen"
           aria-label="Meine Vokabeln durchsuchen"
@@ -65,7 +82,13 @@
         />
       </label>
     }
-    <ul [appEnter]="page()" enterAs="list" class="min-h-0 overflow-y-auto overscroll-contain" aria-label="Meine Vokabeln" #list>
+    <ul
+      [appEnter]="page()"
+      enterAs="list"
+      class="min-h-0 overflow-y-auto overscroll-contain"
+      aria-label="Meine Vokabeln"
+      #list
+    >
       @for (term of visibleWords(); track term.id) {
         <li class="flex h-14 items-center gap-2 border-b border-neutral-200 px-1 text-sm sm:h-16">
           <ng-container *ngTemplateOutlet="word; context: { $implicit: term }" />
@@ -77,7 +100,7 @@
     @if (pages() > 1) {
       <nav
         aria-label="Seiten der Sammlung"
-        class="mt-3 flex shrink-0 items-center justify-between gap-3 text-sm [&_button]:grid [&_button]:size-10 [&_button]:place-items-center [&_button]:rounded-xl [&_button]:bg-neutral-100 [&_button:enabled:hover]:bg-amber-200 [&_button:disabled]:opacity-40"
+        class="mt-3 flex shrink-0 items-center justify-between gap-3 text-sm [&_button]:grid [&_button]:size-10 [&_button]:place-items-center [&_button]:rounded-xl [&_button]:bg-neutral-100 [&_button:enabled]:hover:bg-neutral-200 [&_button:disabled]:opacity-40"
       >
         <button
           aria-label="Vorherige Seite"
@@ -128,6 +151,9 @@
       <span class="block truncate text-neutral-600">{{ translation(term) }}</span>
     </span>
   </button>
+  @if (!searching()) {
+    <word-progress [correct]="correctCount(term.id)" />
+  }
   <recording-button [src]="termRecording(term)" />
   @if (searching()) {
     <add-word [term]="term" />

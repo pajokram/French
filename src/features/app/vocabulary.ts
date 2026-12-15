@@ -7,6 +7,8 @@ import { TermRow } from '../../shared/contract/contract';
 import { EnterMotion } from '../../shared/motion';
 import { RecordingButton } from '../../shared/recording-button';
 import { termRecording } from '../../shared/voice';
+import { WordProgress } from './word-progress';
+import { ExportPdfService } from './services/export-pdf.service';
 import { Trainer } from './services/trainer';
 
 @Component({
@@ -42,7 +44,15 @@ export class AddWord {
 
 @Component({
   selector: 'app-vocabulary',
-  imports: [MatIcon, EnterMotion, RecordingButton, AddWord, ScrollingModule, NgTemplateOutlet],
+  imports: [
+    MatIcon,
+    EnterMotion,
+    RecordingButton,
+    WordProgress,
+    AddWord,
+    ScrollingModule,
+    NgTemplateOutlet,
+  ],
   templateUrl: './vocabulary.html',
   host: { class: 'flex min-h-0 flex-1 flex-col' },
 })
@@ -55,6 +65,22 @@ export class VocabularyComponent {
   readonly termRecording = termRecording;
   private readonly viewport = viewChild(CdkVirtualScrollViewport);
   readonly results = computed(() => this.trainer.course().dictionary(this.query()));
+
+  private readonly pdf = inject(ExportPdfService);
+  readonly exporting = signal(false);
+  readonly exportFailed = signal(false);
+
+  async exportPdf() {
+    this.exporting.set(true);
+    this.exportFailed.set(false);
+    try {
+      await this.pdf.exportVocab(this.words(), this.trainer.course().translations);
+    } catch {
+      this.exportFailed.set(true);
+    } finally {
+      this.exporting.set(false);
+    }
+  }
 
   readonly pageSize = 6;
   readonly page = signal(0);
@@ -90,5 +116,21 @@ export class VocabularyComponent {
 
   translation(term: TermRow) {
     return this.trainer.course().translations.get(term.id)?.map(label).join(' · ');
+  }
+
+  correctCount(id: number) {
+    const history = this.trainer.learning.history();
+    const translations = this.trainer.course().translations;
+    let count = history[id]?.correct ?? 0;
+    for (const other of translations.get(id) ?? []) {
+      const reverse = history[other.id];
+      if (!reverse) continue;
+      // Older attempts have no cue. Only attribute them when the translation is unique.
+      count +=
+        translations.get(other.id)?.length === 1
+          ? reverse.correct
+          : (reverse.correctByCue?.[id] ?? 0);
+    }
+    return count;
   }
 }

@@ -11,11 +11,15 @@
 >
   @for (option of periods; track option.id) {
     <button
-      class="group relative min-h-8 rounded-lg text-xs font-semibold not-aria-pressed:hover:bg-amber-100 motion-safe:transition-colors sm:text-sm"
+      class="group relative min-h-8 rounded-lg text-xs font-semibold not-aria-pressed:hover:bg-neutral-200 motion-safe:transition-colors sm:text-sm"
       [attr.aria-pressed]="period() === option.id"
       (click)="changePeriod(option.id)"
     >
-      <span data-marker aria-hidden="true" class="invisible absolute inset-0 -z-10 rounded-lg bg-amber-300 group-aria-pressed:visible"></span>
+      <span
+        data-marker
+        aria-hidden="true"
+        class="invisible absolute inset-0 -z-10 rounded-lg bg-amber-300 group-aria-pressed:visible"
+      ></span>
       {{ option.label }}
     </button>
   }
@@ -57,7 +61,9 @@
         (click)="selection.set($index)"
       >
         <span
-          [appEnter]="period()" enterAs="chart" class="flex origin-bottom h-[clamp(52px,calc(34dvh-120px),192px)] w-3/5 max-w-7 flex-col justify-end overflow-hidden"
+          [appEnter]="period()"
+          enterAs="chart"
+          class="flex origin-bottom h-[clamp(52px,calc(34dvh-120px),192px)] w-3/5 max-w-7 flex-col justify-end overflow-hidden"
           aria-hidden="true"
         >
           <span

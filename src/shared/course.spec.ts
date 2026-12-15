@@ -70,6 +70,8 @@ describe('Wortschatz im Kontext', () => {
     const next = grade(first, round[0], true, 0);
     expect(next.attempts).toBe(2);
     expect(next.correct).toBe(1);
+    expect(next.correctByCue).toEqual({ 17: 1 });
+    expect(grade(next, round[0], false, 1).correctByCue).toEqual({ 17: 1 });
     expect(next.forms.length).toBe(2);
     expect(next.due).toBe(86400000);
   });
@@ -137,6 +139,12 @@ describe('Lernpacks', () => {
   const words = Array.from({ length: packSize + 2 }, (_, i) => ({
     ...fr,
     term: { ...fr.term, id: i + 100 },
+    example: {
+      ...fr.example,
+      row: { ...fr.example.row, id: i + 1 },
+      fr: { ...fr.example.fr, text: `Exemple ${i + 1}.` },
+      de: { ...fr.example.de, text: `Beispiel ${i + 1}.` },
+    },
   }));
 
   it('gruppiert verschiedene Formen derselben Vokabel und trennt die Richtungen', () => {
@@ -164,6 +172,57 @@ describe('Lernpacks', () => {
     expect(pending(packs[0], seen).length).toBe(packSize);
     packs[1].ids.forEach((id) => seen.add(id));
     expect(packState(packs, seen).finished).toBeTrue();
+  });
+
+  it('verschiebt Wörter mit demselben Satz und füllt freie Plätze mit anderen Wörtern', () => {
+    const shared = { ...words[1], example: words[0].example };
+    const pool = [words[0], shared, ...words.slice(2)];
+    const packs = makePacks(pool, 'fr');
+    expect(packs.map((p) => p.ids)).toEqual([
+      [100, 102, 103, 104, 105, 106, 107, 108],
+      [101, 109],
+    ]);
+    expect(makePacks([...pool].reverse(), 'fr').map((p) => p.ids)).toEqual(packs.map((p) => p.ids));
+    const seen = new Set(packs[0].ids);
+    expect(packState(packs, seen).current).toBe(1);
+    expect(pending(packs[1], seen).map((g) => g.term.id)).toContain(101);
+  });
+
+  it('reserviert auch alternative Beispielsätze beim Fortsetzen und Wiederholen', () => {
+    const alternative = { ...words[0], example: words[1].example };
+    const packs = makePacks([words[0], alternative, words[1], words[2]], 'fr');
+    expect(packs[0].ids).toEqual([100, 102]);
+    expect(packs[1].ids).toEqual([101]);
+    expect(pending(packs[0], new Set([100]))).toEqual([words[2]]);
+    const history = { 100: grade(undefined, words[0], true, 0) };
+    const replay = planRound(pending(packs[0], new Set([100, 102])), history, 10);
+    expect(replay).toContain(alternative);
+    expect(new Set(replay.map((g) => g.example.row.id)).size).toBe(2);
+  });
+
+  it('erkennt gleiche Satzpaare auch mit anderen IDs und abweichenden Leerzeichen', () => {
+    const copy = {
+      ...words[1],
+      example: {
+        ...words[0].example,
+        row: words[1].example.row,
+        fr: { ...words[0].example.fr, text: ' EXEMPLE   1. ' },
+      },
+    };
+    expect(makePacks([words[0], copy], 'fr').length).toBe(2);
+    expect(planRound([words[0], copy], {}, 0).length).toBe(1);
+  });
+
+  it('weicht in gemischten Runden auf einen freien Satz aus und behält fällige Wörter', () => {
+    const shared = { ...words[1], example: words[0].example };
+    const alternative = { ...words[0], example: words[2].example };
+    const history = { 100: grade(undefined, alternative, false, 0) };
+    expect(planRound([words[0], shared], history, 600001)).toEqual([words[0]]);
+    expect(planRound([words[0], shared, alternative], history, 600001)).toEqual([
+      alternative,
+      shared,
+    ]);
+    expect(planRound([fr, de], {}, 0).length).toBe(1);
   });
 
   it('zeigt Themen auch an der Übersetzung und lässt leere Kurse zu', () => {

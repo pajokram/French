@@ -20,7 +20,6 @@ export const categories = {
   adjective: 'Adjektiv',
   other: 'Sonstiges',
 };
-export const packNumber = (index: number) => String(index + 1).padStart(2, '0');
 
 export function vocabularyFor(course: Course, saved: ReadonlySet<number>) {
   const words: TermRow[] = [];

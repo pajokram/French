@@ -11,7 +11,7 @@
         <button (click)="create(language.value,newTerm.value)">Anlegen</button>
       </div>
     }
-    <input #searchInput type="search" class="w-full" placeholder="Wort, Übersetzung oder Wortform" [(ngModel)]="query">
+    <input #searchInput type="search" class="w-full" placeholder="Wort, Übersetzung oder Wortform" [(ngModel)]="query" (input)="viewport.scrollToIndex(0)">
     <div class="flex flex-wrap gap-2 my-2">
       <select aria-label="Sprache filtern" [(ngModel)]="languageFilter">
         <option value="all">DE + FR</option><option value="fr">FR</option><option value="de">DE</option>
@@ -32,20 +32,20 @@
         <option value="display">A–Z</option><option value="count">Übersetzungen</option><option value="id">ID</option>
       </select>
     </div>
-    <div class="overflow-auto min-h-0 flex-1">
-      @for (t of filteredTerms(); track t.id) {
-        <div class="flex items-center gap-2 border-t border-slate-100 px-2 hover:bg-amber-50" [class.bg-amber-200]="selectedTermId() === t.id" [attr.data-term-row]="t.id">
+    @if (!filteredTerms().length) {<p>Keine passenden Einträge</p>}
+    <cdk-virtual-scroll-viewport class="min-h-0 flex-1" [itemSize]="rowHeight">
+        <div *cdkVirtualFor="let t of filteredTerms(); trackBy: trackTerm" [style.height.px]="rowHeight"
+          class="flex items-center gap-2 border-t border-slate-100 px-2 hover:bg-amber-50" [class.bg-amber-200]="selectedTermId() === t.id" [attr.data-term-row]="t.id">
           <input type="checkbox" [checked]="selectedTermIds().has(t.id)" (change)="toggleTermSelection(t.id)" title="Zum Zusammenführen auswählen">
-          <button class="flex-1 py-2 text-left" (click)="selectTerm(t.id)">
+          <button class="min-w-0 flex-1 py-1 text-left" (click)="selectTerm(t.id)">
             <small>{{ t.lang.toUpperCase() }} · #{{ t.id }}</small>
-            <b class="block text-slate-900">{{ label(t) }}</b>
-            <span class="text-neutral-500">{{ translation(t) }}</span>
-            @if (store.course().topics.get(t.id)?.length) {<small class="block text-neutral-600">{{ store.course().topics.get(t.id)?.join(' · ') }}</small>}
+            <b class="block truncate text-slate-900" [title]="label(t)">{{ label(t) }}</b>
+            <span class="block truncate text-neutral-500" [title]="translation(t)">{{ translation(t) }}</span>
+            @if (store.course().topics.get(t.id)?.length) {<small class="block truncate text-neutral-600">{{ store.course().topics.get(t.id)?.join(' · ') }}</small>}
           </button>
           <span class="text-xs text-amber-800">{{ !t.has_audio ? 'Audio fehlt' : '' }}</span>
         </div>
-      } @empty {<p>Keine passenden Einträge</p>}
-    </div>
+    </cdk-virtual-scroll-viewport>
   </section>
   @if (selected(); as t) {
     <section>

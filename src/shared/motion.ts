@@ -6,7 +6,10 @@ const easing = 'cubic-bezier(0.22, 1, 0.36, 1)';
 /** Let the browser keep native dialog focus, Escape and backdrop handling. */
 @Directive({
   selector: 'dialog[appDialogMotion]',
-  host: { class: 'motion-safe:transition-[opacity,translate,display,overlay] motion-safe:transition-discrete motion-safe:duration-150 motion-safe:ease-out motion-safe:opacity-0 motion-safe:translate-y-2 motion-safe:open:opacity-100 motion-safe:open:translate-y-0 motion-safe:starting:open:opacity-0 motion-safe:starting:open:translate-y-2 motion-safe:backdrop:transition-opacity motion-safe:backdrop:duration-150 motion-safe:starting:open:backdrop:opacity-0' },
+  host: {
+    class:
+      'motion-safe:transition-[opacity,translate,display,overlay] motion-safe:transition-discrete motion-safe:duration-150 motion-safe:ease-out motion-safe:opacity-0 motion-safe:translate-y-2 motion-safe:open:opacity-100 motion-safe:open:translate-y-0 motion-safe:starting:open:opacity-0 motion-safe:starting:open:translate-y-2 motion-safe:backdrop:transition-opacity motion-safe:backdrop:duration-150 motion-safe:starting:open:backdrop:opacity-0',
+  },
 })
 export class DialogMotion {}
 
@@ -32,13 +35,16 @@ export class EnterMotion {
       const last = previous;
       previous = key;
       if (key == null || reducedMotion()) return;
-      // The surrounding page already animates when first opened.
-      if ((kind === 'card' || kind === 'list') && last == null) return;
+      // List entries move only when paging, not when opening their parent dialog.
+      if (kind === 'list' && last == null) return;
 
       const { transform, duration } = entrances[kind];
       const backwards = kind === 'list' && Number(key) < Number(last);
       const animation = this.host.nativeElement.animate(
-        [{ opacity: 0, transform: backwards ? 'translateX(-8px)' : transform }, { opacity: 1, transform: 'none' }],
+        [
+          { opacity: 0, transform: backwards ? 'translateX(-8px)' : transform },
+          { opacity: 1, transform: 'none' },
+        ],
         { duration, easing },
       );
       onCleanup(() => animation.cancel());

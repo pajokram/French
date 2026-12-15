@@ -91,12 +91,12 @@ function side(raw: string) {
     if (seg.kind === 'ann') return { text: seg.surface, id: seg.termId };
     return { text: seg.kind === 'altStart' ? '(' : seg.kind === 'altEnd' ? ')' : ' / ' };
   });
-  const unresolved = segments.some((s) => s.kind === 'ann' && !s.termId);
+  const unlinkedCount = segments.filter((s) => s.kind === 'ann' && !s.termId).length;
   return {
     parts,
     text: representativeText(nodes),
     refs: parts.filter((p): p is Part & { id: number } => !!p.id),
-    unresolved,
+    unlinkedCount,
   };
 }
 export interface Example {
@@ -158,10 +158,12 @@ export function buildCourse(
   links: TermLinkRow[],
   sentences: SentenceRow[],
   extras: Extras,
+  parsed?: WeakMap<SentenceRow, Example>,
 ) {
   const byId = new Map(terms.map((t) => [t.id, t]));
   const translations = new Map<number, TermRow[]>();
   const examples = new Map<number, Example[]>();
+  const bySentence = new Map<number, Example>();
   const related = new Map<number, { term: TermRow; relation: Relation }[]>();
   const forms = new Map<number, string[]>();
   const gaps: Gap[] = [];
@@ -188,11 +190,13 @@ export function buildCourse(
   }
   const disabled = new Set(extras.disabled);
   for (const row of sentences) {
-    const example: Example = { row, fr: side(row.fr), de: side(row.de) };
+    const example = parsed?.get(row) ?? { row, fr: side(row.fr), de: side(row.de) };
+    parsed?.set(row, example);
+    bySentence.set(row.id, example);
     const seen = new Set<number>();
     for (const lang of languages) {
       const { refs } = example[lang];
-      if (example[lang].unresolved) {
+      if (example[lang].unlinkedCount) {
         unresolved.add(row.id);
       }
       for (const part of refs) {
@@ -225,26 +229,34 @@ export function buildCourse(
   const topicNames = [...new Set(terms.flatMap((t) => t.tags ?? []))].sort((a, b) =>
     a.localeCompare(b, 'de'),
   );
-  const dictionary = createDictionary(terms, translations, forms);
+  // Build each search index only when its view needs it.
+  let lookup: ReturnType<typeof createDictionary> | undefined;
+  function dictionary(query: string) {
+    if (!query.trim()) return [];
+    lookup ??= createDictionary(terms, translations, forms);
+    return lookup(query);
+  }
 
   // The editor also needs to locate a target by translation and topic.
-  const fields = new Map(
-    terms.map((t) => [
-      t.id,
-      [
-        fold(getSortableText(t.term_text)),
-        fold(label(t)),
-        ...(forms.get(t.id) ?? []),
-        ...(t.tags ?? []).map(fold),
-      ],
-    ]),
-  );
+  let fields: Map<number, string[]> | undefined;
   function search(query: string, pool = terms) {
     const q = fold(query);
     if (!q) return pool;
+    fields ??= new Map(
+      terms.map((t) => [
+        t.id,
+        [
+          fold(getSortableText(t.term_text)),
+          fold(label(t)),
+          ...(forms.get(t.id) ?? []),
+          ...(t.tags ?? []).map(fold),
+        ],
+      ]),
+    );
+    const index = fields;
     const bare = q.replace(article, '');
     function rank(id: number) {
-      const values = fields.get(id) ?? [];
+      const values = index.get(id) ?? [];
       if (values.includes(q) || values.includes(bare)) return 0;
       if (values.some((v) => v.startsWith(bare))) return 1;
       return values.some((v) => v.includes(bare)) ? 2 : 9;
@@ -266,6 +278,7 @@ export function buildCourse(
     translations,
     related,
     examples,
+    bySentence,
     topics,
     topicNames,
     gaps,

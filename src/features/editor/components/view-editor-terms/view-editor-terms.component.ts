@@ -1,3 +1,5 @@
+import { CdkVirtualScrollViewport, ScrollingModule } from '@angular/cdk/scrolling';
+import { revealRow } from '../editor-list';
 import {CommonModule} from '@angular/common';
 import {Component, computed, ElementRef, HostListener, inject, signal, output, ViewChild} from '@angular/core';
 import {FormsModule} from '@angular/forms';
@@ -15,7 +17,7 @@ type SortKey = 'id' | 'display' | 'count';
 @Component({
   standalone: true,
   selector: 'app-all-terms-translations',
-  imports: [CommonModule, FormsModule, TermEditorComponent, GapPreview],
+  imports: [ScrollingModule, CommonModule, FormsModule, TermEditorComponent, GapPreview],
   templateUrl: './view-editor-terms.component.html',
 })
 export class ViewEditorTermsComponent {
@@ -39,13 +41,16 @@ export class ViewEditorTermsComponent {
   sortKey = signal<SortKey>('display');
   @ViewChild('searchInput') searchInput?: ElementRef<HTMLInputElement>;
 
+  @ViewChild(CdkVirtualScrollViewport) viewport!: CdkVirtualScrollViewport;
+  readonly rowHeight = 92;
+  readonly trackTerm = (_: number, term: TermRow) => term.id;
+
   suggestions = computed(() => {
     const t = this.selected();
     if (!t || !this.relatedQuery().trim()) return [];
     return this.store.course().search(this.relatedQuery()).filter(o => o.lang === t.lang && o.id !== t.id).slice(0,8);
   });
   translation(t:TermRow) {return this.store.course().translations.get(t.id)?.map(label).join(' · ');}
-  getTranslationCount(t:TermRow) {return this.store.getTranslationCount(t.id,t.lang);}
   create(lang:string,text:string) {
     if (!text.trim()) return;
     const term = this.store.createTerm({lang:lang === 'fr' ? 'fr' : 'de',term_text:text.trim(),has_audio:false});
@@ -53,43 +58,54 @@ export class ViewEditorTermsComponent {
     this.adding.set(false);
   }
 
-  filteredTerms = computed(() => {
+  private readonly duplicates = computed(() => {
+    const seen = new Set<string>();
+    const repeated = new Set<string>();
+    for (const term of this.store.terms()) {
+      const key = term.lang + fold(term.term_text);
+      if (seen.has(key)) repeated.add(key);
+      seen.add(key);
+    }
+    return repeated;
+  });
+
+  private readonly alphabetical = computed(() => this.store.terms()
+    .map(term => ({ term, text: getSortableText(term.term_text) }))
+    .sort((a, b) => a.text.localeCompare(b.text) || a.term.id - b.term.id)
+    .map(entry => entry.term));
+
+  readonly filteredTerms = computed(() => {
     const course = this.store.course();
-    const eligible = new Set(course.gaps.filter(g => !g.disabled).map(g => g.term.id));
-    const key = (t:TermRow) => t.lang + fold(t.term_text);
-    const counts = new Map<string,number>();
-    for (const t of this.store.terms()) counts.set(key(t),(counts.get(key(t)) ?? 0)+1);
-    const visibleTerms = course.search(this.query()).filter(t => {
-      if (this.languageFilter() !== 'all' && this.languageFilter() !== t.lang) return false;
-      if (this.category() && this.category() !== t.category) return false;
-      if (this.topic() && !course.topics.get(t.id)?.includes(this.topic())) return false;
-      switch (this.quality()) {
+    const query = this.query().trim();
+    const sort = this.sortKey();
+    const quality = this.quality();
+    const language = this.languageFilter();
+    const category = this.category();
+    const topic = this.topic();
+    const eligible = quality === 'Ohne Übung'
+      ? new Set(course.gaps.filter(g => !g.disabled).map(g => g.term.id))
+      : null;
+    const pool = !query && sort === 'display' ? this.alphabetical() : course.search(query);
+    const visible = pool.filter(t => {
+      if (language !== 'all' && language !== t.lang) return false;
+      if (category && category !== t.category) return false;
+      if (topic && !course.topics.get(t.id)?.includes(topic)) return false;
+      switch (quality) {
         case 'Ohne Übersetzung': return !course.translations.has(t.id);
         case 'Ohne Thema': return !course.topics.get(t.id)?.length;
         case 'Ohne Beispiel': return !course.examples.has(t.id);
-        case 'Ohne Übung': return !eligible.has(t.id);
+        case 'Ohne Übung': return !eligible?.has(t.id);
         case 'Audio fehlt oder veraltet': return !t.has_audio;
         case 'Angaben fehlen': return !t.category || (t.category === 'noun' && !t.genus);
-        case 'Mögliche Dubletten': return counts.get(key(t))! > 1;
+        case 'Mögliche Dubletten': return this.duplicates().has(t.lang + fold(t.term_text));
         default: return true;
       }
     });
-    if (this.query().trim() && this.sortKey() === 'display') return visibleTerms;
-    const selectedSortKey = this.sortKey();
-    return [...visibleTerms].sort((leftTermRow, rightTermRow) => {
-      if (selectedSortKey === 'id') {
-        return leftTermRow.id - rightTermRow.id;
-      }
-      if (selectedSortKey === 'display') {
-        const leftSortText = getSortableText(leftTermRow.term_text);
-        const rightSortText = getSortableText(rightTermRow.term_text);
-        return leftSortText.localeCompare(rightSortText) || (leftTermRow.id - rightTermRow.id);
-      }
-
-      const leftCount = this.getTranslationCount(leftTermRow);
-      const rightCount = this.getTranslationCount(rightTermRow);
-      return (rightCount - leftCount) || (leftTermRow.id - rightTermRow.id);
-    });
+    if (sort === 'id') return visible.sort((a,b) => a.id - b.id);
+    if (sort === 'count') return visible.sort((a,b) =>
+      (course.translations.get(b.id)?.length ?? 0) - (course.translations.get(a.id)?.length ?? 0)
+      || a.id - b.id);
+    return visible;
   });
 
   // 1) Toggle: click same row closes editor
@@ -118,12 +134,7 @@ export class ViewEditorTermsComponent {
     const nextId = list[nextIndex]?.id ?? null;
     this.selectedTermId.set(nextId);
 
-    if (nextId != null) {
-      requestAnimationFrame(() => {
-        const el = document.querySelector(`[data-term-row="${nextId}"]`) as HTMLElement | null;
-        el?.scrollIntoView({ block: 'nearest' });
-      });
-    }
+    revealRow(this.viewport, nextIndex, this.rowHeight);
   }
 
   // 2) Keyboard workflow

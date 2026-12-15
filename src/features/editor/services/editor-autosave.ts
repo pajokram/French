@@ -74,7 +74,7 @@ export class EditorAutosave implements OnDestroy {
         if (!response.ok || !(await response.json()).success) throw new Error(filename);
         this.saved.update((files) => ({ ...files, [filename]: content }));
       } catch {
-        this.error.set(filename + ' nicht gespeichert. Neuer Versuch in 5 Sekunden.');
+        this.error.set(filename + ' nicht gespeichert. Prüfe den Datenserver auf Port 3001. Neuer Versuch in 5 Sekunden.');
         return false;
       }
     }

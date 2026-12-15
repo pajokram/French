@@ -1,80 +1,45 @@
-import {Injectable} from '@angular/core';
-import {jsPDF} from 'jspdf';
-import autoTable, {CellInput, HookData} from 'jspdf-autotable';
-import {WordCard} from '../models/word-card';
-import {LessonOption} from '../models/lesson-option';
-import {withArticle} from '../helpers/utils';
+import { Injectable } from '@angular/core';
+import { TermRow } from '../../../shared/contract/contract';
+import { Course, label } from '../../../shared/course';
 
-@Injectable({providedIn: 'root'})
+export function vocabularyRows(words: TermRow[], translations: Course['translations']) {
+  return words
+    .map((word) => {
+      const primary = label(word);
+      const other = translations.get(word.id)?.map(label).join(' · ') || '—';
+      return word.lang === 'fr' ? [primary, other] : [other, primary];
+    })
+    .sort(([a], [b]) => a.localeCompare(b, 'fr'));
+}
+
+@Injectable({ providedIn: 'root' })
 export class ExportPdfService {
-  exportVocab(cards: WordCard[], selected: LessonOption | {type:'pack'; id:number; label:string}): void {
-    if (!cards || cards.length === 0) return;
-
-    const sorted = [...cards].sort((a, b) =>
-      (a.frenchPrimary || '').localeCompare(b.frenchPrimary || '', 'fr', {sensitivity: 'base'})
-    );
-
-    const title = `Vokabelliste${selected.type === 'all' ? '' : ' – ' + selected.label}`;
-
-    const doc = new jsPDF({orientation: 'portrait', unit: 'pt', format: 'a4'});
-    const marginLeft = 40;
-    const startY = 40;
-
-    doc.setFontSize(12);
-    doc.text(title, marginLeft, startY);
-
-    // Tabelle: 3 Spalten: Lektion | Französisch | Deutsch
-    const body: CellInput[][] = [];
-
-    for (const c of sorted) {
-      const category = (c.meta?.category ?? '').trim();
-      const shortCat = category.length > 5 ? category.substring(0, 3) + '.' : category;
-      const fr = withArticle(c.frenchPrimary, 'fr',  c.meta?.fr_genus, !!c.meta?.fr_needs_vowel_article);
-      const de = withArticle(c.germanPrimary, 'de', c.meta?.de_genus);
-
-      // Hauptzeile (fett)
-      body.push([
-        {content: shortCat, styles: {fontStyle: 'italic', fontSize: 9}},
-        {content: fr, styles: {fontStyle: 'bold'}},
-        {content: de, styles: {fontStyle: 'bold'}},
-      ]);
-
-      // Zweite Zeile: Beispiele (grau/kleiner/kursiv) und optional Kategorie klein in FR-Spalte
-      const frEx = (c.frenchSecondary ?? '').trim();
-      const deEx = (c.germanSecondary ?? '').trim();
-
-      if (frEx || deEx) {
-        const subtle = {fontSize: 9, textColor: [120, 120, 120] as any, fontStyle: 'italic' as const};
-        body.push([
-          {content: '', styles: subtle},
-          {content: frEx, styles: subtle},
-          {content: deEx, styles: subtle},
-        ]);
-      }
-    }
-
+  async exportVocab(words: TermRow[], translations: Course['translations']) {
+    if (!words.length) return;
+    const [{ jsPDF }, { default: autoTable }] = await Promise.all([
+      import('jspdf'),
+      import('jspdf-autotable'),
+    ]);
+    const doc = new jsPDF({ unit: 'pt', format: 'a4' });
+    doc.setFontSize(15);
+    doc.text('Meine Vokabeln', 40, 42);
     autoTable(doc, {
-      head: [['Typ', 'Französisch', 'Deutsch']],
-      body,
-      startY: startY + 20,
-      styles: {fontSize: 10, cellPadding: 6, overflow: 'linebreak'},
-      headStyles: {fillColor: [30, 30, 30], textColor: 255},
-      bodyStyles: {valign: 'top'},
-      columnStyles: {0: {cellWidth: 50}, 1: {cellWidth: 235}, 2: {cellWidth: 235}},
-      margin: {left: marginLeft, right: marginLeft},
-      didDrawPage: (data: HookData) => {
-        const pageNumber = doc.getCurrentPageInfo().pageNumber;
-        const pageText = `Seite ${pageNumber}`;
+      head: [['Französisch', 'Deutsch']],
+      body: vocabularyRows(words, translations),
+      startY: 60,
+      rowPageBreak: 'avoid',
+      styles: { fontSize: 10, cellPadding: 6 },
+      headStyles: { fillColor: [30, 30, 30] },
+      didDrawPage: ({ pageNumber }) => {
         doc.setFontSize(10);
-        const textWidth = doc.getTextWidth(pageText);
-        const xPosition = (doc.internal.pageSize.getWidth() - textWidth) / 2;
-        const yPosition = doc.internal.pageSize.getHeight() - 20;
-        doc.text(pageText, xPosition, yPosition);
-      }
-    } as any);
-
-    const safeSel = selected.type === 'all' ? 'alle' : `${selected.type}-${selected.id}`;
-    const filename = `vokabelliste_${safeSel}.pdf`;
-    doc.save(filename);
+        doc.text(
+          'Seite ' + pageNumber,
+          doc.internal.pageSize.getWidth() / 2,
+          doc.internal.pageSize.getHeight() - 20,
+          { align: 'center' },
+        );
+      },
+    });
+    doc.save('meine-vokabeln.pdf');
   }
 }

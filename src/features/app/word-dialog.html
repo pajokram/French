@@ -1,115 +1,116 @@
 <dialog
-  appDialogMotion class="m-auto max-h-[88dvh] overflow-y-auto overscroll-contain wrap-anywhere w-[min(94%,440px)] space-y-3 rounded-2xl bg-white p-5 text-neutral-950 backdrop:bg-black/35 [&_h1]:text-2xl [&_h1]:font-bold [&_h2]:font-bold [&_article]:border-t [&_article]:border-neutral-200 [&_article]:pt-2"
+  appDialogMotion
+  class="m-auto max-h-[88dvh] overflow-y-auto overscroll-contain wrap-anywhere w-[min(94%,440px)] space-y-3 rounded-2xl bg-white p-5 text-neutral-950 backdrop:bg-black/35 [&_h1]:text-2xl [&_h1]:font-bold [&_h2]:font-bold [&_article]:border-t [&_article]:border-neutral-200 [&_article]:pt-2"
   #detail
   (close)="trainer.voice.stop()"
 >
   @if (word(); as t) {
-  <div class="space-y-3" [appEnter]="trail().length" enterAs="list">
-    <div class="flex items-center justify-between gap-2 text-sm">
-      @if (trail().length > 1) {
-        <button
-          class="rounded-lg px-2 py-2 text-sm font-semibold hover:bg-amber-100 underline decoration-amber-300 decoration-2 underline-offset-4"
-          (click)="back()"
+    <div class="space-y-3" [appEnter]="trail().length" enterAs="list">
+      <div class="flex items-center justify-between gap-2 text-sm">
+        @if (trail().length > 1) {
+          <button
+            class="rounded-lg px-2 py-2 text-sm font-semibold hover:bg-neutral-100 underline decoration-amber-300 decoration-2 underline-offset-4"
+            (click)="back()"
+          >
+            ← Zurück
+          </button>
+        }
+        <span
+          >{{ t.lang === 'fr' ? 'Französisch' : 'Deutsch' }} ·
+          {{ t.category ? categories[t.category] : 'Vokabel' }} {{ genus(t.genus) }}</span
         >
-          ← Zurück
-        </button>
-      }
-      <span
-        >{{ t.lang === 'fr' ? 'Französisch' : 'Deutsch' }} ·
-        {{ t.category ? categories[t.category] : 'Vokabel' }} {{ genus(t.genus) }}</span
-      >
-      <button
-        class="inline-flex size-10 shrink-0 items-center justify-center rounded-xl align-middle hover:bg-amber-100 aria-pressed:bg-amber-300"
-        aria-label="Schließen"
-        (click)="detail.close()"
-      >
-        <mat-icon>close</mat-icon>
-      </button>
-    </div>
-    <div
-      class="flex w-full items-center justify-between gap-2 border-b border-neutral-200 py-3 text-left text-sm"
-    >
-      <h1>{{ label(t) }}</h1>
-      <recording-button [src]="termRecording(t)" />
-      <add-word [term]="t" />
-    </div>
-    @for (other of trainer.course().translations.get(t.id); track other.id) {
-      <button
-        class="rounded-lg px-2 py-2 text-sm font-semibold hover:bg-amber-100 underline decoration-amber-300 decoration-2 underline-offset-4"
-        (click)="open(other.id)"
-      >
-        {{ label(other) }}
-      </button>
-      <recording-button [src]="termRecording(other)" label="Übersetzung anhören" />
-    }
-    @if (canPractice()) {
-      <button
-        class="flex min-h-11 w-full items-center justify-center rounded-xl bg-neutral-950 px-4 font-semibold text-white hover:bg-neutral-800"
-        (click)="detail.close(); trainer.practiceWord(t.id)"
-      >
-        Dieses Wort üben
-      </button>
-    } @else if (trainer.vocabulary().included.has(t.id)) {
-      <p class="text-sm">Für dieses Wort gibt es noch keine passende Lücke.</p>
-    }
-    @if (trainer.learning.history()[t.id]; as c) {
-      <h2>Wortformen · Wiederholung {{ c.due | date: 'dd.MM. HH:mm' }}</h2>
-      @for (f of c.forms; track f.word) {
-        <p>{{ f.word }} · {{ f.correct }} von {{ f.attempts }} richtig</p>
-      }
-    }
-    @if (trainer.course().related.get(t.id); as list) {
-      <h2>Verwandte Wörter</h2>
-      @for (item of list; track $index) {
         <button
-          class="rounded-lg px-2 py-2 text-sm font-semibold hover:bg-amber-100 underline decoration-amber-300 decoration-2 underline-offset-4"
-          (click)="open(item.term.id)"
+          class="inline-flex size-10 shrink-0 items-center justify-center rounded-xl align-middle hover:bg-neutral-100 aria-pressed:bg-amber-300"
+          aria-label="Schließen"
+          (click)="detail.close()"
         >
-          {{ item.relation.kind }} · {{ label(item.term) }}
+          <mat-icon>close</mat-icon>
         </button>
+      </div>
+      <div
+        class="flex w-full items-center justify-between gap-2 border-b border-neutral-200 py-3 text-left text-sm"
+      >
+        <h1>{{ label(t) }}</h1>
+        <recording-button [src]="termRecording(t)" />
+        <add-word [term]="t" />
+      </div>
+      @for (other of trainer.course().translations.get(t.id); track other.id) {
+        <button
+          class="rounded-lg px-2 py-2 text-sm font-semibold hover:bg-neutral-100 underline decoration-amber-300 decoration-2 underline-offset-4"
+          (click)="open(other.id)"
+        >
+          {{ label(other) }}
+        </button>
+        <recording-button [src]="termRecording(other)" label="Übersetzung anhören" />
       }
-    }
-    <h2>Beispiele</h2>
-    @for (ex of trainer.course().examples.get(t.id); track ex.row.id) {
-      <article>
-        @for (lang of languages; track lang) {
-          <div [attr.lang]="lang">
-            @for (part of ex[lang].parts; track $index) {
-              @if (part.id && trainer.course().byId.has(part.id)) {
-                <button
-                  class="rounded-md bg-amber-100 px-0.5 hover:bg-amber-300"
-                  [class.bg-amber-300]="part.id === t.id"
-                  (click)="open(part.id)"
-                >
-                  {{ part.text }}
-                </button>
-              } @else {
-                <span>{{ part.text }}</span>
+      @if (canPractice()) {
+        <button
+          class="flex min-h-11 w-full items-center justify-center rounded-xl bg-neutral-950 px-4 font-semibold text-white hover:bg-neutral-800"
+          (click)="detail.close(); trainer.practiceWord(t.id)"
+        >
+          Dieses Wort üben
+        </button>
+      } @else if (trainer.vocabulary().included.has(t.id)) {
+        <p class="text-sm">Für dieses Wort gibt es noch keine passende Lücke.</p>
+      }
+      @if (trainer.learning.history()[t.id]; as c) {
+        <h2>Wortformen · Wiederholung {{ c.due | date: 'dd.MM. HH:mm' }}</h2>
+        @for (f of c.forms; track f.word) {
+          <p>{{ f.word }} · {{ f.correct }} von {{ f.attempts }} richtig</p>
+        }
+      }
+      @if (trainer.course().related.get(t.id); as list) {
+        <h2>Verwandte Wörter</h2>
+        @for (item of list; track $index) {
+          <button
+            class="rounded-lg px-2 py-2 text-sm font-semibold hover:bg-neutral-100 underline decoration-amber-300 decoration-2 underline-offset-4"
+            (click)="open(item.term.id)"
+          >
+            {{ item.relation.kind }} · {{ label(item.term) }}
+          </button>
+        }
+      }
+      <h2>Beispiele</h2>
+      @for (ex of trainer.course().examples.get(t.id); track ex.row.id) {
+        <article>
+          @for (lang of languages; track lang) {
+            <div [attr.lang]="lang">
+              @for (part of ex[lang].parts; track $index) {
+                @if (part.id && trainer.course().byId.has(part.id)) {
+                  <button
+                    class="rounded-md bg-amber-100 px-0.5 hover:underline"
+                    [class.bg-amber-300]="part.id === t.id"
+                    (click)="open(part.id)"
+                  >
+                    {{ part.text }}
+                  </button>
+                } @else {
+                  <span>{{ part.text }}</span>
+                }
               }
-            }
-            <recording-button
-              [src]="sentenceRecording(ex.row, lang)"
-              [label]="'Satz anhören ' + lang"
-            />
-          </div>
-        }
-        @if (ex.row.note) {
-          <p>{{ ex.row.note }}</p>
-        }
-      </article>
-    } @empty {
-      <p>Noch kein Beispielsatz vorhanden.</p>
-    }
-    @if (trainer.editor; as editor) {
-      <a
-        class="rounded-lg px-2 py-2 text-sm font-semibold hover:bg-amber-100 underline decoration-amber-300 decoration-2 underline-offset-4"
-        [href]="editor.href + '?term=' + t.id"
-        >{{ editor.action }}</a
-      >
-    }
-    @if (trainer.voice.error()) {
-      <p role="status">Audio nicht verfügbar.</p>
-    }
-  </div>
+              <recording-button
+                [src]="sentenceRecording(ex.row, lang)"
+                [label]="'Satz anhören ' + lang"
+              />
+            </div>
+          }
+          @if (ex.row.note) {
+            <p>{{ ex.row.note }}</p>
+          }
+        </article>
+      } @empty {
+        <p>Noch kein Beispielsatz vorhanden.</p>
+      }
+      @if (trainer.editor; as editor) {
+        <a
+          class="rounded-lg px-2 py-2 text-sm font-semibold hover:bg-neutral-100 underline decoration-amber-300 decoration-2 underline-offset-4"
+          [href]="editor.href + '?term=' + t.id"
+          >{{ editor.action }}</a
+        >
+      }
+      @if (trainer.voice.error()) {
+        <p role="status">Audio nicht verfügbar.</p>
+      }
+    </div>
   }
 </dialog>

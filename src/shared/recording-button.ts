@@ -9,7 +9,7 @@ import { Voice } from './voice';
   template: `
     <button
       type="button"
-      class="grid size-9 place-items-center rounded-xl enabled:hover:bg-amber-100 disabled:cursor-not-allowed disabled:text-neutral-300"
+      class="grid size-9 place-items-center rounded-xl enabled:hover:bg-neutral-100 disabled:cursor-not-allowed disabled:text-neutral-300"
       [disabled]="!available()"
       [attr.aria-label]="description()"
       [title]="description()"

@@ -10,7 +10,16 @@ import { WordDialog } from './word-dialog';
 
 @Component({
   selector: 'app',
-  imports: [MatIcon, CourseLoader, EnterMotion, SelectionMotion, PracticeComponent, VocabularyComponent, ProgressComponent, WordDialog],
+  imports: [
+    MatIcon,
+    CourseLoader,
+    EnterMotion,
+    SelectionMotion,
+    PracticeComponent,
+    VocabularyComponent,
+    ProgressComponent,
+    WordDialog,
+  ],
   providers: [Trainer],
   templateUrl: './app.html',
   host: { class: 'flex h-full w-full flex-col overflow-hidden bg-white text-neutral-950' },

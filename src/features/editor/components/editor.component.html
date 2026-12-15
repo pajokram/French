@@ -1,4 +1,7 @@
-<div class="relative flex h-full w-full flex-col gap-3 p-3 bg-slate-50" [inert]="autosave.merging()">
+<div
+  class="relative flex h-full w-full flex-col gap-3 p-3 bg-slate-50"
+  [inert]="autosave.merging()"
+>
   <!-- Topbar -->
   <div class="flex flex-wrap items-center justify-between">
     <a class="text-sm font-bold text-neutral-950 px-2" href="./" (click)="leave($event)"
@@ -80,7 +83,7 @@
 
   @if (state() === 'error') {
     <div class="rounded-2xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-700">
-      Kursdaten konnten nicht geladen werden. Prüfe den lokalen Datenserver auf Port 3001.
+      Kursdaten konnten nicht geladen werden. Prüfe den lokalen Entwicklungsserver und die Dateien in public/data.
       {{ error() }}
       <div class="mt-2">
         <button
@@ -96,13 +99,17 @@
 
   @if (state() === 'ready' && !autosave.reloadRequired()) {
     @if (viewMode() === 'sentences') {
-      <app-sentences-view [appEnter]="viewMode()"
+      <app-sentences-view
+        [appEnter]="viewMode()"
         (openTerm)="setViewMode('terms')"
         class="h-full flex-1 min-h-0"
       ></app-sentences-view>
     } @else {
       @if (viewMode() === 'lessons') {
-        <div [appEnter]="viewMode()" class="overflow-auto bg-white p-5 rounded-xl border border-slate-200">
+        <div
+          [appEnter]="viewMode()"
+          class="overflow-auto bg-white p-5 rounded-xl border border-slate-200"
+        >
           <h2 class="font-bold mb-3">Kursarchiv · Lektionen</h2>
           @for (group of store.groups(); track group.id) {
             <h3 class="font-bold my-4">{{ group.name }}</h3>
@@ -127,7 +134,8 @@
           }
         </div>
       } @else {
-        <app-all-terms-translations [appEnter]="viewMode()"
+        <app-all-terms-translations
+          [appEnter]="viewMode()"
           (openSentence)="openSentence($event)"
           class="h-full flex-1 min-h-0"
           #termsComp

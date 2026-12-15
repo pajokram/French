@@ -3,7 +3,7 @@ import { Component, computed, HostListener, inject, input, output, OnDestroy, si
 import { FormsModule } from '@angular/forms';
 
 import { MatIcon } from '@angular/material/icon';
-import { DATA_SERVER, EditorStore } from '../../../services/editor-store.service';
+import { EditorStore } from '../../../services/editor-store.service';
 import { TTSService } from '../../../services/tts.service';
 import { TermPickerComponent } from '../../view-editor-sentences/term-picker/term-picker.component';
 import { parseTermDisplayMarkup, TermDisplaySeg } from '../../../../../shared/helpers/term-display-markup';
@@ -112,7 +112,7 @@ export class TermEditorComponent implements OnDestroy {
     if (!filename) {
       return null;
     }
-    return `${DATA_SERVER}/sounds/${filename}`;
+    return `/sounds/${filename}`;
   }
 
   ngOnDestroy() {
@@ -191,7 +191,7 @@ export class TermEditorComponent implements OnDestroy {
 
   getLinkedTermAudioPath(termId: number, lang: string): string {
     const filename = `term_${lang}${termId}.mp3`;
-    return `${DATA_SERVER}/sounds/${filename}`;
+    return `/sounds/${filename}`;
   }
 
   isLinkedTermAudioExists(termId: number): boolean {
