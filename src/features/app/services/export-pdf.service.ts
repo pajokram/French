@@ -31,12 +31,19 @@ export class ExportPdfService {
       styles: { fontSize: 10, cellPadding: 6 },
       headStyles: { fillColor: [30, 30, 30] },
       didDrawPage: ({ pageNumber }) => {
+        doc.setFontSize(8);
+        doc.textWithLink(
+          'Grundwortschatz · Wiktionary / WikDict · Lexique · CC BY-SA 4.0',
+          40,
+          doc.internal.pageSize.getHeight() - 20,
+          { url: new URL('data/quellen.csv', document.baseURI).href },
+        );
         doc.setFontSize(10);
         doc.text(
           'Seite ' + pageNumber,
-          doc.internal.pageSize.getWidth() / 2,
+          doc.internal.pageSize.getWidth() - 40,
           doc.internal.pageSize.getHeight() - 20,
-          { align: 'center' },
+          { align: 'right' },
         );
       },
     });

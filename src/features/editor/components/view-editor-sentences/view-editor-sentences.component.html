@@ -1,64 +1,46 @@
 <div class="w-full min-h-0 h-full flex-1 flex flex-row items-stretch overflow-x-auto gap-3">
   <!-- Sentence List Panel -->
   <div
-    class="flex min-h-0 min-w-[350px] flex-1 flex-col gap-2 rounded-2xl border border-slate-200 bg-white p-3 overflow-hidden">
-    <!-- Filters -->
-    <div class="w-full flex flex-wrap items-end gap-2">
-      <select aria-label="Themengebiet" class="rounded-xl border border-neutral-300 p-2 text-sm" [(ngModel)]="topic">
+    class="flex min-h-0 min-w-[350px] flex-1 flex-col gap-2 rounded-2xl border border-slate-200 bg-white p-3 overflow-hidden"
+  >
+    <div class="flex items-center justify-between gap-2">
+      <h2 class="text-base font-bold">Beispielsätze</h2>
+      <button
+        class="rounded-xl bg-neutral-950 px-3 py-2 text-sm font-semibold text-white"
+        (click)="createSentence(); table.resetSearch()"
+      >
+        + Neuer Satz
+      </button>
+    </div>
+    <div class="grid grid-cols-2 gap-2 [&>select]:min-w-0">
+      <select
+        aria-label="Themengebiet"
+        class="rounded-xl border border-neutral-300 p-2 text-sm"
+        [(ngModel)]="topic"
+      >
         <option value="">Themengebiete</option>
-        @for (name of store.course().topicNames; track name) {<option>{{ name }}</option>}
+        @for (name of store.course().topicNames; track name) {
+          <option>{{ name }}</option>
+        }
       </select>
-      <details class="w-full text-xs text-neutral-600">
-      <summary class="cursor-pointer">Kursarchiv</summary>
-      <div class="mt-2 flex gap-2">
-      <span>
-        <span class="text-xs text-slate-400">Gruppe</span>
-        <select
-          class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-slate-400"
-          [ngModel]="selectedGroupId()"
-          (ngModelChange)="changeGroupFilter($event)"
-          [disabled]="state() !== 'ready'">
-          @for (option of groupOptions(); track option.id) {
-            <option [ngValue]="option.id">{{ option.label }}</option>
-          }
-        </select>
-      </span>
-      <!-- Unit Filter -->
-      <span>
-        <span class="text-xs text-slate-400">Lektion</span>
-        <select
-          class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-slate-400"
-          [ngModel]="selectedUnitId()"
-          (ngModelChange)="changeUnitFilter($event)"
-          [disabled]="state() !== 'ready'">
-          @for (option of unitOptions(); track option.id) {
-            <option [ngValue]="option.id">{{ option.label }}</option>
-          }
-        </select>
-      </span>
-      </div>
-      </details>
-      <select aria-label="Datenqualität" class="rounded-xl border border-slate-200 p-2 text-sm" [(ngModel)]="quality">
+      <select
+        aria-label="Datenqualität"
+        class="rounded-xl border border-slate-200 p-2 text-sm"
+        [(ngModel)]="quality"
+      >
         <option value="">Datenqualität · Alle</option>
+        <option value="issues">Prüfbedarf</option>
         <option value="invalid">Ungültige Verweise</option>
         <option value="unresolved">Unvollständig verknüpft</option>
         <option value="audio">Audio fehlt oder veraltet</option>
       </select>
-      <!-- Create New Sentence -->
-      <button
-        type="button"
-        class="mt-1 shrink-0 rounded-xl border border-slate-200 bg-slate-100 px-3 py-2 text-sm font-semibold
-      hover:bg-slate-200 disabled:cursor-not-allowed disabled:opacity-50 transition-all flex items-start"
-        (click)="createSentence()"
-        [disabled]="state() !== 'ready' || unitOptions().length < 2">
-        + Neuer Satz
-      </button>
     </div>
-    <!-- NEW: Sentence table (replaces old card list) -->
-    <div class="min-h-0 flex-1 overflow-hidden">
+    <div class="flex min-h-0 flex-1 flex-col">
       <app-sentences-table
+        #table
         class="h-full min-h-0 flex flex-col"
         [sentences]="filteredSentences()"
+        [onlyIssues]="quality() === 'issues'"
         [selectedSentenceId]="selectedSentenceId()"
         (selectSentence)="selectSentence($event)"
         (clearSelection)="selectedSentenceId.set(null)"
@@ -67,13 +49,11 @@
   </div>
   <!-- Sentence Detail Panel -->
   @if (selectedSentence(); as sentence) {
-    <div class="min-h-0 min-w-[350px] flex-1 overflow-auto rounded-2xl border border-slate-200 bg-white p-3">
+    <div
+      class="min-h-0 min-w-[350px] flex-1 overflow-auto rounded-2xl border border-slate-200 bg-white p-3"
+    >
       <div class="mb-3 flex items-baseline justify-between">
         <div class="text-lg font-black text-slate-900">Satz #{{ sentence.id }}</div>
-        <details class="text-xs text-neutral-600"><summary class="cursor-pointer">Kursarchiv</summary>
-        <select class="text-sm" aria-label="Satzlektion" [ngModel]="sentence.unitId" (ngModelChange)="changeLesson($event)">
-        @for (u of units(); track u.id) {<option [ngValue]="u.id">{{ u.name }}</option>}
-        </select></details>
       </div>
       <div class="flex flex-col gap-3">
         <app-sentence-side-editor
@@ -88,29 +68,40 @@
           [selectedTermId]="selectedTermId()"
           (editTerm)="onEditTerm($event)"
         />
-        <illustration-picker [file]="sentence.image" (fileChange)="store.setSentenceImage(sentence.id, $event)" />
+        <illustration-picker
+          [file]="sentence.image"
+          (fileChange)="store.setSentenceImage(sentence.id, $event)"
+        />
         <h3 class="font-bold">Lückenübungen</h3>
-        <gap-preview [sentence]="sentence.id"/>
+        <gap-preview [sentence]="sentence.id" />
       </div>
     </div>
   } @else {
-    <div class="min-h-0 min-w-[350px] flex-1 rounded-2xl border border-dashed border-slate-300 bg-white p-6 text-slate-600">
+    <div
+      class="min-h-0 min-w-[350px] flex-1 rounded-2xl border border-dashed border-slate-300 bg-white p-6 text-slate-600"
+    >
       Wähle „+ Neuer Satz“ oder öffne ein vorhandenes Beispiel.
     </div>
   }
-  <!-- Term Editor Panel -->
-  <div class="min-h-0 min-w-[350px] flex-1 overflow-auto rounded-2xl border border-slate-200 bg-white p-3">
-    <div class="mb-2 flex items-center justify-between">
-      <div class="text-sm font-extrabold text-slate-900">Vokabel</div>
-      @if (selectedTermId()) {<button class="text-neutral-950" (click)="openTerm.emit()">Zur Verwendung →</button>}
-      <button
-        type="button"
-        class="rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs font-semibold hover:bg-slate-50"
-        (click)="clearSelectedTerm()">
-        ✕
-      </button>
+  @if (selectedTermId()) {
+    <div
+      class="min-h-0 min-w-[350px] flex-1 overflow-auto rounded-2xl border border-slate-200 bg-white p-3"
+    >
+      <div class="mb-2 flex items-center justify-between">
+        <div class="text-sm font-extrabold text-slate-900">Vokabel</div>
+        <button class="text-sm font-semibold" (click)="openTerm.emit()">Zur Verwendung →</button>
+        <button
+          type="button"
+          class="rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs font-semibold hover:bg-slate-50"
+          (click)="clearSelectedTerm()"
+        >
+          ✕
+        </button>
+      </div>
+      <app-term-editor
+        (navigate)="selectedTermId.set($event)"
+        [termId]="selectedTermId()"
+      ></app-term-editor>
     </div>
-    <app-term-editor (navigate)="selectedTermId.set($event)" [termId]="selectedTermId()"></app-term-editor>
-  </div>
+  }
 </div>
-

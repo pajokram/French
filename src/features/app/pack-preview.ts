@@ -49,7 +49,7 @@ export class PackPreview {
       timeline.from(
         this.rows().map((row) => row.nativeElement),
         {
-          y: 8,
+          x: -6,
           opacity: 0,
           ease: 'power2.out',
           duration: 0.32,

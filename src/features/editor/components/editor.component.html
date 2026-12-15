@@ -2,79 +2,101 @@
   class="relative flex h-full w-full flex-col gap-3 p-3 bg-slate-50"
   [inert]="autosave.merging()"
 >
-  <!-- Topbar -->
-  <div class="flex flex-wrap items-center justify-between">
-    <a class="text-sm font-bold text-neutral-950 px-2" href="./" (click)="leave($event)"
+  <header class="flex flex-wrap items-center gap-x-4 gap-y-2">
+    <a
+      class="rounded-lg px-2 py-2 text-sm font-semibold hover:bg-white"
+      href="./"
+      (click)="leave($event)"
       >← Lern-App</a
     >
-
-    <div class="flex items-center gap-2">
+    <nav
+      aria-label="Inhalte"
+      class="grid grid-cols-2 rounded-xl border border-neutral-200 bg-white p-1 text-sm font-semibold"
+    >
       <button
-        type="button"
-        class="rounded-xl border px-3 py-2 text-sm font-semibold"
-        [ngClass]="
-          viewMode() === 'sentences'
-            ? 'border-slate-400 bg-slate-50 text-slate-900'
-            : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
-        "
-        (click)="setViewMode('sentences')"
-      >
-        Beispielsätze
-      </button>
-
-      <button
-        type="button"
-        class="rounded-xl border px-3 py-2 text-sm font-semibold"
-        [ngClass]="
-          viewMode() === 'terms'
-            ? 'border-slate-400 bg-slate-50 text-slate-900'
-            : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
-        "
+        class="rounded-lg px-3 py-2 aria-pressed:bg-amber-300"
+        [attr.aria-pressed]="viewMode() === 'terms'"
         (click)="setViewMode('terms')"
       >
         Vokabeln
       </button>
-    </div>
-
-    <button
-      class="rounded-xl border px-3 py-2 text-sm font-semibold"
-      [class.bg-amber-200]="viewMode() === 'lessons'"
-      (click)="setViewMode('lessons')"
+      <button
+        class="rounded-lg px-3 py-2 aria-pressed:bg-amber-300"
+        [attr.aria-pressed]="viewMode() === 'sentences'"
+        (click)="setViewMode('sentences')"
+      >
+        Beispielsätze
+      </button>
+    </nav>
+    <fieldset
+      title="Sprachmodell für neue Aufnahmen. Das Erzeugen einer Aufnahme kann Kosten verursachen."
+      class="flex flex-wrap items-center gap-2 rounded-xl border border-slate-200 bg-white px-2 py-1"
     >
-      Kursarchiv
-    </button>
-    <div class="flex items-center gap-3">
+      <legend class="sr-only">Sprachmodelle für neue Aufnahmen</legend>
+      <mat-icon class="text-slate-500">record_voice_over</mat-icon>
+      @for (choice of tts.selectors; track choice.label) {
+        <label class="flex items-center gap-1 text-xs font-semibold text-slate-600">
+          {{ choice.label }}
+          <select
+            class="rounded-lg px-1 py-1.5 text-sm text-neutral-950 disabled:opacity-60"
+            [class.bg-amber-100]="choice.selected() !== 'chirp-3-hd'"
+            [attr.aria-label]="'Sprachmodell für ' + choice.label"
+            [ngModel]="choice.selected()"
+            (ngModelChange)="choice.selected.set($event)"
+            [disabled]="tts.busy()"
+          >
+            @for (model of tts.models; track model.id) {
+              <option [value]="model.id">{{ model.label }}</option>
+            }
+          </select>
+        </label>
+      }
+    </fieldset>
+    <div class="ml-auto flex items-center gap-3">
+      @if (viewMode() === 'terms' && canMergeTerms) {
+        <button
+          type="button"
+          class="flex items-center gap-1 rounded-xl border border-neutral-300 bg-white px-3 py-2 text-sm font-semibold"
+          (click)="mergeSelectedTerms()"
+          [disabled]="autosave.merging() || tts.busy()"
+        >
+          <mat-icon>merge_type</mat-icon>Zusammenführen
+        </button>
+      }
       @if (state() === 'ready') {
-        <span class="text-xs text-slate-500" role="status">
+        <span class="text-xs text-neutral-600" role="status">
           @if (autosave.error()) {
             <span class="text-rose-700">{{ autosave.error() }}</span>
           } @else if (autosave.merging()) {
             Einträge werden zusammengeführt …
           } @else if (autosave.saving() || autosave.dirty().length) {
             Speichere …
+          } @else if (tts.busy()) {
+            Audio wird erstellt …
           } @else {
             Gespeichert
           }
         </span>
       }
-      @if (viewMode() === 'terms') {
-        <button
-          type="button"
-          class="rounded-xl border px-3 py-2 text-sm font-semibold flex items-center gap-2"
-          [ngClass]="
-            canMergeTerms
-              ? 'border-amber-400 bg-amber-50 text-amber-700 hover:bg-amber-100'
-              : 'border-slate-200 bg-white text-slate-400'
-          "
-          (click)="mergeSelectedTerms()"
-          [disabled]="!canMergeTerms || autosave.merging() || tts.busy()"
-        >
-          <mat-icon>merge_type</mat-icon>
-          <span>Zusammenführen</span>
-        </button>
-      }
     </div>
-  </div>
+  </header>
+
+  @if (tts.error(); as message) {
+    <div
+      class="flex items-center justify-between gap-3 rounded-xl bg-rose-50 px-3 py-2 text-sm text-rose-800"
+      role="alert"
+    >
+      <span class="min-w-0 wrap-anywhere">{{ message }}</span>
+      <button
+        type="button"
+        class="shrink-0 p-1"
+        aria-label="Audiofehler schließen"
+        (click)="tts.error.set(null)"
+      >
+        ✕
+      </button>
+    </div>
+  }
 
   <!-- Loading / Error -->
   @if (state() === 'loading') {
@@ -83,7 +105,8 @@
 
   @if (state() === 'error') {
     <div class="rounded-2xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-700">
-      Kursdaten konnten nicht geladen werden. Prüfe den lokalen Entwicklungsserver und die Dateien in public/data.
+      Kursdaten konnten nicht geladen werden. Prüfe den lokalen Entwicklungsserver und die Dateien
+      in public/data.
       {{ error() }}
       <div class="mt-2">
         <button
@@ -105,42 +128,12 @@
         class="h-full flex-1 min-h-0"
       ></app-sentences-view>
     } @else {
-      @if (viewMode() === 'lessons') {
-        <div
-          [appEnter]="viewMode()"
-          class="overflow-auto bg-white p-5 rounded-xl border border-slate-200"
-        >
-          <h2 class="font-bold mb-3">Kursarchiv · Lektionen</h2>
-          @for (group of store.groups(); track group.id) {
-            <h3 class="font-bold my-4">{{ group.name }}</h3>
-            @for (u of store.units(); track u.id) {
-              @if (u.group_id === group.id) {
-                <label class="block my-1"
-                  >#{{ u.id }}
-                  <input
-                    class="border border-slate-200 rounded p-2 w-72"
-                    [value]="u.name"
-                    (change)="editLesson(u.id, $any($event.target).value)"
-                /></label>
-              }
-            }
-            <input #name class="border rounded p-2 mr-2" placeholder="Neue Lektion" />
-            <button
-              class="text-neutral-950"
-              (click)="addLesson(group.id, name.value); name.value = ''"
-            >
-              + Hinzufügen
-            </button>
-          }
-        </div>
-      } @else {
-        <app-all-terms-translations
-          [appEnter]="viewMode()"
-          (openSentence)="openSentence($event)"
-          class="h-full flex-1 min-h-0"
-          #termsComp
-        ></app-all-terms-translations>
-      }
+      <app-all-terms-translations
+        [appEnter]="viewMode()"
+        (openSentence)="openSentence($event)"
+        class="h-full flex-1 min-h-0"
+        #termsComp
+      ></app-all-terms-translations>
     }
   }
 </div>

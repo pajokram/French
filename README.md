@@ -4,6 +4,18 @@
 
 Du lernst französische und deutsche Wörter mit Beispielsätzen. In jedem Satz fehlt genau ein Wort. Du kannst mit einem kleinen Pack anfangen oder deinen eigenen Wortschatz zusammenstellen.
 
+Für die wichtigsten Verben öffne **Üben** und wähle im Menü **Gemischt** die Option **Grundverben**. Du übst 208 französische Verben und reflexive Varianten in zufälligen Packs mit bis zu acht Wörtern. Die Auswahl funktioniert in beiden Lernrichtungen. Die Suche kennt auch konjugierte Formen wie „vais“ für „aller“ und „voyez“ für „voir“.
+
+## Wortschatz und Quellen
+
+Der Kurs umfasst 10.000 französische Einträge, 8.590 deutsche Einträge und 9.214 zweisprachige Beispielsätze. Unter den französischen Einträgen sind 1.899 Verben. Mitgezählt sind Ausdrücke, reflexive Varianten und unterschiedliche Bedeutungen. Die Auswahl orientiert sich an der Häufigkeit in Filmen und Büchern und daran, ob sich ein passendes Satzpaar finden ließ. Die Niveaustufen sind grobe Schätzungen. Kurze Wörter und ganze Wendungen kannst du auch dann nachschlagen, wenn sie sich nicht als einzelne Lücke eignen.
+
+Für den erweiterten Wortschatz wurden [Lexique 3.83](https://www.lexique.org/databases/Lexique383/), [WikDict](https://www.wikdict.com/de-fr/) mit Daten aus Wiktionary sowie deutsche [Nomen](https://github.com/gambolputty/german-nouns) und [Verbformen](https://github.com/viorelsfetea/german-verbs-database) verwendet. Die bearbeiteten Wörterbuchdaten stehen unter [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+7.913 Satzpaare stammen aus [Tatoeba](https://tatoeba.org/de/downloads) unter [CC BY 2.0 FR](https://creativecommons.org/licenses/by/2.0/fr/). Davon waren 6.737 direkt miteinander verknüpft. Bei 1.176 Paaren ergab sich die Zuordnung über eine gemeinsame Übersetzung in einer weiteren Sprache. Auswahl und Wortmarkierungen erfolgten weitgehend automatisch. Besonders bei indirekten Paaren können Bedeutungen oder Anrede abweichen. Die Sätze sind nicht vollständig von Hand geprüft.
+
+Unter **Fortschritt → Quellen (CSV)** findest du [Urheber, Originale, Bearbeitungen und Lizenzen](public/data/quellen.csv) nach Satz-ID. Bitte erhalte diese Zuordnung bei weiteren Importen und bei der Weitergabe der Daten.
+
 ## Wo finde ich den Editor?
 
 Öffne in der **lokalen Lern-App** oben rechts das **Zahnrad „Editor“**. In der Wortansicht führt **„Im Editor bearbeiten“** direkt zur gewählten Vokabel. Auf GitHub Pages ist nur die Lern-App verfügbar.
@@ -22,7 +34,7 @@ npm ci
 npm start
 ```
 
-Die Lern-App und der Editor laden Kursdaten und vorhandene Aufnahmen direkt über den Entwicklungsserver. Zum Speichern, Zusammenführen und manuellen Erzeugen von Audio starte zusätzlich in einem zweiten Terminal den **Datenserver**. Das Startskript benötigt Python 3 mit `venv` und `ffmpeg`. Es legt die virtuelle Umgebung selbst an und installiert die Python-Pakete.
+Die Lern-App und der Editor laden Kursdaten und vorhandene Aufnahmen direkt über den Entwicklungsserver. Zum Speichern, Zusammenführen und manuellen Erzeugen von Audio starte zusätzlich in einem zweiten Terminal den **Datenserver**. Das Startskript benötigt Python 3.10 oder neuer mit `venv` und `ffmpeg`. Es legt die virtuelle Umgebung selbst an und installiert die Python-Pakete.
 
 ```bash
 ./tools/data_server/start_server.sh
@@ -34,15 +46,15 @@ Lass beide Terminals geöffnet. Unter [localhost:3001/health](http://localhost:3
 
 | Bereich | So verwendest du ihn |
 | --- | --- |
-| **Üben** | Wähle Deutsch → Französisch oder Französisch → Deutsch. Ergänze die markierte Lücke mit den angebotenen Buchstaben. Nach dem Lösen kannst du verknüpfte Wörter im Satz öffnen. |
-| **Packs** | Du startest mit bis zu acht zufällig zusammengestellten Wörtern und unterschiedlichen Beispielsätzen. Neben der Lernrichtung kannst du **Gemischt**, **A1–A2**, **B1–B2** oder **C1–C2** wählen. Das Niveau gilt für die Zielwörter in den Packs. Die App merkt sich deine Auswahl und die Reihenfolge im Browser. Nach einer Pause geht es mit den offenen Wörtern weiter. Sobald du alle Wörter gelöst oder aufgedeckt hast, kannst du das Pack wiederholen oder zum nächsten wechseln. |
+| **Üben** | Wähle Deutsch → Französisch oder Französisch → Deutsch. Ergänze die markierte Lücke mit den angebotenen Buchstaben. Nach dem Lösen kannst du die unterstrichenen Wörter im Satz öffnen. Die Wortansicht zeigt Übersetzungen und jeweils ein Beispiel. Mit den Pfeilen blätterst du durch die übrigen Sätze. |
+| **Packs** | Du startest mit bis zu acht zufällig zusammengestellten Wörtern und unterschiedlichen Beispielsätzen. Wähle **Gemischt**, **Grundverben** oder eine Stufe von **A1–A2** bis **C1–C2**. Das Niveau gilt für die Zielwörter in den Packs. Die App merkt sich deine Auswahl und die Reihenfolge im Browser. Nach einer Pause geht es mit den offenen Wörtern weiter. Sobald du alle Wörter gelöst oder aufgedeckt hast, kannst du das Pack wiederholen oder zum nächsten wechseln. |
 | **Suchleiste** | Tippe oben ein Wort oder eine Satzform ein. Die Treffer erscheinen über der aktuellen Ansicht. Mit Escape, dem Kreuz oder einem Klick daneben schließt du die Liste und kannst deine Antwort fortsetzen. Auch „les legumes“ findet „le légume“. Unter jedem Treffer steht die Übersetzung. Mit **+** übernimmst du das Wort in deine Sammlung. Ein Häkchen zeigt bereits enthaltene Wörter an. |
 | **Vokabeln** | Hier stehen deine selbst gewählten und die im Pack bearbeiteten Wörter. **3× richtig** bedeutet, dass du das Wort dreimal auf Anhieb gelöst hast. Beide Lernrichtungen zählen. Jeder Treffer füllt ein Kreissegment. Ab sechs Treffern erscheint ein Haken, der Zähler läuft weiter. Das PDF-Symbol exportiert die gesamte Sammlung mit Übersetzungen. Blättere durch jeweils sechs Einträge oder filtere nach Wort oder Übersetzung. Ein Klick öffnet Beispiele, Verknüpfungen und geübte Formen. Über **Üben** startest du eine Runde aus der Sammlung. |
 | **Fortschritt** | Vergleiche die letzten 7 Tage, 8 Kalenderwochen oder 12 Kalendermonate einschließlich des aktuellen Zeitabschnitts. Tippe auf einen Balken für Details. Darunter siehst du die Gesamtstatistik und kannst fällige Wörter wiederholen. |
 
 **Packvorschau.** Vor einem neuen Pack erscheinen die Wörter und ihre Übersetzungen für wenige Sekunden. Mit **Pause** kannst du sie in Ruhe lesen, mit **Jetzt üben** direkt zur ersten Frage wechseln. Bei reduzierter Bewegung bleibt die Vorschau stehen, bis du die Übung startest. Die Vorschau zählt nicht als Versuch. Beim Fortsetzen oder Wiederholen eines Packs geht es direkt mit den Fragen weiter.
 
-**Tastatur.** Tippe direkt los. Die Rücktaste entfernt den letzten Buchstaben, Enter geht nach dem Lösen weiter. Für „é“ kannst du auch „e“ tippen. Bindestriche und Apostrophe stehen schon an der richtigen Stelle.
+**Tastatur.** Tippe direkt los. Die Rücktaste entfernt den letzten Buchstaben, Enter geht nach dem Lösen weiter und startet auf der Abschlusskarte das nächste freigeschaltete Pack. Für „é“ kannst du auch „e“ tippen. Bindestriche und Apostrophe stehen schon an der richtigen Stelle.
 
 **Audio.** Der Lautsprecher spielt vorhandene MP3-Aufnahmen aus dem Kurs ab. Fehlt eine Aufnahme, ist er grau. Nach dem Lösen hörst du den französischen Satz, sofern eine Aufnahme vorliegt.
 
@@ -55,7 +67,9 @@ Lass beide Terminals geöffnet. Unter [localhost:3001/health](http://localhost:3
 1. **Vokabeln** öffnen und ein Wort suchen oder anlegen. Verknüpfe Übersetzungen und verwandte Wörter. Schreibe Zusätze in geschweifte Klammern, zum Beispiel `{s'}inscrire {à qc.}`. Die App zeigt diese Zusätze und automatisch ergänzte Artikel kleiner und grau an. Optionale Themengebiete kannst du eintippen und mit Enter übernehmen. Unter **Niveau für Lernpacks** ordnest du jeder Sprachfassung eine grobe Stufe zu. **Nur gemischt** belässt neue Wörter in gemischten Packs, bis sie eingestuft sind. Die Einstufungen sind redaktionelle Schätzungen. Die Suche und die eigene Sammlung umfassen alle Stufen.
 2. Unter **Verwendung** einen Beispielsatz öffnen oder hinzufügen. Prüfe beide Sprachen, markiere die Wortform im Satz und wähle **Markierung verknüpfen**. Ordne die passende Grundform zu. Wenn du eine verknüpfte Wortform änderst, verknüpfe sie erneut.
 3. Unter **Lückenübungen** beide Richtungen testen. Die Vorschau verändert deinen Lernstand nicht. Deaktivierte Lücken bleiben als Wortverweise erhalten. Auch Ausdrücke ohne geeignete Einzelwortlücke lassen sich nachschlagen.
-4. Über **Datenqualität** findest du zum Beispiel fehlende Übersetzungen, Beispiele oder Aufnahmen. Ältere Lektionen und Gruppen findest du im **Kursarchiv**.
+4. Über **Datenqualität** findest du zum Beispiel fehlende Übersetzungen, Beispiele oder Aufnahmen. Neue Sätze kannst du direkt unter **Beispielsätze** anlegen. Eine Lektionszuordnung ist nicht nötig.
+
+Für die Verb-Packs gib dem französischen Eintrag die Wortart **Verb** und das Themengebiet **Grundverben**. Verknüpfe die französische und die deutsche Wortform im Beispielsatz. Neue Einträge haben zunächst keine Aufnahme. Der Lautsprecher bleibt bis zur manuellen Audioerzeugung deaktiviert.
 
 ### Automatisches Speichern
 
@@ -73,7 +87,11 @@ Der Editor speichert den Dateinamen automatisch in der Spalte `image`. Ältere T
 
 ### Audio erzeugen
 
-Die Audioerzeugung über Google Cloud Text-to-Speech kann **Kosten verursachen**. Nur der manuelle Klick auf das Mikrofon im Editor startet dort eine Erzeugung. Das automatische Speichern und die Lern-App lösen keine TTS-Anfragen aus.
+In der Kopfzeile des Editors wählst du das Sprachmodell für **Sätze** und **Wörter** getrennt aus. Die Auswahl gilt für beide Sprachen und alle weiteren Aufträge im geöffneten Editor. Nach einem Neuladen ist jeweils **Chirp 3 HD** voreingestellt. Die Wahl für Wörter gilt auch für verknüpfte Übersetzungen.
+
+**Gemini 2.5 Flash** und **Gemini 2.5 Pro** verwenden die Stimme Enceladus. Für Sätze erhalten sie eine Anweisung zu natürlicher, klarer Gesprächssprache und für Einzelwörter eine neutrale Ausspracheanweisung. Das verwendete Google-Dienstkonto benötigt für [Gemini-TTS](https://docs.cloud.google.com/text-to-speech/docs/gemini-tts) zusätzlich die Berechtigung `aiplatform.endpoints.predict`.
+
+Erst **Erstellen**, **Erneuern** oder das entsprechende Audiosymbol starten einen [potenziell kostenpflichtigen Auftrag](https://cloud.google.com/text-to-speech/pricing). Eine erfolgreiche Erneuerung ersetzt die bisherige Aufnahme. Die Modellwahl allein verändert keine Dateien. Bei einem Fehler gibt es keinen automatischen Versuch mit einem anderen Modell.
 
 Für die Erzeugung muss der Datenserver Zugriff auf Google-Zugangsdaten haben. Setze vor dem Start `GOOGLE_APPLICATION_CREDENTIALS` auf den Pfad zur Schlüsseldatei oder hinterlege sie lokal unter `keys/google-tts-service-account.json`. Halte Schlüsseldateien aus der Versionsverwaltung heraus.
 
@@ -83,20 +101,31 @@ Der Editor speichert zuerst den Text und nach der Erzeugung den Audiostatus. Die
 
 Die Oberfläche verwendet Angular 20, Signals, Tailwind CSS und Angular Material. Der PDF-Export verwendet jsPDF und AutoTable.
 
-Die Tabellen in [public/data](public/data/) sind UTF-8-kodierte CSV-Dateien mit Kopfzeile und Semikolon als Trennzeichen.
+Jede Angular-Komponente hat eine eigene HTML-Datei neben der TypeScript-Datei. Angular CLI legt neue Komponenten mit externem Template an. `npm run format` formatiert TypeScript und HTML unter `src/`.
+
+Die Tabellen in [public/data](public/data/) sind UTF-8-kodierte CSV-Dateien mit Kopfzeile und Semikolon als Trennzeichen. Der [Leitfaden zum Datenformat](src/shared/contract/contract.md) beschreibt die Spalten und die Markierungen im Satz.
 
 | Dateien | Inhalt |
 | --- | --- |
 | `terms.csv`, `sentences.csv` | Vokabeln mit optionalem Niveau (`level` · A, B oder C), Beispielsätze, Zeichnungen (`image`) und Audiostatus |
 | `term_links.csv`, `term_relations.csv` | Übersetzungspaare und weitere Wortbeziehungen |
 | `exercise_overrides.csv` | Deaktivierte Lücken nach Satz- und Zielwort-ID |
-| `units.csv`, `groups.csv` | Lektionen und Gruppen im Kursarchiv |
+| `quellen.csv` | Quellenverzeichnis zum Herunterladen, getrennt von den fünf bearbeitbaren Kurstabellen |
 
-Die Lernpacks verwenden weder Lektionen noch Gruppen. Im Kursarchiv verbindet `unit_id` einen Satz oder eine Vokabel mit einer Lektion und `group_id` eine Lektion mit einer Gruppe. Der Editor lädt beide Tabellen und benötigt eine Lektion zum Anlegen neuer Sätze. Die Satzimporte überspringen Zeilen ohne `unit_id`. Behalte daher beide Dateien und die vorhandenen Zuordnungen bei.
+Die alten Dateien `units.csv` und `groups.csv` dienen nur noch als historische Daten. Editor und Lern-App benötigen sie nicht. Der Editor erhält vorhandene Werte in `unit_id` und lässt dieses Feld bei neuen Einträgen leer.
 
-Für die Tests brauchst du eine lokale Chrome-Installation. Der zweite Befehl erstellt den Produktionsbuild für GitHub Pages.
+[course-files.ts](src/shared/course-files.ts) liest die Tabellen für App und Editor. [course.ts](src/shared/course.ts) verknüpft die Inhalte und leitet Übungen ab. [course-search.ts](src/shared/course-search.ts) verwaltet die Suchindizes. [course-export.ts](src/features/editor/services/course-export.ts) schreibt geänderte Tabellen im CSV-Format.
+
+Die [Suchformen](src/shared/verb-forms.json) sind im Projekt enthalten. Nach Änderungen an den Grundverben kannst du sie mit `python3 tools/build_verb_forms.py /Pfad/zu/Lexique383.tsv` aus der entpackten Lexique-Tabelle neu erstellen. Markierte Formen aus Beispielsätzen findet die Suche auch ohne diesen Schritt.
+
+### Prüfen und bauen
+
+Der Kurscheck läuft offline. Die Python-Tests verwenden die lokale Umgebung des Datenservers und simulieren TTS-Aufrufe. Für die Angular-Tests brauchst du eine lokale Chrome-Installation.
 
 ```bash
+python3 tools/check_course.py
+.venv-data-server/bin/python -B -m unittest discover -s tools/data_server/python -t .
+npm run format:check
 npm test -- --watch=false --browsers=ChromeHeadless
 npm run build -- --base-href /French/
 ```

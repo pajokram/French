@@ -1,5 +1,4 @@
 import { Component, HostListener, ViewChild, inject, signal } from '@angular/core';
-import { NgClass } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MatIcon } from '@angular/material/icon';
 import { ViewEditorSentencesComponent } from './view-editor-sentences/view-editor-sentences.component';
@@ -19,7 +18,6 @@ type LoadState = 'idle' | 'loading' | 'ready' | 'error';
   imports: [
     CourseLoader,
     EnterMotion,
-    NgClass,
     FormsModule,
     MatIcon,
     ViewEditorTermsComponent,
@@ -36,9 +34,9 @@ export class EditorComponent {
   state = signal<LoadState>('idle');
   error = signal<string | null>(null);
 
-  viewMode = signal<'sentences' | 'terms' | 'lessons'>('terms');
+  viewMode = signal<'sentences' | 'terms'>('terms');
 
-  setViewMode(mode: 'sentences' | 'terms' | 'lessons') {
+  setViewMode(mode: 'sentences' | 'terms') {
     this.viewMode.set(mode);
   }
 
@@ -47,24 +45,9 @@ export class EditorComponent {
       this.store.selectedSentence.set(id);
     } else {
       const term = this.store.termById().get(this.store.selectedTerm() ?? -1);
-      const example = term && this.store.course().examples.get(term.id)?.[0];
-      const unit = term?.unitId ?? example?.row.unitId ?? this.store.units()[0]?.id;
-      if (unit) this.store.createSentence(unit, term);
+      this.store.createSentence(term);
     }
     this.viewMode.set('sentences');
-  }
-
-  editLesson(id: number, name: string) {
-    if (name.trim())
-      this.store.units.update((rows) =>
-        rows.map((u) => (u.id === id ? { ...u, name: name.trim() } : u)),
-      );
-  }
-
-  addLesson(group_id: number, name: string) {
-    if (!name.trim() || !group_id) return;
-    const id = Math.max(0, ...this.store.units().map((u) => u.id)) + 1;
-    this.store.units.update((rows) => [...rows, { id, group_id, name: name.trim() }]);
   }
 
   constructor() {
@@ -84,9 +67,9 @@ export class EditorComponent {
 
       const term = Number(new URLSearchParams(location.search).get('term'));
       if (this.store.termById().has(term)) this.store.selectedTerm.set(term);
-    } catch (error: any) {
+    } catch (error) {
       this.state.set('error');
-      this.error.set(String(error?.message ?? error));
+      this.error.set(error instanceof Error ? error.message : String(error));
     }
   }
 
@@ -127,6 +110,4 @@ export class EditorComponent {
   mergeSelectedTerms() {
     this.termsComponentRef?.mergeSelectedTerms();
   }
-
-  protected readonly Number = Number;
 }

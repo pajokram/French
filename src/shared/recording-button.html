@@ -1,0 +1,10 @@
+<button
+  type="button"
+  class="grid size-9 place-items-center rounded-xl enabled:hover:bg-neutral-100 disabled:cursor-not-allowed disabled:text-neutral-300"
+  [disabled]="!available()"
+  [attr.aria-label]="description()"
+  [title]="description()"
+  (click)="voice.play(src())"
+>
+  <mat-icon>volume_up</mat-icon>
+</button>

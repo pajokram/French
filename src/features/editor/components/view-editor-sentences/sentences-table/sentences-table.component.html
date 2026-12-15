@@ -1,40 +1,13 @@
 <div class="flex flex-wrap items-center gap-2 mb-3">
-  <div class="text-sm font-extrabold text-slate-900">Beispielsätze</div>
-  <span
-    class="ml-2 inline-block rounded-full bg-slate-200 px-2 py-1 text-xs font-semibold text-slate-700"
-    title="Number of filtered sentences"
-  >
-    {{ filteredRows().length }}
-  </span>
-  <div class="flex-1"></div>
-
-  <label class="flex items-center gap-2 text-xs text-slate-600">
-    <input
-      type="checkbox"
-      class="h-4 w-4"
-      [ngModel]="onlyIssues()"
-      (ngModelChange)="onlyIssues.set(!!$event)"
-    />
-    Prüfen
-  </label>
-
-  <label class="flex items-center gap-2 text-xs text-slate-600">
-    <input
-      type="checkbox"
-      class="h-4 w-4"
-      [checked]="onlyMissingAudio()"
-      (change)="onlyMissingAudio.set(!!$event)"
-    />
-    Audio fehlt
-  </label>
-
   <input
     #searchInput
-    class="w-[280px] rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none focus:border-slate-400 placeholder:text-slate-400"
+    type="search"
+    class="min-w-0 flex-1 rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none focus:border-slate-400 placeholder:text-slate-400"
     placeholder="Satz oder Notiz suchen …"
     [ngModel]="query()"
     (ngModelChange)="query.set($event); viewport.scrollToIndex(0)"
   />
+  <span class="text-xs text-neutral-600 tabular-nums">{{ filteredRows().length }} Treffer</span>
 </div>
 
 <div

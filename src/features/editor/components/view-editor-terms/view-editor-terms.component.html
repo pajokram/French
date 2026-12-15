@@ -1,89 +1,178 @@
-<div class="flex h-full gap-3 overflow-auto text-sm text-neutral-900 [&>section]:min-w-[330px] [&>section]:flex-1 [&>section]:overflow-auto [&>section]:rounded-2xl [&>section]:border [&>section]:border-neutral-300 [&>section]:bg-white [&>section]:p-4 [&_h2]:text-base [&_h2]:font-bold [&_select]:rounded-xl [&_select]:border [&_select]:border-neutral-300 [&_select]:p-2 [&_input:not([type=checkbox])]:rounded-xl [&_input:not([type=checkbox])]:border [&_input:not([type=checkbox])]:border-neutral-300 [&_input:not([type=checkbox])]:p-2 [&_button]:font-semibold">
+<div
+  [class.max-w-4xl]="!selected()"
+  class="mx-auto flex h-full gap-3 overflow-auto text-sm text-neutral-900 [&>section]:min-w-[330px] [&>section]:flex-1 [&>section]:overflow-auto [&>section]:rounded-2xl [&>section]:border [&>section]:border-neutral-300 [&>section]:bg-white [&>section]:p-4 [&_h2]:text-base [&_h2]:font-bold [&_select]:rounded-xl [&_select]:border [&_select]:border-neutral-300 [&_select]:p-2 [&_input:not([type=checkbox])]:rounded-xl [&_input:not([type=checkbox])]:border [&_input:not([type=checkbox])]:border-neutral-300 [&_input:not([type=checkbox])]:p-2 [&_button]:font-semibold [&_p_button]:font-normal"
+>
   <section class="flex flex-col">
     <div class="flex justify-between items-center mb-3">
       <h2>Vokabeln · {{ filteredTerms().length }}</h2>
-      <button (click)="adding.set(!adding())">+ Neue Vokabel</button>
+      <button
+        class="rounded-xl bg-neutral-950 px-3 py-2 text-sm text-white"
+        (click)="adding.set(!adding())"
+      >
+        + Neue Vokabel
+      </button>
     </div>
     @if (adding()) {
       <div class="flex gap-2 my-3">
-        <select #language aria-label="Sprache"><option>fr</option><option>de</option></select>
-        <input #newTerm class="min-w-0 flex-1" placeholder="Grundform" (keydown.enter)="create(language.value,newTerm.value)">
-        <button (click)="create(language.value,newTerm.value)">Anlegen</button>
+        <select #language aria-label="Sprache">
+          <option>fr</option>
+          <option>de</option>
+        </select>
+        <input
+          #newTerm
+          class="min-w-0 flex-1"
+          placeholder="Grundform"
+          (keydown.enter)="create(language.value, newTerm.value)"
+        />
+        <button (click)="create(language.value, newTerm.value)">Anlegen</button>
       </div>
     }
-    <input #searchInput type="search" class="w-full" placeholder="Wort, Übersetzung oder Wortform" [(ngModel)]="query" (input)="viewport.scrollToIndex(0)">
-    <div class="flex flex-wrap gap-2 my-2">
+    <input
+      #searchInput
+      type="search"
+      class="w-full"
+      placeholder="Wort, Übersetzung oder Wortform"
+      [(ngModel)]="query"
+      (input)="viewport.scrollToIndex(0)"
+    />
+    <div
+      class="grid grid-cols-[repeat(auto-fit,minmax(136px,1fr))] gap-2 my-2 [&>select]:min-w-0 [&>select]:text-sm"
+    >
       <select aria-label="Sprache filtern" [(ngModel)]="languageFilter">
-        <option value="all">DE + FR</option><option value="fr">FR</option><option value="de">DE</option>
+        <option value="all">DE + FR</option>
+        <option value="fr">FR</option>
+        <option value="de">DE</option>
       </select>
       <select aria-label="Datenqualität" [(ngModel)]="quality">
         <option value="">Datenqualität · Alle</option>
-        @for (q of checks; track q) {<option [value]="q">{{ q }}</option>}
+        @for (q of checks; track q) {
+          <option [value]="q">{{ q }}</option>
+        }
       </select>
       <select aria-label="Themengebiet" [(ngModel)]="topic">
         <option value="">Themengebiete</option>
-        @for (name of store.course().topicNames; track name) {<option>{{ name }}</option>}
+        @for (name of store.course().topicNames; track name) {
+          <option>{{ name }}</option>
+        }
       </select>
       <select aria-label="Wortart" [(ngModel)]="category">
         <option value="">Alle Wortarten</option>
-        @for (c of categories; track c) {<option>{{ c }}</option>}
+        @for (c of categories; track c) {
+          <option [value]="c">{{ categoryLabels[c] }}</option>
+        }
       </select>
       <select aria-label="Sortierung" [(ngModel)]="sortKey">
-        <option value="display">A–Z</option><option value="count">Übersetzungen</option><option value="id">ID</option>
+        <option value="display">A–Z</option>
+        <option value="count">Übersetzungen</option>
+        <option value="id">ID</option>
       </select>
     </div>
-    @if (!filteredTerms().length) {<p>Keine passenden Einträge</p>}
+    @if (!filteredTerms().length) {
+      <p>Keine passenden Einträge</p>
+    }
     <cdk-virtual-scroll-viewport class="min-h-0 flex-1" [itemSize]="rowHeight">
-        <div *cdkVirtualFor="let t of filteredTerms(); trackBy: trackTerm" [style.height.px]="rowHeight"
-          class="flex items-center gap-2 border-t border-slate-100 px-2 hover:bg-amber-50" [class.bg-amber-200]="selectedTermId() === t.id" [attr.data-term-row]="t.id">
-          <input type="checkbox" [checked]="selectedTermIds().has(t.id)" (change)="toggleTermSelection(t.id)" title="Zum Zusammenführen auswählen">
-          <button class="min-w-0 flex-1 py-1 text-left" (click)="selectTerm(t.id)">
-            <small>{{ t.lang.toUpperCase() }} · #{{ t.id }}</small>
-            <b class="block truncate text-slate-900" [title]="label(t)"><term-label [term]="t" /></b>
-            <term-translations class="block truncate text-neutral-700" [title]="translation(t)" [terms]="store.course().translations.get(t.id)" />
-            @if (store.course().topics.get(t.id)?.length) {<small class="block truncate text-neutral-600">{{ store.course().topics.get(t.id)?.join(' · ') }}</small>}
-          </button>
-          <span class="text-xs text-amber-800">{{ !t.has_audio ? 'Audio fehlt' : '' }}</span>
-        </div>
+      <div
+        *cdkVirtualFor="let t of filteredTerms(); trackBy: trackTerm"
+        [style.height.px]="rowHeight"
+        class="flex items-center gap-2 border-t border-slate-100 px-2 hover:bg-neutral-50"
+        [class.bg-neutral-100]="selectedTermId() === t.id"
+        [attr.data-term-row]="t.id"
+      >
+        <input
+          type="checkbox"
+          [checked]="selectedTermIds().has(t.id)"
+          (change)="toggleTermSelection(t.id)"
+          title="Zum Zusammenführen auswählen"
+        />
+        <button class="min-w-0 flex-1 py-1 text-left" (click)="selectTerm(t.id)">
+          <small>{{ t.lang.toUpperCase() }} · #{{ t.id }}</small>
+          <b class="block truncate text-slate-900" [title]="label(t)"><term-label [term]="t" /></b>
+          <term-translations
+            class="block truncate text-neutral-700"
+            [title]="translation(t)"
+            [terms]="store.course().translations.get(t.id)"
+          />
+          @if (store.course().topics.get(t.id)?.length) {
+            <small class="block truncate text-neutral-600">{{
+              store.course().topics.get(t.id)?.join(' · ')
+            }}</small>
+          }
+        </button>
+        <span class="text-xs text-amber-800">{{ !t.has_audio ? 'Audio fehlt' : '' }}</span>
+      </div>
     </cdk-virtual-scroll-viewport>
   </section>
   @if (selected(); as t) {
     <section>
-      <div class="flex justify-between mb-3"><h2>Details · #{{ t.id }}</h2><button (click)="selectedTermId.set(null)">Schließen</button></div>
-      <app-term-editor [termId]="t.id" (navigate)="selectedTermId.set($event)"/>
+      <div class="flex justify-between items-center mb-3">
+        <h2>Details</h2>
+        <button (click)="selectedTermId.set(null)">Schließen</button>
+      </div>
+      <app-term-editor [termId]="t.id" (navigate)="selectedTermId.set($event)" />
     </section>
     <section>
       <h2>Verwandte Wörter</h2>
       @for (r of store.course().related.get(t.id); track $index) {
         <div class="flex justify-between my-2">
-          <button (click)="selectedTermId.set(r.term.id)">{{ r.relation.kind }} · <term-label [term]="r.term" /></button>
+          <button (click)="selectedTermId.set(r.term.id)">
+            {{ r.relation.kind }} · <term-label [term]="r.term" />
+          </button>
           <button (click)="store.unlink(r.relation)" aria-label="Verknüpfung entfernen">×</button>
         </div>
       }
       <div class="flex flex-wrap my-3 gap-2">
-        <select #kind aria-label="Beziehung">@for (k of kinds; track k) {<option>{{ k }}</option>}</select>
-        <input class="flex-1 min-w-0" type="search" placeholder="Verknüpfen …" [(ngModel)]="relatedQuery">
+        <select #kind aria-label="Beziehung">
+          @for (k of kinds; track k) {
+            <option>{{ k }}</option>
+          }
+        </select>
+        <input
+          class="flex-1 min-w-0"
+          type="search"
+          placeholder="Verknüpfen …"
+          [(ngModel)]="relatedQuery"
+        />
       </div>
       @for (other of suggestions(); track other.id) {
-        <button class="block mb-2" (click)="store.relate(t.id,other.id,kind.value); relatedQuery.set('')">+ <term-label [term]="other" /> · #{{ other.id }}</button>
+        <button
+          class="block mb-2"
+          (click)="store.relate(t.id, other.id, kind.value); relatedQuery.set('')"
+        >
+          + <term-label [term]="other" /> · #{{ other.id }}
+        </button>
       }
       <div class="flex items-center justify-between mt-4">
-        <h2>Verwendung</h2><button (click)="openSentence.emit(0)">+ Beispielsatz</button>
+        <h2>Verwendung</h2>
+        <button (click)="openSentence.emit(0)">+ Beispielsatz</button>
       </div>
       @for (ex of store.course().examples.get(t.id); track ex.row.id) {
         <article class="border-t border-slate-200 mt-4 py-3">
           <button (click)="openSentence.emit(ex.row.id)">Satz #{{ ex.row.id }} bearbeiten →</button>
           @for (lang of languages; track lang) {
-            <p class="my-2">
+            <p class="my-2 leading-7">
               @for (part of ex[lang].parts; track $index) {
-                @if (part.id) {<button [class.bg-amber-200]="part.id === t.id" (click)="selectedTermId.set(part.id)">{{ part.text }}</button>}
-                @else {<span>{{ part.text }}</span>}
+                @if (part.id) {
+                  <button
+                    [class]="
+                      part.id === t.id
+                        ? 'rounded bg-amber-300 px-1'
+                        : 'underline decoration-neutral-300 underline-offset-4 hover:decoration-neutral-700'
+                    "
+                    (click)="selectedTermId.set(part.id)"
+                  >
+                    {{ part.text }}
+                  </button>
+                } @else {
+                  <span>{{ part.text }}</span>
+                }
               }
             </p>
           }
-          <gap-preview [sentence]="ex.row.id" [term]="t.id"/>
+          <gap-preview [sentence]="ex.row.id" [term]="t.id" />
         </article>
-      } @empty {<p class="my-4 text-slate-500">Noch kein Beispiel verknüpft.</p>}
+      } @empty {
+        <p class="my-4 text-slate-500">Noch kein Beispiel verknüpft.</p>
+      }
     </section>
   }
 </div>

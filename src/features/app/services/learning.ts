@@ -1,7 +1,8 @@
-import { Level, parseLevel } from '../../../shared/levels';
+import { shuffled } from '../../../shared/helpers/shuffle';
+
 import { computed, Injectable, signal } from '@angular/core';
 import { Activity, recordActivity } from './activity';
-import { exampleKey, groupByWord, packSize } from './packs';
+import { PackFilter, parsePackFilter, exampleKey, groupByWord, packSize } from './packs';
 import { Gap } from '../../../shared/course';
 
 export interface RecordCard {
@@ -16,7 +17,7 @@ export interface RecordCard {
 export type History = Record<number, RecordCard>;
 interface Profile {
   packSeed?: number;
-  level?: Level;
+  level?: PackFilter;
   history: History;
   vocabulary: number[];
   seen: number[];
@@ -47,7 +48,7 @@ export function readProfile(raw: string): Profile {
     seen,
     previewed: Array.isArray(data.previewed) ? data.previewed.filter(Number.isSafeInteger) : [],
     packSeed,
-    level: parseLevel(data.level),
+    level: parsePackFilter(data.level),
   };
 }
 const storageKey = 'french-course.learning.v1';
@@ -80,15 +81,6 @@ export function grade(
     lastSentence: gap.example.row.id,
     due: now + minutes[Math.min(streak, minutes.length - 1)] * 60000,
   };
-}
-
-export function shuffled<T>(items: T[]): T[] {
-  const result = items.slice();
-  for (let i = result.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [result[i], result[j]] = [result[j], result[i]];
-  }
-  return result;
 }
 
 // Mixed rounds (collection and reviews) can also contain both directions of the same sentence.
@@ -141,7 +133,7 @@ export class Learning {
     this.save({ ...this.profile(), packSeed: Math.floor(Math.random() * 0x100000000) });
   }
 
-  chooseLevel(level: Level | undefined) {
+  chooseLevel(level: PackFilter | undefined) {
     this.save({ ...this.profile(), level });
   }
 

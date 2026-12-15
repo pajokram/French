@@ -1,4 +1,4 @@
-import { Component, Input, signal, inject, computed } from '@angular/core';
+import { Component, input, signal, inject, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatIcon } from '@angular/material/icon';
 import { TTSService } from '../../../services/tts.service';
@@ -12,12 +12,11 @@ import { EditorStore } from '../../../services/editor-store.service';
   templateUrl: './sentence-audio-button.component.html',
 })
 export class SentenceAudioButtonComponent {
-  @Input() sentenceId!: number;
-  @Input() lang!: Lang;
+  readonly sentenceId = input.required<number>();
+  readonly lang = input.required<Lang>();
 
   private readonly ttsService = inject(TTSService);
   private readonly editorStore = inject(EditorStore);
-
 
   isPlaying = signal(false);
   isGenerating = signal(false);
@@ -26,11 +25,11 @@ export class SentenceAudioButtonComponent {
   private audioElement: HTMLAudioElement | null = null;
 
   readonly hasAudio = computed(() => {
-    return this.editorStore.hasSentenceAudio(this.lang as any, this.sentenceId);
+    return this.editorStore.hasSentenceAudio(this.lang(), this.sentenceId());
   });
 
   private getAudioPath(): string {
-    return `/sounds/${this.lang}${this.sentenceId}.mp3`;
+    return `/sounds/${this.lang()}${this.sentenceId()}.mp3`;
   }
 
   private canPlay(): boolean {
@@ -77,7 +76,7 @@ export class SentenceAudioButtonComponent {
     this.isGenerating.set(true);
     this.generateError.set(null);
 
-    const result = await this.ttsService.generateSentenceAudio(this.sentenceId, this.lang);
+    const result = await this.ttsService.generateSentenceAudio(this.sentenceId(), this.lang());
 
     this.isGenerating.set(false);
 
@@ -87,6 +86,4 @@ export class SentenceAudioButtonComponent {
       this.generateError.set(result.error ?? 'Unbekannter Fehler');
     }
   }
-
-
 }

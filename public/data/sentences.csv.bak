@@ -867,7 +867,7 @@ id;unit_id;fr;de;note;has_audio_fr;has_audio_de;image
 869;16;Notre {entretien|#1484} {commence|#2321} à {huit|#2456} heures.;Unsere {Besprechung|#1617} {beginnt|#2322} um {acht|#2457} Uhr.;;false;false;
 870;16;La {production électrique|#1737} {diminue|#504} en {hiver|#2301}.;Die {Stromerzeugung|#1272} {nimmt|#505} im {Winter|#2302} {ab|#505}.;;false;false;
 871;16;Mon {fils|#2328} a {douze|#1739} {ans|#2284}.;Mein {Sohn|#2329} ist {zwölf|#891} {Jahre|#2285} alt.;;false;false;
-872;16;Je {comprends|#2452} la {difficulté|#1745} de cette {question|#2313}.;Ich {verstehe|#2453} die {Schwierigkeit|#1376} dieser {Frage|#2314}.;;false;false;
-873;16;Cette {bague|#1031} est en {or|#1033}.;Dieser {Ring|#1032} ist aus {Gold|#1744}.;;true;false;
+872;16;Je {comprends|#2452} la {difficulté|#1745} de cette {question|#2313}.;Ich {verstehe|#2453} die {Schwierigkeit|#1376} dieser {Frage|#2314}.;;false;true;
+873;16;Cette {bague|#1031} est en {or|#1033}.;Dieser {Ring|#1032} ist aus {Gold|#1744}.;;true;true;
 874;16;La {tempête|#1211} a {abattu|#1163} {trois|#2454} {arbres|#2299}.;Der {Sturm|#1746} hat {drei|#2455} {Bäume|#2300} {gefällt|#1164}.;;true;true;
 875;16;Le {soleil|#802} fait {fondre|#951} la {neige|#1240}.;Die {Sonne|#803} lässt den {Schnee|#1343} {schmelzen|#952}.;;true;true;

@@ -22,11 +22,11 @@ export function recordActivity(activity: Activity, now: number, correct: boolean
   };
 }
 
-const shortDay = new Intl.DateTimeFormat('de-DE', {weekday: 'short'});
-const shortMonth = new Intl.DateTimeFormat('de-DE', {month: 'short'});
-const fullMonth = new Intl.DateTimeFormat('de-DE', {month: 'long', year: 'numeric'});
-const shortDate = new Intl.DateTimeFormat('de-DE', {day: '2-digit', month: '2-digit'});
-const fullDate = new Intl.DateTimeFormat('de-DE', {day: 'numeric', month: 'long'});
+const shortDay = new Intl.DateTimeFormat('de-DE', { weekday: 'short' });
+const shortMonth = new Intl.DateTimeFormat('de-DE', { month: 'short' });
+const fullMonth = new Intl.DateTimeFormat('de-DE', { month: 'long', year: 'numeric' });
+const shortDate = new Intl.DateTimeFormat('de-DE', { day: '2-digit', month: '2-digit' });
+const fullDate = new Intl.DateTimeFormat('de-DE', { day: 'numeric', month: 'long' });
 
 // Work in local calendar dates, including when a day lasts 23 or 25 hours.
 function offset(date: Date, days: number) {
@@ -35,9 +35,9 @@ function offset(date: Date, days: number) {
 
 export function activityChart(activity: Activity, period: Period, now: number) {
   const today = offset(new Date(now), 0);
-  const count = {days: 7, weeks: 8, months: 12}[period];
+  const count = { days: 7, weeks: 8, months: 12 }[period];
   const monday = offset(today, -((today.getDay() + 6) % 7));
-  const bars = Array.from({length: count}, (_, i) => {
+  const bars = Array.from({ length: count }, (_, i) => {
     const delta = i + 1 - count;
     let start = offset(today, delta);
     let end = start;
@@ -47,7 +47,10 @@ export function activityChart(activity: Activity, period: Period, now: number) {
       start = offset(monday, delta * 7);
       end = delta === 0 ? today : offset(start, 6);
       label = shortDate.format(start);
-      title = start.getTime() === end.getTime() ? fullDate.format(start) : label + ' – ' + shortDate.format(end);
+      title =
+        start.getTime() === end.getTime()
+          ? fullDate.format(start)
+          : label + ' – ' + shortDate.format(end);
     } else if (period === 'months') {
       start = new Date(today.getFullYear(), today.getMonth() + delta, 1, 12);
       end = delta === 0 ? today : new Date(start.getFullYear(), start.getMonth() + 1, 0, 12);
@@ -59,24 +62,39 @@ export function activityChart(activity: Activity, period: Period, now: number) {
     let correct = 0;
     for (let day = start; day <= end; day = offset(day, 1)) {
       const entry = activity[dayKey(day)];
-      if (entry && Number.isSafeInteger(entry.attempts) && Number.isSafeInteger(entry.correct)
-          && entry.attempts >= entry.correct && entry.correct >= 0) {
+      if (
+        entry &&
+        Number.isSafeInteger(entry.attempts) &&
+        Number.isSafeInteger(entry.correct) &&
+        entry.attempts >= entry.correct &&
+        entry.correct >= 0
+      ) {
         attempts += entry.attempts;
         correct += entry.correct;
       }
     }
-    return {start, label, title, attempts, correct};
+    return { start, label, title, attempts, correct };
   });
 
   const attempts = bars.reduce((total, bar) => total + bar.attempts, 0);
   const correct = bars.reduce((total, bar) => total + bar.correct, 0);
-  const peak = Math.max(2, ...bars.map(bar => bar.attempts));
+  const peak = Math.max(2, ...bars.map((bar) => bar.attempts));
   const scale = 2 * Math.ceil(peak / 2);
   return {
-    bars, attempts, correct, scale,
-    accuracy: attempts ? Math.round(100 * correct / attempts) : null,
-    range: period === 'months'
-      ? bars[0].label + ' ' + bars[0].start.getFullYear() + ' – ' + bars[count-1].label + ' ' + today.getFullYear()
-      : shortDate.format(bars[0].start) + ' – ' + shortDate.format(today),
+    bars,
+    attempts,
+    correct,
+    scale,
+    accuracy: attempts ? Math.round((100 * correct) / attempts) : null,
+    range:
+      period === 'months'
+        ? bars[0].label +
+          ' ' +
+          bars[0].start.getFullYear() +
+          ' – ' +
+          bars[count - 1].label +
+          ' ' +
+          today.getFullYear()
+        : shortDate.format(bars[0].start) + ' – ' + shortDate.format(today),
   };
 }

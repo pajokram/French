@@ -2,16 +2,16 @@ export type TokenKind = 'ok' | 'soft' | 'wrong' | 'missing';
 
 export interface OverlayToken {
   isWord: boolean;
-  text: string;           // Original-Text aus der Antwort (oder whitespace/punct)
-  kind?: TokenKind;       // nur relevant wenn isWord=true (oder missing-marker)
-  expectedHint?: string;  // was korrekt gewesen wäre (Badge-Inhalt)
+  text: string; // Original-Text aus der Antwort (oder whitespace/punct)
+  kind?: TokenKind; // nur relevant wenn isWord=true (oder missing-marker)
+  expectedHint?: string; // was korrekt gewesen wäre (Badge-Inhalt)
 }
 
 export interface DisplayToken {
   isWord: boolean;
-  text: string;                // was im Overlay angezeigt wird (Antwort-Text)
+  text: string; // was im Overlay angezeigt wird (Antwort-Text)
   kind?: TokenKind;
-  badge?: string;              // Badge über diesem Block
+  badge?: string; // Badge über diesem Block
   badgeColor?: 'green';
 }
 
@@ -54,7 +54,7 @@ type EditOp = 'equal' | 'replace' | 'insert' | 'delete';
 interface WordEdit {
   op: EditOp;
   expected?: string; // expected word
-  answer?: string;   // answer word
+  answer?: string; // answer word
 }
 
 /** Levenshtein-basiertes Edit-Script auf Wortlisten */
@@ -63,7 +63,9 @@ function diffWordLists(expectedWords: string[], answerWords: string[]): WordEdit
   const ansLen = answerWords.length;
 
   const cost: number[][] = Array.from({ length: expLen + 1 }, () => Array(ansLen + 1).fill(0));
-  const back: EditOp[][] = Array.from({ length: expLen + 1 }, () => Array(ansLen + 1).fill('equal'));
+  const back: EditOp[][] = Array.from({ length: expLen + 1 }, () =>
+    Array(ansLen + 1).fill('equal'),
+  );
 
   for (let i = 1; i <= expLen; i++) {
     cost[i][0] = i;
@@ -96,17 +98,20 @@ function diffWordLists(expectedWords: string[], answerWords: string[]): WordEdit
   }
 
   const edits: WordEdit[] = [];
-  let i = expLen, j = ansLen;
+  let i = expLen,
+    j = ansLen;
 
   while (i > 0 || j > 0) {
     const op = back[i][j];
 
     if (op === 'equal') {
       edits.push({ op, expected: expectedWords[i - 1], answer: answerWords[j - 1] });
-      i--; j--;
+      i--;
+      j--;
     } else if (op === 'replace') {
       edits.push({ op, expected: expectedWords[i - 1], answer: answerWords[j - 1] });
-      i--; j--;
+      i--;
+      j--;
     } else if (op === 'delete') {
       edits.push({ op, expected: expectedWords[i - 1] });
       i--;
@@ -135,8 +140,8 @@ export function buildWordOverlayTokens(expectedRaw: string, answerRaw: string): 
   const expectedTokens = tokenizeWords(expectedRaw);
   const answerTokens = tokenizeWords(answerRaw);
 
-  const expectedWords = expectedTokens.filter(t => t.isWord).map(t => t.text);
-  const answerWords = answerTokens.filter(t => t.isWord).map(t => t.text);
+  const expectedWords = expectedTokens.filter((t) => t.isWord).map((t) => t.text);
+  const answerWords = answerTokens.filter((t) => t.isWord).map((t) => t.text);
 
   const edits = diffWordLists(expectedWords, answerWords);
 

@@ -14,7 +14,11 @@ export class AnswerCheckService {
    * Checks the user's answer against the expected markup and returns
    * the result including correctness and display tokens for overlay.
    */
-  checkAnswer(answerRaw: string, expectedMarkupRaw: string, fallbackPlain: string): AnswerCheckResult {
+  checkAnswer(
+    answerRaw: string,
+    expectedMarkupRaw: string,
+    fallbackPlain: string,
+  ): AnswerCheckResult {
     const answer = (answerRaw ?? '').trim();
     const expectedMarkup = expectedMarkupRaw.trim();
 
@@ -281,4 +285,3 @@ function commonPrefixLength(left: string, right: string): number {
 
   return index;
 }
-

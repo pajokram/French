@@ -5,7 +5,9 @@
   "projects": {
     "FrenchCourse": {
       "projectType": "application",
-      "schematics": {},
+      "schematics": {
+        "@schematics/angular:component": { "inlineTemplate": false }
+      },
       "root": "",
       "sourceRoot": "src",
       "prefix": "app",
@@ -27,6 +29,7 @@
               },
               {
                 "glob": "*.csv",
+                "ignore": ["units.csv", "groups.csv"],
                 "input": "public/data",
                 "output": "data"
               },
@@ -106,12 +109,8 @@
               "zone.js/testing"
             ],
             "tsConfig": "tsconfig.spec.json",
-            "assets": [
-              {
-                "glob": "**/*",
-                "input": "public"
-              }
-            ],
+            "karmaConfig": "tools/karma.conf.cjs",
+            "assets": [],
             "styles": [
               "src/styles.css"
             ]

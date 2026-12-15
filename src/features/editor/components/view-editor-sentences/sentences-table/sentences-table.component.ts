@@ -28,6 +28,7 @@ export class SentencePairsTableComponent {
 
   // Inputs
   sentences = input.required<SentenceRow[]>();
+  onlyIssues = input(false);
   selectedSentenceId = input<number | null>(null);
 
   // Outputs
@@ -39,8 +40,10 @@ export class SentencePairsTableComponent {
 
   // UI
   query = signal('');
-  onlyIssues = signal(false);
-  onlyMissingAudio = signal(false);
+  resetSearch() {
+    this.query.set('');
+    this.viewport.scrollToIndex(0);
+  }
 
   @ViewChild('searchInput') searchInput?: ElementRef<HTMLInputElement>;
 
@@ -68,7 +71,6 @@ export class SentencePairsTableComponent {
           linkedCount: refs.length,
           unlinkedCount: fr.unlinkedCount + de.unlinkedCount,
           invalidLinkedCount: refs.filter((ref) => this.isInvalidTerm(byId.get(ref.id))).length,
-          missingAudio: !sentence.has_audio_fr || !sentence.has_audio_de,
         },
       };
     });
@@ -76,12 +78,16 @@ export class SentencePairsTableComponent {
 
   readonly filteredRows = computed(() => {
     const query = this.query().trim().toLowerCase();
-    const issues = this.onlyIssues();
-    const missingAudio = this.onlyMissingAudio();
-    return this.rows().filter(({ stats, search }) => {
+    const onlyIssues = this.onlyIssues();
+    return this.rows().filter(({ search, stats, sentence }) => {
       if (query && !search.includes(query)) return false;
-      if (missingAudio && !stats.missingAudio) return false;
-      return !issues || stats.unlinkedCount || stats.invalidLinkedCount || stats.missingAudio;
+      return (
+        !onlyIssues ||
+        stats.unlinkedCount > 0 ||
+        stats.invalidLinkedCount > 0 ||
+        !sentence.has_audio_fr ||
+        !sentence.has_audio_de
+      );
     });
   });
 

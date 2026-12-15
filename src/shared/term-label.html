@@ -1,0 +1,7 @@
+@for (part of parts(); track $index) {
+  @if (part.kind === 'hint') {
+    <span class="text-[0.88em] font-normal text-neutral-500">{{ part.text }}</span>
+  } @else {
+    <ng-container>{{ part.text }}</ng-container>
+  }
+}

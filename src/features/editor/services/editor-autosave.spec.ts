@@ -5,8 +5,6 @@ import { TTSService } from './tts.service';
 
 describe('Kursdaten im lokalen Editor', () => {
   const files: Record<string, string> = {
-    '/data/groups.csv': 'id;name',
-    '/data/units.csv': 'id;group_id;name',
     '/data/terms.csv': 'id;lang;term_text;has_audio;level\n4;fr;jour;true;A',
     '/data/term_links.csv': 'fr_id;de_id',
     '/data/sentences.csv': 'id;unit_id;fr;de\n2;1;Bonjour.;Guten Tag.',
@@ -22,12 +20,29 @@ describe('Kursdaten im lokalen Editor', () => {
     });
     const store = TestBed.inject(EditorStore);
     await store.loadAll();
-    expect(request).toHaveBeenCalledTimes(7);
+    expect(request).toHaveBeenCalledTimes(5);
     expect(store.hasTermAudio('fr', 4)).toBeTrue();
     expect(store.termById().get(4)?.level).toBe('A');
     store.updateTerm(4, { level: 'B' });
     expect(store.exportCSVs()['terms.csv']).toContain(';true;B');
     expect(store.sentences()[0].fr).toBe('Bonjour.');
+    expect(store.sentences()[0].unitId).toBe(1);
+    store.createSentence();
+    const exported = store.exportCSVs();
+    expect(exported['sentences.csv']).toContain('3;;;;');
+    expect(exported['sentences.csv']).toContain('2;1;Bonjour.');
+    expect(exported['groups.csv']).toBeUndefined();
+    expect(exported['units.csv']).toBeUndefined();
+  });
+
+  it('bricht den Import bei beschädigten CSV-Zeilen vor dem Ersetzen der Tabellen ab', async () => {
+    const broken = { ...files, '/data/sentences.csv': 'id;unit_id;fr;de\n12;3;Salut' };
+    spyOn(window, 'fetch').and.callFake(
+      async (url) => new Response(broken[String(url) as keyof typeof broken]),
+    );
+    const store = TestBed.inject(EditorStore);
+    await expectAsync(store.loadAll()).toBeRejectedWithError(/CSV/);
+    expect(store.terms()).toEqual([]);
   });
 
   it('speichert und entfernt Zeichnungen in alten Tabellen ohne den Audiostatus zu ändern', async () => {
@@ -163,11 +178,48 @@ describe('Automatisches Speichern im lokalen Editor', () => {
       '/generate/sentence',
       '/save/csv',
     ]);
+    expect(calls[1][1]?.method).toBe('POST');
+    expect(JSON.parse(String(calls[1][1]?.body))).toEqual({
+      id: 2,
+      lang: 'fr',
+      model: 'chirp-3-hd',
+    });
     expect(String(calls[0][1]?.body)).toContain('Bonsoir.');
     expect(String(calls[2][1]?.body)).toContain(';true;false');
     expect(store.loadAll).toHaveBeenCalledTimes(1);
     expect(store.selectedSentence()).toBe(2);
     expect(save.dirty()).toEqual([]);
+  });
+
+  it('übernimmt die getrennte Modellwahl erst beim nächsten manuellen Auftrag', async () => {
+    const tts = TestBed.inject(TTSService);
+    expect(tts.termModel()).toBe('chirp-3-hd');
+    tts.termModel.set('gemini-2.5-flash-tts');
+    tts.sentenceModel.set('gemini-2.5-pro-tts');
+    TestBed.tick();
+    expect(request).not.toHaveBeenCalled();
+    expect(save.dirty()).toEqual([]);
+    await tts.generateSentenceAudio(2, 'de');
+    await tts.generateTermAudio(4);
+    const jobs = request.calls.allArgs().filter(([url]) => String(url).includes('/generate/'));
+    expect(jobs.map(([, options]) => JSON.parse(String(options?.body)))).toEqual([
+      { id: 2, lang: 'de', model: 'gemini-2.5-pro-tts' },
+      { id: 4, model: 'gemini-2.5-flash-tts' },
+    ]);
+  });
+
+  it('wechselt bei einem Modellfehler nicht auf ein anderes Modell', async () => {
+    const tts = TestBed.inject(TTSService);
+    request.and.resolveTo(
+      Response.json({ success: false, error: 'Keine Berechtigung' }, { status: 502 }),
+    );
+    tts.sentenceModel.set('gemini-2.5-pro-tts');
+    const result = await tts.generateSentenceAudio(2, 'fr');
+    expect(result.success).toBeFalse();
+    expect(tts.error()).toBe('Keine Berechtigung');
+    expect(request).toHaveBeenCalledTimes(1);
+    expect(save.dirty()).toEqual([]);
+    expect(tts.busy()).toBeFalse();
   });
 
   it('startet keine Audioerzeugung, wenn der Text nicht gespeichert wurde', async () => {

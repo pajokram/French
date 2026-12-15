@@ -3,9 +3,7 @@ export function normalizeForCheck(input: string): string {
 
   // Normalize quotes
   // "l’amour" == "l'amour", „Bonjour“ == "Bonjour"
-  s = s
-    .replace(/[’‘]/g, "'")
-    .replace(/[“”]/g, '"');
+  s = s.replace(/[’‘]/g, "'").replace(/[“”]/g, '"');
 
   // Ignore punctuation
   // "Bonjour." == "Bonjour", "Salut, ça va ?" == "Salut ca va"
@@ -17,9 +15,7 @@ export function normalizeForCheck(input: string): string {
 
   // Normalize punctuation spacing
   // "Bonjour ,ça va ?" == "Bonjour, ça va?"
-  s = s
-    .replace(/\s+([,.;:!?])/g, '$1')
-    .replace(/([,.;:!?])([^\s])/g, '$1 $2');
+  s = s.replace(/\s+([,.;:!?])/g, '$1').replace(/([,.;:!?])([^\s])/g, '$1 $2');
 
   // Ignore accents
   // "français" == "francais", "ça" == "ca"

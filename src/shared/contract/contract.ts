@@ -3,23 +3,16 @@ import type { Level } from '../levels';
 export type Lang = 'fr' | 'de';
 
 export type TermCategory = 'verb' | 'noun' | 'expression' | 'adjective' | 'other';
+export const categoryLabels: Record<TermCategory, string> = {
+  noun: 'Substantiv',
+  verb: 'Verb',
+  expression: 'Ausdruck',
+  adjective: 'Adjektiv',
+  other: 'Sonstiges',
+};
+export const termCategories = Object.keys(categoryLabels) as TermCategory[];
 
 export type Genus = 'm' | 'f' | 'n' | 'pl' | 'mpl' | 'fpl' | 'npl' | 'm/f';
-
-export interface GroupRow {
-  id: number;
-  name: string;      // display label
-  date?: string;     // ISO "2025-09-10" recommended
-}
-
-export interface UnitRow {
-  id: number;
-  group_id: number;
-  name: string;      // display label
-  date?: string;     // ISO "2025-09-10" recommended
-  order?: number;    // optional explicit ordering inside group
-  tags?: string[];   // optional
-}
 
 export interface TermRow {
   id: number;
@@ -27,10 +20,10 @@ export interface TermRow {
   category?: TermCategory;
   level?: Level;
   term_text: string;
-  genus?: Genus;               // only meaningful if category === 'noun'
-  needsVowelArticle?: boolean;  // only meaningful if lang === 'fr' && category === 'noun'
+  genus?: Genus; // only meaningful if category === 'noun'
+  needsVowelArticle?: boolean; // only meaningful if lang === 'fr' && category === 'noun'
   ref?: string;
-  unitId?: number;              // introduced in
+  unitId?: number; // Optional legacy association
   tags?: string[];
   image?: string;
   has_audio: boolean;
@@ -44,19 +37,11 @@ export interface TermLinkRow {
 
 export interface SentenceRow {
   id: number;
-  unitId: number;
-  fr: string;     // template string with [] and {surface|#id}
+  unitId?: number;
+  fr: string; // template string with [] and {surface|#id}
   de: string;
   note?: string;
   has_audio_fr?: boolean;
   has_audio_de?: boolean;
   image?: string;
-}
-
-export interface AuthoringDB {
-  groups: GroupRow[];
-  units: UnitRow[];
-  terms: TermRow[];
-  termLinks: TermLinkRow[];
-  sentences: SentenceRow[];
 }

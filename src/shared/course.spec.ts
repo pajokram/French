@@ -1,8 +1,15 @@
-import { makePacks, packSize, packState, pending } from '../features/app/services/packs';
+import {
+  filterPackGaps,
+  makePacks,
+  packSize,
+  packState,
+  pending,
+} from '../features/app/services/packs';
 import { TestBed } from '@angular/core/testing';
 import { TermRow, SentenceRow } from './contract/contract';
-import { buildCourse, exportExtras, label } from './course';
-import { editableSentence } from '../features/editor/helpers/sentence-markup';
+import { exportExtras } from '../features/editor/services/course-export';
+import { buildCourse, label } from './course';
+import { editableSentence } from './helpers/sentence-markup';
 import { grade, planRound, readProfile } from '../features/app/services/learning';
 import { EditorStore } from '../features/editor/services/editor-store.service';
 import { TermLabel } from './term-label';
@@ -162,7 +169,7 @@ describe('Vokabelverwaltung', () => {
     store.updateSentenceText(4, 'fr', 'Un légume.');
     expect(store.hasSentenceAudio('fr', 4)).toBeFalse();
     expect(store.hasSentenceAudio('de', 4)).toBeTrue();
-    store.createSentence(1, terms[0]);
+    store.createSentence(terms[0]);
     expect(store.sentences()[1].fr).toBe('{légume|#20}');
   });
 });
@@ -179,6 +186,17 @@ describe('Lernpacks', () => {
       de: { ...fr.example.de, text: `Beispiel ${i + 1}.` },
     },
   }));
+
+  it('verwendet für Grundverben in beiden Richtungen genau die französische Vokabel', () => {
+    const verb: TermRow = { ...fr.term, category: 'verb', tags: ['Grundverben'] };
+    const forward = { ...fr, term: verb };
+    const backward = { ...de, cue: verb };
+    const noun = { ...fr, term: { ...fr.term, tags: ['Grundverben'] } };
+    const pool = [fr, de, forward, backward, noun];
+    expect(filterPackGaps(pool, 'verbs')).toEqual([forward, backward]);
+    expect(filterPackGaps(pool)).toBe(pool);
+    expect(readProfile(JSON.stringify({ history: {}, level: 'verbs' })).level).toBe('verbs');
+  });
 
   it('mischt Packinhalte pro Profil und behält die Einteilung beim Neuladen', () => {
     const first = makePacks(words, 'fr', 12345);
@@ -302,6 +320,16 @@ describe('Suche und eigene Vokabeln', () => {
     expect(index.dictionary('les legumes').map((t) => t.id)).toEqual([20]);
     expect(index.dictionary('Gemüse')).toEqual([terms[1]]);
     expect(index.dictionary('das gemuse')).toEqual([terms[1]]);
+  });
+
+  it('findet konjugierte Grundverben auch ohne ein passendes Beispiel', () => {
+    const verb: TermRow = { ...terms[0], term_text: 'voir {qc.}', category: 'verb' };
+    const noun: TermRow = { ...terms[0], id: 99, term_text: 'voir' };
+    const index = buildCourse([verb, noun], [], [], { relations: [], disabled: [] });
+    expect(index.dictionary('voyez')).toEqual([verb]);
+    expect(index.search('voyez')).toEqual([verb]);
+    expect(index.dictionary('voyiez')).toEqual([verb]);
+    expect(index.gaps).toEqual([]);
   });
 
   it('zeigt gleich geschriebene Übersetzungspaare nur einmal', () => {

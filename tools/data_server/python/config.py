@@ -23,9 +23,3 @@ TTS_VOICES = {
     "de": os.getenv("TTS_VOICE_DE", "de-DE-Chirp3-HD-Enceladus"),
 }
 TTS_SAMPLE_RATE = int(os.getenv("TTS_SAMPLE_RATE", "24000"))
-
-# Zentrale Konfiguration für TTS, Pfade, Defaults
-
-TTS_AUDIO_DIR = '../../public/sounds/'
-TTS_CSV_PATH = '../../public/data/terms.csv'
-# TODO: Weitere Konfigurationswerte

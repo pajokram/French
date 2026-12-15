@@ -1,9 +1,7 @@
 <div class="side-editor-root relative rounded-2xl border border-slate-200 bg-white p-3">
   <div class="mb-2 flex flex-col flex-nowrap items-start justify-between gap-2">
     <div class="flex items-center justify-between w-full gap-2">
-      <div class="text-sm font-extrabold text-slate-900">
-        {{ lang().toUpperCase() }} · Satz
-      </div>
+      <div class="text-sm font-extrabold text-slate-900">{{ lang().toUpperCase() }} · Satz</div>
 
       <!-- Audio Button -->
       <div class="flex items-center gap-1">
@@ -11,9 +9,11 @@
           <button
             type="button"
             class="flex items-center gap-1.5 rounded-lg border px-2 py-1 text-xs font-semibold transition"
-            [ngClass]="isPlaying()
-              ? 'border-emerald-300 bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
-              : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'"
+            [ngClass]="
+              isPlaying()
+                ? 'border-emerald-300 bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
+                : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+            "
             (click)="toggleAudio()"
             [title]="isPlaying() ? 'Stop audio' : 'Play audio'"
           >
@@ -28,36 +28,36 @@
 
           <!-- Regenerate Button -->
           <button
-              type="button"
-              class="flex items-center gap-1 rounded-lg border border-dashed border-slate-300 px-2 py-1 text-xs text-slate-500 hover:border-slate-400 hover:bg-slate-50 transition"
-              [disabled]="isGenerating()"
-              (click)="generateAudio()"
-              title="Audio neu generieren"
-            >
-              @if (isGenerating()) {
-                <mat-icon class="animate-spin" fontIcon="hourglass_empty"></mat-icon>
-              } @else {
-                <mat-icon fontIcon="autorenew"></mat-icon>
-                <span>Erneuern</span>
-              }
-            </button>
+            type="button"
+            class="flex items-center gap-1 rounded-lg border border-dashed border-slate-300 px-2 py-1 text-xs text-slate-500 hover:border-slate-400 hover:bg-slate-50 transition"
+            [disabled]="isGenerating()"
+            (click)="generateAudio()"
+            title="Audio neu generieren"
+          >
+            @if (isGenerating()) {
+              <mat-icon class="animate-spin" fontIcon="hourglass_empty"></mat-icon>
+            } @else {
+              <mat-icon fontIcon="autorenew"></mat-icon>
+              <span>Erneuern</span>
+            }
+          </button>
         } @else {
           <!-- No audio exists - show generate button if server available -->
           <button
-              type="button"
-              class="flex items-center gap-1 rounded-lg border border-dashed border-slate-300 px-2 py-1 text-xs text-slate-500 hover:border-slate-400 hover:bg-slate-50 transition"
-              [disabled]="isGenerating()"
-              (click)="generateAudio()"
-              title="Audio generieren"
-            >
-              @if (isGenerating()) {
-                <mat-icon class="animate-spin" fontIcon="hourglass_empty"></mat-icon>
-                <span>Generiere…</span>
-              } @else {
-                <mat-icon fontIcon="mic"></mat-icon>
-                <span>Erstellen</span>
-              }
-            </button>
+            type="button"
+            class="flex items-center gap-1 rounded-lg border border-dashed border-slate-300 px-2 py-1 text-xs text-slate-500 hover:border-slate-400 hover:bg-slate-50 transition"
+            [disabled]="isGenerating()"
+            (click)="generateAudio()"
+            title="Audio generieren"
+          >
+            @if (isGenerating()) {
+              <mat-icon class="animate-spin" fontIcon="hourglass_empty"></mat-icon>
+              <span>Generiere…</span>
+            } @else {
+              <mat-icon fontIcon="mic"></mat-icon>
+              <span>Erstellen</span>
+            }
+          </button>
         }
 
         @if (generateError()) {
@@ -68,11 +68,9 @@
       </div>
     </div>
 
-    <textarea #area
-      class="w-full min-h-[80px] rounded-xl border border-slate-200 bg-white px-3 py-2
-           text-sm leading-relaxed text-slate-600
-           placeholder:text-slate-300 placeholder:italic
-           outline-none focus:border-slate-400"
+    <textarea
+      #area
+      class="w-full min-h-[80px] rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm leading-relaxed text-neutral-800 placeholder:text-slate-300 placeholder:italic outline-none focus:border-slate-400"
       [ngModel]="markup() ? rawText() : plain().text"
       (ngModelChange)="setText($event)"
       placeholder="Satz eingeben und Wörter markieren …"
@@ -80,10 +78,17 @@
 
     <div class="flex flex-wrap items-center gap-3 text-xs">
       @if (!markup()) {
-        <button class="rounded-lg bg-amber-100 text-neutral-950 p-2 font-semibold" (click)="selectText(area,$event)">Markierung verknüpfen</button>
+        <button
+          class="rounded-lg bg-amber-100 text-neutral-950 p-2 font-semibold"
+          (click)="selectText(area, $event)"
+        >
+          Markierung verknüpfen
+        </button>
       }
-      <label><input type="checkbox" [(ngModel)]="markup"> Markup anzeigen</label>
-      @if (message()) {<span>{{ message() }}</span>}
+      <label><input type="checkbox" [(ngModel)]="markup" /> Markup anzeigen</label>
+      @if (message()) {
+        <span>{{ message() }}</span>
+      }
     </div>
   </div>
 
@@ -93,23 +98,32 @@
       Wort anklicken zum Bearbeiten
     </div>
 
-    <div class="whitespace-pre-wrap text-sm leading-relaxed  text-slate-700">
+    <div class="whitespace-pre-wrap text-sm/7 text-neutral-800">
       @for (seg of segs(); track $index) {
         @if (seg.kind === 'text') {
           <span>{{ seg.text }}</span>
         } @else if (seg.kind === 'altStart') {
-          <span class="rounded-md border border-violet-200/60 bg-violet-50/40 px-1 py-0.5 text-slate-600">[</span>
+          <span
+            class="rounded-md border border-violet-200/60 bg-violet-50/40 px-1 py-0.5 text-slate-600"
+            >[</span
+          >
         } @else if (seg.kind === 'altSep') {
-          <span class="mx-1 rounded-md border border-violet-200/60 bg-violet-50/40 px-1 py-0.5 text-slate-600">|</span>
+          <span
+            class="mx-1 rounded-md border border-violet-200/60 bg-violet-50/40 px-1 py-0.5 text-slate-600"
+            >|</span
+          >
         } @else if (seg.kind === 'altEnd') {
-          <span class="rounded-md border border-violet-200/60 bg-violet-50/40 px-1 py-0.5 text-slate-600">]</span>
+          <span
+            class="rounded-md border border-violet-200/60 bg-violet-50/40 px-1 py-0.5 text-slate-600"
+            >]</span
+          >
         } @else if (seg.kind === 'ann') {
           <button
             type="button"
-            class="inline rounded-md border px-1 my-0.5 transition"
+            class="inline text-left align-baseline transition-colors"
             [ngClass]="annClass(seg.termId)"
             (click)="onClickAnn(seg, $event)"
-            [title]="seg.termId ? ('term #' + seg.termId) : 'Unlinked — click to link'"
+            [title]="seg.termId ? 'Vokabel #' + seg.termId : 'Wort verknüpfen'"
           >
             {{ seg.surface }}
             @if (!seg.termId) {
@@ -158,7 +172,8 @@
         <app-term-picker
           [lang]="lang()"
           [suggestedDisplay]="pendingSurface()"
-          (choose)="onPickTerm($event)">
+          (choose)="onPickTerm($event)"
+        >
         </app-term-picker>
       </div>
     </div>

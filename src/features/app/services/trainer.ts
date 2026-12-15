@@ -1,27 +1,15 @@
-import { parseLevel } from '../../../shared/levels';
 import { computed, inject, Injectable, OnDestroy, signal } from '@angular/core';
-import { TermLinksService } from '../../../services/termLinks.service';
-import { TermsService } from '../../../services/terms.service';
-import { SentencesService } from '../../../services/sentence.service';
-import { buildCourse, Course, Extras, Gap, loadExtras } from '../../../shared/course';
+import { ActivatedRoute, Router } from '@angular/router';
+import { buildCourse, Course, Gap } from '../../../shared/course';
+import { loadCourse } from '../../../shared/course-files';
 import { TermRow } from '../../../shared/contract/contract';
 import { Voice } from '../../../shared/voice';
 import { editorLink } from '../../../shell/editor-routes';
-import { WordService } from './word.service';
-import { PracticeRouteStateService } from './route-state.service';
 import { Learning, planRound } from './learning';
-import { makePacks, packState, pending } from './packs';
+import { filterPackGaps, parsePackFilter, makePacks, packState, pending } from './packs';
 
 export type Tab = 'Üben' | 'Vokabeln' | 'Fortschritt';
 export type RoundKind = 'Pack' | 'Meine Vokabeln' | 'Wiederholung' | 'Einzelübung';
-export const categories = {
-  noun: 'Substantiv',
-  verb: 'Verb',
-  expression: 'Ausdruck',
-  adjective: 'Adjektiv',
-  other: 'Sonstiges',
-};
-
 export function vocabularyFor(course: Course, saved: ReadonlySet<number>) {
   const words: TermRow[] = [];
   const included = new Set<number>();
@@ -39,25 +27,38 @@ export function vocabularyFor(course: Course, saved: ReadonlySet<number>) {
   return { words, included, gaps };
 }
 
+export function correctCount(trainer: Trainer, id: number) {
+  const history = trainer.learning.history();
+  const translations = trainer.course().translations;
+  let count = history[id]?.correct ?? 0;
+  for (const other of translations.get(id) ?? []) {
+    const reverse = history[other.id];
+    if (!reverse) continue;
+    // Older attempts have no cue. Only attribute them when the translation is unique.
+    count +=
+      translations.get(other.id)?.length === 1
+        ? reverse.correct
+        : (reverse.correctByCue?.[id] ?? 0);
+  }
+  return count;
+}
+
 /** Shared only by the learner views. The editor keeps its own draft course. */
 @Injectable()
 export class Trainer implements OnDestroy {
-  private readonly terms = inject(TermsService);
-  private readonly links = inject(TermLinksService);
-  private readonly sentences = inject(SentencesService);
-  private readonly route = inject(PracticeRouteStateService);
-  private readonly extras = signal<Extras>({ relations: [], disabled: [] });
+  private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
   readonly learning = inject(Learning);
   readonly voice = inject(Voice);
-  readonly mode = inject(WordService).mode;
+  readonly mode = signal<'fr-de' | 'de-fr'>(
+    this.route.snapshot.queryParamMap.get('mode') === 'fr-de' ? 'fr-de' : 'de-fr',
+  );
   readonly editor = editorLink;
   readonly loading = signal(true);
   readonly error = signal(false);
   readonly tab = signal<Tab>('Üben');
   readonly searchQuery = signal('');
-  readonly course = computed(() =>
-    buildCourse(this.terms.terms(), this.links.links(), this.sentences.sentences(), this.extras()),
-  );
+  readonly course = signal<Course>(buildCourse([], [], [], { relations: [], disabled: [] }));
   readonly reviews = computed(() => {
     const history = this.learning.history();
     const now = this.now();
@@ -68,7 +69,7 @@ export class Trainer implements OnDestroy {
     const level = this.learning.level();
     const gaps = this.course().gaps;
     return makePacks(
-      level ? gaps.filter((g) => g.term.level === level) : gaps,
+      filterPackGaps(gaps, level),
       this.mode() === 'de-fr' ? 'fr' : 'de',
       this.learning.packSeed(),
     );
@@ -88,15 +89,9 @@ export class Trainer implements OnDestroy {
 
   async load() {
     try {
-      const [, , , extras] = await Promise.all([
-        this.terms.loadAll(),
-        this.links.loadAll(),
-        this.sentences.loadAll(),
-        loadExtras(),
-      ]);
-      this.extras.set(extras);
+      const { terms, links, sentences, extras } = await loadCourse();
+      this.course.set(buildCourse(terms, links, sentences, extras));
       this.learning.initializePacks();
-      this.mode.set(this.route.mode() === 'fr-de' ? 'fr-de' : 'de-fr');
       this.openPack(this.state().current);
     } catch {
       this.error.set(true);
@@ -117,13 +112,18 @@ export class Trainer implements OnDestroy {
   }
 
   changeLevel(value: string) {
-    this.learning.chooseLevel(parseLevel(value));
+    this.learning.chooseLevel(parsePackFilter(value));
     this.openPack(this.state().current);
   }
 
   switchMode() {
     this.mode.update((mode) => (mode === 'de-fr' ? 'fr-de' : 'de-fr'));
-    this.route.patch({ mode: this.mode() });
+    void this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: { mode: this.mode() },
+      queryParamsHandling: 'merge',
+      replaceUrl: true,
+    });
     this.openPack(this.state().current);
   }
 

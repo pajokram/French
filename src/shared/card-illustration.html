@@ -1,0 +1,9 @@
+@if (src(); as url) {
+  <img
+    class="h-full w-full object-contain"
+    alt=""
+    [src]="url"
+    (error)="failed.set(true)"
+    (load)="failed.set(false)"
+  />
+}

@@ -12,7 +12,8 @@ import {
 import { CdkVirtualScrollViewport, ScrollingModule } from '@angular/cdk/scrolling';
 import { NgTemplateOutlet } from '@angular/common';
 import { MatIcon } from '@angular/material/icon';
-import { TermLabel, TermTranslations } from '../../shared/term-label';
+import { TermLabel } from '../../shared/term-label';
+import { TermTranslations } from '../../shared/term-translations';
 import { fold, label } from '../../shared/course';
 import { TermRow } from '../../shared/contract/contract';
 import { EnterMotion } from '../../shared/motion';
@@ -20,39 +21,9 @@ import { RecordingButton } from '../../shared/recording-button';
 import { termRecording } from '../../shared/voice';
 import { WordProgress } from './word-progress';
 import { ExportPdfService } from './services/export-pdf.service';
-import { Trainer } from './services/trainer';
+import { correctCount, Trainer } from './services/trainer';
 
-@Component({
-  selector: 'add-word',
-  imports: [MatIcon],
-  host: { class: 'inline-flex shrink-0' },
-  template: `
-    @if (trainer.vocabulary().included.has(term().id)) {
-      <span
-        class="grid size-10 place-items-center text-neutral-500"
-        role="img"
-        aria-label="In meinen Vokabeln"
-        title="In meinen Vokabeln"
-        ><mat-icon>check</mat-icon></span
-      >
-    } @else {
-      <button
-        class="grid size-10 place-items-center rounded-xl bg-amber-300 hover:bg-amber-200 active:bg-amber-400"
-        [attr.aria-label]="label(term()) + ' zu meinen Vokabeln hinzufügen'"
-        title="Zu meinen Vokabeln hinzufügen"
-        (click)="trainer.learning.addWord(term().id)"
-      >
-        <mat-icon>add</mat-icon>
-      </button>
-    }
-  `,
-})
-export class AddWord {
-  readonly trainer = inject(Trainer);
-  readonly term = input.required<TermRow>();
-  readonly label = label;
-}
-
+import { AddWord } from './add-word';
 @Component({
   selector: 'app-vocabulary',
   imports: [
@@ -160,18 +131,6 @@ export class VocabularyComponent {
   }
 
   correctCount(id: number) {
-    const history = this.trainer.learning.history();
-    const translations = this.trainer.course().translations;
-    let count = history[id]?.correct ?? 0;
-    for (const other of translations.get(id) ?? []) {
-      const reverse = history[other.id];
-      if (!reverse) continue;
-      // Older attempts have no cue. Only attribute them when the translation is unique.
-      count +=
-        translations.get(other.id)?.length === 1
-          ? reverse.correct
-          : (reverse.correctByCue?.[id] ?? 0);
-    }
-    return count;
+    return correctCount(this.trainer, id);
   }
 }

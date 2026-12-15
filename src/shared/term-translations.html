@@ -1,0 +1,6 @@
+@for (term of terms(); track term.id) {
+  @if (!$first) {
+    <span> · </span>
+  }
+  <term-label [term]="term" />
+}

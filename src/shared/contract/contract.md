@@ -1,270 +1,57 @@
-# Authoring Contract v1
+# Datenformat des Französischkurses
 
-Dieses Dokument definiert das Datenformat zwischen:
+Die fünf bearbeitbaren Tabellen liegen in [public/data](../../../public/data/). Sie verwenden UTF-8, eine Kopfzeile und das Semikolon als Feldtrenner. Felder mit Semikolon, Anführungszeichen oder Zeilenumbruch brauchen doppelte Anführungszeichen. Ein Anführungszeichen im Feld wird verdoppelt.
 
-- Editor
-- Application Runtime (Frontend)
-- Import / Export Tools
+Wort- und Satz-IDs sind positive ganze Zahlen. Jeder Typ hat einen eigenen Nummernkreis. Bestehende IDs bleiben stabil, damit Verweise, Aufnahmen, Lernstände und Quellen weiter zum richtigen Eintrag gehören. Beim Anlegen vergibt der Editor die nächste freie ID oberhalb des bisherigen Maximums.
 
-**Format:** CSV mit `;` als Delimiter, UTF-8.
+## Wörter und Übersetzungen
 
-**Regel:** Alle Referenzen erfolgen __ausschließlich__ über numerische IDs.
-
----
-
-## Inhaltsverzeichnis
-
-1. [Tabellen-Übersicht](#tabellen-übersicht)
-2. [groups.csv](#groupscsv)
-3. [units.csv](#unitscsv)
-4. [terms.csv](#termscsv)
-5. [term_links.csv](#term_linkscsv)
-6. [sentences.csv](#sentencescsv)
-7. [Sentence Syntax](#sentence-syntax)
-
----
-
-## Tabellen-Übersicht
-
-### Aktive Tabellen
-
-| Datei          | Beschreibung                          |
-|----------------|---------------------------------------|
-| groups.csv     | Übergeordnete Gruppen (Semester, etc.)|
-| units.csv      | Logische Einheiten (Lektionen)        |
-| terms.csv      | Begriffe beider Sprachen              |
-| term_links.csv | Übersetzungsbeziehungen               |
-| sentences.csv  | Sätze mit Annotationen                |
-
-### Geplant (optional)
-
-| Datei        | Beschreibung         |
-|--------------|----------------------|
-| media.csv    | Medienreferenzen     |
-
----
-
-## groups.csv
-
-Definiert übergeordnete Gruppen wie:
-
-- Semester
-- Bücher
-- Freie Sammlungen
-
-### Schema
+In `terms.csv` hat jede Sprachfassung eine eigene Zeile. Französisch und Deutsch teilen sich den Nummernkreis.
 
 ```csv
-id;name;date
+id;lang;term_text;category;genus;needs_vowel_article;unit_id;ref;tags;has_audio;level;image
+2585;fr;être;verb;;;;;Grundverben;false;A;
+2586;de;sein;verb;;;;;;false;A;
 ```
 
-### Felder
+| Feld | Bedeutung |
+| --- | --- |
+| `lang` | `fr` oder `de` |
+| `term_text` | Grundform. Zusatzteile wie bei `{s'}inscrire {à qc.}` erscheinen optisch zurückgenommen. |
+| `category` | `verb`, `noun`, `expression`, `adjective` oder `other` |
+| `genus` | Bei Nomen `m`, `f`, `n`, `m/f`, `pl`, `mpl`, `fpl` oder `npl` |
+| `needs_vowel_article` | `true` für den französischen Artikel l’ vor Vokal oder stummem h |
+| `unit_id`, `ref` | Optionale Angaben aus älteren Beständen. Für neue Wörter können beide Felder leer bleiben. |
+| `tags` | Durch Komma getrennte Themen. `Grundverben` bei französischen Verben schaltet sie für die entsprechenden Packs frei, sobald passende Übungen vorhanden sind. |
+| `level` | `A` für A1–A2, `B` für B1–B2, `C` für C1–C2. Leere Werte sind keiner Niveaustufe zugeordnet. |
+| `has_audio` | `true` nur mit passender Aufnahme unter `public/sounds/term_{lang}{id}.mp3`. Neue Einträge beginnen mit `false`. |
+| `image` | Optionaler Dateiname einer SVG- oder PNG-Datei unter `public/illustrations/` |
 
-| Feld | Beschreibung     | Pflicht |
-|------|------------------|---------|
-| id   | Eindeutige ID    | ✓       |
-| name | Anzeigename      | ✓       |
-| date | Datum (ISO)      | –       |
-
-### Beispiel
-
-```csv
-id;name;date
-1;WiSe 2025;2025-09-10
-2;SoSe 2026;2026-01-28
-```
-
----
-
-## units.csv
-
-Definiert logische Einheiten innerhalb einer Gruppe:
-
-- Lektionen
-- Kapitel
-
-### Schema
-
-```csv
-id;group_id;name;date;order
-```
-
-### Felder
-
-| Feld     | Beschreibung                  | Pflicht |
-|----------|-------------------------------|---------|
-| id       | Eindeutige ID                 | ✓       |
-| group_id | Referenz auf groups.csv       | ✓       |
-| name     | Anzeigename                   | ✓       |
-| date     | Datum (ISO-Format)            | –       |
-| order    | Sortierreihenfolge in Gruppe  | –       |
-
-### Beispiel
-
-```csv
-id;group_id;name;date;order
-1;1;Lektion 1 | 10.09.;2025-09-10;1
-2;1;Lektion 2 | 17.09.;2025-09-17;2
-13;2;Lektion 1 | 28.01.;2026-01-28;1
-```
-
----
-
-## terms.csv
-
-Alle Begriffe beider Sprachen.
-
-### Schema
-
-```csv
-id;lang;term_text;category;genus;needs_vowel_article;unit_id;ref;tags
-```
-
-### Felder
-
-| Feld                | Beschreibung                              | Pflicht | Werte                                                                  |
-|---------------------|-------------------------------------------|---------|------------------------------------------------------------------------|
-| id                  | Eindeutige ID                             | ✓       |                                                                        |
-| lang                | Sprache                                   | ✓       | `fr` / `de`                                                            |
-| term_text           | Anzeigeform                               | ✓       |                                                                        |
-| category            | Wortart                                   | ✓       | `verb` / `noun` / `adjective` / `expression` / `other`                 |
-| genus               | Geschlecht                                | –       | `m` / `f` / `n` / `pl` / `mpl` / `fpl` / `npl` / `m/f` |
-| needs_vowel_article | Erfordert Vokal-Artikel (nur Französisch) | –       | `true` / `false`                                                       |
-| unit_id             | Einführungseinheit                        | –       |                                                                        |
-| ref                 | Externe Referenz                          | –       |                                                                        |
-| tags                | Zusätzliche Tags                          | –       |                                                                        |
-
-### Beispiel
-
-```csv
-id;lang;term_text;category;genus;needs_vowel_article;unit_id
-701;fr;s'inscrire à qc.;verb;;;1
-702;fr;cours de français;noun;m;false;1
-801;de;sich anmelden;verb;;;1
-802;de;Französischkurs;noun;m;;1
-```
-
----
-
-## term_links.csv
-
-Übersetzungsbeziehungen zwischen Terms.
-
-> **Hinweis:** m:n Beziehungen sind erlaubt.
-
-### Schema
+In `term_links.csv` steht links immer die französische ID. Pro Übersetzung gibt es genau eine Zeile, die für beide Richtungen gilt. Kleinere Prioritäten erscheinen zuerst. Ein leerer Wert wird beim Sortieren wie 999 behandelt.
 
 ```csv
 fr_id;de_id;priority
+2585;2586;
 ```
 
-### Felder
+Weitere Beziehungen wie Wortfamilien stehen in `term_relations.csv`. Die Felder `source` und `target` enthalten Wort-IDs, `kind` die Art der Beziehung. Solche Verweise erzeugen keine Übersetzungslücke.
 
-| Feld     | Beschreibung                | Pflicht |
-|----------|-----------------------------|---------|
-| fr_id    | ID des französischen Terms  | ✓       |
-| de_id    | ID des deutschen Terms      | ✓       |
-| priority | Priorität der Übersetzung   | –       |
+## Sätze und Lücken
 
-### Beispiel
+In `sentences.csv` stehen beide Sprachfassungen zusammen. `unit_id`, `note` und `image` sind optional. Die Audiofelder geben an, ob `public/sounds/fr{id}.mp3` und `public/sounds/de{id}.mp3` verfügbar sind.
 
 ```csv
-fr_id;de_id;priority
-701;801;1
-702;802;1
+id;unit_id;fr;de;note;has_audio_fr;has_audio_de;image
+876;;Je {suis|#2585} déjà là.;Ich {bin|#2586} schon da.;;false;false;
 ```
 
----
+- `{suis|#2585}` zeigt „suis“ an und verweist auf „être“. Die Form bleibt im Satz erhalten und wird von der Suche erfasst. Eine Markierung ohne ID ist ein offener Verweis im Editor.
+- Eine Lücke erfordert ein einzelnes, abgegrenztes Wort mit mindestens drei Buchstaben. Innere Apostrophe und Bindestriche sind erlaubt. Die Ziel-ID muss genau einmal vorkommen. Auf der Gegenseite muss genau eine passende Übersetzung markiert sein.
+- In `[Variante A|Variante B]` ist die erste Variante die Anzeigefassung. Sätze mit Alternativen bleiben als Beispiele verfügbar und erzeugen keine Lücken.
+- Eine Zeile in `exercise_overrides.csv` mit `sentence` und `term` deaktiviert die Lücke für genau diesen Satz und dieses Zielwort. Der Wortverweis bleibt bestehen.
 
-## sentences.csv
+## Pflege und Prüfung
 
-Sätze mit Templates und Annotationen inline.
+Die Lern-App filtert leere Wörter und unvollständige Satzpaare aus. Der Editor lädt auch Entwürfe. Die historischen Dateien `units.csv` und `groups.csv` werden nicht benötigt. [quellen.csv](../../../public/data/quellen.csv) dokumentiert die Herkunft der importierten Inhalte und wird getrennt gepflegt. Bei Änderungen an übernommenen Sätzen müssen die Quellen bei der richtigen Satz-ID bleiben.
 
-### Schema
-
-```csv
-id;unit_id;fr;de;note
-```
-
-### Felder
-
-| Feld    | Beschreibung            | Pflicht |
-|---------|-------------------------|---------|
-| id      | Eindeutige ID           | ✓       |
-| unit_id | Zugehörige Einheit      | ✓       |
-| fr      | Französischer Satz      | ✓       |
-| de      | Deutscher Satz          | ✓       |
-| note    | Zusätzliche Anmerkungen | –       |
-
-### Beispiel
-
-```csv
-id;unit_id;fr;de
-1;1;Je vais {m'inscrire à|#701} un {cours de français|#702}.;Ich {melde mich an|#801} zu einem {Französischkurs|#802}.
-```
-
----
-
-## Sentence Syntax
-
-Die Sentence Syntax ermöglicht Annotationen und Alternativen innerhalb von Sätzen.
-
-### Annotation (Term-Referenz)
-
-Verknüpft Textfragmente mit Term-IDs.
-
-**Syntax:**
-
-```
-{surface|#termId}
-```
-
-**Beispiel:**
-
-```
-Je mange {une pomme|#123}.
-```
-
-**Unresolved (Editor-Modus):**
-
-```
-{une pomme}
-```
-
-### Template Alternatives
-
-Definiert austauschbare Varianten.
-
-**Syntax:**
-
-```
-[A|B|C]
-```
-
-**Beispiel:**
-
-```
-Je [mange|bouffe] {une pomme|#123}.
-```
-
-**Verschachtelung erlaubt:**
-
-```
-[Je mange une pomme|Je [bouffe|mange] une pomme]
-```
-
-### Default Representative
-
-> **Regel:** Der **erste Eintrag** jeder Alternative wird als Standardform verwendet.
-
-**Beispiel:**
-
-```
-[Je mange une pomme|Je bouffe une pomme].
-```
-
-**Representative:**
-
-```
-Je mange une pomme.
-```
+Führe vor einer Veröffentlichung im Projektverzeichnis `python3 tools/check_course.py` aus. Die Prüfung kontrolliert IDs, Sprachzuordnungen, Verweise und die Abdeckung mit zweisprachigen Beispielen. Prüfe Bedeutung und Grammatik im Editor. Die eigentliche Lückenlogik steht in [course.ts](../course.ts), die Feldtypen in [contract.ts](contract.ts).

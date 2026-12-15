@@ -17,7 +17,7 @@ import { fold, Gap } from './course';
 import { sentenceRecording, termRecording, Voice } from './voice';
 import { reducedMotion } from './motion';
 import { RecordingButton } from './recording-button';
-import { shuffled } from '../features/app/services/learning';
+import { shuffled } from './helpers/shuffle';
 
 const isLetter = (char: string) => /^\p{L}$/u.test(char);
 

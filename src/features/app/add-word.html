@@ -1,0 +1,18 @@
+@if (trainer.vocabulary().included.has(term().id)) {
+  <span
+    class="grid size-10 place-items-center text-neutral-500"
+    role="img"
+    aria-label="In meinen Vokabeln"
+    title="In meinen Vokabeln"
+    ><mat-icon>check</mat-icon></span
+  >
+} @else {
+  <button
+    class="grid size-10 place-items-center rounded-xl bg-amber-300 hover:bg-amber-200 active:bg-amber-400"
+    [attr.aria-label]="label(term()) + ' zu meinen Vokabeln hinzufügen'"
+    title="Zu meinen Vokabeln hinzufügen"
+    (click)="trainer.learning.addWord(term().id)"
+  >
+    <mat-icon>add</mat-icon>
+  </button>
+}

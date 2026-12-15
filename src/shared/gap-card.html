@@ -12,11 +12,11 @@
       @for (lang of [source(), target()]; track lang) {
         <div class="flex shrink-0 items-center justify-between gap-2" [attr.lang]="lang">
           <div
-            class="min-w-0 wrap-anywhere text-pretty leading-snug"
+            class="min-w-0 wrap-anywhere text-pretty leading-[1.75]"
             [class]="
               lang === target()
-                ? 'text-lg font-semibold sm:text-xl [@media(max-height:740px)]:text-base'
-                : 'text-neutral-700 [@media(max-height:740px)]:text-sm'
+                ? 'text-lg/[1.75] font-semibold sm:text-xl/[1.75] [@media(max-height:740px)]:text-base/[1.65]'
+                : 'text-neutral-700 [@media(max-height:740px)]:text-sm/[1.65]'
             "
           >
             @for (part of ex[lang].parts; track $index) {
@@ -39,9 +39,12 @@
                 </button>
               } @else if (part.id) {
                 <button
-                  class="max-w-full rounded-md px-0.5 text-left align-baseline enabled:hover:underline"
-                  [class.bg-amber-200]="part.id === g.cue.id"
-                  [class.bg-amber-100]="done() && part.id !== g.cue.id"
+                  class="max-w-full rounded-md text-left align-baseline enabled:hover:decoration-neutral-700"
+                  [class]="
+                    part.id === g.cue.id
+                      ? 'bg-amber-300 px-1 text-neutral-950'
+                      : 'underline decoration-neutral-300 decoration-1 underline-offset-4'
+                  "
                   [disabled]="!done() || preview()"
                   (click)="openWord.emit(part.id)"
                 >

@@ -2,21 +2,24 @@ import { signal } from '@angular/core';
 import { gsap } from 'gsap';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { TermsService } from '../../services/terms.service';
-import { TermLinksService } from '../../services/termLinks.service';
-import { SentencesService } from '../../services/sentence.service';
+import { buildCourse } from '../../shared/course';
+import { TermRow } from '../../shared/contract/contract';
 import { AppComponent } from './app';
 import { Learning } from './services/learning';
 import { Trainer } from './services/trainer';
 
 describe('Übergänge der Lern-App', () => {
-  function setup(reduced: boolean) {
+  function setup(reduced: boolean, pairs = 1) {
     spyOn(window, 'matchMedia').and.returnValue({ matches: reduced } as MediaQueryList);
     spyOn(Trainer.prototype, 'load').and.resolveTo();
-    const terms = [
-      { id: 1, lang: 'fr', term_text: 'chat', level: 'A' },
-      { id: 2, lang: 'de', term_text: 'Katze', level: 'A' },
-    ];
+    const links = Array.from({ length: pairs }, (_, index) => ({
+      fr_id: 2 * index + 1,
+      de_id: 2 * index + 2,
+    }));
+    const terms = links.flatMap<TermRow>(({ fr_id, de_id }) => [
+      { id: fr_id, lang: 'fr', term_text: 'chat', level: 'A', has_audio: false },
+      { id: de_id, lang: 'de', term_text: 'Katze', level: 'A', has_audio: false },
+    ]);
     const learning = {
       level: signal<string | undefined>(undefined),
       chooseLevel: (level?: string) => learning.level.set(level),
@@ -32,21 +35,22 @@ describe('Übergänge der Lern-App', () => {
       complete: jasmine.createSpy(),
     };
     TestBed.configureTestingModule({
-      providers: [
-        provideRouter([]),
-        { provide: Learning, useValue: learning },
-        { provide: TermsService, useValue: { terms: () => terms } },
-        { provide: TermLinksService, useValue: { links: () => [{ fr_id: 1, de_id: 2 }] } },
-        {
-          provide: SentencesService,
-          useValue: {
-            sentences: () => [{ id: 1, unitId: 1, fr: 'Le {chat|#1}.', de: 'Die {Katze|#2}.' }],
-          },
-        },
-      ],
+      providers: [provideRouter([]), { provide: Learning, useValue: learning }],
     });
     const fixture = TestBed.createComponent(AppComponent);
     const trainer = fixture.componentInstance.trainer;
+    trainer.course.set(
+      buildCourse(
+        terms,
+        links,
+        links.map(({ fr_id, de_id }, index) => ({
+          id: index + 1,
+          fr: 'Le {chat|#' + fr_id + '} ' + index + '.',
+          de: 'Die {Katze|#' + de_id + '} ' + index + '.',
+        })),
+        { relations: [], disabled: [] },
+      ),
+    );
     const root: HTMLElement = fixture.nativeElement;
     const find = (selector: string) => root.querySelector<HTMLElement>(selector)!;
     const render = () => {
@@ -216,6 +220,32 @@ describe('Übergänge der Lern-App', () => {
     frame.querySelector('button')!.click();
     render();
     expect(find('gap-card').parentElement).toBe(frame);
+  });
+
+  it('öffnet mit Enter nur vom Packabschluss aus die Vorschau des nächsten Packs', () => {
+    const { trainer, learning, load, render, find } = setup(true, 9);
+    load();
+    trainer.startQuestions();
+    learning.seen.set(new Set(trainer.pack().ids));
+    trainer.index.set(trainer.round().length);
+    render();
+    expect(find('[aria-keyshortcuts="Enter"]')).toBeTruthy();
+    const press = (repeat = false) =>
+      document.dispatchEvent(
+        new KeyboardEvent('keydown', { key: 'Enter', repeat, cancelable: true }),
+      );
+    press(true);
+    trainer.searchQuery.set('chat');
+    press();
+    trainer.searchQuery.set('');
+    trainer.navigate('Vokabeln');
+    press();
+    expect(trainer.packIndex()).toBe(0);
+    trainer.navigate('Üben');
+    press();
+    render();
+    expect(trainer.packIndex()).toBe(1);
+    expect(find('pack-preview')).toBeTruthy();
   });
 
   it('überspringt Animationen bei reduzierter Bewegung', () => {

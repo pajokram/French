@@ -1,24 +1,47 @@
 import { CdkVirtualScrollViewport, ScrollingModule } from '@angular/cdk/scrolling';
 import { revealRow } from '../editor-list';
-import {CommonModule} from '@angular/common';
-import {Component, computed, ElementRef, HostListener, inject, signal, output, ViewChild} from '@angular/core';
-import {FormsModule} from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import {
+  Component,
+  computed,
+  ElementRef,
+  HostListener,
+  inject,
+  signal,
+  output,
+  ViewChild,
+} from '@angular/core';
+import { FormsModule } from '@angular/forms';
 
-import {EditorAutosave} from '../../services/editor-autosave';
-import {EditorStore} from '../../services/editor-store.service';
-import {Lang, TermRow} from '../../../../shared/contract/contract';
-import {getSortableText} from '../../../../shared/helpers/term-display-markup';
-import { TermLabel, TermTranslations } from '../../../../shared/term-label';
-import {label, languages, fold, relationKinds} from '../../../../shared/course';
-import {GapPreview} from '../gap-preview';
-import {TermEditorComponent} from '../shared/term-editor/term-editor.component';
+import { EditorAutosave } from '../../services/editor-autosave';
+import { EditorStore } from '../../services/editor-store.service';
+import {
+  Lang,
+  TermRow,
+  termCategories,
+  categoryLabels,
+} from '../../../../shared/contract/contract';
+import { getSortableText } from '../../../../shared/helpers/term-display-markup';
+import { TermLabel } from '../../../../shared/term-label';
+import { TermTranslations } from '../../../../shared/term-translations';
+import { label, languages, fold, relationKinds } from '../../../../shared/course';
+import { GapPreview } from '../gap-preview';
+import { TermEditorComponent } from '../shared/term-editor/term-editor.component';
 
 type SortKey = 'id' | 'display' | 'count';
 
 @Component({
   standalone: true,
   selector: 'app-all-terms-translations',
-  imports: [TermLabel, TermTranslations, ScrollingModule, CommonModule, FormsModule, TermEditorComponent, GapPreview],
+  imports: [
+    TermLabel,
+    TermTranslations,
+    ScrollingModule,
+    CommonModule,
+    FormsModule,
+    TermEditorComponent,
+    GapPreview,
+  ],
   templateUrl: './view-editor-terms.component.html',
 })
 export class ViewEditorTermsComponent {
@@ -36,8 +59,17 @@ export class ViewEditorTermsComponent {
   quality = signal('');
   category = signal('');
   topic = signal('');
-  categories = ['noun','verb','adjective','expression','other'];
-  checks = ['Ohne Übersetzung','Ohne Beispiel','Ohne Übung','Audio fehlt oder veraltet','Angaben fehlen','Mögliche Dubletten','Ohne Thema'];
+  categories = termCategories;
+  categoryLabels = categoryLabels;
+  checks = [
+    'Ohne Übersetzung',
+    'Ohne Beispiel',
+    'Ohne Übung',
+    'Audio fehlt oder veraltet',
+    'Angaben fehlen',
+    'Mögliche Dubletten',
+    'Ohne Thema',
+  ];
   languageFilter = signal<Lang | 'all'>('all');
   sortKey = signal<SortKey>('display');
   @ViewChild('searchInput') searchInput?: ElementRef<HTMLInputElement>;
@@ -49,12 +81,22 @@ export class ViewEditorTermsComponent {
   suggestions = computed(() => {
     const t = this.selected();
     if (!t || !this.relatedQuery().trim()) return [];
-    return this.store.course().search(this.relatedQuery()).filter(o => o.lang === t.lang && o.id !== t.id).slice(0,8);
+    return this.store
+      .course()
+      .search(this.relatedQuery())
+      .filter((o) => o.lang === t.lang && o.id !== t.id)
+      .slice(0, 8);
   });
-  translation(t:TermRow) {return this.store.course().translations.get(t.id)?.map(label).join(' · ');}
-  create(lang:string,text:string) {
+  translation(t: TermRow) {
+    return this.store.course().translations.get(t.id)?.map(label).join(' · ');
+  }
+  create(lang: string, text: string) {
     if (!text.trim()) return;
-    const term = this.store.createTerm({lang:lang === 'fr' ? 'fr' : 'de',term_text:text.trim(),has_audio:false});
+    const term = this.store.createTerm({
+      lang: lang === 'fr' ? 'fr' : 'de',
+      term_text: text.trim(),
+      has_audio: false,
+    });
     this.selectedTermId.set(term.id);
     this.adding.set(false);
   }
@@ -70,10 +112,13 @@ export class ViewEditorTermsComponent {
     return repeated;
   });
 
-  private readonly alphabetical = computed(() => this.store.terms()
-    .map(term => ({ term, text: getSortableText(term.term_text) }))
-    .sort((a, b) => a.text.localeCompare(b.text) || a.term.id - b.term.id)
-    .map(entry => entry.term));
+  private readonly alphabetical = computed(() =>
+    this.store
+      .terms()
+      .map((term) => ({ term, text: getSortableText(term.term_text) }))
+      .sort((a, b) => a.text.localeCompare(b.text) || a.term.id - b.term.id)
+      .map((entry) => entry.term),
+  );
 
   readonly filteredTerms = computed(() => {
     const course = this.store.course();
@@ -83,29 +128,41 @@ export class ViewEditorTermsComponent {
     const language = this.languageFilter();
     const category = this.category();
     const topic = this.topic();
-    const eligible = quality === 'Ohne Übung'
-      ? new Set(course.gaps.filter(g => !g.disabled).map(g => g.term.id))
-      : null;
+    const eligible =
+      quality === 'Ohne Übung'
+        ? new Set(course.gaps.filter((g) => !g.disabled).map((g) => g.term.id))
+        : null;
     const pool = !query && sort === 'display' ? this.alphabetical() : course.search(query);
-    const visible = pool.filter(t => {
+    const visible = pool.filter((t) => {
       if (language !== 'all' && language !== t.lang) return false;
       if (category && category !== t.category) return false;
       if (topic && !course.topics.get(t.id)?.includes(topic)) return false;
       switch (quality) {
-        case 'Ohne Übersetzung': return !course.translations.has(t.id);
-        case 'Ohne Thema': return !course.topics.get(t.id)?.length;
-        case 'Ohne Beispiel': return !course.examples.has(t.id);
-        case 'Ohne Übung': return !eligible?.has(t.id);
-        case 'Audio fehlt oder veraltet': return !t.has_audio;
-        case 'Angaben fehlen': return !t.category || (t.category === 'noun' && !t.genus);
-        case 'Mögliche Dubletten': return this.duplicates().has(t.lang + fold(t.term_text));
-        default: return true;
+        case 'Ohne Übersetzung':
+          return !course.translations.has(t.id);
+        case 'Ohne Thema':
+          return !course.topics.get(t.id)?.length;
+        case 'Ohne Beispiel':
+          return !course.examples.has(t.id);
+        case 'Ohne Übung':
+          return !eligible?.has(t.id);
+        case 'Audio fehlt oder veraltet':
+          return !t.has_audio;
+        case 'Angaben fehlen':
+          return !t.category || (t.category === 'noun' && !t.genus);
+        case 'Mögliche Dubletten':
+          return this.duplicates().has(t.lang + fold(t.term_text));
+        default:
+          return true;
       }
     });
-    if (sort === 'id') return visible.sort((a,b) => a.id - b.id);
-    if (sort === 'count') return visible.sort((a,b) =>
-      (course.translations.get(b.id)?.length ?? 0) - (course.translations.get(a.id)?.length ?? 0)
-      || a.id - b.id);
+    if (sort === 'id') return visible.sort((a, b) => a.id - b.id);
+    if (sort === 'count')
+      return visible.sort(
+        (a, b) =>
+          (course.translations.get(b.id)?.length ?? 0) -
+            (course.translations.get(a.id)?.length ?? 0) || a.id - b.id,
+      );
     return visible;
   });
 
@@ -127,9 +184,11 @@ export class ViewEditorTermsComponent {
     }
 
     const currentId = this.selectedTermId();
-    const currentIndex = currentId == null ? -1 : list.findIndex((termRow) => termRow.id === currentId);
+    const currentIndex =
+      currentId == null ? -1 : list.findIndex((termRow) => termRow.id === currentId);
 
-    const nextIndexUnclamped = currentIndex < 0 ? (offset > 0 ? 0 : list.length - 1) : currentIndex + offset;
+    const nextIndexUnclamped =
+      currentIndex < 0 ? (offset > 0 ? 0 : list.length - 1) : currentIndex + offset;
     const nextIndex = Math.max(0, Math.min(list.length - 1, nextIndexUnclamped));
 
     const nextId = list[nextIndex]?.id ?? null;
@@ -142,7 +201,11 @@ export class ViewEditorTermsComponent {
   @HostListener('document:keydown', ['$event'])
   onDocumentKeydown(keyboardEvent: KeyboardEvent) {
     const target = keyboardEvent.target as HTMLElement | null;
-    const isTyping = !!target && (['BUTTON','SELECT','INPUT'].includes(target.tagName) || target.tagName === 'TEXTAREA' || target.getAttribute('contenteditable') === 'true');
+    const isTyping =
+      !!target &&
+      (['BUTTON', 'SELECT', 'INPUT'].includes(target.tagName) ||
+        target.tagName === 'TEXTAREA' ||
+        target.getAttribute('contenteditable') === 'true');
     if (isTyping) {
       return;
     }
@@ -174,7 +237,10 @@ export class ViewEditorTermsComponent {
       return;
     }
 
-    if ((keyboardEvent.ctrlKey || keyboardEvent.metaKey) && keyboardEvent.key.toLowerCase() === 'f') {
+    if (
+      (keyboardEvent.ctrlKey || keyboardEvent.metaKey) &&
+      keyboardEvent.key.toLowerCase() === 'f'
+    ) {
       keyboardEvent.preventDefault();
       this.searchInput?.nativeElement?.focus();
       this.searchInput?.nativeElement?.select();
@@ -202,7 +268,7 @@ export class ViewEditorTermsComponent {
   async mergeSelectedTerms() {
     const ids = Array.from(this.selectedTermIds());
     if (ids.length < 2) return;
-    if (new Set(ids.map(id => this.store.termById().get(id)?.lang)).size !== 1) {
+    if (new Set(ids.map((id) => this.store.termById().get(id)?.lang)).size !== 1) {
       alert('Nur Einträge derselben Sprache können zusammengeführt werden.');
       return;
     }

@@ -9,17 +9,7 @@ export function illustrationUrl(file?: string): string | undefined {
   selector: 'card-illustration',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'shrink-0', '[class.hidden]': '!src() || failed()' },
-  template: `
-    @if (src(); as url) {
-      <img
-        class="h-full w-full object-contain"
-        alt=""
-        [src]="url"
-        (error)="failed.set(true)"
-        (load)="failed.set(false)"
-      />
-    }
-  `,
+  templateUrl: './card-illustration.html',
 })
 export class CardIllustration {
   readonly file = input<string>();

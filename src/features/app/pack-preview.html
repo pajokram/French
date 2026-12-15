@@ -10,7 +10,7 @@
 </div>
 <dl
   #list
-  class="flex min-h-0 flex-1 flex-col justify-center-safe divide-y divide-neutral-200 overflow-y-auto overscroll-contain text-sm leading-tight sm:text-base [@media(max-height:740px)]:text-sm"
+  class="flex min-h-0 flex-1 flex-col justify-center-safe divide-y divide-neutral-200 overflow-x-hidden overflow-y-auto overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden text-sm leading-tight sm:text-base [@media(max-height:740px)]:text-sm"
   (wheel)="pause()"
   (touchmove)="pause()"
 >

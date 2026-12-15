@@ -1,8 +1,14 @@
 <app-activity-chart [activity]="learning.activity()" [now]="trainer.now()" />
 <section aria-label="Gesamtstatistik" class="shrink-0">
-  <h2 class="mb-2 text-sm font-semibold text-neutral-600 [@media(max-height:600px)]:sr-only">
-    Gesamter Lernstand
-  </h2>
+  <div class="mb-2 flex items-center justify-between">
+    <h2 class="text-sm font-semibold text-neutral-600">Gesamter Lernstand</h2>
+    <a
+      href="data/quellen.csv"
+      download
+      class="text-xs text-neutral-600 underline underline-offset-2"
+      >Quellen (CSV)</a
+    >
+  </div>
   <div
     class="grid grid-cols-3 gap-1 rounded-xl bg-neutral-100 px-2 py-3 text-center text-xs tabular-nums sm:py-4 [&_b]:block [&_b]:text-xl"
   >

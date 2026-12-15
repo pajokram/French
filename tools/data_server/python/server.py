@@ -1,23 +1,12 @@
 from http.server import HTTPServer, BaseHTTPRequestHandler
 import json
-import shutil
-import tempfile
 import urllib.parse
-from pathlib import Path
+from .csv_utils import EDITABLE_TABLES, merge_terms, publish_csv, reconcile_audio
 from .config import OUTPUT_BASE, PROJECT_ROOT
-from .csv_utils import load_rows, load_terms
-from .tts_core import tts_client, synthesize, save_wav, convert_to_mp3, generate_single_sentence, generate_single_term
-from .audio_utils import smart_trim_start
+from .tts_core import LANGUAGES, MODELS, generate_single_sentence, generate_single_term
 
-def publish_csv(path: Path, content: str):
-    """Keep the previous snapshot readable by the dev server until the new one is complete."""
-    with tempfile.TemporaryDirectory(dir=path.parent) as directory:
-        temporary = Path(directory) / path.name
-        with temporary.open("w", encoding="utf-8", newline="") as output:
-            output.write(content)
-        if path.exists():
-            shutil.copymode(path, temporary)
-        temporary.replace(path)
+DATA_DIR = PROJECT_ROOT / "public/data"
+
 
 class TTSHandler(BaseHTTPRequestHandler):
     """HTTP handler for TTS generation requests from the editor."""
@@ -84,13 +73,11 @@ class TTSHandler(BaseHTTPRequestHandler):
             self.end_headers()
 
     def _serve_csv_file(self, filename: str):
-        # Sicherheit: Nur erlaubte CSV-Dateien, keine Pfad-Traversal
-        allowed_files = ["sentences.csv", "terms.csv", "term_links.csv", "units.csv", "groups.csv", "term_relations.csv", "exercise_overrides.csv"]
-        if ".." in filename or "/" in filename or filename not in allowed_files:
+        if filename not in EDITABLE_TABLES and filename != "quellen.csv":
             self.send_response(400)
             self.end_headers()
             return
-        file_path = PROJECT_ROOT / "public/data" / filename
+        file_path = DATA_DIR / filename
         if not file_path.exists():
             self.send_response(404)
             self.end_headers()
@@ -113,215 +100,69 @@ class TTSHandler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         parsed = urllib.parse.urlparse(self.path)
-        params = urllib.parse.parse_qs(parsed.query)
         if parsed.path.startswith("/sounds/"):
             self._serve_sound_file(parsed.path[8:])
             return
         if parsed.path.startswith("/data/"):
             self._serve_csv_file(parsed.path[6:])
             return
-        if parsed.path == "/generate/sentence":
-            sentence_id = int(params.get("id", [0])[0])
-            lang = params.get("lang", ["fr"])[0]
-            if sentence_id <= 0:
-                self._send_json({"success": False, "error": "Invalid sentence ID"}, 400)
-                return
-            print(f"[Server] Generating sentence {sentence_id} ({lang})...")
-            result = generate_single_sentence(sentence_id, lang)
-            self._send_json(result)
-            return
-        if parsed.path == "/generate/term":
-            term_id = int(params.get("id", [0])[0])
-            if term_id <= 0:
-                self._send_json({"success": False, "error": "Invalid term ID"}, 400)
-                return
-            print(f"[Server] Generating term {term_id}...")
-            result = generate_single_term(term_id)
-            self._send_json(result)
-            return
         if parsed.path == "/health":
-            self._send_json({"status": "ok"})
+            self._send_json({"status": "ok", "tts_models": MODELS})
             return
         self._send_json({"error": "Not found"}, 404)
 
+    def _generate_audio(self, *, sentence: bool):
+        try:
+            if self.headers.get_content_type() != "application/json":
+                raise ValueError("JSON erwartet.")
+            payload = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))))
+            if not isinstance(payload, dict):
+                raise ValueError("Ungültige Audioanfrage.")
+            row_id = payload.get("id")
+            model = payload.get("model")
+            lang = payload.get("lang")
+            if type(row_id) is not int or row_id <= 0:
+                raise ValueError("Ungültige ID.")
+            if model not in MODELS:
+                raise ValueError("Unbekanntes Sprachmodell.")
+            if sentence and (not isinstance(lang, str) or lang not in LANGUAGES):
+                raise ValueError("Unbekannte Sprache.")
+        except ValueError as error:
+            self._send_json({"success": False, "error": str(error)}, 400)
+            return
+        if sentence:
+            result = generate_single_sentence(row_id, lang, model)
+        else:
+            result = generate_single_term(row_id, model)
+        self._send_json(result, 200 if result["success"] else 502)
+
     def do_POST(self):
         parsed = urllib.parse.urlparse(self.path)
-        if parsed.path == "/save/csv":
-            try:
-                content_length = int(self.headers.get('Content-Length', 0))
-                body = self.rfile.read(content_length)
-                data = json.loads(body.decode('utf-8'))
-                filename = data.get("filename", "")
-                content = data.get("content", "")
-                allowed_files = ["sentences.csv", "terms.csv", "term_links.csv", "units.csv", "groups.csv", "term_relations.csv", "exercise_overrides.csv"]
-                if filename not in allowed_files:
-                    self._send_json({"success": False, "error": f"File not allowed: {filename}"}, 400)
-                    return
-                public_path = PROJECT_ROOT / "public/data" / filename
-                # Backup erstellen
-                backup_path = public_path.with_suffix(".csv.bak")
-                if public_path.exists():
-                    shutil.copy(public_path, backup_path)
-                    print(f"[Save] Backup erstellt: {backup_path}")
-                # --- has_audio-Spalte setzen, falls terms.csv oder sentences.csv ---
-                if filename == "terms.csv":
-                    import io
-                    import csv
-                    f_in = io.StringIO(content)
-                    reader = csv.DictReader(f_in, delimiter=";")
-                    rows = list(reader)
-                    fieldnames = list(reader.fieldnames) if reader.fieldnames else []
-                    if "has_audio" not in fieldnames:
-                        fieldnames.append("has_audio")
-                    for row in rows:
-                        lang = row.get("lang", "fr")
-                        term_id = row.get("id", "")
-                        audiofile = OUTPUT_BASE / f"term_{lang}{term_id}.mp3"
-                        exists = audiofile.exists() and row.get("has_audio") != "false"
-                        row["has_audio"] = "true" if exists else "false"
-                    f_out = io.StringIO()
-                    writer = csv.DictWriter(f_out, fieldnames=fieldnames, delimiter=";", lineterminator="\n")
-                    writer.writeheader()
-                    for row in rows:
-                        writer.writerow(row)
-                    content = f_out.getvalue()
-                elif filename == "sentences.csv":
-                    import io
-                    import csv
-                    f_in = io.StringIO(content)
-                    reader = csv.DictReader(f_in, delimiter=";")
-                    rows = list(reader)
-                    fieldnames = list(reader.fieldnames) if reader.fieldnames else []
-                    # Entferne alte has_audio, falls vorhanden
-                    fieldnames = [f for f in fieldnames if f != "has_audio"]
-                    if "has_audio_fr" not in fieldnames:
-                        fieldnames.append("has_audio_fr")
-                    if "has_audio_de" not in fieldnames:
-                        fieldnames.append("has_audio_de")
-                    for row in rows:
-                        sentence_id = row.get("id", "")
-                        audiofile_fr = OUTPUT_BASE / f"fr{sentence_id}.mp3"
-                        audiofile_de = OUTPUT_BASE / f"de{sentence_id}.mp3"
-                        exists_fr = audiofile_fr.exists() and row.get("has_audio_fr") != "false"
-                        exists_de = audiofile_de.exists() and row.get("has_audio_de") != "false"
-                        row["has_audio_fr"] = "true" if exists_fr else "false"
-                        row["has_audio_de"] = "true" if exists_de else "false"
-                        if "has_audio" in row:
-                            del row["has_audio"]
-                    f_out = io.StringIO()
-                    writer = csv.DictWriter(f_out, fieldnames=fieldnames, delimiter=";", lineterminator="\n")
-                    writer.writeheader()
-                    for row in rows:
-                        writer.writerow(row)
-                    content = f_out.getvalue()
-                publish_csv(public_path, content)
-                print(f"[Save] ✅ Gespeichert: {public_path}")
-                self._send_json({"success": True, "path": str(public_path)})
-            except Exception as e:
-                print(f"[Save] ❌ Fehler: {e}")
-                self._send_json({"success": False, "error": str(e)}, 500)
-        elif parsed.path == "/merge/terms":
-            try:
-                content_length = int(self.headers.get('Content-Length', 0))
-                body = self.rfile.read(content_length)
-                data = json.loads(body.decode('utf-8'))
-                term_ids = data.get("term_ids", [])
-                if not isinstance(term_ids, list) or len(term_ids) < 2:
-                    self._send_json({"success": False, "error": "Mindestens zwei Term-IDs angeben."}, 400)
-                    return
-                term_ids = [str(tid) for tid in term_ids]
-                target_id = min(term_ids, key=int)
-                import csv, io
-                from pathlib import Path
-                terms_path = PROJECT_ROOT / "public/data/terms.csv"
-                sentences_path = PROJECT_ROOT / "public/data/sentences.csv"
-                term_links_path = PROJECT_ROOT / "public/data/term_links.csv"
-                # Backup
-                for p in [terms_path, sentences_path, term_links_path]:
-                    if p.exists():
-                        shutil.copy(p, p.with_suffix(".csv.bak"))
-                # Terms laden
-                with open(terms_path, encoding="utf-8") as f:
-                    terms = list(csv.DictReader(f, delimiter=";"))
-                # Sentences laden
-                with open(sentences_path, encoding="utf-8") as f:
-                    sentences = list(csv.DictReader(f, delimiter=";"))
-                # Term-Links laden
-                with open(term_links_path, encoding="utf-8") as f:
-                    term_links = list(csv.DictReader(f, delimiter=";"))
-                # --- Terms mergen ---
-                terms_new = [t for t in terms if t["id"] not in term_ids or t["id"] == target_id]
-                # --- Sentences-Referenzen ummappen (auch Markup in fr/de Feldern!) ---
-                import re
-                id_pattern = re.compile(r"\{([^}|]+)\|#(\d+)\}")
-                for row in sentences:
-                    for k, v in row.items():
-                        # Felder wie term_id, term_id_fr, term_id_de
-                        if k.startswith("term_id") and v in term_ids:
-                            row[k] = target_id
-                    # Markup in fr/de Feldern ersetzen
-                    for lang_col in ("fr", "de"):
-                        if lang_col in row and row[lang_col]:
-                            def repl(m):
-                                text, id_ = m.group(1), m.group(2)
-                                return f"{{{text}|#{target_id}}}" if id_ in term_ids else m.group(0)
-                            row[lang_col] = id_pattern.sub(repl, row[lang_col])
-                # --- Term-Links ummappen (fr_id, de_id) ---
-                for link in term_links:
-                    if "fr_id" in link and link["fr_id"] in term_ids:
-                        link["fr_id"] = target_id
-                    if "de_id" in link and link["de_id"] in term_ids:
-                        link["de_id"] = target_id
-                # --- Doppelte Links entfernen ---
-                seen = set()
-                term_links_new = []
-                for link in term_links:
-                    key = (link.get("fr_id"), link.get("de_id"))
-                    if key not in seen and link.get("fr_id") != link.get("de_id"):
-                        seen.add(key)
-                        term_links_new.append(link)
-                # --- CSVs speichern ---
-                def write_csv(path, rows):
-                    if not rows:
-                        return
-                    with open(path, "w", encoding="utf-8", newline="") as f:
-                        writer = csv.DictWriter(f, fieldnames=rows[0].keys(), delimiter=";", lineterminator="\n")
-                        writer.writeheader()
-                        for row in rows:
-                            writer.writerow(row)
-                # Keep symmetric relations and per-sentence opt-outs attached to the merged ID.
-                for filename, columns in (("term_relations.csv", ("source", "target")),
-                                          ("exercise_overrides.csv", ("term",))):
-                    path = terms_path.parent / filename
-                    if not path.exists():
-                        continue
-                    shutil.copy(path, path.with_suffix(".csv.bak"))
-                    with open(path, encoding="utf-8") as f:
-                        reader = csv.DictReader(f, delimiter=";")
-                        fields = reader.fieldnames
-                        unique = {}
-                        for row in reader:
-                            for column in columns:
-                                if row[column] in term_ids:
-                                    row[column] = target_id
-                            if "source" in row:
-                                if row["source"] == row["target"]:
-                                    continue
-                                row["source"], row["target"] = sorted((row["source"], row["target"]))
-                            unique[tuple(row.values())] = row
-                    with open(path, "w", encoding="utf-8", newline="") as f:
-                        writer = csv.DictWriter(f, fieldnames=fields, delimiter=";", lineterminator="\n")
-                        writer.writeheader()
-                        writer.writerows(unique.values())
-                write_csv(terms_path, terms_new)
-                write_csv(sentences_path, sentences)
-                write_csv(term_links_path, term_links_new)
-                self._send_json({"success": True, "target_id": target_id})
-            except Exception as e:
-                print(f"[Merge] ❌ Fehler: {e}")
-                self._send_json({"success": False, "error": str(e)}, 500)
-        else:
+        if parsed.path in ("/generate/sentence", "/generate/term"):
+            self._generate_audio(sentence=parsed.path == "/generate/sentence")
+            return
+        if parsed.path not in ("/save/csv", "/merge/terms"):
             self._send_json({"error": "Not found"}, 404)
+            return
+        try:
+            data = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))))
+            if not isinstance(data, dict):
+                raise ValueError("Ein JSON-Objekt wird erwartet.")
+            if parsed.path == "/merge/terms":
+                target = merge_terms(DATA_DIR, data.get("term_ids"))
+                self._send_json({"success": True, "target_id": target})
+                return
+            filename = data.get("filename")
+            content = data.get("content")
+            if filename not in EDITABLE_TABLES or not isinstance(content, str) or not content:
+                raise ValueError("Ungültige Kurstabelle.")
+            path = DATA_DIR / filename
+            publish_csv(path, reconcile_audio(filename, content, OUTPUT_BASE))
+            self._send_json({"success": True, "path": str(path)})
+        except ValueError as error:
+            self._send_json({"success": False, "error": str(error)}, 400)
+        except Exception as error:
+            self._send_json({"success": False, "error": str(error)}, 500)
 
     def log_message(self, format, *args):
         pass
@@ -335,8 +176,8 @@ def run_server(port: int = 3001):
     print("Endpoints:")
     print(f"  GET  /sounds/<filename>.mp3         (Audio-Dateien)")
     print(f"  GET  /data/<filename>.csv           (CSV-Dateien)")
-    print(f"  GET  /generate/sentence?id=ID&lang=fr|de  (TTS für Satz)")
-    print(f"  GET  /generate/term?id=ID           (TTS für Term)")
+    print(f"  POST /generate/sentence             (TTS für Satz mit ID, Sprache und Modell)")
+    print(f"  POST /generate/term                 (TTS für Term mit ID und Modell)")
     print(f"  POST /save/csv                      (CSV speichern inkl. Audio-Status)")
     print(f"  POST /merge/terms                   (Terms mergen)")
     print(f"  GET  /health                        (Healthcheck)")

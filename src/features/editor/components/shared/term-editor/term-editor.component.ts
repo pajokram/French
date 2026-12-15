@@ -1,6 +1,15 @@
 import { levels, parseLevel } from '../../../../../shared/levels';
 import { CommonModule } from '@angular/common';
-import { Component, computed, HostListener, inject, input, output, OnDestroy, signal } from '@angular/core';
+import {
+  Component,
+  computed,
+  HostListener,
+  inject,
+  input,
+  output,
+  OnDestroy,
+  signal,
+} from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
 import { MatIcon } from '@angular/material/icon';
@@ -9,8 +18,15 @@ import { TTSService } from '../../../services/tts.service';
 import { TermPickerComponent } from '../../view-editor-sentences/term-picker/term-picker.component';
 import { TermLabel } from '../../../../../shared/term-label';
 import { IllustrationPicker } from '../illustration-picker';
-import { Genus, Lang, TermCategory, TermRow } from '../../../../../shared/contract/contract';
-import { reverseLanguage } from '../../../../app/helpers/utils';
+import {
+  categoryLabels,
+  termCategories,
+  Genus,
+  Lang,
+  TermCategory,
+  TermRow,
+} from '../../../../../shared/contract/contract';
+import { reverseLanguage } from '../../../../../shared/helpers/language';
 
 type OverlayPosition = { x: number; y: number };
 
@@ -21,7 +37,6 @@ type OverlayPosition = { x: number; y: number };
   templateUrl: './term-editor.component.html',
 })
 export class TermEditorComponent implements OnDestroy {
-
   private readonly editorStore = inject(EditorStore);
   private readonly ttsService = inject(TTSService);
 
@@ -39,31 +54,16 @@ export class TermEditorComponent implements OnDestroy {
   isGenerating = signal(false);
   generateError = signal<string | null>(null);
 
-
   // Audio state for linked terms
   private linkedAudioElement: HTMLAudioElement | null = null;
   linkedTermPlaying = signal<number | null>(null);
   linkedTermGenerating = signal<number | null>(null);
 
-  categories: TermCategory[] = [
-    'verb',
-    'noun',
-    'expression',
-    'adjective',
-    'other',
-  ];
-
-  categoryLabel: Record<TermCategory, string> = {
-    verb: 'Verb',
-    noun: 'Substantiv',
-    expression: 'Ausdruck',
-    adjective: 'Adjektiv',
-    other: 'Sonstiges',
-  };
-
+  readonly categories = termCategories;
+  readonly categoryLabel = categoryLabels;
   readonly genusOptionsByLanguage: Record<Lang, Genus[]> = {
-    fr: ['m', 'f', 'mpl', 'fpl'], // no neuter in French
-    de: ['m', 'f', 'n', 'mpl', 'fpl', 'npl'],
+    fr: ['m', 'f', 'mpl', 'fpl', 'pl', 'm/f'], // no neuter in French
+    de: ['m', 'f', 'n', 'mpl', 'fpl', 'npl', 'pl', 'm/f'],
   };
 
   readonly genusLabel: Record<Genus, string> = {
@@ -72,9 +72,9 @@ export class TermEditorComponent implements OnDestroy {
     n: 'Neutrum',
     mpl: 'Plural maskulin',
     fpl: 'Plural feminin',
-    pl: 'Plural (genderless)',
+    pl: 'Plural',
     npl: 'Plural neutrum',
-    'm/f': 'Masculine or feminine',
+    'm/f': 'Maskulin oder feminin',
   };
 
   readonly selectedTerm = computed((): TermRow | null => {
@@ -82,7 +82,7 @@ export class TermEditorComponent implements OnDestroy {
     if (selectedTermId == null) {
       return null;
     }
-    return this.editorStore.terms().find((termRow) => termRow.id === selectedTermId) ?? null;
+    return this.editorStore.termById().get(selectedTermId) ?? null;
   });
 
   // Single source of truth: CSV flag via store
@@ -91,7 +91,7 @@ export class TermEditorComponent implements OnDestroy {
     if (!term) {
       return false;
     }
-    return this.editorStore.hasTermAudio(term.lang as any, term.id);
+    return this.editorStore.hasTermAudio(term.lang, term.id);
   });
 
   // Audio filename for terms: term_{lang}{id}.mp3
@@ -183,8 +183,6 @@ export class TermEditorComponent implements OnDestroy {
     }
   }
 
-
-
   getLinkedTermAudioPath(termId: number, lang: string): string {
     const filename = `term_${lang}${termId}.mp3`;
     return `/sounds/${filename}`;
@@ -195,7 +193,7 @@ export class TermEditorComponent implements OnDestroy {
     if (!term) {
       return false;
     }
-    return this.editorStore.hasTermAudio(term.lang as any, term.id);
+    return this.editorStore.hasTermAudio(term.lang, term.id);
   }
 
   isLinkedTermPlaying(termId: number): boolean {
@@ -254,7 +252,7 @@ export class TermEditorComponent implements OnDestroy {
     if (result.success) {
       this.playLinkedTermAudio(termId, lang);
     } else {
-      this.generateError.set(result.error ?? "Aufnahme fehlgeschlagen.");
+      this.generateError.set(result.error ?? 'Aufnahme fehlgeschlagen.');
     }
   }
 
@@ -276,7 +274,7 @@ export class TermEditorComponent implements OnDestroy {
     if (!termRow) {
       return [];
     }
-    return this.editorStore.getLinkedTerms(termRow.id, termRow.lang);
+    return this.editorStore.course().translations.get(termRow.id) ?? [];
   });
 
   readonly excludedTranslationIds = computed(() => {
@@ -285,7 +283,11 @@ export class TermEditorComponent implements OnDestroy {
       return [];
     }
 
-    const alreadyLinkedTermIds = this.editorStore.getLinkedTermIds(termRow.id, termRow.lang);
+    const alreadyLinkedTermIds =
+      this.editorStore
+        .course()
+        .translations.get(termRow.id)
+        ?.map((term) => term.id) ?? [];
     return [termRow.id, ...alreadyLinkedTermIds];
   });
 
@@ -320,7 +322,12 @@ export class TermEditorComponent implements OnDestroy {
   readonly topics = computed(() => this.editorStore.course().topicNames);
   readonly inherited = computed(() => {
     const term = this.selectedTerm();
-    return term ? this.editorStore.course().topics.get(term.id)?.filter(t => !term.tags?.includes(t)) : [];
+    return term
+      ? this.editorStore
+          .course()
+          .topics.get(term.id)
+          ?.filter((t) => !term.tags?.includes(t))
+      : [];
   });
 
   updateTerm(patch: Partial<TermRow>) {
@@ -331,14 +338,17 @@ export class TermEditorComponent implements OnDestroy {
     this.editorStore.updateTerm(selectedTermId, patch);
   }
 
-  addTopics(input:HTMLInputElement) {
-    const values = input.value.split(',').map(t => t.trim()).filter(Boolean);
-    const tags = [...this.selectedTerm()?.tags ?? []];
+  addTopics(input: HTMLInputElement) {
+    const values = input.value
+      .split(',')
+      .map((t) => t.trim())
+      .filter(Boolean);
+    const tags = [...(this.selectedTerm()?.tags ?? [])];
     for (const value of values) {
-      const match = this.topics().find(name => name.toLowerCase() === value.toLowerCase());
+      const match = this.topics().find((name) => name.toLowerCase() === value.toLowerCase());
       if (!tags.includes(match ?? value)) tags.push(match ?? value);
     }
-    if (values.length) this.updateTerm({tags});
+    if (values.length) this.updateTerm({ tags });
     input.value = '';
   }
 
@@ -369,8 +379,8 @@ export class TermEditorComponent implements OnDestroy {
 
   autoDetectVowel(displayValue: string) {
     const normalizedDisplay = (displayValue ?? '').trim().toLowerCase();
-    const firstCharacter = normalizedDisplay[0];
-    const beginsWithVowel = !!firstCharacter && 'aeiouyh'.includes(firstCharacter);
+    const firstCharacter = normalizedDisplay.normalize('NFD')[0];
+    const beginsWithVowel = !!firstCharacter && 'aeiouyhœ'.includes(firstCharacter);
 
     this.updateTerm({
       needsVowelArticle: beginsWithVowel,
@@ -431,5 +441,4 @@ export class TermEditorComponent implements OnDestroy {
       this.closeTranslationOverlay();
     }
   }
-
 }

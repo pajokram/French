@@ -14,7 +14,7 @@
     >
       <option value="">Alle</option>
       @for (cat of categories; track cat) {
-        <option [value]="cat">{{ cat }}</option>
+        <option [value]="cat">{{ labels[cat] }}</option>
       }
     </select>
   </div>
@@ -28,7 +28,9 @@
         (click)="choose.emit(term)"
       >
         <div class="text-sm font-semibold text-slate-900"><term-label [term]="term" /></div>
-        <div class="text-xs text-slate-500">#{{ term.id }} · {{ term.category || '—' }}</div>
+        <div class="text-xs text-slate-500">
+          #{{ term.id }} · {{ term.category ? labels[term.category] : '—' }}
+        </div>
       </button>
     }
   </div>
@@ -43,7 +45,7 @@
       class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm outline-none placeholder:italic placeholder:text-slate-300 focus:border-slate-400"
       [ngModel]="quickCreateDisplay()"
       (ngModelChange)="onQuickCreateDisplayChange($event)"
-      [placeholder]="suggestedDisplay() ? suggestedDisplay() : 'e.g. manger qc.'"
+      [placeholder]="suggestedDisplay() ? suggestedDisplay() : 'z. B. manger qc.'"
     />
 
     <div class="flex gap-2">
@@ -54,7 +56,7 @@
       >
         <option value="">Wortart</option>
         @for (cat of categories; track cat) {
-          <option [value]="cat">{{ cat }}</option>
+          <option [value]="cat">{{ labels[cat] }}</option>
         }
       </select>
 

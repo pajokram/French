@@ -34,7 +34,7 @@ describe('AnswerCheckService', () => {
       const result = service.checkAnswer(
         'Je mange une pomme',
         '{Je|#1} {mange|#2} {une|#3} {pomme|#4}',
-        'Je mange une pomme'
+        'Je mange une pomme',
       );
 
       expect(result.isCorrect).toBe(true);
@@ -117,10 +117,7 @@ describe('AnswerCheckService', () => {
     });
 
     it('should handle combined [...] and {surface|#id}', () => {
-      const variants = service.buildExpectedVariants(
-        '{Je|#1} [mange|bois] {du|#3} [café|thé]',
-        ''
-      );
+      const variants = service.buildExpectedVariants('{Je|#1} [mange|bois] {du|#3} [café|thé]', '');
 
       expect(variants).toContain('Je mange du café');
       expect(variants).toContain('Je mange du thé');
@@ -226,7 +223,7 @@ describe('AnswerCheckService', () => {
       const result = service.checkAnswer(
         "C'est l'heure",
         "{C'est|#1} {l'heure|#2}",
-        "C'est l'heure"
+        "C'est l'heure",
       );
 
       expect(result.isCorrect).toBe(true);
@@ -236,7 +233,7 @@ describe('AnswerCheckService', () => {
       const result = service.checkAnswer(
         'Je suis allé à la boulangerie',
         'Je suis allé à la boulangerie',
-        ''
+        '',
       );
 
       expect(result.isCorrect).toBe(true);
@@ -246,26 +243,20 @@ describe('AnswerCheckService', () => {
       const result = service.checkAnswer(
         'Bonjour, comment allez-vous?',
         '{Bonjour|#1}, {comment|#2} {allez-vous|#3}?',
-        ''
+        '',
       );
 
       expect(result.isCorrect).toBe(true);
     });
 
     it('should handle pipes inside curly braces (term id separator)', () => {
-      const variants = service.buildExpectedVariants(
-        '{surface|#123} test',
-        ''
-      );
+      const variants = service.buildExpectedVariants('{surface|#123} test', '');
 
       expect(variants).toEqual(['surface test']);
     });
 
     it('should handle multiple words in alternatives', () => {
-      const variants = service.buildExpectedVariants(
-        "[Je suis|Nous sommes] contents",
-        ''
-      );
+      const variants = service.buildExpectedVariants('[Je suis|Nous sommes] contents', '');
 
       expect(variants).toContain('Je suis contents');
       expect(variants).toContain('Nous sommes contents');
@@ -279,4 +270,3 @@ describe('AnswerCheckService', () => {
     });
   });
 });
-

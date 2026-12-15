@@ -1,5 +1,23 @@
 import { Lang } from '../../../shared/contract/contract';
+import { Level, parseLevel } from '../../../shared/levels';
 import { Gap } from '../../../shared/course';
+
+export type PackFilter = Level | 'verbs';
+export function parsePackFilter(value: unknown): PackFilter | undefined {
+  return value === 'verbs' ? value : parseLevel(value);
+}
+
+// In both directions it is the French word that determines the verb collection.
+export function filterPackGaps(gaps: Gap[], filter?: PackFilter) {
+  if (!filter) return gaps;
+  if (filter === 'verbs') {
+    return gaps.filter(({ term, cue }) => {
+      const french = term.lang === 'fr' ? term : cue;
+      return french.category === 'verb' && french.tags?.includes('Grundverben');
+    });
+  }
+  return gaps.filter((gap) => gap.term.level === filter);
+}
 
 export const packSize = 8;
 export interface Pack {

@@ -1,7 +1,13 @@
-import {Component, computed, effect, inject, input, output, signal} from '@angular/core';
-import {FormsModule} from '@angular/forms';
-import {Lang, TermCategory, TermRow} from '../../../../../shared/contract/contract';
-import {EditorStore} from '../../../services/editor-store.service';
+import { Component, computed, effect, inject, input, output, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import {
+  categoryLabels,
+  termCategories,
+  Lang,
+  TermCategory,
+  TermRow,
+} from '../../../../../shared/contract/contract';
+import { EditorStore } from '../../../services/editor-store.service';
 
 import { TermLabel } from '../../../../../shared/term-label';
 
@@ -27,12 +33,13 @@ export class TermPickerComponent {
   newCategory = signal<'' | TermCategory>('');
   quickCreateDisplay = signal('');
 
-  // “Don’t fight the user” flags
+  // Preserve changes while suggestions arrive.
   private lastAppliedSuggestion = signal<string>('');
   private isSearchDirty = signal(false);
   private isQuickCreateDirty = signal(false);
 
-  categories: TermCategory[] = ['verb', 'noun', 'expression', 'adjective', 'other'];
+  readonly categories = termCategories;
+  readonly labels = categoryLabels;
 
   constructor() {
     effect(() => {
@@ -55,19 +62,17 @@ export class TermPickerComponent {
   }
 
   results = computed(() => {
-    const baseResults = this.store.searchTerms(this.lang(), this.query());
-    const selectedCategory = this.category();
-    const excludedIds = new Set<number>(this.excludeIds() ?? []);
-
-    let visibleResults = baseResults;
-
-    if (selectedCategory) {
-      visibleResults = visibleResults.filter((termRow) => termRow.category === selectedCategory);
-    }
-
-    visibleResults = visibleResults.filter((termRow) => !excludedIds.has(termRow.id));
-
-    return visibleResults;
+    const lang = this.lang();
+    const category = this.category();
+    const excluded = new Set(this.excludeIds() ?? []);
+    return this.store
+      .course()
+      .search(this.query())
+      .filter(
+        (term) =>
+          term.lang === lang && (!category || term.category === category) && !excluded.has(term.id),
+      )
+      .slice(0, 50);
   });
 
   onQueryChange(value: string) {
@@ -89,7 +94,7 @@ export class TermPickerComponent {
     const term = this.store.createTerm({
       lang: this.lang(),
       term_text: termText,
-      category: (this.newCategory() || undefined) as any,
+      category: this.newCategory() || undefined,
       has_audio: false,
     });
 
@@ -102,9 +107,5 @@ export class TermPickerComponent {
     // keep search query by default (nice for batch work),
     // but allow suggestion to apply again next time if a new suggestedDisplay comes in
     this.isQuickCreateDirty.set(false);
-
-    // optional: if you prefer also resetting search:
-    // this.query.set('');
-    // this.isSearchDirty.set(false);
   }
 }

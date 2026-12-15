@@ -1,8 +1,8 @@
 @if (selectedTerm(); as currentTerm) {
-  <div class="bg-white p-4">
+  <div class="bg-white">
     <div class="flex items-start justify-between gap-3">
       <div class="min-w-0 flex-1">
-        <div class="flex items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="text-xs font-extrabold uppercase tracking-wide text-slate-500">
             Vokabel #{{ currentTerm.id }}
           </div>
@@ -13,9 +13,11 @@
               <button
                 type="button"
                 class="flex items-center gap-1.5 rounded-lg border px-2 py-1 text-xs font-semibold transition"
-                [ngClass]="isPlaying()
-                  ? 'border-emerald-300 bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
-                  : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'"
+                [ngClass]="
+                  isPlaying()
+                    ? 'border-emerald-300 bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
+                    : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                "
                 (click)="toggleAudio()"
                 [title]="isPlaying() ? 'Stop audio' : 'Play audio'"
               >
@@ -29,36 +31,36 @@
               </button>
 
               <button
-                  type="button"
-                  class="flex items-center gap-1 rounded-lg border border-dashed border-slate-300 px-2 py-1 text-xs text-slate-500 hover:border-slate-400 hover:bg-slate-50 transition"
-                  [disabled]="isGenerating()"
-                  (click)="generateAudio()"
-                  title="Audio neu generieren"
-                >
-                  @if (isGenerating()) {
-                    <mat-icon class="animate-spin" fontIcon="hourglass_empty"></mat-icon>
-                    <span>Generiere…</span>
-                  } @else {
-                    <mat-icon fontIcon="autorenew"></mat-icon>
-                    <span>Erneuern</span>
-                  }
-                </button>
+                type="button"
+                class="flex items-center gap-1 rounded-lg border border-dashed border-slate-300 px-2 py-1 text-xs text-slate-500 hover:border-slate-400 hover:bg-slate-50 transition"
+                [disabled]="isGenerating()"
+                (click)="generateAudio()"
+                title="Audio neu generieren"
+              >
+                @if (isGenerating()) {
+                  <mat-icon class="animate-spin" fontIcon="hourglass_empty"></mat-icon>
+                  <span>Generiere…</span>
+                } @else {
+                  <mat-icon fontIcon="autorenew"></mat-icon>
+                  <span>Erneuern</span>
+                }
+              </button>
             } @else {
               <button
-                  type="button"
-                  class="flex items-center gap-1 rounded-lg border border-dashed border-slate-300 px-2 py-1 text-xs text-slate-500 hover:border-slate-400 hover:bg-slate-50 transition"
-                  [disabled]="isGenerating()"
-                  (click)="generateAudio()"
-                  title="Audio generieren"
-                >
-                  @if (isGenerating()) {
-                    <mat-icon class="animate-spin" fontIcon="hourglass_empty"></mat-icon>
-                    <span>Generiere…</span>
-                  } @else {
-                    <mat-icon fontIcon="mic"></mat-icon>
-                    <span>Erstellen</span>
-                  }
-                </button>
+                type="button"
+                class="flex items-center gap-1 rounded-lg border border-dashed border-slate-300 px-2 py-1 text-xs text-slate-500 hover:border-slate-400 hover:bg-slate-50 transition"
+                [disabled]="isGenerating()"
+                (click)="generateAudio()"
+                title="Audio generieren"
+              >
+                @if (isGenerating()) {
+                  <mat-icon class="animate-spin" fontIcon="hourglass_empty"></mat-icon>
+                  <span>Generiere…</span>
+                } @else {
+                  <mat-icon fontIcon="mic"></mat-icon>
+                  <span>Erstellen</span>
+                }
+              </button>
             }
 
             @if (generateError()) {
@@ -78,7 +80,9 @@
         </div>
 
         @if (isTermInvalid()) {
-          <div class="mt-2 inline-flex items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3 py-1 text-xs font-semibold text-rose-700">
+          <div
+            class="mt-2 inline-flex items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3 py-1 text-xs font-semibold text-rose-700"
+          >
             Pflichtfelder fehlen
             @if (isCategoryMissing()) {
               <span class="rounded-md bg-white px-2 py-0.5">Wortart</span>
@@ -111,44 +115,66 @@
 
       <div class="mt-2 flex flex-wrap gap-2">
         @for (linkedTermRow of linkedTerms(); track linkedTermRow.id) {
-          <span class="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-2 py-1 text-sm">
+          <span
+            class="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-2 py-1 text-sm"
+          >
             <span class="flex items-center justify-center gap-0.5">
               @if (isLinkedTermAudioExists(linkedTermRow.id)) {
                 <button
                   type="button"
                   class="rounded transition flex items-center"
-                  [ngClass]="isLinkedTermPlaying(linkedTermRow.id)
-                    ? 'text-emerald-600 bg-emerald-50'
-                    : 'text-slate-400 hover:text-slate-600 hover:bg-slate-50'"
-                  (click)="toggleLinkedTermAudio(linkedTermRow.id, linkedTermRow.lang); $event.stopPropagation()"
+                  [ngClass]="
+                    isLinkedTermPlaying(linkedTermRow.id)
+                      ? 'text-emerald-600 bg-emerald-50'
+                      : 'text-slate-400 hover:text-slate-600 hover:bg-slate-50'
+                  "
+                  (click)="
+                    toggleLinkedTermAudio(linkedTermRow.id, linkedTermRow.lang);
+                    $event.stopPropagation()
+                  "
                   [title]="isLinkedTermPlaying(linkedTermRow.id) ? 'Stop' : 'Play'"
                 >
-                  <mat-icon>{{ isLinkedTermPlaying(linkedTermRow.id) ? 'stop' : 'play_arrow' }}</mat-icon>
+                  <mat-icon>{{
+                    isLinkedTermPlaying(linkedTermRow.id) ? 'stop' : 'play_arrow'
+                  }}</mat-icon>
                 </button>
 
                 <button
-                    type="button"
-                    class="rounded text-slate-400 hover:text-slate-600 hover:bg-slate-50 transition flex items-center"
-                    [disabled]="isLinkedTermGenerating(linkedTermRow.id)"
-                    (click)="generateLinkedTermAudio(linkedTermRow.id, linkedTermRow.lang); $event.stopPropagation()"
-                    title="Neu generieren"
-                  >
-                    <mat-icon>{{ isLinkedTermGenerating(linkedTermRow.id) ? 'hourglass_empty' : 'autorenew' }}</mat-icon>
-                  </button>
+                  type="button"
+                  class="rounded text-slate-400 hover:text-slate-600 hover:bg-slate-50 transition flex items-center"
+                  [disabled]="isLinkedTermGenerating(linkedTermRow.id)"
+                  (click)="
+                    generateLinkedTermAudio(linkedTermRow.id, linkedTermRow.lang);
+                    $event.stopPropagation()
+                  "
+                  title="Neu generieren"
+                >
+                  <mat-icon>{{
+                    isLinkedTermGenerating(linkedTermRow.id) ? 'hourglass_empty' : 'autorenew'
+                  }}</mat-icon>
+                </button>
               } @else {
                 <button
                   type="button"
                   class="rounded text-slate-400 hover:text-slate-600 hover:bg-slate-50 transition flex items-center"
                   [disabled]="isLinkedTermGenerating(linkedTermRow.id)"
-                  (click)="generateLinkedTermAudio(linkedTermRow.id, linkedTermRow.lang); $event.stopPropagation()"
+                  (click)="
+                    generateLinkedTermAudio(linkedTermRow.id, linkedTermRow.lang);
+                    $event.stopPropagation()
+                  "
                   title="Audio generieren"
                 >
-                  <mat-icon>{{ isLinkedTermGenerating(linkedTermRow.id) ? 'hourglass_empty' : 'mic' }}</mat-icon>
+                  <mat-icon>{{
+                    isLinkedTermGenerating(linkedTermRow.id) ? 'hourglass_empty' : 'mic'
+                  }}</mat-icon>
                 </button>
               }
             </span>
 
-            <button class="font-semibold text-neutral-950" (click)="navigate.emit(linkedTermRow.id)">
+            <button
+              class="font-semibold text-neutral-950"
+              (click)="navigate.emit(linkedTermRow.id)"
+            >
               <term-label [term]="linkedTermRow" />
             </button>
 
@@ -191,7 +217,8 @@
           Wortart
           @if (isCategoryMissing()) {
             <span
-              class="ml-2 rounded-md bg-rose-50 px-2 py-0.5 text-xs font-semibold text-rose-700 border border-rose-200">
+              class="ml-2 rounded-md bg-rose-50 px-2 py-0.5 text-xs font-semibold text-rose-700 border border-rose-200"
+            >
               Pflichtfeld
             </span>
           }
@@ -199,9 +226,9 @@
 
         <select
           class="w-full rounded-xl border px-3 py-2 text-sm outline-none focus:border-slate-400"
-          [ngClass]="isCategoryMissing()
-            ? 'border-rose-300 bg-rose-50'
-            : 'border-slate-200 bg-white'"
+          [ngClass]="
+            isCategoryMissing() ? 'border-rose-300 bg-rose-50' : 'border-slate-200 bg-white'
+          "
           [ngModel]="currentTerm.category ?? ''"
           (ngModelChange)="onCategoryChanged($event)"
         >
@@ -214,9 +241,11 @@
 
       <label class="block">
         <span class="mb-1 block text-xs font-semibold text-slate-600">Niveau für Lernpacks</span>
-        <select class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm"
+        <select
+          class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm"
           [ngModel]="currentTerm.level ?? ''"
-          (ngModelChange)="updateTerm({ level: parseLevel($event) })">
+          (ngModelChange)="updateTerm({ level: parseLevel($event) })"
+        >
           <option value="">Nur gemischt</option>
           @for (level of levels; track level.id) {
             <option [value]="level.id">{{ level.label }}</option>
@@ -232,7 +261,8 @@
           }
           @if (isNoun() && isGenusMissing()) {
             <span
-              class="ml-2 rounded-md bg-rose-50 px-2 py-0.5 text-xs font-semibold text-rose-700 border border-rose-200">
+              class="ml-2 rounded-md bg-rose-50 px-2 py-0.5 text-xs font-semibold text-rose-700 border border-rose-200"
+            >
               Pflichtfeld
             </span>
           }
@@ -240,9 +270,13 @@
 
         <select
           class="w-full rounded-xl border px-3 py-2 text-sm outline-none focus:border-slate-400"
-          [ngClass]="!isNoun()
-            ? 'border-slate-100 bg-slate-50 text-slate-400'
-            : (isGenusMissing() ? 'border-rose-300 bg-rose-50' : 'border-slate-200 bg-white')"
+          [ngClass]="
+            !isNoun()
+              ? 'border-slate-100 bg-slate-50 text-slate-400'
+              : isGenusMissing()
+                ? 'border-rose-300 bg-rose-50'
+                : 'border-slate-200 bg-white'
+          "
           [disabled]="!isNoun()"
           [ngModel]="currentTerm.genus ?? ''"
           (ngModelChange)="updateTerm({ genus: $event || undefined })"
@@ -257,7 +291,9 @@
       </label>
 
       @if (currentTerm.lang === 'fr' && isNoun()) {
-        <div class="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2">
+        <div
+          class="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2"
+        >
           <div>
             <div class="text-sm font-semibold text-slate-900">Artikel vor Vokal</div>
             <div class="text-xs text-slate-600">l’ … anstelle von le/la …</div>
@@ -282,27 +318,51 @@
         </div>
       }
 
-      <illustration-picker [file]="currentTerm.image" (fileChange)="updateTerm({ image: $event })" />
+      <illustration-picker
+        [file]="currentTerm.image"
+        (fileChange)="updateTerm({ image: $event })"
+      />
 
       <div>
-        <label class="text-xs font-semibold text-neutral-700" for="topic-input">Themengebiete · optional</label>
+        <label class="text-xs font-semibold text-neutral-700" for="topic-input"
+          >Themengebiete · optional</label
+        >
         <div class="mt-1 flex gap-2">
-          <input #topicInput id="topic-input" list="topic-options" class="min-w-0 flex-1 rounded-xl border border-neutral-300 px-3 py-2 text-sm"
-                 placeholder="Thema wählen oder anlegen" (keydown.enter)="addTopics(topicInput)" (blur)="addTopics(topicInput)">
-          <button type="button" class="rounded-xl border bg-amber-200 px-3" aria-label="Thema hinzufügen" (click)="addTopics(topicInput)">+</button>
+          <input
+            #topicInput
+            id="topic-input"
+            list="topic-options"
+            class="min-w-0 flex-1 rounded-xl border border-neutral-300 px-3 py-2 text-sm"
+            placeholder="Thema wählen oder anlegen"
+            (keydown.enter)="addTopics(topicInput)"
+            (blur)="addTopics(topicInput)"
+          />
+          <button
+            type="button"
+            class="rounded-xl border bg-amber-200 px-3"
+            aria-label="Thema hinzufügen"
+            (click)="addTopics(topicInput)"
+          >
+            +
+          </button>
         </div>
         <datalist id="topic-options">
-          @for (topic of topics(); track topic) {<option [value]="topic"></option>}
+          @for (topic of topics(); track topic) {
+            <option [value]="topic"></option>
+          }
         </datalist>
         @if (inherited()?.length) {
-          <p class="mt-2 text-xs text-neutral-600">Über Übersetzungen · {{ inherited()?.join(' · ') }}</p>
+          <p class="mt-2 text-xs text-neutral-600">
+            Über Übersetzungen · {{ inherited()?.join(' · ') }}
+          </p>
         }
       </div>
       @if (currentTerm.tags && currentTerm.tags.length > 0) {
         <div class="flex flex-wrap gap-1.5">
           @for (tag of currentTerm.tags; track tag) {
             <span
-              class="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-medium text-slate-700">
+              class="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-medium text-slate-700"
+            >
               {{ tag }}
               <button
                 type="button"
@@ -363,7 +423,9 @@
     </div>
   }
 } @else {
-  <div class="rounded-2xl border border-dashed border-slate-300 bg-white p-4 text-sm text-slate-600">
+  <div
+    class="rounded-2xl border border-dashed border-slate-300 bg-white p-4 text-sm text-slate-600"
+  >
     Wähle ein Wort im Satz.
   </div>
 }
