@@ -29,7 +29,6 @@
               },
               {
                 "glob": "*.csv",
-                "ignore": ["units.csv", "groups.csv"],
                 "input": "public/data",
                 "output": "data"
               },

@@ -52,6 +52,6 @@ id;unit_id;fr;de;note;has_audio_fr;has_audio_de;image
 
 ## Pflege und Prüfung
 
-Die Lern-App filtert leere Wörter und unvollständige Satzpaare aus. Der Editor lädt auch Entwürfe. Die historischen Dateien `units.csv` und `groups.csv` werden nicht benötigt. [quellen.csv](../../../public/data/quellen.csv) dokumentiert die Herkunft der importierten Inhalte und wird getrennt gepflegt. Bei Änderungen an übernommenen Sätzen müssen die Quellen bei der richtigen Satz-ID bleiben.
+Die Lern-App filtert leere Wörter und unvollständige Satzpaare aus. Der Editor lädt auch Entwürfe. [quellen.csv](../../../public/data/quellen.csv) dokumentiert die Herkunft der importierten Inhalte und wird getrennt gepflegt. Bei Änderungen an übernommenen Sätzen müssen die Quellen bei der richtigen Satz-ID bleiben.
 
 Führe vor einer Veröffentlichung im Projektverzeichnis `python3 tools/check_course.py` aus. Die Prüfung kontrolliert IDs, Sprachzuordnungen, Verweise und die Abdeckung mit zweisprachigen Beispielen. Prüfe Bedeutung und Grammatik im Editor. Die eigentliche Lückenlogik steht in [course.ts](../course.ts), die Feldtypen in [contract.ts](contract.ts).

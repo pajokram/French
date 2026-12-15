@@ -31,8 +31,6 @@ describe('Kursdaten im lokalen Editor', () => {
     const exported = store.exportCSVs();
     expect(exported['sentences.csv']).toContain('3;;;;');
     expect(exported['sentences.csv']).toContain('2;1;Bonjour.');
-    expect(exported['groups.csv']).toBeUndefined();
-    expect(exported['units.csv']).toBeUndefined();
   });
 
   it('bricht den Import bei beschädigten CSV-Zeilen vor dem Ersetzen der Tabellen ab', async () => {

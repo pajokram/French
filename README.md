@@ -112,8 +112,6 @@ Die Tabellen in [public/data](public/data/) sind UTF-8-kodierte CSV-Dateien mit 
 | `exercise_overrides.csv` | Deaktivierte Lücken nach Satz- und Zielwort-ID |
 | `quellen.csv` | Quellenverzeichnis zum Herunterladen, getrennt von den fünf bearbeitbaren Kurstabellen |
 
-Die alten Dateien `units.csv` und `groups.csv` dienen nur noch als historische Daten. Editor und Lern-App benötigen sie nicht. Der Editor erhält vorhandene Werte in `unit_id` und lässt dieses Feld bei neuen Einträgen leer.
-
 [course-files.ts](src/shared/course-files.ts) liest die Tabellen für App und Editor. [course.ts](src/shared/course.ts) verknüpft die Inhalte und leitet Übungen ab. [course-search.ts](src/shared/course-search.ts) verwaltet die Suchindizes. [course-export.ts](src/features/editor/services/course-export.ts) schreibt geänderte Tabellen im CSV-Format.
 
 Die [Suchformen](src/shared/verb-forms.json) sind im Projekt enthalten. Nach Änderungen an den Grundverben kannst du sie mit `python3 tools/build_verb_forms.py /Pfad/zu/Lexique383.tsv` aus der entpackten Lexique-Tabelle neu erstellen. Markierte Formen aus Beispielsätzen findet die Suche auch ohne diesen Schritt.
