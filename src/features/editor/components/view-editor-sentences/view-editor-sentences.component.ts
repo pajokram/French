@@ -1,3 +1,4 @@
+import { IllustrationPicker } from '../shared/illustration-picker';
 import {GapPreview} from '../gap-preview';
 import { Component, inject, computed, signal, output } from '@angular/core';
 import { EditorStore } from '../../services/editor-store.service';
@@ -11,7 +12,7 @@ import {TermEditorComponent} from '../shared/term-editor/term-editor.component';
   selector: 'app-sentences-view',
   templateUrl: './view-editor-sentences.component.html',
   imports: [
-    GapPreview, TermEditorComponent,
+    GapPreview, TermEditorComponent, IllustrationPicker,
     SentencePairsTableComponent,
     FormsModule,
     SentenceSideEditorComponent

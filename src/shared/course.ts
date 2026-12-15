@@ -1,6 +1,6 @@
 import { Lang, SentenceRow, TermLinkRow, TermRow } from './contract/contract';
 import { getSortableText } from './helpers/term-display-markup';
-import { withArticle } from '../features/app/helpers/utils';
+import { getArticle } from '../features/app/helpers/utils';
 import {
   parseSentenceMarkup,
   previewSegments,
@@ -59,13 +59,15 @@ export function exportExtras(extras: Extras) {
   };
 }
 
+export function articlePrefix(term: TermRow): string {
+  if (term.category !== 'noun' || !term.genus) return '';
+  const article = getArticle(term.lang, term.genus, term.needsVowelArticle);
+  return !article || article === "l'" ? article : article + ' ';
+}
+
 export function label(term: TermRow) {
-  return withArticle(
-    term.term_text.replace(/[{}]/g, ''),
-    term.lang,
-    term.category === 'noun' ? term.genus : undefined,
-    term.needsVowelArticle,
-  );
+  const word = term.term_text.replace(/[{}]/g, '').trim();
+  return word ? articlePrefix(term) + word : '';
 }
 
 export function fold(value: string) {

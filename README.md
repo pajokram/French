@@ -35,10 +35,12 @@ Lass beide Terminals geöffnet. Unter [localhost:3001/health](http://localhost:3
 | Bereich | So verwendest du ihn |
 | --- | --- |
 | **Üben** | Wähle Deutsch → Französisch oder Französisch → Deutsch. Ergänze die markierte Lücke mit den angebotenen Buchstaben. Nach dem Lösen kannst du verknüpfte Wörter im Satz öffnen. |
-| **Packs** | Du startest direkt mit bis zu acht Wörtern und unterschiedlichen Beispielsätzen. Nach einer Pause geht es mit den offenen Wörtern weiter. Sobald du alle Wörter gelöst oder aufgedeckt hast, kannst du das Pack wiederholen oder zum nächsten wechseln. |
-| **Suche** | Tippe ein Wort oder eine Satzform ein. Auch „les legumes“ findet „le légume“. Unter jedem Treffer steht die Übersetzung. Mit **+** übernimmst du das Wort in deine Sammlung. Ein Häkchen zeigt bereits enthaltene Wörter an. |
-| **Meine Vokabeln** | Hier stehen deine selbst gewählten und die im Pack bearbeiteten Wörter. **3× richtig** bedeutet, dass du das Wort dreimal auf Anhieb gelöst hast. Beide Lernrichtungen zählen. Jeder Treffer füllt ein Kreissegment. Ab sechs Treffern erscheint ein Haken, der Zähler läuft weiter. Das PDF-Symbol exportiert die gesamte Sammlung mit Übersetzungen. Blättere durch jeweils sechs Einträge oder filtere nach Wort oder Übersetzung. Ein Klick öffnet Beispiele, Verknüpfungen und geübte Formen. Über **Üben** startest du eine Runde aus der Sammlung. |
+| **Packs** | Du startest mit bis zu acht zufällig zusammengestellten Wörtern und unterschiedlichen Beispielsätzen. Neben der Lernrichtung kannst du **Gemischt**, **A1–A2**, **B1–B2** oder **C1–C2** wählen. Das Niveau gilt für die Zielwörter in den Packs. Die App merkt sich deine Auswahl und die Reihenfolge im Browser. Nach einer Pause geht es mit den offenen Wörtern weiter. Sobald du alle Wörter gelöst oder aufgedeckt hast, kannst du das Pack wiederholen oder zum nächsten wechseln. |
+| **Suchleiste** | Tippe oben ein Wort oder eine Satzform ein. Die Treffer erscheinen über der aktuellen Ansicht. Mit Escape, dem Kreuz oder einem Klick daneben schließt du die Liste und kannst deine Antwort fortsetzen. Auch „les legumes“ findet „le légume“. Unter jedem Treffer steht die Übersetzung. Mit **+** übernimmst du das Wort in deine Sammlung. Ein Häkchen zeigt bereits enthaltene Wörter an. |
+| **Vokabeln** | Hier stehen deine selbst gewählten und die im Pack bearbeiteten Wörter. **3× richtig** bedeutet, dass du das Wort dreimal auf Anhieb gelöst hast. Beide Lernrichtungen zählen. Jeder Treffer füllt ein Kreissegment. Ab sechs Treffern erscheint ein Haken, der Zähler läuft weiter. Das PDF-Symbol exportiert die gesamte Sammlung mit Übersetzungen. Blättere durch jeweils sechs Einträge oder filtere nach Wort oder Übersetzung. Ein Klick öffnet Beispiele, Verknüpfungen und geübte Formen. Über **Üben** startest du eine Runde aus der Sammlung. |
 | **Fortschritt** | Vergleiche die letzten 7 Tage, 8 Kalenderwochen oder 12 Kalendermonate einschließlich des aktuellen Zeitabschnitts. Tippe auf einen Balken für Details. Darunter siehst du die Gesamtstatistik und kannst fällige Wörter wiederholen. |
+
+**Packvorschau.** Vor einem neuen Pack erscheinen die Wörter und ihre Übersetzungen für wenige Sekunden. Mit **Pause** kannst du sie in Ruhe lesen, mit **Jetzt üben** direkt zur ersten Frage wechseln. Bei reduzierter Bewegung bleibt die Vorschau stehen, bis du die Übung startest. Die Vorschau zählt nicht als Versuch. Beim Fortsetzen oder Wiederholen eines Packs geht es direkt mit den Fragen weiter.
 
 **Tastatur.** Tippe direkt los. Die Rücktaste entfernt den letzten Buchstaben, Enter geht nach dem Lösen weiter. Für „é“ kannst du auch „e“ tippen. Bindestriche und Apostrophe stehen schon an der richtigen Stelle.
 
@@ -50,7 +52,7 @@ Lass beide Terminals geöffnet. Unter [localhost:3001/health](http://localhost:3
 
 ## Inhalte im Editor pflegen
 
-1. **Vokabeln** öffnen und ein Wort suchen oder anlegen. Verknüpfe Übersetzungen und verwandte Wörter. Optionale Themengebiete kannst du eintippen und mit Enter übernehmen.
+1. **Vokabeln** öffnen und ein Wort suchen oder anlegen. Verknüpfe Übersetzungen und verwandte Wörter. Schreibe Zusätze in geschweifte Klammern, zum Beispiel `{s'}inscrire {à qc.}`. Die App zeigt diese Zusätze und automatisch ergänzte Artikel kleiner und grau an. Optionale Themengebiete kannst du eintippen und mit Enter übernehmen. Unter **Niveau für Lernpacks** ordnest du jeder Sprachfassung eine grobe Stufe zu. **Nur gemischt** belässt neue Wörter in gemischten Packs, bis sie eingestuft sind. Die Einstufungen sind redaktionelle Schätzungen. Die Suche und die eigene Sammlung umfassen alle Stufen.
 2. Unter **Verwendung** einen Beispielsatz öffnen oder hinzufügen. Prüfe beide Sprachen, markiere die Wortform im Satz und wähle **Markierung verknüpfen**. Ordne die passende Grundform zu. Wenn du eine verknüpfte Wortform änderst, verknüpfe sie erneut.
 3. Unter **Lückenübungen** beide Richtungen testen. Die Vorschau verändert deinen Lernstand nicht. Deaktivierte Lücken bleiben als Wortverweise erhalten. Auch Ausdrücke ohne geeignete Einzelwortlücke lassen sich nachschlagen.
 4. Über **Datenqualität** findest du zum Beispiel fehlende Übersetzungen, Beispiele oder Aufnahmen. Ältere Lektionen und Gruppen findest du im **Kursarchiv**.
@@ -59,7 +61,15 @@ Lass beide Terminals geöffnet. Unter [localhost:3001/health](http://localhost:3
 
 Nach einer halben Sekunde Eingabepause speichert der Editor die geänderten Tabellen. Warte vor dem Schließen oben auf **Gespeichert**. Bei einem Fehler bleiben die Änderungen im offenen Tab und der Editor versucht es nach fünf Sekunden erneut. Bearbeite die Daten in nur einem Tab, weil der Server jeweils die gesamte geänderte Tabelle ersetzt.
 
-Änderungen an CSV- und Audiodateien lösen keinen automatischen Seitenreload aus. Lade eine bereits geöffnete Lern-App einmal manuell neu, um den aktualisierten Kurs einzulesen.
+Änderungen an CSV-Dateien, Zeichnungen und Aufnahmen lösen keinen automatischen Seitenreload aus. Lade eine bereits geöffnete Lern-App einmal manuell neu, um den aktualisierten Kurs einzulesen.
+
+### Zeichnungen zuordnen
+
+1. Lege SVG- oder PNG-Dateien direkt in [public/illustrations/](public/illustrations/) ab. Verwende für jedes Motiv einen eindeutigen Dateinamen, zum Beispiel `chat.svg`.
+2. Öffne im lokalen Editor eine **Vokabel** oder einen **Satz**. Klicke neben **Zeichnung** auf den Aktualisierungspfeil und wähle die Datei. Die Vorschau zeigt das Bild. Mit **Keine Zeichnung** entfernst du die Zuordnung und behältst die Datei.
+3. Unter **Lückenübungen** kannst du die Karte testen. Die Satzzeichnung erscheint beim Üben. Nach dem Lösen siehst du die Zeichnung des gesuchten Wortes oder, falls diese fehlt, die seiner Übersetzung. Die Wortansicht zeigt die Zeichnung der jeweiligen Vokabel und die Bilder ihrer Beispielsätze.
+
+Der Editor speichert den Dateinamen automatisch in der Spalte `image`. Ältere Tabellen ohne diese Spalte bleiben lesbar. Beim Webdeploy werden alle SVG- und PNG-Dateien aus dem Ordner veröffentlicht. Nimm die Bilddateien zusammen mit den geänderten Tabellen ins Repository auf.
 
 ### Audio erzeugen
 
@@ -77,10 +87,12 @@ Die Tabellen in [public/data](public/data/) sind UTF-8-kodierte CSV-Dateien mit 
 
 | Dateien | Inhalt |
 | --- | --- |
-| `terms.csv`, `sentences.csv` | Vokabeln, Beispielsätze und Audiostatus |
+| `terms.csv`, `sentences.csv` | Vokabeln mit optionalem Niveau (`level` · A, B oder C), Beispielsätze, Zeichnungen (`image`) und Audiostatus |
 | `term_links.csv`, `term_relations.csv` | Übersetzungspaare und weitere Wortbeziehungen |
 | `exercise_overrides.csv` | Deaktivierte Lücken nach Satz- und Zielwort-ID |
 | `units.csv`, `groups.csv` | Lektionen und Gruppen im Kursarchiv |
+
+Die Lernpacks verwenden weder Lektionen noch Gruppen. Im Kursarchiv verbindet `unit_id` einen Satz oder eine Vokabel mit einer Lektion und `group_id` eine Lektion mit einer Gruppe. Der Editor lädt beide Tabellen und benötigt eine Lektion zum Anlegen neuer Sätze. Die Satzimporte überspringen Zeilen ohne `unit_id`. Behalte daher beide Dateien und die vorhandenen Zuordnungen bei.
 
 Für die Tests brauchst du eine lokale Chrome-Installation. Der zweite Befehl erstellt den Produktionsbuild für GitHub Pages.
 

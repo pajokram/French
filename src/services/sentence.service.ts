@@ -39,6 +39,7 @@ export class SentencesService {
         de,
         has_audio_fr: toBool(row['has_audio_fr']),
         has_audio_de: toBool(row['has_audio_de']),
+        image: row['image']?.trim() || undefined,
         note: (row['note'] || '').trim() || undefined,
       });
     }

@@ -1,0 +1,49 @@
+<div class="flex shrink-0 items-center gap-3">
+  <span
+    class="grid size-10 place-items-center rounded-xl bg-amber-300 [@media(max-height:740px)]:size-8"
+  >
+    <mat-icon>auto_awesome</mat-icon>
+  </span>
+  <h1 class="text-xl font-bold sm:text-2xl">
+    {{ words().length === 1 ? 'Neues Wort' : 'Neue Wörter' }}
+  </h1>
+</div>
+<dl
+  #list
+  class="flex min-h-0 flex-1 flex-col justify-center-safe divide-y divide-neutral-200 overflow-y-auto overscroll-contain text-sm leading-tight sm:text-base [@media(max-height:740px)]:text-sm"
+  (wheel)="pause()"
+  (touchmove)="pause()"
+>
+  @for (word of words(); track word.term.id) {
+    <div
+      #row
+      class="grid min-h-min max-h-14 flex-1 grid-cols-2 items-center gap-3 py-1 wrap-anywhere"
+    >
+      <dt class="font-semibold"><term-label [term]="word.term" /></dt>
+      <dd class="text-right text-neutral-700"><term-label [term]="word.cue" /></dd>
+    </div>
+  }
+</dl>
+<div class="flex h-11 shrink-0 gap-2">
+  @if (!reduced) {
+    <button
+      class="grid w-11 place-items-center rounded-xl border border-neutral-300 hover:bg-neutral-100"
+      [attr.aria-label]="paused() ? 'Vorschau fortsetzen' : 'Vorschau pausieren'"
+      (click)="paused() ? paused.set(false) : pause()"
+    >
+      <mat-icon>{{ paused() ? 'play_arrow' : 'pause' }}</mat-icon>
+    </button>
+  }
+  <button
+    class="relative flex flex-1 items-center justify-center gap-2 overflow-hidden rounded-xl bg-neutral-950 font-semibold text-white hover:bg-neutral-800"
+    (click)="start.emit()"
+  >
+    Jetzt üben <mat-icon>arrow_forward</mat-icon>
+    <span
+      #progress
+      aria-hidden="true"
+      class="absolute inset-x-0 bottom-0 h-1 origin-left bg-amber-300"
+      [hidden]="reduced"
+    ></span>
+  </button>
+</div>

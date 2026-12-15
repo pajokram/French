@@ -64,35 +64,3 @@ export function getArticle(language: Lang, genus?: Genus, needsFrenchVowelArticl
       return '';
   }
 }
-
-/**
- * Für UI-Output: setzt Artikel nur, wenn genus vorhanden ist.
- * - FR: beachtet needsVowelArticle ausschließlich über Flag
- * - DE: plural -> "die"
- */
-export function withArticle(display: string, lang: Lang, genus?: Genus, needsVowelArticle?: boolean): string {
-  const word = (display ?? '').trim();
-  if (!word) {
-    return word;
-  }
-  if (!genus) {
-    return word;
-  }
-
-  if (lang === 'fr') {
-    const article = getArticle('fr', genus, !!needsVowelArticle);
-    if (!article) {
-      return word;
-    }
-    if (article === "l'") {
-      return `${article}${word}`; // kein Leerzeichen
-    }
-    return `${article} ${word}`;
-  }
-
-  const article = getArticle('de', genus, false);
-  if (!article) {
-    return word;
-  }
-  return `${article} ${word}`;
-}

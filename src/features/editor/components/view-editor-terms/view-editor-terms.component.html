@@ -39,8 +39,8 @@
           <input type="checkbox" [checked]="selectedTermIds().has(t.id)" (change)="toggleTermSelection(t.id)" title="Zum Zusammenführen auswählen">
           <button class="min-w-0 flex-1 py-1 text-left" (click)="selectTerm(t.id)">
             <small>{{ t.lang.toUpperCase() }} · #{{ t.id }}</small>
-            <b class="block truncate text-slate-900" [title]="label(t)">{{ label(t) }}</b>
-            <span class="block truncate text-neutral-500" [title]="translation(t)">{{ translation(t) }}</span>
+            <b class="block truncate text-slate-900" [title]="label(t)"><term-label [term]="t" /></b>
+            <term-translations class="block truncate text-neutral-700" [title]="translation(t)" [terms]="store.course().translations.get(t.id)" />
             @if (store.course().topics.get(t.id)?.length) {<small class="block truncate text-neutral-600">{{ store.course().topics.get(t.id)?.join(' · ') }}</small>}
           </button>
           <span class="text-xs text-amber-800">{{ !t.has_audio ? 'Audio fehlt' : '' }}</span>
@@ -56,7 +56,7 @@
       <h2>Verwandte Wörter</h2>
       @for (r of store.course().related.get(t.id); track $index) {
         <div class="flex justify-between my-2">
-          <button (click)="selectedTermId.set(r.term.id)">{{ r.relation.kind }} · {{ label(r.term) }}</button>
+          <button (click)="selectedTermId.set(r.term.id)">{{ r.relation.kind }} · <term-label [term]="r.term" /></button>
           <button (click)="store.unlink(r.relation)" aria-label="Verknüpfung entfernen">×</button>
         </div>
       }
@@ -65,7 +65,7 @@
         <input class="flex-1 min-w-0" type="search" placeholder="Verknüpfen …" [(ngModel)]="relatedQuery">
       </div>
       @for (other of suggestions(); track other.id) {
-        <button class="block mb-2" (click)="store.relate(t.id,other.id,kind.value); relatedQuery.set('')">+ {{ label(other) }} · #{{ other.id }}</button>
+        <button class="block mb-2" (click)="store.relate(t.id,other.id,kind.value); relatedQuery.set('')">+ <term-label [term]="other" /> · #{{ other.id }}</button>
       }
       <div class="flex items-center justify-between mt-4">
         <h2>Verwendung</h2><button (click)="openSentence.emit(0)">+ Beispielsatz</button>

@@ -34,6 +34,11 @@
                 "glob": "*.mp3",
                 "input": "public/sounds",
                 "output": "sounds"
+              },
+              {
+                "glob": "*.{[pP][nN][gG],[sS][vV][gG]}",
+                "input": "public/illustrations",
+                "output": "illustrations"
               }
             ],
             "styles": [

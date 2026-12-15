@@ -1,3 +1,4 @@
+import { levels, parseLevel } from '../../../../../shared/levels';
 import { CommonModule } from '@angular/common';
 import { Component, computed, HostListener, inject, input, output, OnDestroy, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -6,16 +7,17 @@ import { MatIcon } from '@angular/material/icon';
 import { EditorStore } from '../../../services/editor-store.service';
 import { TTSService } from '../../../services/tts.service';
 import { TermPickerComponent } from '../../view-editor-sentences/term-picker/term-picker.component';
-import { parseTermDisplayMarkup, TermDisplaySeg } from '../../../../../shared/helpers/term-display-markup';
+import { TermLabel } from '../../../../../shared/term-label';
+import { IllustrationPicker } from '../illustration-picker';
 import { Genus, Lang, TermCategory, TermRow } from '../../../../../shared/contract/contract';
-import { getArticle, reverseLanguage } from '../../../../app/helpers/utils';
+import { reverseLanguage } from '../../../../app/helpers/utils';
 
 type OverlayPosition = { x: number; y: number };
 
 @Component({
   standalone: true,
   selector: 'app-term-editor',
-  imports: [CommonModule, FormsModule, TermPickerComponent, MatIcon],
+  imports: [TermLabel, IllustrationPicker, CommonModule, FormsModule, TermPickerComponent, MatIcon],
   templateUrl: './term-editor.component.html',
 })
 export class TermEditorComponent implements OnDestroy {
@@ -23,6 +25,8 @@ export class TermEditorComponent implements OnDestroy {
   private readonly editorStore = inject(EditorStore);
   private readonly ttsService = inject(TTSService);
 
+  readonly levels = levels;
+  readonly parseLevel = parseLevel;
   navigate = output<number>();
   termId = input<number | null>(null);
 
@@ -79,14 +83,6 @@ export class TermEditorComponent implements OnDestroy {
       return null;
     }
     return this.editorStore.terms().find((termRow) => termRow.id === selectedTermId) ?? null;
-  });
-
-  readonly displaySegments = computed<TermDisplaySeg[]>(() => {
-    const termRow = this.selectedTerm();
-    if (!termRow) {
-      return [];
-    }
-    return parseTermDisplayMarkup(termRow.term_text);
   });
 
   // Single source of truth: CSV flag via store
@@ -283,17 +279,6 @@ export class TermEditorComponent implements OnDestroy {
     return this.editorStore.getLinkedTerms(termRow.id, termRow.lang);
   });
 
-  readonly linkedTermsWithSegments = computed(() => {
-    return this.linkedTerms().map((linkedTerm) => ({
-      ...linkedTerm,
-      segments: parseTermDisplayMarkup(linkedTerm.term_text),
-      isNoun: linkedTerm.category === 'noun',
-      article: linkedTerm.category === 'noun'
-        ? getArticle(linkedTerm.lang, linkedTerm.genus, linkedTerm.needsVowelArticle ?? false)
-        : null,
-    }));
-  });
-
   readonly excludedTranslationIds = computed(() => {
     const termRow = this.selectedTerm();
     if (!termRow) {
@@ -447,5 +432,4 @@ export class TermEditorComponent implements OnDestroy {
     }
   }
 
-  protected readonly getArticle = getArticle;
 }

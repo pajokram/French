@@ -1,3 +1,4 @@
+import { parseLevel } from '../shared/levels';
 import {computed, Injectable, signal} from '@angular/core';
 import {Lang, TermRow} from '../shared/contract/contract';
 import {parseCSV, toBool, toNum} from '../features/editor/helpers/csv-utils';
@@ -48,6 +49,8 @@ export class TermsService {
         id,
         lang,
         term_text: termText,
+        level: parseLevel(row['level']),
+        image: row['image']?.trim() || undefined,
         category: (row['category'] || '').trim() as any || undefined,
         genus: (row['genus'] || '').trim() as any || undefined,
         needsVowelArticle: toBool(row['needs_vowel_article']),

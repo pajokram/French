@@ -1,7 +1,9 @@
 import { Component, computed, ElementRef, inject, signal, viewChild } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { MatIcon } from '@angular/material/icon';
-import { label, languages } from '../../shared/course';
+import { TermLabel } from '../../shared/term-label';
+import { CardIllustration } from '../../shared/card-illustration';
+import { languages } from '../../shared/course';
 import { DialogMotion, EnterMotion } from '../../shared/motion';
 import { RecordingButton } from '../../shared/recording-button';
 import { sentenceRecording, termRecording } from '../../shared/voice';
@@ -11,12 +13,20 @@ import { AddWord } from './vocabulary';
 
 @Component({
   selector: 'word-dialog',
-  imports: [DialogMotion, EnterMotion, DatePipe, MatIcon, RecordingButton, AddWord],
+  imports: [
+    TermLabel,
+    CardIllustration,
+    DialogMotion,
+    EnterMotion,
+    DatePipe,
+    MatIcon,
+    RecordingButton,
+    AddWord,
+  ],
   templateUrl: './word-dialog.html',
 })
 export class WordDialog {
   readonly trainer = inject(Trainer);
-  readonly label = label;
   readonly languages = languages;
   readonly genus = beautifyGenus;
   readonly categories = categories;

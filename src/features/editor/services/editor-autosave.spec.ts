@@ -7,7 +7,7 @@ describe('Kursdaten im lokalen Editor', () => {
   const files: Record<string, string> = {
     '/data/groups.csv': 'id;name',
     '/data/units.csv': 'id;group_id;name',
-    '/data/terms.csv': 'id;lang;term_text;has_audio\n4;fr;jour;true',
+    '/data/terms.csv': 'id;lang;term_text;has_audio;level\n4;fr;jour;true;A',
     '/data/term_links.csv': 'fr_id;de_id',
     '/data/sentences.csv': 'id;unit_id;fr;de\n2;1;Bonjour.;Guten Tag.',
     '/data/term_relations.csv': 'source;target;kind',
@@ -24,7 +24,35 @@ describe('Kursdaten im lokalen Editor', () => {
     await store.loadAll();
     expect(request).toHaveBeenCalledTimes(7);
     expect(store.hasTermAudio('fr', 4)).toBeTrue();
+    expect(store.termById().get(4)?.level).toBe('A');
+    store.updateTerm(4, { level: 'B' });
+    expect(store.exportCSVs()['terms.csv']).toContain(';true;B');
     expect(store.sentences()[0].fr).toBe('Bonjour.');
+  });
+
+  it('speichert und entfernt Zeichnungen in alten Tabellen ohne den Audiostatus zu ändern', async () => {
+    const data = { ...files };
+    spyOn(window, 'fetch').and.callFake(async (url) => new Response(data[String(url)]));
+    const store = TestBed.inject(EditorStore);
+    const reload = async () => {
+      for (const [file, content] of Object.entries(store.exportCSVs())) {
+        data['/data/' + file] = content;
+      }
+      await store.loadAll();
+    };
+    await store.loadAll();
+    expect(store.terms()[0].image).toBeUndefined();
+    store.updateTerm(4, { image: 'Jour 1.svg' });
+    store.setSentenceImage(2, 'Bonjour.png');
+    await reload();
+    expect(store.terms()[0].image).toBe('Jour 1.svg');
+    expect(store.hasTermAudio('fr', 4)).toBeTrue();
+    expect(store.sentences()[0].image).toBe('Bonjour.png');
+    store.updateTerm(4, { image: undefined });
+    store.setSentenceImage(2, undefined);
+    await reload();
+    expect(store.terms()[0].image).toBeUndefined();
+    expect(store.sentences()[0].image).toBeUndefined();
   });
 
   it('verwendet unveränderte Sätze erneut und aktualisiert Verweise nur im bearbeiteten Satz', () => {

@@ -1,7 +1,18 @@
-import { Component, computed, inject, input, output, signal, viewChild } from '@angular/core';
+import {
+  afterRenderEffect,
+  ElementRef,
+  Component,
+  computed,
+  inject,
+  input,
+  output,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { CdkVirtualScrollViewport, ScrollingModule } from '@angular/cdk/scrolling';
 import { NgTemplateOutlet } from '@angular/common';
 import { MatIcon } from '@angular/material/icon';
+import { TermLabel, TermTranslations } from '../../shared/term-label';
 import { fold, label } from '../../shared/course';
 import { TermRow } from '../../shared/contract/contract';
 import { EnterMotion } from '../../shared/motion';
@@ -52,19 +63,38 @@ export class AddWord {
     AddWord,
     ScrollingModule,
     NgTemplateOutlet,
+    TermLabel,
+    TermTranslations,
   ],
   templateUrl: './vocabulary.html',
-  host: { class: 'flex min-h-0 flex-1 flex-col' },
+  host: {
+    class: 'flex min-h-0 flex-1 flex-col',
+    '(document:pointerdown)': 'closeOutside($event)',
+    '(document:focusin)': 'closeOutside($event)',
+    '(keydown.escape)': 'closeSearch($event)',
+  },
 })
 export class VocabularyComponent {
   readonly trainer = inject(Trainer);
   readonly searching = input.required<boolean>();
   readonly openWord = output<number>();
-  readonly query = signal('');
-  readonly label = label;
+  readonly openSearch = output<void>();
+  readonly query = this.trainer.searchQuery;
+  private readonly host = inject(ElementRef<HTMLElement>);
+  private readonly field = viewChild<ElementRef<HTMLInputElement>>('field');
   readonly termRecording = termRecording;
   private readonly viewport = viewChild(CdkVirtualScrollViewport);
   readonly results = computed(() => this.trainer.course().dictionary(this.query()));
+
+  constructor() {
+    afterRenderEffect(() => {
+      const viewport = this.viewport();
+      if (!viewport || !this.results().length) return;
+      // The panel grows when a shorter query yields more matches.
+      viewport.checkViewportSize();
+      viewport.scrollToOffset(0);
+    });
+  }
 
   private readonly pdf = inject(ExportPdfService);
   readonly exporting = signal(false);
@@ -109,13 +139,24 @@ export class VocabularyComponent {
 
   readonly trackWord = (_: number, term: TermRow) => term.id;
 
-  search(value: string) {
-    this.query.set(value);
-    this.viewport()?.scrollToOffset(0);
+  focusSearch() {
+    this.field()?.nativeElement.focus();
   }
 
-  translation(term: TermRow) {
-    return this.trainer.course().translations.get(term.id)?.map(label).join(' · ');
+  closeOutside(event: Event) {
+    if (!this.searching() || !this.query() || document.querySelector('dialog[open]')) return;
+    if (!this.host.nativeElement.contains(event.target as Node)) this.closeSearch();
+  }
+
+  closeSearch(event?: Event) {
+    if (!this.searching()) return;
+    event?.preventDefault();
+    this.query.set('');
+    this.field()?.nativeElement.blur();
+  }
+
+  search(value: string) {
+    this.query.set(value);
   }
 
   correctCount(id: number) {

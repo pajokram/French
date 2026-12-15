@@ -15,12 +15,27 @@
     >
       {{ trainer.mode() === 'de-fr' ? 'DE → FR' : 'FR → DE' }} <mat-icon>swap_horiz</mat-icon>
     </button>
+    <select
+      aria-label="Niveau für neue Packs"
+      title="Niveau für neue Packs"
+      class="h-10 min-w-0 rounded-xl border border-neutral-300 bg-white px-2 text-base font-semibold sm:text-sm"
+      #level
+      (change)="trainer.changeLevel(level.value)"
+    >
+      <option value="">Gemischt</option>
+      @for (option of levels; track option.id) {
+        <option [value]="option.id" [selected]="trainer.learning.level() === option.id">
+          {{ option.label }}
+        </option>
+      }
+    </select>
   }
 </div>
 @if (trainer.round().length) {
   @let steps = special() ? trainer.round() : trainer.pack().ids;
-  @let step = steps.length - trainer.round().length + trainer.index();
-  @let hasNextPack = !special() && trainer.packIndex() < trainer.state().current;
+  @let step = trainer.preview() ? -1 : steps.length - trainer.round().length + trainer.index();
+  @let hasNextPack =
+    !special() && !trainer.state().finished && trainer.packIndex() < trainer.state().current;
   <div class="my-2 [@media(max-height:600px)]:my-0 flex items-center justify-between gap-4">
     <div class="flex flex-1 justify-between gap-1" aria-hidden="true">
       @for (item of steps; track $index) {
@@ -43,7 +58,13 @@
   <div
     class="flex min-h-0 flex-1 flex-col rounded-2xl border border-neutral-300 bg-white p-5 sm:px-8 sm:py-7 [@media(max-height:740px)]:py-4 max-[360px]:px-4"
   >
-    @if (trainer.current(); as g) {
+    @if (trainer.preview()) {
+      <pack-preview
+        [words]="trainer.round()"
+        [active]="trainer.tab() === 'Üben' && !trainer.searchQuery().trim()"
+        (start)="trainer.startQuestions()"
+      />
+    } @else if (trainer.current(); as g) {
       <div
         class="mb-2 flex items-center justify-between gap-3 text-sm text-neutral-600 [@media(max-height:600px)]:hidden"
       >
@@ -60,7 +81,7 @@
         enterAs="card"
         [gap]="g"
         [last]="trainer.index() + 1 === trainer.round().length"
-        [keyboard]="trainer.tab() === 'Üben'"
+        [keyboard]="trainer.tab() === 'Üben' && !trainer.searchQuery().trim()"
         (advance)="trainer.next()"
         (solved)="trainer.solve(g)"
         (graded)="trainer.grade(g, $event)"
@@ -86,7 +107,7 @@
             {{ trainer.score() }} von {{ trainer.round().length }} direkt richtig
           </p>
           @if (!special() && !hasNextPack && trainer.state().finished) {
-            <p class="font-bold">Du hast die ganze Sammlung geschafft!</p>
+            <p class="font-bold">Du hast alle Packs dieser Auswahl geschafft!</p>
           }
         </div>
         <div
@@ -121,7 +142,7 @@
             @if (hasNextPack) {
               <button
                 class="bg-neutral-950 text-white hover:bg-neutral-800"
-                (click)="trainer.openPack(trainer.packIndex() + 1)"
+                (click)="trainer.openPack(trainer.state().current)"
               >
                 Nächstes Pack <mat-icon>arrow_forward</mat-icon>
               </button>
@@ -142,5 +163,5 @@
     }
   </div>
 } @else {
-  <p>Für diese Richtung gibt es noch keine Lücken.</p>
+  <p>Für diese Auswahl gibt es noch keine Übungen.</p>
 }

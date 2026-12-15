@@ -3,10 +3,12 @@ import {FormsModule} from '@angular/forms';
 import {Lang, TermCategory, TermRow} from '../../../../../shared/contract/contract';
 import {EditorStore} from '../../../services/editor-store.service';
 
+import { TermLabel } from '../../../../../shared/term-label';
+
 @Component({
   standalone: true,
   selector: 'app-term-picker',
-  imports: [FormsModule],
+  imports: [FormsModule, TermLabel],
   templateUrl: './term-picker.component.html',
 })
 export class TermPickerComponent {

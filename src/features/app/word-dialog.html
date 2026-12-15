@@ -30,7 +30,8 @@
       <div
         class="flex w-full items-center justify-between gap-2 border-b border-neutral-200 py-3 text-left text-sm"
       >
-        <h1>{{ label(t) }}</h1>
+        <card-illustration class="size-16" [file]="t.image" />
+        <h1 class="min-w-0 flex-1"><term-label [term]="t" /></h1>
         <recording-button [src]="termRecording(t)" />
         <add-word [term]="t" />
       </div>
@@ -39,7 +40,7 @@
           class="rounded-lg px-2 py-2 text-sm font-semibold hover:bg-neutral-100 underline decoration-amber-300 decoration-2 underline-offset-4"
           (click)="open(other.id)"
         >
-          {{ label(other) }}
+          <term-label [term]="other" />
         </button>
         <recording-button [src]="termRecording(other)" label="Übersetzung anhören" />
       }
@@ -66,13 +67,14 @@
             class="rounded-lg px-2 py-2 text-sm font-semibold hover:bg-neutral-100 underline decoration-amber-300 decoration-2 underline-offset-4"
             (click)="open(item.term.id)"
           >
-            {{ item.relation.kind }} · {{ label(item.term) }}
+            {{ item.relation.kind }} · <term-label [term]="item.term" />
           </button>
         }
       }
       <h2>Beispiele</h2>
       @for (ex of trainer.course().examples.get(t.id); track ex.row.id) {
-        <article>
+        <article class="flow-root">
+          <card-illustration class="float-right ml-2 size-16" [file]="ex.row.image" />
           @for (lang of languages; track lang) {
             <div [attr.lang]="lang">
               @for (part of ex[lang].parts; track $index) {

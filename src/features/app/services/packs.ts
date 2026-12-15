@@ -25,11 +25,24 @@ export function groupByWord(gaps: Gap[], lang?: Lang) {
   return byWord;
 }
 
-export function makePacks(gaps: Gap[], lang: Lang): Pack[] {
+// Fisher–Yates with a per-profile seed keeps a partially solved pack stable across reloads.
+function shuffleIds(ids: number[], seed: number) {
+  let state = seed;
+  for (let i = ids.length - 1; i > 0; i--) {
+    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+    const j = Math.floor((state / 0x100000000) * (i + 1));
+    [ids[i], ids[j]] = [ids[j], ids[i]];
+  }
+}
+
+export function makePacks(gaps: Gap[], lang: Lang, seed?: number): Pack[] {
   const byWord = groupByWord(gaps, lang);
   const packs: Pack[] = [];
   const open: { pack: Pack; reserved: Set<string> }[] = [];
-  for (const [id, options] of [...byWord].sort(([a], [b]) => a - b)) {
+  const ids = [...byWord.keys()].sort((a, b) => a - b);
+  if (seed !== undefined) shuffleIds(ids, seed);
+  for (const id of ids) {
+    const options = byWord.get(id)!;
     // Reserve all variants together so even a resumed pack cannot reuse an earlier sentence.
     const keys = options.map(exampleKey);
     let slot = open.find(({ reserved }) => keys.every((key) => !reserved.has(key)));

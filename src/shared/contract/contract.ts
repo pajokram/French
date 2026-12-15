@@ -1,3 +1,5 @@
+import type { Level } from '../levels';
+
 export type Lang = 'fr' | 'de';
 
 export type TermCategory = 'verb' | 'noun' | 'expression' | 'adjective' | 'other';
@@ -23,13 +25,14 @@ export interface TermRow {
   id: number;
   lang: Lang;
   category?: TermCategory;
+  level?: Level;
   term_text: string;
   genus?: Genus;               // only meaningful if category === 'noun'
   needsVowelArticle?: boolean;  // only meaningful if lang === 'fr' && category === 'noun'
   ref?: string;
   unitId?: number;              // introduced in
   tags?: string[];
-  has_image?: boolean;
+  image?: string;
   has_audio: boolean;
 }
 
@@ -47,7 +50,7 @@ export interface SentenceRow {
   note?: string;
   has_audio_fr?: boolean;
   has_audio_de?: boolean;
-  has_image?: boolean;
+  image?: string;
 }
 
 export interface AuthoringDB {

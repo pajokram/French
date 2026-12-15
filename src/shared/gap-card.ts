@@ -11,7 +11,9 @@ import {
 } from '@angular/core';
 import { gsap } from 'gsap';
 import { MatIcon } from '@angular/material/icon';
-import { fold, Gap, label } from './course';
+import { TermLabel } from './term-label';
+import { CardIllustration } from './card-illustration';
+import { fold, Gap } from './course';
 import { sentenceRecording, termRecording, Voice } from './voice';
 import { reducedMotion } from './motion';
 import { RecordingButton } from './recording-button';
@@ -41,7 +43,7 @@ export function tileForKey(key: string, tiles: string[], selected: number[], exp
 
 @Component({
   selector: 'gap-card',
-  imports: [MatIcon, RecordingButton],
+  imports: [MatIcon, RecordingButton, TermLabel, CardIllustration],
   templateUrl: './gap-card.html',
   host: {
     class: 'block w-full min-h-0 flex-1 touch-manipulation focus:outline-none',
@@ -62,7 +64,6 @@ export class GapCard {
   readonly keyboard = input(false);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly voice = inject(Voice);
-  readonly label = label;
   readonly sentenceRecording = sentenceRecording;
   readonly termRecording = termRecording;
   readonly source = computed(() => this.gap().cue.lang);

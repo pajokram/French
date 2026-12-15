@@ -27,9 +27,8 @@ import { WordDialog } from './word-dialog';
 export class AppComponent {
   readonly trainer = inject(Trainer);
   readonly tabs: { name: Tab; icon: string }[] = [
-    { name: 'Suche', icon: 'search' },
     { name: 'Üben', icon: 'school' },
-    { name: 'Meine Vokabeln', icon: 'book' },
+    { name: 'Vokabeln', icon: 'book' },
     { name: 'Fortschritt', icon: 'trending_up' },
   ];
 

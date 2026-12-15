@@ -1,3 +1,5 @@
+import { signal } from '@angular/core';
+import { gsap } from 'gsap';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { TermsService } from '../../services/terms.service';
@@ -12,12 +14,18 @@ describe('Übergänge der Lern-App', () => {
     spyOn(window, 'matchMedia').and.returnValue({ matches: reduced } as MediaQueryList);
     spyOn(Trainer.prototype, 'load').and.resolveTo();
     const terms = [
-      { id: 1, lang: 'fr', term_text: 'chat' },
-      { id: 2, lang: 'de', term_text: 'Katze' },
+      { id: 1, lang: 'fr', term_text: 'chat', level: 'A' },
+      { id: 2, lang: 'de', term_text: 'Katze', level: 'A' },
     ];
     const learning = {
+      level: signal<string | undefined>(undefined),
+      chooseLevel: (level?: string) => learning.level.set(level),
+      addWord: jasmine.createSpy(),
+      packSeed: () => 789,
       history: () => ({}),
-      seen: () => new Set(),
+      seen: signal(new Set<number>()),
+      previewed: signal(new Set([1, 2])),
+      rememberPreview: (ids: number[]) => learning.previewed.set(new Set(ids)),
       unavailable: () => false,
       vocabulary: () => new Set(),
       record: jasmine.createSpy(),
@@ -64,16 +72,49 @@ describe('Übergänge der Lern-App', () => {
     const answer = find('gap-card [aria-live]').textContent;
     expect(answer?.trim()).toBeTruthy();
     const animate = spyOn(find('main'), 'animate').and.callThrough();
-    find('header nav button:first-child').click();
+    find('header nav button:nth-child(2)').click();
     render();
     const first = animate.calls.mostRecent().returnValue;
     const cancel = spyOn(first, 'cancel').and.callThrough();
-    find('header nav button:nth-child(2)').click();
+    find('header nav button:first-child').click();
     render();
     expect(cancel).toHaveBeenCalled();
     expect(animate).toHaveBeenCalledTimes(2);
     expect(find('gap-card')).toBe(card);
     expect(find('gap-card [aria-live]').textContent).toBe(answer);
+  });
+
+  it('öffnet die Suche über der laufenden Karte und schließt sie mit Escape', () => {
+    const { find, load, render, trainer } = setup(true);
+    load();
+    const card = find('gap-card');
+    const field = find('header input[type=search]') as HTMLInputElement;
+    expect(find('header [role=list]')).toBeNull();
+    field.value = 'chat';
+    field.dispatchEvent(new Event('input'));
+    render();
+    expect(find('header [role=list]')).toBeTruthy();
+    expect(trainer.tab()).toBe('Üben');
+    field.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    render();
+    expect(field.value).toBe('');
+    expect(find('header [role=list]')).toBeNull();
+    expect(find('gap-card')).toBe(card);
+  });
+
+  it('begrenzt nur die Packs auf das gewählte Niveau und erlaubt den Wechsel zurück', () => {
+    const { load, trainer, render, find } = setup(true);
+    load();
+    trainer.changeLevel('C');
+    render();
+    expect(trainer.packs()).toEqual([]);
+    expect(find('gap-card')).toBeNull();
+    expect(trainer.course().dictionary('chat').length).toBe(1);
+    trainer.changeLevel('A');
+    render();
+    expect(trainer.current()?.term.id).toBe(1);
+    trainer.changeLevel('');
+    expect(trainer.learning.level()).toBeUndefined();
   });
 
   it('animiert die nächste Karte genau einmal und lässt sofort Tastatureingaben zu', () => {
@@ -92,7 +133,66 @@ describe('Übergänge der Lern-App', () => {
     expect(learning.record).not.toHaveBeenCalled();
   });
 
-  it('startet direkt mit der Übung ohne Packmenü und PDF-Download', () => {
+  it('zeigt ein neues Pack vor der ersten Frage und merkt sich die Vorschau getrennt vom Lernstand', () => {
+    const { find, load, render, trainer, learning } = setup(false);
+    learning.previewed.set(new Set());
+    load();
+    const frame = find('pack-preview').parentElement!;
+    expect(find('pack-preview dt').textContent).toBe('chat');
+    expect(find('pack-preview dd').textContent).toBe('Katze');
+    expect(find('app-practice').textContent).toContain('0 / 1');
+    expect(find('gap-card')).toBeNull();
+    find('pack-preview button:last-child').click();
+    render();
+    expect(find('gap-card').parentElement).toBe(frame);
+    expect(find('app-practice').textContent).toContain('1 / 1');
+    expect(learning.record).not.toHaveBeenCalled();
+    expect(learning.complete).not.toHaveBeenCalled();
+    expect(learning.previewed().has(1)).toBeTrue();
+    trainer.openPack(0);
+    render();
+    expect(find('pack-preview')).toBeNull();
+  });
+
+  it('pausiert die Vorschau bei der Suche und startet nach der Animation automatisch', () => {
+    const { find, load, render, trainer, learning } = setup(false);
+    spyOnProperty(document, 'hidden').and.returnValue(false);
+    learning.previewed.set(new Set());
+    load();
+    const bar = find('pack-preview button:last-child span');
+    const timeline = gsap.getTweensOf(bar)[0].parent!;
+    expect(timeline.paused()).toBeFalse();
+    trainer.searchQuery.set('chat');
+    render();
+    expect(timeline.paused()).toBeTrue();
+    trainer.searchQuery.set('');
+    render();
+    find('[aria-label="Vorschau pausieren"]').click();
+    render();
+    expect(timeline.paused()).toBeTrue();
+    find('[aria-label="Vorschau fortsetzen"]').click();
+    render();
+    expect(timeline.paused()).toBeFalse();
+    timeline.progress(1);
+    render();
+    expect(find('gap-card')).toBeTruthy();
+    expect(learning.complete).not.toHaveBeenCalled();
+  });
+
+  it('zeigt bei reduzierter Bewegung eine ruhende Vorschau und überspringt sie bei Wiederholungen', () => {
+    const { find, load, render, trainer, learning } = setup(true);
+    learning.previewed.set(new Set());
+    load();
+    expect(find('pack-preview dt')).toBeTruthy();
+    expect(find('[aria-label="Vorschau pausieren"]')).toBeNull();
+    learning.seen.set(new Set([1]));
+    trainer.openPack(0);
+    render();
+    expect(find('pack-preview')).toBeNull();
+    expect(find('gap-card')).toBeTruthy();
+  });
+
+  it('setzt ein bekanntes Pack direkt ohne Packmenü und PDF-Download fort', () => {
     const { find, load } = setup(false);
     load();
     expect(find('gap-card')).toBeTruthy();
@@ -124,7 +224,7 @@ describe('Übergänge der Lern-App', () => {
     load();
     find('[aria-label="Übungsrichtung wechseln"]').click();
     render();
-    find('header nav button:first-child').click();
+    find('header nav button:nth-child(2)').click();
     render();
     expect(find('app-vocabulary input')).toBeTruthy();
     expect(animate).not.toHaveBeenCalled();

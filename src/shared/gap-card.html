@@ -4,62 +4,65 @@
   class="grid min-h-0 grid-rows-[minmax(min-content,0.95fr)_minmax(0,1.05fr)_auto] gap-4 text-left [container-type:size] [@media(max-height:740px)]:gap-2"
   [class]="preview() ? 'h-[440px]' : 'h-full'"
 >
-  <div
-    class="flex max-h-[50cqh] flex-col justify-center-safe gap-4 overflow-y-auto [@media(max-height:740px)]:gap-1.5"
-  >
-    @for (lang of [source(), target()]; track lang) {
-      <div class="flex shrink-0 items-center justify-between gap-2" [attr.lang]="lang">
-        <div
-          class="min-w-0 wrap-anywhere text-pretty leading-snug"
-          [class]="
-            lang === target()
-              ? 'text-lg font-semibold sm:text-xl [@media(max-height:740px)]:text-base'
-              : 'text-neutral-700 [@media(max-height:740px)]:text-sm'
-          "
-        >
-          @for (part of ex[lang].parts; track $index) {
-            @if (part.id === g.term.id) {
-              <button
-                #answer
-                class="relative inline-block max-w-[calc(100%-0.7em)] rounded-lg bg-amber-300 px-1.5 align-baseline wrap-anywhere"
-                [disabled]="!done() || preview()"
-                [attr.aria-label]="done() ? null : 'Lücke'"
-                (click)="openWord.emit(g.term.id)"
-              >
-                <span [class.invisible]="!done()">{{ part.text }}</span>
-                @if (!done()) {
-                  <span
-                    class="absolute inset-0 grid place-items-center text-sm tracking-widest"
-                    aria-hidden="true"
-                    >•••</span
-                  >
-                }
-              </button>
-            } @else if (part.id) {
-              <button
-                class="max-w-full rounded-md px-0.5 text-left align-baseline enabled:hover:underline"
-                [class.bg-amber-200]="part.id === g.cue.id"
-                [class.bg-amber-100]="done() && part.id !== g.cue.id"
-                [disabled]="!done() || preview()"
-                (click)="openWord.emit(part.id)"
-              >
-                {{ part.text }}
-              </button>
-            } @else {
-              <span>{{ part.text }}</span>
+  <div class="flex min-h-0 items-center gap-3">
+    <card-illustration class="size-[clamp(3rem,16cqw,6rem)]" [file]="ex.row.image" />
+    <div
+      class="flex min-w-0 flex-1 max-h-[50cqh] flex-col justify-center-safe gap-4 overflow-y-auto [@media(max-height:740px)]:gap-1.5"
+    >
+      @for (lang of [source(), target()]; track lang) {
+        <div class="flex shrink-0 items-center justify-between gap-2" [attr.lang]="lang">
+          <div
+            class="min-w-0 wrap-anywhere text-pretty leading-snug"
+            [class]="
+              lang === target()
+                ? 'text-lg font-semibold sm:text-xl [@media(max-height:740px)]:text-base'
+                : 'text-neutral-700 [@media(max-height:740px)]:text-sm'
+            "
+          >
+            @for (part of ex[lang].parts; track $index) {
+              @if (part.id === g.term.id) {
+                <button
+                  #answer
+                  class="relative inline-block max-w-[calc(100%-0.7em)] rounded-lg bg-amber-300 px-1.5 align-baseline wrap-anywhere"
+                  [disabled]="!done() || preview()"
+                  [attr.aria-label]="done() ? null : 'Lücke'"
+                  (click)="openWord.emit(g.term.id)"
+                >
+                  <span [class.invisible]="!done()">{{ part.text }}</span>
+                  @if (!done()) {
+                    <span
+                      class="absolute inset-0 grid place-items-center text-sm tracking-widest"
+                      aria-hidden="true"
+                      >•••</span
+                    >
+                  }
+                </button>
+              } @else if (part.id) {
+                <button
+                  class="max-w-full rounded-md px-0.5 text-left align-baseline enabled:hover:underline"
+                  [class.bg-amber-200]="part.id === g.cue.id"
+                  [class.bg-amber-100]="done() && part.id !== g.cue.id"
+                  [disabled]="!done() || preview()"
+                  (click)="openWord.emit(part.id)"
+                >
+                  {{ part.text }}
+                </button>
+              } @else {
+                <span>{{ part.text }}</span>
+              }
             }
-          }
+          </div>
+          <div class="size-9 shrink-0">
+            @if (lang === source() || done()) {
+              <recording-button
+                [src]="sentenceRecording(ex.row, lang)"
+                [label]="'Satz anhören ' + lang"
+              />
+            }
+          </div>
         </div>
-        <div class="size-9 shrink-0">
-          @if (lang === source() || done()) {
-            <recording-button
-              [src]="sentenceRecording(ex.row, lang)"
-              [label]="'Satz anhören ' + lang"
-            />
-          }
-        </div>
-      </div>
-    }
+      }
+    </div>
   </div>
   @if (!done()) {
     <div class="flex min-h-0 flex-col gap-2">
@@ -132,10 +135,16 @@
         <mat-icon>{{ revealed() ? 'visibility' : 'check_circle' }}</mat-icon>
         {{ revealed() ? 'Aufgelöst' : result() ? 'Richtig!' : 'Jetzt stimmt’s!' }}
       </span>
-      <div>
-        <strong class="text-lg">{{ label(g.term) }}</strong>
-        <recording-button [src]="termRecording(g.term)" />
-        <div class="text-sm text-neutral-700">{{ label(g.cue) }}</div>
+      @let wordImage = g.term.image ?? g.cue.image;
+      <div class="flex items-center gap-2">
+        @if (wordImage && wordImage !== ex.row.image) {
+          <card-illustration class="size-[clamp(2.5rem,15cqh,5rem)]" [file]="wordImage" />
+        }
+        <div class="min-w-0">
+          <strong class="text-lg"><term-label [term]="g.term" /></strong>
+          <recording-button [src]="termRecording(g.term)" />
+          <div class="text-sm text-neutral-700"><term-label [term]="g.cue" /></div>
+        </div>
       </div>
       @if (!preview() && !result()) {
         <small>Zur Wiederholung in 10 Minuten vorgemerkt.</small>

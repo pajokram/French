@@ -8,6 +8,7 @@ import {EditorAutosave} from '../../services/editor-autosave';
 import {EditorStore} from '../../services/editor-store.service';
 import {Lang, TermRow} from '../../../../shared/contract/contract';
 import {getSortableText} from '../../../../shared/helpers/term-display-markup';
+import { TermLabel, TermTranslations } from '../../../../shared/term-label';
 import {label, languages, fold, relationKinds} from '../../../../shared/course';
 import {GapPreview} from '../gap-preview';
 import {TermEditorComponent} from '../shared/term-editor/term-editor.component';
@@ -17,7 +18,7 @@ type SortKey = 'id' | 'display' | 'count';
 @Component({
   standalone: true,
   selector: 'app-all-terms-translations',
-  imports: [ScrollingModule, CommonModule, FormsModule, TermEditorComponent, GapPreview],
+  imports: [TermLabel, TermTranslations, ScrollingModule, CommonModule, FormsModule, TermEditorComponent, GapPreview],
   templateUrl: './view-editor-terms.component.html',
 })
 export class ViewEditorTermsComponent {

@@ -5,6 +5,8 @@ import { buildCourse, exportExtras, label } from './course';
 import { editableSentence } from '../features/editor/helpers/sentence-markup';
 import { grade, planRound, readProfile } from '../features/app/services/learning';
 import { EditorStore } from '../features/editor/services/editor-store.service';
+import { TermLabel } from './term-label';
+import { illustrationUrl } from './card-illustration';
 import { GapCard, letters } from './gap-card';
 import { sentenceRecording, termRecording, Voice } from './voice';
 import { vocabularyFor } from '../features/app/services/trainer';
@@ -17,6 +19,37 @@ const example: SentenceRow = { id: 4, unitId: 1, fr: 'Des {légumes|#20}.', de: 
 function course(rows = [example], disabled: string[] = []) {
   return buildCourse(terms, [{ fr_id: 20, de_id: 17 }], rows, { relations: [], disabled });
 }
+
+describe('Anzeige der Vokabeln', () => {
+  it('setzt Artikel und Zusätze ab und erhält Apostrophe und Abstände', () => {
+    const fixture = TestBed.createComponent(TermLabel);
+    const render = (term: TermRow, hints: string[]) => {
+      fixture.componentRef.setInput('term', term);
+      fixture.detectChanges();
+      const host: HTMLElement = fixture.nativeElement;
+      expect(host.textContent).toBe(label(term));
+      expect(Array.from(host.querySelectorAll('span'), (span) => span.textContent)).toEqual(hints);
+    };
+    render(terms[1], ['das ']);
+    render({ ...terms[0], term_text: 'ami', needsVowelArticle: true }, ["l'"]);
+    render({ ...terms[0], category: 'verb', term_text: "{s'}inscrire {à qc.}" }, ["s'", 'à qc.']);
+  });
+
+  it('lädt nur einzelne SVG- und PNG-Dateien aus dem Zeichnungsordner', () => {
+    expect(illustrationUrl('Été #2.PNG')).toBe('illustrations/%C3%89t%C3%A9%20%232.PNG');
+    expect(illustrationUrl('chat.svg')).toBe('illustrations/chat.svg');
+    for (const file of [
+      undefined,
+      '../chat.svg',
+      'https://test.de/a.png',
+      'a.jpg',
+      '/chat.svg',
+      'a.svg?x',
+    ]) {
+      expect(illustrationUrl(file)).toBeUndefined();
+    }
+  });
+});
 
 describe('Wortschatz im Kontext', () => {
   it('findet Artikel, Formen und Gegenrichtung unabhängig von Akzenten', () => {
@@ -146,6 +179,24 @@ describe('Lernpacks', () => {
       de: { ...fr.example.de, text: `Beispiel ${i + 1}.` },
     },
   }));
+
+  it('mischt Packinhalte pro Profil und behält die Einteilung beim Neuladen', () => {
+    const first = makePacks(words, 'fr', 12345);
+    const other = makePacks(words, 'fr', 67890);
+    expect(new Set(first[0].ids)).not.toEqual(new Set(other[0].ids));
+    const profile = readProfile(
+      JSON.stringify({
+        packSeed: 12345,
+        level: 'B',
+        seen: [first[0].ids[0]],
+        history: {},
+      }),
+    );
+    expect(profile.level).toBe('B');
+    const restored = makePacks([...words].reverse(), 'fr', profile.packSeed);
+    expect(restored[0].ids).toEqual(first[0].ids);
+    expect(pending(restored[0], new Set(profile.seen)).length).toBe(packSize - 1);
+  });
 
   it('gruppiert verschiedene Formen derselben Vokabel und trennt die Richtungen', () => {
     const packs = makePacks(

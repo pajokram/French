@@ -1,3 +1,4 @@
+import { parseLevel } from '../../../shared/levels';
 import {parseSentenceMarkup,representativeText} from '../helpers/sentence-markup';
 import { parseCSV, toBool, toCSV, toNum } from '../helpers/csv-utils';
 import { computed, Injectable, signal } from '@angular/core';
@@ -265,6 +266,8 @@ export class EditorStore {
         id,
         lang,
         term_text,
+        level: parseLevel(row['level']),
+        image: row['image']?.trim() || undefined,
         category: (row['category'] || '').trim() as any || undefined,
         genus: (row['genus'] || '').trim() as any || undefined,
         needsVowelArticle: toBool(row['needs_vowel_article']),
@@ -327,6 +330,7 @@ export class EditorStore {
         note: (row['note'] || '').trim() || undefined,
         has_audio_fr,
         has_audio_de,
+        image: row['image']?.trim() || undefined,
       } as any);
     }
 
@@ -356,6 +360,10 @@ export class EditorStore {
           : { ...sentence, de:text, has_audio_de:!changed && sentence.has_audio_de };
       }),
     );
+  }
+
+  setSentenceImage(id: number, image?: string) {
+    this.sentences.update(rows => rows.map(row => row.id === id ? { ...row, image } : row));
   }
 
   updateTerm(id: number, patch: Partial<TermRow>) {
@@ -497,8 +505,10 @@ export class EditorStore {
         ref: termRow.ref ?? '',
         tags: termRow.tags?.join(',') ?? '',
         has_audio: termRow.has_audio ? 'true' : 'false',
+        level: termRow.level ?? '',
+        image: termRow.image ?? '',
       })),
-      ['id', 'lang', 'term_text', 'category', 'genus', 'needs_vowel_article', 'unit_id', 'ref', 'tags', 'has_audio'],
+      ['id', 'lang', 'term_text', 'category', 'genus', 'needs_vowel_article', 'unit_id', 'ref', 'tags', 'has_audio', 'level', 'image'],
     );
 
     const linksCsv = toCSV(
@@ -519,8 +529,9 @@ export class EditorStore {
         note: sentence.note ?? '',
         has_audio_fr: sentence.has_audio_fr ? 'true' : 'false',
         has_audio_de: sentence.has_audio_de ? 'true' : 'false',
+        image: sentence.image ?? '',
       })),
-      ['id', 'unit_id', 'fr', 'de', 'note', 'has_audio_fr', 'has_audio_de'],
+      ['id', 'unit_id', 'fr', 'de', 'note', 'has_audio_fr', 'has_audio_de', 'image'],
     );
 
     return {

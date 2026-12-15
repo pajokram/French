@@ -1,3 +1,4 @@
+import { parseLevel } from '../../../shared/levels';
 import { computed, inject, Injectable, OnDestroy, signal } from '@angular/core';
 import { TermLinksService } from '../../../services/termLinks.service';
 import { TermsService } from '../../../services/terms.service';
@@ -11,7 +12,7 @@ import { PracticeRouteStateService } from './route-state.service';
 import { Learning, planRound } from './learning';
 import { makePacks, packState, pending } from './packs';
 
-export type Tab = 'Suche' | 'Üben' | 'Meine Vokabeln' | 'Fortschritt';
+export type Tab = 'Üben' | 'Vokabeln' | 'Fortschritt';
 export type RoundKind = 'Pack' | 'Meine Vokabeln' | 'Wiederholung' | 'Einzelübung';
 export const categories = {
   noun: 'Substantiv',
@@ -53,6 +54,7 @@ export class Trainer implements OnDestroy {
   readonly loading = signal(true);
   readonly error = signal(false);
   readonly tab = signal<Tab>('Üben');
+  readonly searchQuery = signal('');
   readonly course = computed(() =>
     buildCourse(this.terms.terms(), this.links.links(), this.sentences.sentences(), this.extras()),
   );
@@ -62,14 +64,21 @@ export class Trainer implements OnDestroy {
     return this.course().gaps.filter((g) => !g.disabled && history[g.term.id]?.due <= now);
   });
   readonly vocabulary = computed(() => vocabularyFor(this.course(), this.learning.vocabulary()));
-  readonly packs = computed(() =>
-    makePacks(this.course().gaps, this.mode() === 'de-fr' ? 'fr' : 'de'),
-  );
+  readonly packs = computed(() => {
+    const level = this.learning.level();
+    const gaps = this.course().gaps;
+    return makePacks(
+      level ? gaps.filter((g) => g.term.level === level) : gaps,
+      this.mode() === 'de-fr' ? 'fr' : 'de',
+      this.learning.packSeed(),
+    );
+  });
   readonly state = computed(() => packState(this.packs(), this.learning.seen()));
   readonly packIndex = signal(0);
   readonly pack = computed(() => this.packs()[this.packIndex()]);
   readonly kind = signal<RoundKind>('Pack');
   readonly round = signal<Gap[]>([]);
+  readonly preview = signal(false);
   readonly index = signal(0);
   readonly current = computed(() => this.round()[this.index()]);
   readonly score = signal(0);
@@ -86,6 +95,7 @@ export class Trainer implements OnDestroy {
         loadExtras(),
       ]);
       this.extras.set(extras);
+      this.learning.initializePacks();
       this.mode.set(this.route.mode() === 'fr-de' ? 'fr-de' : 'de-fr');
       this.openPack(this.state().current);
     } catch {
@@ -102,7 +112,13 @@ export class Trainer implements OnDestroy {
 
   navigate(tab: Tab) {
     this.voice.stop();
+    this.searchQuery.set('');
     this.tab.set(tab);
+  }
+
+  changeLevel(value: string) {
+    this.learning.chooseLevel(parseLevel(value));
+    this.openPack(this.state().current);
   }
 
   switchMode() {
@@ -113,7 +129,14 @@ export class Trainer implements OnDestroy {
 
   openPack(index: number) {
     const pack = this.packs()[index];
-    if (!pack || index > this.state().current) return;
+    if (!pack) {
+      this.kind.set('Pack');
+      this.round.set([]);
+      this.preview.set(false);
+      this.navigate('Üben');
+      return;
+    }
+    if (index > this.state().current) return;
     this.packIndex.set(index);
     this.begin(pending(pack, this.learning.seen()), 'Pack');
   }
@@ -137,11 +160,22 @@ export class Trainer implements OnDestroy {
     if (!round.length) return;
     this.navigate('Üben');
     this.kind.set(kind);
+    this.preview.set(
+      kind === 'Pack' &&
+        this.pack().ids.every((id) => !this.learning.seen().has(id)) &&
+        round.some((gap) => !this.learning.previewed().has(gap.term.id)),
+    );
     // New identity resets a partially answered card even on an immediate restart.
     this.round.set(round.map((g) => ({ ...g })));
     this.solved.set(false);
     this.index.set(0);
     this.score.set(0);
+  }
+
+  startQuestions() {
+    if (!this.preview()) return;
+    this.preview.set(false);
+    this.learning.rememberPreview(this.round().map((gap) => gap.term.id));
   }
 
   solve(gap: Gap) {

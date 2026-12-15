@@ -1,3 +1,4 @@
+import { Level, parseLevel } from '../../../shared/levels';
 import { computed, Injectable, signal } from '@angular/core';
 import { Activity, recordActivity } from './activity';
 import { exampleKey, groupByWord, packSize } from './packs';
@@ -14,9 +15,12 @@ export interface RecordCard {
 }
 export type History = Record<number, RecordCard>;
 interface Profile {
+  packSeed?: number;
+  level?: Level;
   history: History;
   vocabulary: number[];
   seen: number[];
+  previewed?: number[];
   activity?: Activity;
 }
 
@@ -35,7 +39,16 @@ export function readProfile(raw: string): Profile {
   ) {
     throw new Error('Ungültiger Lernstand');
   }
-  return { history: data.history, activity: data.activity, vocabulary, seen };
+  const packSeed = Number.isSafeInteger(data.packSeed) ? data.packSeed : undefined;
+  return {
+    history: data.history,
+    activity: data.activity,
+    vocabulary,
+    seen,
+    previewed: Array.isArray(data.previewed) ? data.previewed.filter(Number.isSafeInteger) : [],
+    packSeed,
+    level: parseLevel(data.level),
+  };
 }
 const storageKey = 'french-course.learning.v1';
 const minutes = [10, 1440, 4320, 10080, 20160, 43200];
@@ -120,6 +133,18 @@ export function planRound(pool: Gap[], history: History, now: number) {
 export class Learning {
   readonly unavailable = signal(false);
   private readonly profile = signal<Profile>(this.read());
+  readonly level = computed(() => this.profile().level);
+  readonly packSeed = computed(() => this.profile().packSeed);
+
+  initializePacks() {
+    if (this.packSeed() !== undefined || this.unavailable()) return;
+    this.save({ ...this.profile(), packSeed: Math.floor(Math.random() * 0x100000000) });
+  }
+
+  chooseLevel(level: Level | undefined) {
+    this.save({ ...this.profile(), level });
+  }
+
   readonly history = computed(() => this.profile().history);
   readonly activity = computed(() => this.profile().activity ?? {});
   readonly hasUndated = computed(() => {
@@ -138,8 +163,20 @@ export class Learning {
   // have reached the solution, so keep pack completion separate.
   readonly seen = computed(() => new Set(this.profile().seen));
 
+  // Only keep previewed words until their first completed pack exercise.
+  readonly previewed = computed(() => new Set(this.profile().previewed));
+
+  rememberPreview(ids: number[]) {
+    this.save({ ...this.profile(), previewed: [...new Set([...this.previewed(), ...ids])] });
+  }
+
   complete(id: number) {
-    if (!this.seen().has(id)) this.save({ ...this.profile(), seen: [...this.seen(), id] });
+    if (this.seen().has(id)) return;
+    this.save({
+      ...this.profile(),
+      seen: [...this.seen(), id],
+      previewed: this.profile().previewed?.filter((word) => word !== id),
+    });
   }
 
   private read(): Profile {
