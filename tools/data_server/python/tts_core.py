@@ -6,7 +6,6 @@ import tempfile
 import wave
 from pathlib import Path
 
-from google.api_core.exceptions import PermissionDenied
 from google.cloud import texttospeech
 
 from .csv_utils import load_rows, load_terms
@@ -14,46 +13,20 @@ from .config import OUTPUT_BASE, TTS_VOICES, TTS_SAMPLE_RATE
 from .audio_utils import smart_trim_start
 
 CHIRP = "chirp-3-hd"
-MODELS = (CHIRP, "gemini-2.5-flash-tts", "gemini-2.5-pro-tts")
 LANGUAGES = {"fr": "fr-FR", "de": "de-DE"}
-SENTENCE_PROMPTS = {
-    "fr": (
-        "Lis le texte mot pour mot en français de France, comme dans une conversation "
-        "naturelle. Articule clairement, avec un rythme posé et fluide. Respecte les "
-        "liaisons et les lettres muettes. Adapte l’intonation au sens de la phrase."
-    ),
-    "de": (
-        "Sprich den Text wortgetreu auf Hochdeutsch wie in einem natürlichen Gespräch. "
-        "Sprich deutlich, ruhig und flüssig. Betone den Satz passend zu seiner Bedeutung."
-    ),
-}
-TERM_PROMPTS = {
-    "fr": "Prononce uniquement le mot ou l’expression en français de France, clairement et sans commentaire.",
-    "de": "Sprich nur das Wort oder den Ausdruck deutlich und neutral auf Hochdeutsch aus.",
-}
 
 
 def tts_client():
     return texttospeech.TextToSpeechClient()
 
-def synthesize(text: str, lang: str, client, model: str, *, is_sentence: bool) -> bytes:
-    """Use the selected Cloud TTS model exactly once, with separate style and spoken text."""
-    if model not in MODELS:
-        raise ValueError("Unbekanntes Sprachmodell.")
-    if model == CHIRP:
-        input_text = texttospeech.SynthesisInput(text=text)
-        voice = texttospeech.VoiceSelectionParams(
-            language_code=LANGUAGES[lang], name=TTS_VOICES[lang]
-        )
-    else:
-        prompts = SENTENCE_PROMPTS if is_sentence else TERM_PROMPTS
-        input_text = texttospeech.SynthesisInput(text=text, prompt=prompts[lang])
-        voice = texttospeech.VoiceSelectionParams(
-            language_code=LANGUAGES[lang], name="Enceladus", model_name=model
-        )
+
+def synthesize(text: str, lang: str, client) -> bytes:
+    """Request one Chirp 3 HD recording with no automatic retries."""
     response = client.synthesize_speech(
-        input=input_text,
-        voice=voice,
+        input=texttospeech.SynthesisInput(text=text),
+        voice=texttospeech.VoiceSelectionParams(
+            language_code=LANGUAGES[lang], name=TTS_VOICES[lang]
+        ),
         audio_config=texttospeech.AudioConfig(
             audio_encoding=texttospeech.AudioEncoding.LINEAR16,
             sample_rate_hertz=TTS_SAMPLE_RATE,
@@ -120,13 +93,15 @@ def strip_markup_for_tts(text: str) -> str:
     text = WS_RE.sub(" ", text).strip()
     return text
 
-def _generate_tts(text: str, lang: str, base: str, model: str, *, is_sentence: bool) -> dict:
-    if model not in MODELS or lang not in LANGUAGES:
-        return {"success": False, "error": "Unbekanntes Sprachmodell oder unbekannte Sprache."}
+def _generate_tts(text: str, lang: str, base: str) -> dict:
+    if lang not in LANGUAGES:
+        return {"success": False, "error": "Unbekannte Sprache."}
+    if not TTS_VOICES[lang].startswith(f"{LANGUAGES[lang]}-Chirp3-HD-"):
+        return {"success": False, "error": f"Bitte eine Chirp 3 HD-Stimme für {LANGUAGES[lang]} einstellen."}
     mp3_path = OUTPUT_BASE / f"{base}.mp3"
     wav_path = OUTPUT_BASE / "wav" / f"{base}.wav"
     try:
-        pcm = synthesize(text, lang, tts_client(), model, is_sentence=is_sentence)
+        pcm = synthesize(text, lang, tts_client())
         if not pcm:
             raise ValueError("Google TTS hat keine Audiodaten zurückgegeben.")
         pcm = smart_trim_start(pcm, sample_rate=TTS_SAMPLE_RATE)
@@ -141,33 +116,25 @@ def _generate_tts(text: str, lang: str, base: str, model: str, *, is_sentence: b
                 raise ValueError("Die MP3-Datei ist leer.")
             wav.replace(wav_path)
             mp3.replace(mp3_path)
-        return {"success": True, "path": str(mp3_path), "model": model}
-    except PermissionDenied as error:
-        if model != CHIRP:
-            return {
-                "success": False,
-                "error": "Google verweigert Gemini-TTS. Prüfe für das Dienstkonto die "
-                         "Berechtigung aiplatform.endpoints.predict und den API-Zugriff.",
-            }
-        return {"success": False, "error": str(error)}
+        return {"success": True, "path": str(mp3_path), "model": CHIRP}
     except Exception as error:
         return {"success": False, "error": str(error)}
 
 
-def generate_single_sentence(sentence_id: int, lang: str, model: str = CHIRP) -> dict:
+def generate_single_sentence(sentence_id: int, lang: str) -> dict:
     rows = load_rows([sentence_id])
     if not rows:
         return {"success": False, "error": f"Sentence {sentence_id} not found"}
-    return generate_sentence_row(rows[0], lang, model)
+    return generate_sentence_row(rows[0], lang)
 
 
-def generate_sentence_row(row: dict, lang: str, model: str = CHIRP) -> dict:
+def generate_sentence_row(row: dict, lang: str) -> dict:
     sentence_id = int(row["id"])
     sentence = (row.get(lang) or "").strip()
     sentence = strip_markup_for_tts(sentence)
     if not sentence:
         return {"success": False, "error": f"No {lang} text for sentence {sentence_id}"}
-    return _generate_tts(sentence, lang, f"{lang}{sentence_id}", model, is_sentence=True)
+    return _generate_tts(sentence, lang, f"{lang}{sentence_id}")
 
 
 def get_article_for_term(term: dict) -> str:
@@ -201,14 +168,14 @@ def get_article_for_term(term: dict) -> str:
         return ""
     return ""
 
-def generate_single_term(term_id: int, model: str = CHIRP) -> dict:
+def generate_single_term(term_id: int) -> dict:
     terms = load_terms([term_id])
     if not terms:
         return {"success": False, "error": f"Term {term_id} not found"}
-    return generate_term_row(terms[0], model)
+    return generate_term_row(terms[0])
 
 
-def generate_term_row(term: dict, model: str = CHIRP) -> dict:
+def generate_term_row(term: dict) -> dict:
     term_id = int(term["id"])
     lang = term.get("lang", "fr")
     term_text = (term.get("term_text") or "").strip()
@@ -222,4 +189,4 @@ def generate_term_row(term: dict, model: str = CHIRP) -> dict:
             term_text = f"{article} {term_text}"
     if not term_text:
         return {"success": False, "error": f"No text for term {term_id}"}
-    return _generate_tts(term_text, lang, f"term_{lang}{term_id}", model, is_sentence=False)
+    return _generate_tts(term_text, lang, f"term_{lang}{term_id}")

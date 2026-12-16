@@ -1,9 +1,9 @@
 from http.server import HTTPServer, BaseHTTPRequestHandler
 import json
 import urllib.parse
-from .csv_utils import EDITABLE_TABLES, merge_terms, publish_csv, reconcile_audio
+from .csv_utils import EDITABLE_TABLES, merge_terms, publish_csv, reconcile_audio, recording_names
 from .config import OUTPUT_BASE, PROJECT_ROOT
-from .tts_core import LANGUAGES, MODELS, generate_single_sentence, generate_single_term
+from .tts_core import CHIRP, LANGUAGES, generate_single_sentence, generate_single_term
 
 DATA_DIR = PROJECT_ROOT / "public/data"
 
@@ -100,6 +100,9 @@ class TTSHandler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         parsed = urllib.parse.urlparse(self.path)
+        if parsed.path == "/sounds/index.json":
+            self._send_json(sorted(recording_names(OUTPUT_BASE)))
+            return
         if parsed.path.startswith("/sounds/"):
             self._serve_sound_file(parsed.path[8:])
             return
@@ -107,7 +110,7 @@ class TTSHandler(BaseHTTPRequestHandler):
             self._serve_csv_file(parsed.path[6:])
             return
         if parsed.path == "/health":
-            self._send_json({"status": "ok", "tts_models": MODELS})
+            self._send_json({"status": "ok", "tts_models": [CHIRP]})
             return
         self._send_json({"error": "Not found"}, 404)
 
@@ -119,21 +122,22 @@ class TTSHandler(BaseHTTPRequestHandler):
             if not isinstance(payload, dict):
                 raise ValueError("Ungültige Audioanfrage.")
             row_id = payload.get("id")
-            model = payload.get("model")
             lang = payload.get("lang")
             if type(row_id) is not int or row_id <= 0:
                 raise ValueError("Ungültige ID.")
-            if model not in MODELS:
-                raise ValueError("Unbekanntes Sprachmodell.")
+            # Older editor tabs may still send an explicit model. Never silently
+            # replace an unsupported request with a billable Chirp recording.
+            if payload.get("model", CHIRP) != CHIRP:
+                raise ValueError("Nur Chirp 3 HD ist verfügbar. Bitte den Editor neu laden.")
             if sentence and (not isinstance(lang, str) or lang not in LANGUAGES):
                 raise ValueError("Unbekannte Sprache.")
         except ValueError as error:
             self._send_json({"success": False, "error": str(error)}, 400)
             return
         if sentence:
-            result = generate_single_sentence(row_id, lang, model)
+            result = generate_single_sentence(row_id, lang)
         else:
-            result = generate_single_term(row_id, model)
+            result = generate_single_term(row_id)
         self._send_json(result, 200 if result["success"] else 502)
 
     def do_POST(self):
@@ -174,10 +178,11 @@ def run_server(port: int = 3001):
     print(f"Output: {OUTPUT_BASE}")
     print()
     print("Endpoints:")
+    print("  GET  /sounds/index.json             (Vorhandene Aufnahmen)")
     print(f"  GET  /sounds/<filename>.mp3         (Audio-Dateien)")
     print(f"  GET  /data/<filename>.csv           (CSV-Dateien)")
-    print(f"  POST /generate/sentence             (TTS für Satz mit ID, Sprache und Modell)")
-    print(f"  POST /generate/term                 (TTS für Term mit ID und Modell)")
+    print(f"  POST /generate/sentence             (TTS für Satz mit ID und Sprache)")
+    print(f"  POST /generate/term                 (TTS für Vokabel mit ID)")
     print(f"  POST /save/csv                      (CSV speichern inkl. Audio-Status)")
     print(f"  POST /merge/terms                   (Terms mergen)")
     print(f"  GET  /health                        (Healthcheck)")

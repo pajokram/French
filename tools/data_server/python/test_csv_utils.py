@@ -3,7 +3,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from .csv_utils import merge_terms, reconcile_audio
+from .csv_utils import merge_terms, reconcile_audio, recording_names
 
 
 class CourseTableTest(unittest.TestCase):
@@ -39,6 +39,16 @@ class CourseTableTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 merge_terms(self.directory, ids)
         self.assertEqual(set(self.files), {p.name for p in self.directory.iterdir()})
+
+    def test_index_includes_unapproved_audio_and_saving_preserves_it(self):
+        names = {"term_de4.mp3", "fr1.mp3", "de1.mp3"}
+        for name in names | {"other.mp3", "term_de4.wav"}:
+            (self.directory / name).write_bytes(b"fixture")
+        self.assertEqual(recording_names(self.directory), names)
+        for status in ("false", "true"):
+            csv = f"id;lang;has_audio\n4;de;{status}\n"
+            self.assertEqual(reconcile_audio("terms.csv", csv, self.directory), csv)
+            self.assertEqual((self.directory / "term_de4.mp3").read_bytes(), b"fixture")
 
     def test_missing_and_stale_recordings_are_disabled(self):
         from unittest.mock import patch

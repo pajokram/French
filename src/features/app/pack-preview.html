@@ -11,8 +11,6 @@
 <dl
   #list
   class="flex min-h-0 flex-1 flex-col justify-center-safe divide-y divide-neutral-200 overflow-x-hidden overflow-y-auto overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden text-sm leading-tight sm:text-base [@media(max-height:740px)]:text-sm"
-  (wheel)="pause()"
-  (touchmove)="pause()"
 >
   @for (word of words(); track word.term.id) {
     <div
@@ -24,26 +22,11 @@
     </div>
   }
 </dl>
-<div class="flex h-11 shrink-0 gap-2">
-  @if (!reduced) {
-    <button
-      class="grid w-11 place-items-center rounded-xl border border-neutral-300 hover:bg-neutral-100"
-      [attr.aria-label]="paused() ? 'Vorschau fortsetzen' : 'Vorschau pausieren'"
-      (click)="paused() ? paused.set(false) : pause()"
-    >
-      <mat-icon>{{ paused() ? 'play_arrow' : 'pause' }}</mat-icon>
-    </button>
-  }
-  <button
-    class="relative flex flex-1 items-center justify-center gap-2 overflow-hidden rounded-xl bg-neutral-950 font-semibold text-white hover:bg-neutral-800"
-    (click)="start.emit()"
-  >
-    Jetzt üben <mat-icon>arrow_forward</mat-icon>
-    <span
-      #progress
-      aria-hidden="true"
-      class="absolute inset-x-0 bottom-0 h-1 origin-left bg-amber-300"
-      [hidden]="reduced"
-    ></span>
-  </button>
-</div>
+<button
+  type="button"
+  class="flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-neutral-950 font-semibold text-white hover:bg-neutral-800"
+  aria-keyshortcuts="Enter"
+  (click)="start.emit()"
+>
+  Jetzt üben <mat-icon>arrow_forward</mat-icon>
+</button>

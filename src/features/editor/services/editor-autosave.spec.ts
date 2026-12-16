@@ -20,7 +20,8 @@ describe('Kursdaten im lokalen Editor', () => {
     });
     const store = TestBed.inject(EditorStore);
     await store.loadAll();
-    expect(request).toHaveBeenCalledTimes(5);
+    expect(request).toHaveBeenCalledTimes(6);
+    expect(request).toHaveBeenCalledWith('/sounds/index.json', { cache: 'no-store' });
     expect(store.hasTermAudio('fr', 4)).toBeTrue();
     expect(store.termById().get(4)?.level).toBe('A');
     store.updateTerm(4, { level: 'B' });
@@ -41,6 +42,20 @@ describe('Kursdaten im lokalen Editor', () => {
     const store = TestBed.inject(EditorStore);
     await expectAsync(store.loadAll()).toBeRejectedWithError(/CSV/);
     expect(store.terms()).toEqual([]);
+  });
+
+  it('findet veraltete Aufnahmen bei einem älteren lokalen Entwicklungsserver', async () => {
+    spyOn(window, 'fetch').and.callFake(async (url) => {
+      if (url === '/sounds/index.json') return new Response(null, { status: 404 });
+      if (url === 'http://localhost:3001/sounds/index.json')
+        return Response.json(['term_fr4.mp3', 'fr2.mp3']);
+      return new Response(files[String(url)]);
+    });
+    const store = TestBed.inject(EditorStore);
+    await store.loadAll();
+    expect(store.audioStatus({ kind: 'sentence', id: 2, lang: 'fr' })).toBe('stale');
+    expect(store.audioStatus({ kind: 'sentence', id: 2, lang: 'de' })).toBe('missing');
+    expect(store.audioStatus({ kind: 'term', id: 4, lang: 'fr' })).toBe('current');
   });
 
   it('speichert und entfernt Zeichnungen in alten Tabellen ohne den Audiostatus zu ändern', async () => {
@@ -180,7 +195,6 @@ describe('Automatisches Speichern im lokalen Editor', () => {
     expect(JSON.parse(String(calls[1][1]?.body))).toEqual({
       id: 2,
       lang: 'fr',
-      model: 'chirp-3-hd',
     });
     expect(String(calls[0][1]?.body)).toContain('Bonsoir.');
     expect(String(calls[2][1]?.body)).toContain(';true;false');
@@ -189,11 +203,8 @@ describe('Automatisches Speichern im lokalen Editor', () => {
     expect(save.dirty()).toEqual([]);
   });
 
-  it('übernimmt die getrennte Modellwahl erst beim nächsten manuellen Auftrag', async () => {
+  it('sendet nur die ID und bei Sätzen zusätzlich die gewünschte Sprache', async () => {
     const tts = TestBed.inject(TTSService);
-    expect(tts.termModel()).toBe('chirp-3-hd');
-    tts.termModel.set('gemini-2.5-flash-tts');
-    tts.sentenceModel.set('gemini-2.5-pro-tts');
     TestBed.tick();
     expect(request).not.toHaveBeenCalled();
     expect(save.dirty()).toEqual([]);
@@ -201,17 +212,30 @@ describe('Automatisches Speichern im lokalen Editor', () => {
     await tts.generateTermAudio(4);
     const jobs = request.calls.allArgs().filter(([url]) => String(url).includes('/generate/'));
     expect(jobs.map(([, options]) => JSON.parse(String(options?.body)))).toEqual([
-      { id: 2, lang: 'de', model: 'gemini-2.5-pro-tts' },
-      { id: 4, model: 'gemini-2.5-flash-tts' },
+      { id: 2, lang: 'de' },
+      { id: 4 },
     ]);
   });
 
-  it('wechselt bei einem Modellfehler nicht auf ein anderes Modell', async () => {
+  it('zeigt bei fehlendem Datenserver den Startbefehl und wiederholt keinen Audioauftrag', fakeAsync(() => {
+    const tts = TestBed.inject(TTSService);
+    request.and.callFake(async () => {
+      throw new TypeError('Failed to fetch');
+    });
+    void tts.generateTermAudio(4);
+    tick(6000);
+    expect(tts.error()).toContain('3001');
+    expect(tts.error()).toContain('./tools/data_server/start_server.sh');
+    expect(tts.busy()).toBeFalse();
+    expect(request).toHaveBeenCalledTimes(1);
+    expect(store.hasTermAudio('fr', 4)).toBeFalse();
+  }));
+
+  it('meldet einen Audiofehler ohne einen weiteren Auftrag zu starten', async () => {
     const tts = TestBed.inject(TTSService);
     request.and.resolveTo(
       Response.json({ success: false, error: 'Keine Berechtigung' }, { status: 502 }),
     );
-    tts.sentenceModel.set('gemini-2.5-pro-tts');
     const result = await tts.generateSentenceAudio(2, 'fr');
     expect(result.success).toBeFalse();
     expect(tts.error()).toBe('Keine Berechtigung');

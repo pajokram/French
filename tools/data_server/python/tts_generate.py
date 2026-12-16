@@ -3,7 +3,7 @@ import argparse
 
 from .csv_utils import load_rows, load_terms
 from .server import run_server
-from .tts_core import CHIRP, LANGUAGES, MODELS, generate_sentence_row, generate_term_row
+from .tts_core import LANGUAGES, generate_sentence_row, generate_term_row
 
 
 def parse_id_range(value: str) -> list[int]:
@@ -21,12 +21,12 @@ def parse_id_range(value: str) -> list[int]:
 def run_batch(args):
     if args.command == "terms":
         for term in load_terms(args.ids, args.lang):
-            yield generate_term_row(term, args.model)
+            yield generate_term_row(term)
     else:
         languages = LANGUAGES if args.lang == "both" else (args.lang,)
         for row in load_rows(args.ids):
             for lang in languages:
-                yield generate_sentence_row(row, lang, args.model)
+                yield generate_sentence_row(row, lang)
 
 
 def main():
@@ -38,7 +38,6 @@ def main():
     sentences = commands.add_parser("sentences", help="Audio für ausgewählte Sätze erzeugen")
     for command in (terms, sentences):
         command.add_argument("--ids", type=parse_id_range, required=True, help="IDs wie 1,3-5")
-        command.add_argument("--model", choices=MODELS, default=CHIRP)
     terms.add_argument("--lang", choices=list(LANGUAGES))
     sentences.add_argument("--lang", choices=[*LANGUAGES, "both"], default="fr")
 

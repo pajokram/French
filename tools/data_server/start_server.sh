@@ -1,14 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# -------- config --------
+# Resolve project files even when launched from the tools directory.
+cd "$(dirname "${BASH_SOURCE[0]}")/../.."
 VENV_DIR=".venv-data-server"
-PYTHON_BIN="python3"
-PY_SCRIPT="tools/data_server/python/tts_generate.py"
 REQ_FILE="tools/data_server/requirements-tts.txt"
-ENV_FILE=".env"
 PORT="${1:-3001}"
-# ------------------------
 
 echo "▶ TTS Server starten"
 
@@ -32,33 +29,12 @@ if ! command -v ffmpeg >/dev/null 2>&1; then
 fi
 
 # Create venv if needed
-if [ ! -d "$VENV_DIR" ]; then
+if [ ! -x "$VENV_DIR/bin/python" ]; then
   echo "ℹ️  No venv found at $VENV_DIR — creating..."
-  "$PYTHON_BIN" -m venv "$VENV_DIR"
+  python3 -m venv "$VENV_DIR"
 fi
 
-# Activate venv
-# shellcheck disable=SC1090
-source "$VENV_DIR/bin/activate"
-
-echo "▶ Python: $(python --version)"
-
-# Install deps (only if requirements file exists)
-if [ -f "$REQ_FILE" ]; then
-  echo "▶ Installing dependencies from $REQ_FILE..."
-  pip install --quiet --upgrade pip
-  pip install --quiet -r "$REQ_FILE"
-else
-  echo "⚠️  $REQ_FILE not found — skipping pip install"
-fi
-
-echo ""
-echo "════════════════════════════════════════════════════════════"
-echo "  TTS Server läuft auf http://localhost:$PORT"
-echo "  Drücke Ctrl+C zum Beenden"
-echo "════════════════════════════════════════════════════════════"
-echo ""
-
-python -m tools.data_server.python.tts_generate server --port "$PORT"
-
-deactivate || true
+# An existing installation can start offline. Only fetch missing dependencies.
+PYTHON="$VENV_DIR/bin/python"
+"$PYTHON" -m pip install --disable-pip-version-check --quiet -r "$REQ_FILE"
+exec "$PYTHON" -u -m tools.data_server.python.tts_generate server --port "$PORT"

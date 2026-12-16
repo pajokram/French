@@ -1,0 +1,67 @@
+@let stale = status() === 'stale';
+@let exists = status() !== 'missing';
+@let busy = generating() === recording();
+@let playLabel = playing() ? 'Stopp' : 'Anhören';
+@let action = stale ? 'Neu generieren' : exists ? 'Erneuern' : 'Erstellen';
+<div
+  role="group"
+  [attr.aria-label]="'Audio ' + lang().toUpperCase() + (stale ? ' · Audio veraltet' : '')"
+  [attr.data-status]="status()"
+  class="items-center text-xs text-slate-600 [&>button]:inline-flex [&>button]:items-center [&>button]:justify-center [&>button]:gap-1 [&>button]:rounded-lg [&>button]:disabled:opacity-50 [&>button:enabled:hover]:bg-slate-100 [&_mat-icon]:size-4! [&_mat-icon]:text-base! [&_mat-icon]:leading-4!"
+  [class]="
+    compact()
+      ? 'flex gap-0.5 [&>button]:size-6'
+      : (stale ? 'grid grid-cols-2' : 'flex flex-wrap') +
+        ' gap-1.5 [&>button]:h-8 [&>button]:px-2 [&>button]:border [&>button]:border-slate-200'
+  "
+>
+  @if (stale && !compact()) {
+    <span class="text-center font-semibold text-amber-800" role="status">Audio veraltet</span>
+  }
+  @if (exists) {
+    <button
+      type="button"
+      (click)="toggle()"
+      [title]="playLabel"
+      [attr.aria-label]="playLabel"
+      [disabled]="busy"
+    >
+      <mat-icon>{{ playing() ? 'stop' : 'play_arrow' }}</mat-icon>
+      @if (!compact()) {
+        {{ playLabel }}
+      }
+    </button>
+  }
+  @if (stale) {
+    <button
+      type="button"
+      (click)="tts.confirm(recording())"
+      [disabled]="tts.busy()"
+      class="bg-amber-300 font-semibold text-neutral-950 border-amber-300! hover:bg-amber-200!"
+      aria-label="Vorhandene Aufnahme bestätigen"
+      title="Vorhandene Aufnahme für diesen Text bestätigen"
+    >
+      <mat-icon>check</mat-icon>
+      @if (!compact()) {
+        Bestätigen
+      }
+    </button>
+  }
+  <button
+    type="button"
+    (click)="generate()"
+    [disabled]="tts.busy()"
+    [attr.aria-label]="action"
+    [title]="
+      (exists ? 'Aufnahme mit Chirp 3 HD ersetzen.' : 'Aufnahme mit Chirp 3 HD erstellen.') +
+      ' Es können Kosten entstehen.'
+    "
+  >
+    <mat-icon [class.animate-spin]="busy">{{
+      busy ? 'hourglass_empty' : exists ? 'autorenew' : 'mic'
+    }}</mat-icon>
+    @if (!compact()) {
+      {{ busy ? 'Erstelle …' : action }}
+    }
+  </button>
+</div>

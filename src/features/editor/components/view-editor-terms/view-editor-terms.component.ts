@@ -69,6 +69,7 @@ export class ViewEditorTermsComponent {
     'Verweis fehlt',
     'Ohne Übung',
     'Audio fehlt oder veraltet',
+    'Audio veraltet',
     'Angaben fehlen',
     'Mögliche Dubletten',
     'Ohne Thema',
@@ -125,7 +126,9 @@ export class ViewEditorTermsComponent {
 
   readonly tasks = computed(() => {
     const course = this.store.course();
-    return new Map(this.store.terms().map((t) => [t.id, termTask(t, course)]));
+    return new Map(
+      this.store.terms().map((t) => [t.id, termTask(t, course, this.store.recordings)]),
+    );
   });
 
   readonly filteredTerms = computed(() => {
@@ -158,6 +161,10 @@ export class ViewEditorTermsComponent {
           return !course.examples.has(t.id);
         case 'Ohne Übung':
           return !eligible?.has(t.id);
+        case 'Audio veraltet':
+          return (
+            !t.has_audio && this.store.recordings.has({ kind: 'term', id: t.id, lang: t.lang })
+          );
         case 'Audio fehlt oder veraltet':
           return !t.has_audio;
         case 'Angaben fehlen':

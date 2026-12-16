@@ -146,7 +146,7 @@ describe('Übergänge der Lern-App', () => {
     expect(find('pack-preview dd').textContent).toBe('Katze');
     expect(find('app-practice').textContent).toContain('0 / 1');
     expect(find('gap-card')).toBeNull();
-    find('pack-preview button:last-child').click();
+    find('pack-preview button').click();
     render();
     expect(find('gap-card').parentElement).toBe(frame);
     expect(find('app-practice').textContent).toContain('1 / 1');
@@ -158,28 +158,21 @@ describe('Übergänge der Lern-App', () => {
     expect(find('pack-preview')).toBeNull();
   });
 
-  it('pausiert die Vorschau bei der Suche und startet nach der Animation automatisch', () => {
-    const { find, load, render, trainer, learning } = setup(false);
-    spyOnProperty(document, 'hidden').and.returnValue(false);
+  it('lässt die Wortliste nach dem Einblenden stehen, bis die Übung gestartet wird', () => {
+    const { find, load, render, trainer, learning } = setup(false, 8);
     learning.previewed.set(new Set());
     load();
-    const bar = find('pack-preview button:last-child span');
-    const timeline = gsap.getTweensOf(bar)[0].parent!;
-    expect(timeline.paused()).toBeFalse();
-    trainer.searchQuery.set('chat');
+    const list = find('pack-preview dl');
+    const row = find('pack-preview dl > div');
+    const [entrance] = gsap.getTweensOf(row);
+    entrance.progress(1);
     render();
-    expect(timeline.paused()).toBeTrue();
-    trainer.searchQuery.set('');
-    render();
-    find('[aria-label="Vorschau pausieren"]').click();
-    render();
-    expect(timeline.paused()).toBeTrue();
-    find('[aria-label="Vorschau fortsetzen"]').click();
-    render();
-    expect(timeline.paused()).toBeFalse();
-    timeline.progress(1);
-    render();
-    expect(find('gap-card')).toBeTruthy();
+    expect(gsap.getTweensOf(list)).toEqual([]);
+    expect(find('pack-preview [aria-label="Vorschau pausieren"]')).toBeNull();
+    expect(find('pack-preview dl').children.length).toBe(8);
+    expect(find('gap-card')).toBeNull();
+    expect(learning.previewed().size).toBe(0);
+    expect(trainer.preview()).toBeTrue();
     expect(learning.complete).not.toHaveBeenCalled();
   });
 
@@ -222,7 +215,7 @@ describe('Übergänge der Lern-App', () => {
     expect(find('gap-card').parentElement).toBe(frame);
   });
 
-  it('öffnet mit Enter nur vom Packabschluss aus die Vorschau des nächsten Packs', () => {
+  it('öffnet mit Enter das nächste Pack und startet die Fragen erst mit einem weiteren Enter', () => {
     const { trainer, learning, load, render, find } = setup(true, 9);
     load();
     trainer.startQuestions();
@@ -246,6 +239,19 @@ describe('Übergänge der Lern-App', () => {
     render();
     expect(trainer.packIndex()).toBe(1);
     expect(find('pack-preview')).toBeTruthy();
+    press(true);
+    trainer.searchQuery.set('chat');
+    press();
+    trainer.searchQuery.set('');
+    trainer.navigate('Vokabeln');
+    press();
+    trainer.navigate('Üben');
+    render();
+    expect(trainer.preview()).toBeTrue();
+    press();
+    render();
+    expect(find('gap-card')).toBeTruthy();
+    expect(learning.record).not.toHaveBeenCalled();
   });
 
   it('überspringt Animationen bei reduzierter Bewegung', () => {

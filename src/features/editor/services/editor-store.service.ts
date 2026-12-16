@@ -4,8 +4,11 @@ import { parseSentenceMarkup, representativeText } from '../../../shared/helpers
 import { computed, Injectable, signal } from '@angular/core';
 import { Lang, SentenceRow, TermLinkRow, TermRow } from '../../../shared/contract/contract';
 import { buildCourse, Example, Extras, Relation } from '../../../shared/course';
+import { EditorRecordings, Recording } from './editor-recordings';
 
 export const DATA_SERVER = 'http://localhost:3001';
+export const DATA_SERVER_HINT =
+  'Datenserver auf Port 3001 nicht erreichbar. Starte im Projektordner ./tools/data_server/start_server.sh';
 
 @Injectable({ providedIn: 'root' })
 export class EditorStore {
@@ -60,6 +63,16 @@ export class EditorStore {
     return termMap;
   });
 
+  readonly recordings = new EditorRecordings();
+
+  audioStatus(recording: Recording) {
+    const { kind, lang, id } = recording;
+    const approved =
+      kind === 'term' ? this.hasTermAudio(lang, id) : this.hasSentenceAudio(lang, id);
+    if (approved) return 'current';
+    return this.recordings.has(recording) ? 'stale' : 'missing';
+  }
+
   hasTermAudio(lang: Lang, id: number) {
     const term = this.termById().get(id);
     return term?.lang === lang && term.has_audio;
@@ -68,35 +81,29 @@ export class EditorStore {
     const row = this.course().bySentence.get(id)?.row;
     return (lang === 'fr' ? row?.has_audio_fr : row?.has_audio_de) ?? false;
   }
-  markSentenceAudioGenerated(lang: Lang, sentenceId: number) {
-    this.sentences.set(
-      this.sentences().map((sentence) => {
-        if (sentence.id !== sentenceId) {
-          return sentence;
-        }
-
-        if (lang === 'fr') {
-          return { ...sentence, has_audio_fr: true };
-        }
-
-        return { ...sentence, has_audio_de: true };
-      }),
-    );
-  }
-
-  markTermAudioGenerated(lang: Lang, termId: number) {
-    this.terms.set(
-      this.terms().map((term) => {
-        if (term.id !== termId || term.lang !== lang) {
-          return term;
-        }
-        return { ...term, has_audio: true };
-      }),
-    );
+  approveRecording(recording: Recording) {
+    if (this.audioStatus(recording) !== 'stale') return;
+    const { kind, id, lang } = recording;
+    if (kind === 'term') {
+      this.terms.update((terms) =>
+        terms.map((term) =>
+          term.id === id && term.lang === lang ? { ...term, has_audio: true } : term,
+        ),
+      );
+    } else {
+      const key = lang === 'fr' ? 'has_audio_fr' : 'has_audio_de';
+      this.sentences.update((rows) =>
+        rows.map((row) => (row.id === id ? { ...row, [key]: true } : row)),
+      );
+    }
   }
 
   async loadAll() {
-    const { terms, links, sentences, extras } = await loadCourse('editor');
+    const [{ terms, links, sentences, extras }, files] = await Promise.all([
+      loadCourse('editor'),
+      this.recordings.load(DATA_SERVER),
+    ]);
+    this.recordings.reset(files, terms, sentences);
     this.terms.set(terms);
     this.links.set(links);
     this.sentences.set(sentences);

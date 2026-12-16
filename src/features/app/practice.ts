@@ -41,8 +41,6 @@ export class PracticeComponent {
       event.altKey ||
       event.shiftKey ||
       this.trainer.tab() !== 'Üben' ||
-      this.trainer.current() ||
-      !this.hasNextPack() ||
       this.trainer.searchQuery().trim() ||
       document.querySelector('dialog[open]')
     )
@@ -53,7 +51,12 @@ export class PracticeComponent {
       (target.isContentEditable || target.closest('input, textarea, select, button, a'))
     )
       return;
-    event.preventDefault();
-    this.trainer.openPack(this.trainer.state().current);
+    if (this.trainer.preview()) {
+      event.preventDefault();
+      this.trainer.startQuestions();
+    } else if (!this.trainer.current() && this.hasNextPack()) {
+      event.preventDefault();
+      this.trainer.openPack(this.trainer.state().current);
+    }
   }
 }

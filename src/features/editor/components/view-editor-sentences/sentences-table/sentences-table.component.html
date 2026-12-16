@@ -14,7 +14,7 @@
   class="flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border border-slate-200 text-sm"
 >
   <div
-    class="grid grid-cols-[40px_64px_64px_repeat(3,1fr)] bg-slate-50 py-2 text-center text-xs font-bold text-slate-500"
+    class="grid grid-cols-[40px_80px_80px_repeat(3,1fr)] bg-slate-50 py-2 text-center text-xs font-bold text-slate-500"
   >
     <span>ID</span><span>FR</span><span>DE</span><span>Offen</span><span>Links</span
     ><span>Prüfen</span>
@@ -44,11 +44,11 @@
       (click)="onRowClick(row.sentence.id)"
     >
       <div
-        class="grid h-11 grid-cols-[40px_64px_64px_repeat(3,1fr)] items-center justify-items-center text-xs text-slate-700"
+        class="grid h-11 grid-cols-[40px_80px_80px_repeat(3,1fr)] items-center justify-items-center text-xs text-slate-700"
       >
         <span class="font-mono">{{ row.sentence.id }}</span>
-        <app-sentence-audio-button [sentenceId]="row.sentence.id" lang="fr" />
-        <app-sentence-audio-button [sentenceId]="row.sentence.id" lang="de" />
+        <editor-audio compact kind="sentence" [recordingId]="row.sentence.id" lang="fr" />
+        <editor-audio compact kind="sentence" [recordingId]="row.sentence.id" lang="de" />
         <span class="rounded-lg px-2 py-1" [class.bg-rose-100]="row.stats.unlinkedCount > 0">{{
           row.stats.unlinkedCount
         }}</span>

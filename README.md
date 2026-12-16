@@ -53,7 +53,7 @@ Lass beide Terminals geöffnet. Unter [localhost:3001/health](http://localhost:3
 | **Vokabeln** | Hier stehen deine selbst gewählten und die im Pack bearbeiteten Wörter. **3× richtig** bedeutet, dass du das Wort dreimal auf Anhieb gelöst hast. Beide Lernrichtungen zählen. Jeder Treffer füllt ein Kreissegment. Ab sechs Treffern erscheint ein Haken, der Zähler läuft weiter. Das PDF-Symbol exportiert die gesamte Sammlung mit Übersetzungen. Blättere durch jeweils sechs Einträge oder filtere nach Wort oder Übersetzung. Ein Klick öffnet Beispiele, Verknüpfungen und geübte Formen. Über **Üben** startest du eine Runde aus der Sammlung. |
 | **Fortschritt** | Vergleiche die letzten 7 Tage, 8 Kalenderwochen oder 12 Kalendermonate einschließlich des aktuellen Zeitabschnitts. Tippe auf einen Balken für Details. Darunter siehst du die Gesamtstatistik und kannst fällige Wörter wiederholen. |
 
-**Packvorschau.** Vor einem neuen Pack erscheinen die Wörter und ihre Übersetzungen für wenige Sekunden. Mit **Pause** kannst du sie in Ruhe lesen, mit **Jetzt üben** direkt zur ersten Frage wechseln. Bei reduzierter Bewegung bleibt die Vorschau stehen, bis du die Übung startest. Die Vorschau zählt nicht als Versuch. Beim Fortsetzen oder Wiederholen eines Packs geht es direkt mit den Fragen weiter.
+**Packvorschau.** Vor einem neuen Pack kannst du die Wörter und ihre Übersetzungen in Ruhe lesen. Die Vorschau bleibt offen, bis du **Jetzt üben** wählst oder **Enter** drückst. Sie zählt nicht als Versuch. Beim Fortsetzen oder Wiederholen eines Packs geht es direkt mit den Fragen weiter.
 
 **Tastatur.** Tippe direkt los. Die Rücktaste entfernt den letzten Buchstaben, Enter geht nach dem Lösen weiter und startet auf der Abschlusskarte das nächste freigeschaltete Pack. Für „é“ kannst du auch „e“ tippen. Bindestriche und Apostrophe stehen schon an der richtigen Stelle.
 
@@ -106,15 +106,23 @@ Der Editor speichert den Dateinamen automatisch in der Spalte `image`. Ältere T
 
 ### Audio erzeugen
 
-In der Kopfzeile des Editors wählst du das Sprachmodell für **Sätze** und **Wörter** getrennt aus. Die Auswahl gilt für beide Sprachen und alle weiteren Aufträge im geöffneten Editor. Nach einem Neuladen ist jeweils **Chirp 3 HD** voreingestellt. Die Wahl für Wörter gilt auch für verknüpfte Übersetzungen.
+Der lokale Editor und das Stapelskript nutzen für Wörter und Sätze ausschließlich **Chirp 3 HD**. Die voreingestellte Stimme heißt in beiden Sprachen **Enceladus**. Über `TTS_VOICE_FR` und `TTS_VOICE_DE` kannst du vor dem Serverstart andere Chirp-3-HD-Stimmen für die jeweilige Sprache einstellen.
 
-**Gemini 2.5 Flash** und **Gemini 2.5 Pro** verwenden die Stimme Enceladus. Für Sätze erhalten sie eine Anweisung zu natürlicher, klarer Gesprächssprache und für Einzelwörter eine neutrale Ausspracheanweisung. Das verwendete Google-Dienstkonto benötigt für [Gemini-TTS](https://docs.cloud.google.com/text-to-speech/docs/gemini-tts) zusätzlich die Berechtigung `aiplatform.endpoints.predict`.
-
-Erst **Erstellen**, **Erneuern** oder das entsprechende Audiosymbol starten einen [potenziell kostenpflichtigen Auftrag](https://cloud.google.com/text-to-speech/pricing). Eine erfolgreiche Erneuerung ersetzt die bisherige Aufnahme. Die Modellwahl allein verändert keine Dateien. Bei einem Fehler gibt es keinen automatischen Versuch mit einem anderen Modell.
+Erst **Erstellen**, **Erneuern** oder das entsprechende Audiosymbol starten im Editor einen [potenziell kostenpflichtigen Auftrag](https://cloud.google.com/text-to-speech/pricing). Eine erfolgreiche Erneuerung ersetzt die bisherige Aufnahme. Bei einem Fehler bleibt die Aufnahme erhalten und es gibt keinen automatischen zweiten Versuch.
 
 Für die Erzeugung muss der Datenserver Zugriff auf Google-Zugangsdaten haben. Setze vor dem Start `GOOGLE_APPLICATION_CREDENTIALS` auf den Pfad zur Schlüsseldatei oder hinterlege sie lokal unter `keys/google-tts-service-account.json`. Halte Schlüsseldateien aus der Versionsverwaltung heraus.
 
 Der Editor speichert zuerst den Text und nach der Erzeugung den Audiostatus. Die MP3-Dateien liegen in `public/sounds/`. Sätze verwenden `{lang}{id}.mp3`, Vokabeln `term_{lang}{id}.mp3`.
+
+### Eine Aussprachekorrektur behalten
+
+Du kannst ein Wort oder einen Satz für die Aussprache leicht umschreiben, die Aufnahme erstellen und anschließend die gewünschte Schreibweise wiederherstellen. Der Editor behält die Datei und zeigt **Audio veraltet** an. Bei Sätzen gilt das für jede Sprache einzeln.
+
+- Mit **Anhören** prüfst du die vorhandene Aufnahme.
+- Mit **Bestätigen** gibst du sie für den aktuellen Text frei. Der Editor speichert die Freigabe automatisch und stellt keine Anfrage an Google.
+- Mit **Neu generieren** beauftragst du eine neue Aufnahme für den aktuellen Text. Dabei können Kosten entstehen.
+
+Über **Datenqualität → Audio veraltet** findest du diese Aufnahmen auch nach einem Neustart. Bis zur Freigabe oder erfolgreichen Neuerstellung bleibt der Lautsprecher in der Lern-App deaktiviert. Lade eine bereits geöffnete Lern-App neu, damit sie den aktuellen Stand übernimmt.
 
 ## Entwicklung und Veröffentlichung
 

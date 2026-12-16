@@ -1,18 +1,8 @@
-import {
-  Component,
-  computed,
-  effect,
-  HostListener,
-  inject,
-  input,
-  output,
-  signal,
-  OnDestroy,
-} from '@angular/core';
+import { Component, computed, HostListener, inject, input, output, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TermPickerComponent } from '../term-picker/term-picker.component';
-import { MatIcon } from '@angular/material/icon';
+import { EditorAudio } from '../../shared/audio-button/editor-audio';
 import {
   editableSentence,
   parseSentenceMarkup,
@@ -22,7 +12,6 @@ import {
   representativeText,
 } from '../../../../../shared/helpers/sentence-markup';
 import { EditorStore } from '../../../services/editor-store.service';
-import { TTSService } from '../../../services/tts.service';
 import { Lang, TermRow } from '../../../../../shared/contract/contract';
 
 type OverlayPosition = { x: number; y: number };
@@ -30,12 +19,11 @@ type OverlayPosition = { x: number; y: number };
 @Component({
   standalone: true,
   selector: 'app-sentence-side-editor',
-  imports: [CommonModule, FormsModule, TermPickerComponent, MatIcon],
+  imports: [CommonModule, FormsModule, TermPickerComponent, EditorAudio],
   templateUrl: './sentence-side-editor.component.html',
 })
-export class SentenceSideEditorComponent implements OnDestroy {
+export class SentenceSideEditorComponent {
   private readonly store = inject(EditorStore);
-  private readonly ttsService = inject(TTSService);
 
   sentenceId = input.required<number>();
   lang = input.required<Lang>();
@@ -49,14 +37,6 @@ export class SentenceSideEditorComponent implements OnDestroy {
 
   pendingAnnRaw = signal<string | null>(null); // e.g. "{pomme}"
   pendingSurface = signal<string | null>(null); // e.g. "pomme"
-
-  // Audio state
-  private audioElement: HTMLAudioElement | null = null;
-  isPlaying = signal(false);
-  isGenerating = signal(false);
-  generateError = signal<string | null>(null);
-
-  hasAudio = computed(() => this.store.hasSentenceAudio(this.lang(), this.sentenceId()));
 
   // Derived
   sentence = computed(() => {
@@ -102,85 +82,6 @@ export class SentenceSideEditorComponent implements OnDestroy {
   ast = computed(() => parseSentenceMarkup(this.rawText()));
   rep = computed(() => representativeText(this.ast()));
   segs = computed(() => previewSegments(this.ast()));
-
-  // Audio filename (for both French and German sentences)
-  audioFilename = computed(() => {
-    const lang = this.lang();
-    const id = this.sentenceId();
-    return `${lang}${id}.mp3`;
-  });
-
-  private getAudioPath(): string {
-    return `/sounds/${this.audioFilename()}`;
-  }
-
-  ngOnDestroy() {
-    this.stopAudio();
-  }
-
-  playAudio() {
-    if (!this.hasAudio()) {
-      return;
-    }
-
-    const path = this.getAudioPath();
-    if (!path) {
-      return;
-    }
-
-    // Stop any currently playing audio
-    this.stopAudio();
-
-    this.audioElement = new Audio(path);
-    this.audioElement.onplay = () => this.isPlaying.set(true);
-    this.audioElement.onended = () => this.isPlaying.set(false);
-    this.audioElement.onpause = () => this.isPlaying.set(false);
-    this.audioElement.onerror = () => {
-      this.isPlaying.set(false);
-    };
-
-    this.audioElement.play().catch(() => {
-      this.isPlaying.set(false);
-    });
-  }
-
-  stopAudio() {
-    if (this.audioElement) {
-      this.audioElement.pause();
-      this.audioElement.currentTime = 0;
-      this.audioElement = null;
-    }
-    this.isPlaying.set(false);
-  }
-
-  toggleAudio() {
-    if (this.isPlaying()) {
-      this.stopAudio();
-    } else {
-      this.playAudio();
-    }
-  }
-
-  async generateAudio() {
-    this.isGenerating.set(true);
-    this.generateError.set(null);
-
-    const id = this.sentenceId();
-    const lang = this.lang();
-    const result = await this.ttsService.generateSentenceAudio(id, lang);
-
-    this.isGenerating.set(false);
-
-    if (result.success) {
-      if (this.sentenceId() === id && this.lang() === lang) this.playAudio();
-    } else {
-      this.generateError.set(result.error ?? 'Unbekannter Fehler');
-    }
-  }
-
-  // =========================================================
-  // Global listeners
-  // =========================================================
 
   @HostListener('document:keydown', ['$event'])
   onDocumentKeydown(keyboardEvent: KeyboardEvent) {

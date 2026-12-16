@@ -57,12 +57,19 @@ def _encode(columns, rows):
     return output.getvalue()
 
 
+def recording_names(sounds: Path) -> set[str]:
+    return {
+        path.name for path in sounds.glob("*.mp3")
+        if re.fullmatch(r"(?:term_)?(?:fr|de)\d+\.mp3", path.name) and path.is_file()
+    }
+
+
 def reconcile_audio(filename: str, content: str, sounds: Path) -> str:
     """Check all recordings in one directory scan. A stale recording stays disabled."""
     if filename not in ("terms.csv", "sentences.csv"):
         return content
 
-    entries = {path.name for path in sounds.glob("*.mp3") if path.is_file()}
+    entries = recording_names(sounds)
     reader = csv.DictReader(io.StringIO(content), delimiter=";")
     fields = list(reader.fieldnames or [])
     is_term = filename == "terms.csv"

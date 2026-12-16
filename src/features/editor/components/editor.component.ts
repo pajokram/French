@@ -1,5 +1,4 @@
 import { Component, HostListener, ViewChild, inject, signal } from '@angular/core';
-import { FormsModule } from '@angular/forms';
 import { MatIcon } from '@angular/material/icon';
 import { ViewEditorSentencesComponent } from './view-editor-sentences/view-editor-sentences.component';
 import { ViewEditorTermsComponent } from './view-editor-terms/view-editor-terms.component';
@@ -18,7 +17,6 @@ type LoadState = 'idle' | 'loading' | 'ready' | 'error';
   imports: [
     CourseLoader,
     EnterMotion,
-    FormsModule,
     MatIcon,
     ViewEditorTermsComponent,
     ViewEditorSentencesComponent,

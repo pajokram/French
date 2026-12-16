@@ -7,68 +7,7 @@
             Vokabel #{{ currentTerm.id }}
           </div>
 
-          <!-- Audio Button (oben) -->
-          <div class="flex items-center gap-2 mb-2">
-            @if (hasAudio()) {
-              <button
-                type="button"
-                class="flex items-center gap-1.5 rounded-lg border px-2 py-1 text-xs font-semibold transition"
-                [ngClass]="
-                  isPlaying()
-                    ? 'border-emerald-300 bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
-                    : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
-                "
-                (click)="toggleAudio()"
-                [title]="isPlaying() ? 'Stop audio' : 'Play audio'"
-              >
-                @if (isPlaying()) {
-                  <mat-icon>stop</mat-icon>
-                  <span>Stop</span>
-                } @else {
-                  <mat-icon>play_arrow</mat-icon>
-                  <span>Anhören</span>
-                }
-              </button>
-
-              <button
-                type="button"
-                class="flex items-center gap-1 rounded-lg border border-dashed border-slate-300 px-2 py-1 text-xs text-slate-500 hover:border-slate-400 hover:bg-slate-50 transition"
-                [disabled]="isGenerating()"
-                (click)="generateAudio()"
-                title="Audio neu generieren"
-              >
-                @if (isGenerating()) {
-                  <mat-icon class="animate-spin" fontIcon="hourglass_empty"></mat-icon>
-                  <span>Generiere…</span>
-                } @else {
-                  <mat-icon fontIcon="autorenew"></mat-icon>
-                  <span>Erneuern</span>
-                }
-              </button>
-            } @else {
-              <button
-                type="button"
-                class="flex items-center gap-1 rounded-lg border border-dashed border-slate-300 px-2 py-1 text-xs text-slate-500 hover:border-slate-400 hover:bg-slate-50 transition"
-                [disabled]="isGenerating()"
-                (click)="generateAudio()"
-                title="Audio generieren"
-              >
-                @if (isGenerating()) {
-                  <mat-icon class="animate-spin" fontIcon="hourglass_empty"></mat-icon>
-                  <span>Generiere…</span>
-                } @else {
-                  <mat-icon fontIcon="mic"></mat-icon>
-                  <span>Erstellen</span>
-                }
-              </button>
-            }
-
-            @if (generateError()) {
-              <span class="text-xs text-rose-600" [title]="generateError()">
-                <mat-icon>warning</mat-icon>
-              </span>
-            }
-          </div>
+          <editor-audio kind="term" [recordingId]="currentTerm.id" [lang]="currentTerm.lang" />
         </div>
 
         <div class="mt-1 text-lg font-bold text-slate-900">
@@ -118,58 +57,12 @@
           <span
             class="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-2 py-1 text-sm"
           >
-            <span class="flex items-center justify-center gap-0.5">
-              @if (isLinkedTermAudioExists(linkedTermRow.id)) {
-                <button
-                  type="button"
-                  class="rounded transition flex items-center"
-                  [ngClass]="
-                    isLinkedTermPlaying(linkedTermRow.id)
-                      ? 'text-emerald-600 bg-emerald-50'
-                      : 'text-slate-400 hover:text-slate-600 hover:bg-slate-50'
-                  "
-                  (click)="
-                    toggleLinkedTermAudio(linkedTermRow.id, linkedTermRow.lang);
-                    $event.stopPropagation()
-                  "
-                  [title]="isLinkedTermPlaying(linkedTermRow.id) ? 'Stop' : 'Play'"
-                >
-                  <mat-icon>{{
-                    isLinkedTermPlaying(linkedTermRow.id) ? 'stop' : 'play_arrow'
-                  }}</mat-icon>
-                </button>
-
-                <button
-                  type="button"
-                  class="rounded text-slate-400 hover:text-slate-600 hover:bg-slate-50 transition flex items-center"
-                  [disabled]="isLinkedTermGenerating(linkedTermRow.id)"
-                  (click)="
-                    generateLinkedTermAudio(linkedTermRow.id, linkedTermRow.lang);
-                    $event.stopPropagation()
-                  "
-                  title="Neu generieren"
-                >
-                  <mat-icon>{{
-                    isLinkedTermGenerating(linkedTermRow.id) ? 'hourglass_empty' : 'autorenew'
-                  }}</mat-icon>
-                </button>
-              } @else {
-                <button
-                  type="button"
-                  class="rounded text-slate-400 hover:text-slate-600 hover:bg-slate-50 transition flex items-center"
-                  [disabled]="isLinkedTermGenerating(linkedTermRow.id)"
-                  (click)="
-                    generateLinkedTermAudio(linkedTermRow.id, linkedTermRow.lang);
-                    $event.stopPropagation()
-                  "
-                  title="Audio generieren"
-                >
-                  <mat-icon>{{
-                    isLinkedTermGenerating(linkedTermRow.id) ? 'hourglass_empty' : 'mic'
-                  }}</mat-icon>
-                </button>
-              }
-            </span>
+            <editor-audio
+              compact
+              kind="term"
+              [recordingId]="linkedTermRow.id"
+              [lang]="linkedTermRow.lang"
+            />
 
             <button
               class="font-semibold text-neutral-950"

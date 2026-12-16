@@ -1,5 +1,6 @@
 import { TermRow } from '../../../shared/contract/contract';
 import { Course, Example } from '../../../shared/course';
+import { EditorRecordings } from '../services/editor-recordings';
 
 export const openTasks = 'issues';
 
@@ -12,7 +13,7 @@ export function missingDetails(term: TermRow) {
   return !term.term_text.trim() || !term.category || (term.category === 'noun' && !term.genus);
 }
 
-export function termTask(term: TermRow, course: Course) {
+export function termTask(term: TermRow, course: Course, recordings?: EditorRecordings) {
   if (missingDetails(term)) return 'Angaben fehlen';
   const translations = course.translations.get(term.id);
   if (!translations?.length) return 'Ohne Übersetzung';
@@ -26,10 +27,13 @@ export function termTask(term: TermRow, course: Course) {
   ) {
     return 'Verweis fehlt';
   }
-  return !term.has_audio ? 'Audio fehlt' : '';
+  if (term.has_audio) return '';
+  return recordings?.has({ kind: 'term', id: term.id, lang: term.lang })
+    ? 'Audio veraltet'
+    : 'Audio fehlt';
 }
 
-export function sentenceStats(example: Example, course: Course) {
+export function sentenceStats(example: Example, course: Course, recordings?: EditorRecordings) {
   const { fr, de, row } = example;
   const refs = [...fr.refs, ...de.refs];
   const unlinkedCount =
@@ -49,16 +53,25 @@ export function sentenceStats(example: Example, course: Course) {
   );
   const unresolved = !!unlinkedCount || !paired;
   const audio = !row.has_audio_fr || !row.has_audio_de;
+  const staleFr =
+    !row.has_audio_fr && !!recordings?.has({ kind: 'sentence', id: row.id, lang: 'fr' });
+  const staleDe =
+    !row.has_audio_de && !!recordings?.has({ kind: 'sentence', id: row.id, lang: 'de' });
+  const stale = staleFr || staleDe;
   function firstTask() {
     if (!fr.text.trim() || !de.text.trim()) return 'Text fehlt';
     if (invalid) return 'Ungültiger Verweis';
     if (unresolved) return 'Verweis fehlt';
     if (invalidLinkedCount) return 'Wort prüfen';
+    if (stale) return 'Audio veraltet';
     if (audio) return 'Audio fehlt';
     return '';
   }
   const task = firstTask();
-  const missingAudio = [!row.has_audio_fr && 'FR', !row.has_audio_de && 'DE']
+  const affected = [
+    (stale ? staleFr : !row.has_audio_fr) && 'FR',
+    (stale ? staleDe : !row.has_audio_de) && 'DE',
+  ]
     .filter(Boolean)
     .join(' + ');
   return {
@@ -70,7 +83,13 @@ export function sentenceStats(example: Example, course: Course) {
     invalid,
     unresolved,
     audio,
+    stale,
     task,
-    description: task === 'Audio fehlt' ? 'Audio ' + missingAudio + ' fehlt' : task,
+    description:
+      task === 'Audio veraltet'
+        ? 'Audio ' + affected + ' veraltet'
+        : task === 'Audio fehlt'
+          ? 'Audio ' + affected + ' fehlt'
+          : task,
   };
 }

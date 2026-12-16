@@ -17,12 +17,12 @@ import { activeQuality, openTasks, sentenceStats } from '../../editor-tasks';
 import { fold } from '../../../../../shared/course';
 import { revealRow } from '../../editor-list';
 import { EditorStore } from '../../../services/editor-store.service';
-import { SentenceAudioButtonComponent } from '../../shared/audio-button/sentence-audio-button.component';
+import { EditorAudio } from '../../shared/audio-button/editor-audio';
 
 @Component({
   standalone: true,
   selector: 'app-sentences-table',
-  imports: [ScrollingModule, CommonModule, FormsModule, SentenceAudioButtonComponent],
+  imports: [ScrollingModule, CommonModule, FormsModule, EditorAudio],
   templateUrl: './sentences-table.component.html',
 })
 export class SentencePairsTableComponent {
@@ -70,7 +70,7 @@ export class SentencePairsTableComponent {
               sentence.de,
             ].join(' '),
           ),
-          stats: sentenceStats(example, course),
+          stats: sentenceStats(example, course, this.store.recordings),
         };
       })
       .sort((a, b) => b.sentence.id - a.sentence.id);
@@ -88,6 +88,8 @@ export class SentencePairsTableComponent {
           return stats.invalid;
         case 'unresolved':
           return stats.unresolved;
+        case 'stale':
+          return stats.stale;
         case 'audio':
           return stats.audio;
         default:

@@ -1,20 +1,10 @@
 import { levels, parseLevel } from '../../../../../shared/levels';
 import { CommonModule } from '@angular/common';
-import {
-  Component,
-  computed,
-  HostListener,
-  inject,
-  input,
-  output,
-  OnDestroy,
-  signal,
-} from '@angular/core';
+import { Component, computed, HostListener, inject, input, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
-import { MatIcon } from '@angular/material/icon';
+import { EditorAudio } from '../audio-button/editor-audio';
 import { EditorStore } from '../../../services/editor-store.service';
-import { TTSService } from '../../../services/tts.service';
 import { TermPickerComponent } from '../../view-editor-sentences/term-picker/term-picker.component';
 import { TermLabel } from '../../../../../shared/term-label';
 import { IllustrationPicker } from '../illustration-picker';
@@ -33,12 +23,18 @@ type OverlayPosition = { x: number; y: number };
 @Component({
   standalone: true,
   selector: 'app-term-editor',
-  imports: [TermLabel, IllustrationPicker, CommonModule, FormsModule, TermPickerComponent, MatIcon],
+  imports: [
+    TermLabel,
+    IllustrationPicker,
+    CommonModule,
+    FormsModule,
+    TermPickerComponent,
+    EditorAudio,
+  ],
   templateUrl: './term-editor.component.html',
 })
-export class TermEditorComponent implements OnDestroy {
+export class TermEditorComponent {
   private readonly editorStore = inject(EditorStore);
-  private readonly ttsService = inject(TTSService);
 
   readonly levels = levels;
   readonly parseLevel = parseLevel;
@@ -47,17 +43,6 @@ export class TermEditorComponent implements OnDestroy {
 
   translationOverlayOpen = signal(false);
   translationOverlayPosition = signal<OverlayPosition>({ x: 24, y: 24 });
-
-  // Audio state
-  private audioElement: HTMLAudioElement | null = null;
-  isPlaying = signal(false);
-  isGenerating = signal(false);
-  generateError = signal<string | null>(null);
-
-  // Audio state for linked terms
-  private linkedAudioElement: HTMLAudioElement | null = null;
-  linkedTermPlaying = signal<number | null>(null);
-  linkedTermGenerating = signal<number | null>(null);
 
   readonly categories = termCategories;
   readonly categoryLabel = categoryLabels;
@@ -84,177 +69,6 @@ export class TermEditorComponent implements OnDestroy {
     }
     return this.editorStore.termById().get(selectedTermId) ?? null;
   });
-
-  // Single source of truth: CSV flag via store
-  readonly hasAudio = computed((): boolean => {
-    const term = this.selectedTerm();
-    if (!term) {
-      return false;
-    }
-    return this.editorStore.hasTermAudio(term.lang, term.id);
-  });
-
-  // Audio filename for terms: term_{lang}{id}.mp3
-  readonly audioFilename = computed(() => {
-    const term = this.selectedTerm();
-    if (!term) {
-      return null;
-    }
-    return `term_${term.lang}${term.id}.mp3`;
-  });
-
-  private getAudioPath(): string | null {
-    const filename = this.audioFilename();
-    if (!filename) {
-      return null;
-    }
-    return `/sounds/${filename}`;
-  }
-
-  ngOnDestroy() {
-    this.stopAudio();
-    this.stopLinkedTermAudio();
-  }
-
-  private canPlaySelected(): boolean {
-    return this.hasAudio();
-  }
-
-  playAudio() {
-    if (!this.canPlaySelected()) {
-      return;
-    }
-
-    const path = this.getAudioPath();
-    if (!path) {
-      return;
-    }
-
-    this.stopAudio();
-
-    this.audioElement = new Audio(path);
-    this.audioElement.onplay = () => this.isPlaying.set(true);
-    this.audioElement.onended = () => this.isPlaying.set(false);
-    this.audioElement.onpause = () => this.isPlaying.set(false);
-    this.audioElement.onerror = () => {
-      this.isPlaying.set(false);
-    };
-
-    this.audioElement.play().catch(() => {
-      this.isPlaying.set(false);
-    });
-  }
-
-  stopAudio() {
-    if (this.audioElement) {
-      this.audioElement.pause();
-      this.audioElement.currentTime = 0;
-      this.audioElement = null;
-    }
-    this.isPlaying.set(false);
-  }
-
-  toggleAudio() {
-    if (this.isPlaying()) {
-      this.stopAudio();
-    } else {
-      this.playAudio();
-    }
-  }
-
-  async generateAudio() {
-    const currentTermId = this.termId();
-    const term = this.selectedTerm();
-    if (currentTermId == null || !term) {
-      return;
-    }
-
-    this.isGenerating.set(true);
-    this.generateError.set(null);
-
-    const result = await this.ttsService.generateTermAudio(currentTermId);
-
-    this.isGenerating.set(false);
-
-    if (result.success) {
-      if (this.termId() === currentTermId) this.playAudio();
-    } else {
-      this.generateError.set(result.error ?? 'Unbekannter Fehler');
-    }
-  }
-
-  getLinkedTermAudioPath(termId: number, lang: string): string {
-    const filename = `term_${lang}${termId}.mp3`;
-    return `/sounds/${filename}`;
-  }
-
-  isLinkedTermAudioExists(termId: number): boolean {
-    const term = this.editorStore.termById().get(termId) ?? null;
-    if (!term) {
-      return false;
-    }
-    return this.editorStore.hasTermAudio(term.lang, term.id);
-  }
-
-  isLinkedTermPlaying(termId: number): boolean {
-    return this.linkedTermPlaying() === termId;
-  }
-
-  isLinkedTermGenerating(termId: number): boolean {
-    return this.linkedTermGenerating() === termId;
-  }
-
-  playLinkedTermAudio(termId: number, lang: string) {
-    if (!this.isLinkedTermAudioExists(termId)) {
-      return;
-    }
-
-    this.stopLinkedTermAudio();
-
-    const path = this.getLinkedTermAudioPath(termId, lang);
-    this.linkedAudioElement = new Audio(path);
-    this.linkedAudioElement.onplay = () => this.linkedTermPlaying.set(termId);
-    this.linkedAudioElement.onended = () => this.linkedTermPlaying.set(null);
-    this.linkedAudioElement.onpause = () => this.linkedTermPlaying.set(null);
-    this.linkedAudioElement.onerror = () => {
-      this.linkedTermPlaying.set(null);
-    };
-
-    this.linkedAudioElement.play().catch(() => {
-      this.linkedTermPlaying.set(null);
-    });
-  }
-
-  stopLinkedTermAudio() {
-    if (this.linkedAudioElement) {
-      this.linkedAudioElement.pause();
-      this.linkedAudioElement.currentTime = 0;
-      this.linkedAudioElement = null;
-    }
-    this.linkedTermPlaying.set(null);
-  }
-
-  toggleLinkedTermAudio(termId: number, lang: string) {
-    if (this.isLinkedTermPlaying(termId)) {
-      this.stopLinkedTermAudio();
-    } else {
-      this.playLinkedTermAudio(termId, lang);
-    }
-  }
-
-  async generateLinkedTermAudio(termId: number, lang: string) {
-    this.linkedTermGenerating.set(termId);
-
-    const result = await this.ttsService.generateTermAudio(termId);
-
-    this.linkedTermGenerating.set(null);
-
-    if (result.success) {
-      this.playLinkedTermAudio(termId, lang);
-    } else {
-      this.generateError.set(result.error ?? 'Aufnahme fehlgeschlagen.');
-    }
-  }
 
   readonly isNoun = computed((): boolean => {
     const termRow = this.selectedTerm();

@@ -28,30 +28,6 @@
         Beispielsätze
       </button>
     </nav>
-    <fieldset
-      title="Sprachmodell für neue Aufnahmen. Das Erzeugen einer Aufnahme kann Kosten verursachen."
-      class="flex flex-wrap items-center gap-2 rounded-xl border border-slate-200 bg-white px-2 py-1"
-    >
-      <legend class="sr-only">Sprachmodelle für neue Aufnahmen</legend>
-      <mat-icon class="text-slate-500">record_voice_over</mat-icon>
-      @for (choice of tts.selectors; track choice.label) {
-        <label class="flex items-center gap-1 text-xs font-semibold text-slate-600">
-          {{ choice.label }}
-          <select
-            class="rounded-lg px-1 py-1.5 text-sm text-neutral-950 disabled:opacity-60"
-            [class.bg-amber-100]="choice.selected() !== 'chirp-3-hd'"
-            [attr.aria-label]="'Sprachmodell für ' + choice.label"
-            [ngModel]="choice.selected()"
-            (ngModelChange)="choice.selected.set($event)"
-            [disabled]="tts.busy()"
-          >
-            @for (model of tts.models; track model.id) {
-              <option [value]="model.id">{{ model.label }}</option>
-            }
-          </select>
-        </label>
-      }
-    </fieldset>
     <div class="ml-auto flex items-center gap-3">
       @if (viewMode() === 'terms' && canMergeTerms) {
         <button
@@ -72,7 +48,7 @@
           } @else if (autosave.saving() || autosave.dirty().length) {
             Speichere …
           } @else if (tts.busy()) {
-            Audio wird erstellt …
+            Audio wird bearbeitet …
           } @else {
             Gespeichert
           }

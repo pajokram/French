@@ -2,17 +2,8 @@ import { inject, Injectable, signal } from '@angular/core';
 import { Lang } from '../../../shared/contract/contract';
 import { label } from '../../../shared/course';
 import { EditorAutosave } from './editor-autosave';
-import { DATA_SERVER, EditorStore } from './editor-store.service';
-
-const models = [
-  { id: 'chirp-3-hd', label: 'Chirp 3 HD' },
-  { id: 'gemini-2.5-flash-tts', label: 'Gemini 2.5 Flash' },
-  { id: 'gemini-2.5-pro-tts', label: 'Gemini 2.5 Pro' },
-] as const;
-type SpeechModel = (typeof models)[number]['id'];
-type GenerationRequest =
-  | { kind: 'sentence'; id: number; lang: Lang; model: SpeechModel }
-  | { kind: 'term'; id: number; model: SpeechModel };
+import { Recording } from './editor-recordings';
+import { DATA_SERVER, DATA_SERVER_HINT, EditorStore } from './editor-store.service';
 
 export type TTSResult = {
   success: boolean;
@@ -25,67 +16,75 @@ export class TTSService {
   private readonly store = inject(EditorStore);
   private readonly autosave = inject(EditorAutosave);
   readonly busy = signal(false);
-  readonly models = models;
-  readonly sentenceModel = signal<SpeechModel>('chirp-3-hd');
-  readonly termModel = signal<SpeechModel>('chirp-3-hd');
-  readonly selectors = [
-    { label: 'Sätze', selected: this.sentenceModel },
-    { label: 'Wörter', selected: this.termModel },
-  ] as const;
   readonly error = signal<string | null>(null);
 
   generateSentenceAudio(id: number, lang: Lang) {
-    return this.generate(
-      { kind: 'sentence', id, lang, model: this.sentenceModel() },
-      () => this.store.sentences().find((row) => row.id === id)?.[lang],
-      () => this.store.markSentenceAudioGenerated(lang, id),
-    );
+    return this.generate({ kind: 'sentence', id, lang });
   }
 
   generateTermAudio(id: number) {
     const term = this.store.termById().get(id);
-    return this.generate(
-      { kind: 'term', id, model: this.termModel() },
-      () => {
-        const current = this.store.termById().get(id);
-        return current && label(current);
-      },
-      () => {
-        if (term) this.store.markTermAudioGenerated(term.lang, id);
-      },
-    );
+    if (!term) return Promise.resolve(this.failure('Vokabel nicht gefunden.'));
+    return this.generate({ kind: 'term', id, lang: term.lang });
   }
 
-  // Invoked only by an explicit microphone click. Retries apply to CSV writes only.
-  private async generate(
-    request: GenerationRequest,
-    text: () => string | undefined,
-    mark: () => void,
-  ): Promise<TTSResult> {
+  private source({ kind, id, lang }: Recording) {
+    if (kind === 'sentence') return this.store.course().bySentence.get(id)?.[lang].text;
+    const term = this.store.termById().get(id);
+    return term?.lang === lang ? label(term) : undefined;
+  }
+
+  // Confirmation only checks the local file and publishes its CSV flag.
+  async confirm(recording: Recording) {
+    if (this.busy() || this.store.audioStatus(recording) !== 'stale') return;
+    this.busy.set(true);
+    this.error.set(null);
+    const source = this.source(recording);
+    try {
+      if (!(await this.store.recordings.check(recording))) {
+        this.error.set('Die Aufnahme ist nicht mehr vorhanden.');
+      } else if (!source?.trim() || this.source(recording) !== source) {
+        this.error.set('Bitte prüfe den aktuellen Text und bestätige die Aufnahme erneut.');
+      } else {
+        this.store.approveRecording(recording);
+        await this.autosave.flush();
+      }
+    } catch {
+      this.error.set('Die vorhandene Aufnahme konnte nicht geprüft werden.');
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  // Only an explicit click may start synthesis. Retries apply to CSV writes only.
+  private async generate(recording: Recording): Promise<TTSResult> {
     if (this.busy()) return { success: false, error: 'Eine Aufnahme wird bereits erstellt.' };
     this.busy.set(true);
     this.error.set(null);
     try {
-      if (!(await this.autosave.flush()))
-        return { success: false, error: 'Änderungen noch nicht gespeichert.' };
-      const source = text();
-      if (!source?.trim()) return { success: false, error: 'Kein Text vorhanden.' };
-      const { kind, ...payload } = request;
+      if (!(await this.autosave.flush())) return this.failure('Änderungen noch nicht gespeichert.');
+      const source = this.source(recording);
+      if (!source?.trim()) return this.failure('Kein Text vorhanden.');
+      const { kind, id, lang } = recording;
       const response = await fetch(DATA_SERVER + '/generate/' + kind, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
+        body: JSON.stringify(kind === 'term' ? { id } : { id, lang }),
+      }).catch(() => null);
+      if (!response) return this.failure(DATA_SERVER_HINT);
       if (response.status === 404) {
-        return this.failure('Bitte den lokalen Datenserver für die Modellauswahl neu starten.');
+        return this.failure(
+          'Audioerzeugung nicht verfügbar. Bitte den lokalen Datenserver neu starten.',
+        );
       }
       const result: TTSResult = await response.json();
       if (!response.ok || !result.success) {
         return this.failure(result.error || 'Die Aufnahme konnte nicht erzeugt werden.');
       }
-      if (text() !== source)
-        return { success: false, error: 'Text inzwischen geändert. Aufnahme ist veraltet.' };
-      mark();
+      this.store.recordings.remember(recording);
+      if (this.source(recording) !== source)
+        return this.failure('Text inzwischen geändert. Aufnahme ist veraltet.');
+      this.store.approveRecording(recording);
       await this.autosave.flush();
       return result;
     } catch {

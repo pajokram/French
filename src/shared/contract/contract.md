@@ -24,7 +24,7 @@ id;lang;term_text;category;genus;needs_vowel_article;unit_id;ref;tags;has_audio;
 | `unit_id`, `ref` | Optionale Angaben aus älteren Beständen. Für neue Wörter können beide Felder leer bleiben. |
 | `tags` | Durch Komma getrennte Themen. `Grundverben` bei französischen Verben schaltet sie für die entsprechenden Packs frei, sobald passende Übungen vorhanden sind. |
 | `level` | `A` für A1–A2, `B` für B1–B2, `C` für C1–C2. Leere Werte sind keiner Niveaustufe zugeordnet. |
-| `has_audio` | `true` nur mit passender Aufnahme unter `public/sounds/term_{lang}{id}.mp3`. Neue Einträge beginnen mit `false`. |
+| `has_audio` | `true` für eine freigegebene Aufnahme unter `public/sounds/term_{lang}{id}.mp3`. Neue Einträge beginnen mit `false`. |
 | `image` | Optionaler Dateiname einer SVG- oder PNG-Datei unter `public/illustrations/` |
 
 In `term_links.csv` steht links immer die französische ID. Pro Übersetzung gibt es genau eine Zeile, die für beide Richtungen gilt. Kleinere Prioritäten erscheinen zuerst. Ein leerer Wert wird beim Sortieren wie 999 behandelt.
@@ -42,7 +42,9 @@ Weitere Beziehungen wie Wortfamilien stehen in `term_relations.csv`. Die Felder 
 
 ## Sätze und Lücken
 
-In `sentences.csv` stehen beide Sprachfassungen zusammen. `unit_id`, `note` und `image` sind optional. Die Audiofelder geben an, ob `public/sounds/fr{id}.mp3` und `public/sounds/de{id}.mp3` verfügbar sind.
+In `sentences.csv` stehen beide Sprachfassungen zusammen. `unit_id`, `note` und `image` sind optional. Die Audiofelder geben die Aufnahmen unter `public/sounds/fr{id}.mp3` und `public/sounds/de{id}.mp3` für die jeweilige Sprache frei.
+
+Für Vokabeln und Sätze gilt dieselbe Regel. Nach einer Änderung des gesprochenen Textes bleibt die MP3 erhalten und das zugehörige Audiofeld wechselt auf `false`. Der lokale Editor gleicht die Felder mit dem Dateibestand unter `/sounds/index.json` ab. Eine vorhandene MP3 mit `false` erscheint als **Audio veraltet** und kann nach Prüfung wieder freigegeben werden. Die Lern-App verwendet nur Aufnahmen mit `true`.
 
 ```csv
 id;unit_id;fr;de;note;has_audio_fr;has_audio_de;image

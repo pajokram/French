@@ -5,6 +5,13 @@ const publicRoot = join(__dirname, '../public');
 const isDrawing = (name) => /^[^.\\/\x00-\x1f][^\\/\x00-\x1f]*\.(svg|png)$/i.test(name);
 
 async function asset(path) {
+  if (path === '/sounds/index.json') {
+    const entries = await readdir(join(publicRoot, 'sounds'), { withFileTypes: true });
+    const files = entries
+      .filter((entry) => entry.isFile() && /^(?:term_)?(?:fr|de)\d+\.mp3$/.test(entry.name))
+      .map((entry) => entry.name);
+    return ['application/json', Buffer.from(JSON.stringify(files))];
+  }
   if (path === '/illustrations/index.json') {
     const entries = await readdir(join(publicRoot, 'illustrations'), { withFileTypes: true });
     const files = entries
