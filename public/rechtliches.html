@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Quellen, Impressum und Datenschutz · Französisch-Kurs</title>
+    <link rel="icon" href="favicon.png" />
+    <style>
+      html { scroll-padding-top: 5rem }
+      body { margin: 0; color: #262626; font: 1rem/1.65 system-ui, sans-serif; overflow-wrap: anywhere }
+      nav, main { max-width: 44rem; margin: auto; padding: 0 1.25rem }
+      header { position: sticky; top: 0; background: white; border-bottom: 1px solid #e5e5e5 }
+      nav { display: flex; align-items: center; gap: 1.25rem; font-size: .875rem; font-weight: 600 }
+      nav a { padding-block: 1rem; text-decoration: none }
+      nav a:first-child { margin-right: auto }
+      a { color: #171717; text-decoration-color: #a3a3a3; text-underline-offset: .2em }
+      a:hover { text-decoration: underline; text-decoration-color: #d97706 }
+      a:focus-visible { outline: 2px solid; outline-offset: 3px }
+      section { padding-block: 2.5rem; border-bottom: 1px solid #e5e5e5 }
+      h1, h2 { margin: 0 0 1rem; letter-spacing: -.035em; font-size: clamp(1.7rem, 5vw, 2.3rem); line-height: 1.2 }
+      h3 { margin: 1.75rem 0 .4rem; font-size: 1.12rem }
+      p { margin: .5rem 0 1rem }
+      address { font-style: normal; white-space: pre-line }
+      .download, aside { border-radius: .8rem; padding: .8rem 1rem }
+      .download { display: inline-block; background: #ffd230; font-weight: 600; text-decoration: none }
+      aside { background: #f5f5f5; margin: 1.5rem 0 }
+      aside h3 { margin-top: 0 }
+      aside p:last-child { margin-bottom: 0 }
+      @media (max-width: 38rem) {
+        header { position: static }
+        html { scroll-padding-top: 1rem }
+        nav { flex-wrap: wrap; column-gap: .9rem; font-size: .8rem }
+        nav a:first-child { width: 100%; padding-bottom: 0 }
+        section { padding-block: 1.75rem }
+      }
+      @media print { header { display: none } }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav aria-label="Seitenmenü">
+        <a href="./">← Zur Lern-App</a>
+        <a href="#quellen">Quellen &amp; Lizenzen</a>
+        <a href="#datenschutz">Datenschutz</a>
+        <a href="#impressum">Impressum</a>
+      </nav>
+    </header>
+    <main>
+      <section id="quellen">
+        <h1>Quellen &amp; Lizenzen</h1>
+        <p>
+          In der Wortansicht und nach dem Lösen einer Aufgabe kannst du unter
+          <strong>Satzquelle</strong> nachsehen, wer die beiden Sätze geschrieben hat.
+          Das vollständige Verzeichnis ordnet die Originale und Bearbeitungen der Satznummer im Kurs zu.
+        </p>
+        <a class="download" href="data/quellen.csv" download>Quellenverzeichnis herunterladen (CSV)</a>
+
+        <h3>Beispielsätze</h3>
+        <p>
+          7.913 Satzpaare stammen von den im Verzeichnis genannten Mitwirkenden bei
+          <a href="https://tatoeba.org/de/downloads">Tatoeba</a>
+          (Export vom 12. Dezember 2026,
+          <a href="https://creativecommons.org/licenses/by/2.0/fr/">CC BY 2.0 FR</a>).
+          6.737 Paare waren direkt miteinander verknüpft. Bei 1.176 Paaren ergab sich die Zuordnung
+          über eine gemeinsame Übersetzung in einer weiteren Sprache. Dabei können Bedeutung und Anrede abweichen.
+        </p>
+        <p>
+          Für die Übungen wurden Sätze ausgewählt und gepaart, Leerzeichen und Apostrophe
+          vereinheitlicht, Wörter markiert und einzelne Texte korrigiert.
+          Die übrigen Satzpaare wurden für diesen Kurs selbst verfasst oder mit KI erstellt.
+        </p>
+
+        <h3>KI-generierte Sprachausgabe</h3>
+        <p>
+          Die Stimmen für Wörter und Sätze sind synthetisch. Die Aufnahmen wurden vorab erzeugt.
+          Bei Tatoeba-Sätzen beziehen sich die Urheberangaben auf den Text.
+          Aussprache und Betonung können fehlerhaft sein.
+        </p>
+
+        <h3>Wörterbuch und Wortformen</h3>
+        <p>
+          Der erweiterte Wortschatz ab Wort-ID 2585 verwendet Beiträge aus dem
+          <a href="https://fr.wiktionary.org/">französischen</a> und dem
+          <a href="https://de.wiktionary.org/">deutschen Wiktionary</a>, aufbereitet über
+          <a href="https://kaiko.getalp.org/about-dbnary/">DBnary</a> und
+          <a href="https://www.wikdict.com/page/download">WikDict</a> von Karl Bartel.
+          Für den Kurs wurden Einträge ausgewählt und zusammengeführt, Schreibweisen angepasst,
+          Übersetzungen verknüpft und Niveaus zugeordnet.
+        </p>
+        <p>
+          <a href="https://www.lexique.org/databases/Lexique383/README-Lexique.txt">Lexique 3.83</a>
+          von Boris New, Christophe Pallier und Mitwirkenden lieferte Häufigkeiten aus Filmen
+          und Büchern sowie Angaben zu Genus und Wortformen. Daraus entstand auch der französische
+          Suchindex für Verbformen. Für deutsche Nomen wurden Genus und Wortformen mit
+          <a href="https://github.com/gambolputty/german-nouns">german-nouns von gambolputty</a>
+          aus dem deutschen Wiktionary abgeglichen.
+          Die bearbeiteten Wörterbuchdaten und der daraus erstellte Suchindex stehen unter
+          <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
+        </p>
+        <p>
+          Beim Import half die
+          <a href="https://github.com/viorelsfetea/german-verbs-database">Verbtabelle von viorelsfetea</a>
+          aus dem deutschen Wiktionary, gebeugte Verben in Beispielsätzen ihren Grundformen zuzuordnen.
+          Die Tabelle selbst ist im Kurs nicht enthalten. Das Repository weist keine eigene Lizenz aus.
+        </p>
+
+        <h3>Wortnetz</h3>
+        <p>
+          Die Vorschläge „Ähnlicher Kontext“ beruhen auf
+          <a href="https://fasttext.cc/docs/en/crawl-vectors.html">französischen fastText-Wortvektoren</a>
+          von Édouard Grave, Piotr Bojanowski, Prakhar Gupta, Armand Joulin und Tomas Mikolov
+          (<cite lang="en">Learning Word Vectors for 157 Languages</cite>, 2018).
+          Aus <code>cc.fr.300.vec.gz</code> wurden Kurswörter ausgewählt und pro Grundform bis zu acht
+          Nachbarn über die Kosinusähnlichkeit ermittelt. Die App liefert nur die
+          <a href="data/word_neighbors.csv" download>berechnete Nachbarliste (CSV)</a> aus.
+          Für diese gilt <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.
+        </p>
+
+        <h3>Weiterverwendung und Software</h3>
+        <p>
+          Bitte erhalte bei der Weitergabe die jeweilige Namensnennung, die Links zu Originalen
+          und Lizenzen sowie die Bearbeitungshinweise. Beachte bei Änderungen die Bedingungen
+          der jeweiligen Lizenz, insbesondere zur Weitergabe unter gleichen Bedingungen bei CC BY-SA.
+          Die genannten Datenlizenzen gelten jeweils für die bezeichneten Inhalte.
+        </p>
+        <p>
+          Die <a href="3rdpartylicenses.txt">Lizenzhinweise zur Software (TXT)</a>
+          enthalten auch die Hinweise zu Inter, Material Icons und Tailwind CSS.
+        </p>
+      </section>
+
+      <section id="impressum">
+        <h2>Impressum</h2>
+        <h3>Anbieter und Verantwortlicher für den Datenschutz</h3>
+        <address id="anbieter">Vorschau – Name, Anschrift und Kontakt-E-Mail fehlen noch.</address>
+      </section>
+
+      <section id="datenschutz">
+        <h2>Datenschutzerklärung</h2>
+        <p>
+          Verantwortlich für die hier beschriebene Lern-App ist der
+          <a href="#impressum">Anbieter im Impressum</a>. Dorthin kannst du dich auch mit
+          Fragen zum Datenschutz und zur Ausübung deiner Rechte wenden.
+        </p>
+
+        <h3>Bereitstellung über GitHub Pages</h3>
+        <p>
+          Beim Abruf der Seite, der Kursdateien, Bilder und Audios erhält GitHub, Inc.,
+          88 Colin P. Kelly Jr. St., San Francisco, CA 94107, USA, technische Daten wie
+          IP-Adresse, Zeitpunkt, angeforderte Adresse und Angaben zu deinem Browser.
+          Ein Dateiname kann erkennen lassen, welches Wort oder welchen Satz du abgerufen hast.
+          Ohne diese Übertragung kann die Seite nicht ausgeliefert werden.
+        </p>
+        <p>
+          Unser berechtigtes Interesse liegt darin, die App zuverlässig und sicher bereitzustellen
+          (Art. 6 Abs. 1 Buchst. f
+          <a href="https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX%3A32016R0679">DSGVO</a>).
+          <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages</a>
+          protokolliert IP-Adressen zu Sicherheitszwecken. GitHub bestimmt die Speicherdauer
+          nach dem jeweiligen Zweck und gesetzlichen Pflichten.
+        </p>
+        <p>
+          Daten können insbesondere in den USA verarbeitet werden. GitHub nennt für
+          Übermittlungen unter anderem seine Zertifizierung im EU-US Data Privacy Framework
+          und EU-Standardvertragsklauseln. Hinweise zu Empfängern, Speicherdauer und Garantien
+          findest du in der
+          <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>.
+        </p>
+
+        <h3>Dein Lernstand im Browser</h3>
+        <p>
+          Die App funktioniert ohne Anmeldung. Sie speichert ab dem ersten Aufruf unter
+          <code>french-course.learning.v1</code> im lokalen Browserspeicher die Zusammenstellung
+          der Übungen, deine Auswahl, gemerkte Wörter, Ergebnisse, Lernaktivität und
+          Wiederholungstermine. So kannst du später weiterüben. Der Lernstand bleibt in
+          diesem Browserprofil, bis die Websitedaten gelöscht werden. Andere Personen mit
+          Zugriff auf dasselbe Profil können ihn sehen.
+        </p>
+        <p>
+          Du kannst die Daten in den Website-Einstellungen deines Browsers für diese Domain
+          löschen oder die Speicherung blockieren. Dann geht der bisherige Lernstand beim
+          Löschen verloren oder neue Fortschritte bleiben nur für die Sitzung erhalten.
+          Der Zugriff auf den Gerätespeicher dient der gewünschten Fortsetzungsfunktion
+          (<a href="https://www.gesetze-im-internet.de/ttdsg/__25.html">§ 25 Abs. 2 Nr. 2 TDDDG</a>).
+          Unser berechtigtes Interesse ist das Bereitstellen persönlicher Übungen und
+          Wiederholungen (Art. 6 Abs. 1 Buchst. f DSGVO).
+        </p>
+        <p>
+          Die App verarbeitet Sucheingaben, Antworten und PDF-Exporte im Browser. Sie überträgt
+          das Lernprofil an keinen Kursserver und verwendet keine Analyse- oder Werbedienste.
+          Beim Abspielen ruft sie fertige Audiodateien vom Hostingdienst ab.
+          Die App sendet dafür keine Eingaben an einen KI-Dienst. Externe Quellen werden
+          erst aufgerufen, wenn du dem jeweiligen Link folgst.
+        </p>
+
+        <h3>Kontakt per E-Mail</h3>
+        <p>
+          Wenn du uns schreibst, verarbeiten wir deine E-Mail-Adresse, gegebenenfalls deinen
+          Namen und den Inhalt deiner Nachricht, um dein Anliegen zu beantworten
+          (berechtigtes Interesse nach Art. 6 Abs. 1 Buchst. f DSGVO).
+          Dabei verarbeiten auch die beteiligten E-Mail-Dienste die Nachricht.
+          Wir löschen die Korrespondenz nach Abschluss des Anliegens, sofern keine
+          gesetzlichen Aufbewahrungspflichten entgegenstehen.
+        </p>
+
+        <h3>Deine Rechte</h3>
+        <p>
+          Du kannst nach Maßgabe der DSGVO Auskunft, Berichtigung, Löschung,
+          Einschränkung der Verarbeitung und Datenübertragbarkeit verlangen.
+          Du hast außerdem das Recht, dich bei einer Datenschutzaufsichtsbehörde zu
+          beschweren, insbesondere an deinem Wohnort, deinem Arbeitsplatz oder am Ort des
+          vermuteten Verstoßes. Es gibt keine automatisierten Entscheidungen mit rechtlicher
+          oder ähnlich erheblicher Wirkung.
+        </p>
+        <aside>
+          <h3>Widerspruchsrecht</h3>
+          <p>
+            Aus Gründen, die sich aus deiner besonderen Situation ergeben, kannst du jederzeit
+            der Verarbeitung auf Grundlage von Art. 6 Abs. 1 Buchst. f DSGVO widersprechen.
+            Wende dich dazu an den <a href="#impressum">Kontakt im Impressum</a>.
+          </p>
+        </aside>
+      </section>
+    </main>
+  </body>
+</html>
