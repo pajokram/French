@@ -47,6 +47,7 @@ Lass beide Terminals geöffnet. Unter [localhost:3001/health](http://localhost:3
 | Bereich | So verwendest du ihn |
 | --- | --- |
 | **Üben** | Wähle Deutsch → Französisch oder Französisch → Deutsch. Ergänze die markierte Lücke mit den angebotenen Buchstaben. Nach dem Lösen kannst du die unterstrichenen Wörter im Satz öffnen. Die Wortansicht zeigt Übersetzungen und jeweils ein Beispiel. Mit den Pfeilen blätterst du durch die übrigen Sätze. |
+| **Entdecken** | Verschiebe das Wortnetz frei und tippe einen Punkt an, um von diesem Wort aus weiterzusuchen. Mit **+** neben der Übersetzung übernimmst du das Wort in deine Sammlung. Über **Alle Bereiche** wählst du ein Thema oder eine Wortart. Die Zufallstaste bevorzugt neue Wörter. |
 | **Packs** | Du startest mit bis zu acht zufällig zusammengestellten Wörtern und unterschiedlichen Beispielsätzen. Wähle **Gemischt**, **Grundverben** oder eine Stufe von **A1–A2** bis **C1–C2**. Das Niveau gilt für die Zielwörter in den Packs. Die App merkt sich deine Auswahl und die Reihenfolge im Browser. Nach einer Pause geht es mit den offenen Wörtern weiter. Sobald du alle Wörter gelöst oder aufgedeckt hast, kannst du das Pack wiederholen oder zum nächsten wechseln. |
 | **Suchleiste** | Tippe oben ein Wort oder eine Satzform ein. Die Treffer erscheinen über der aktuellen Ansicht. Mit Escape, dem Kreuz oder einem Klick daneben schließt du die Liste und kannst deine Antwort fortsetzen. Auch „les legumes“ findet „le légume“. Unter jedem Treffer steht die Übersetzung. Mit **+** übernimmst du das Wort in deine Sammlung. Ein Häkchen zeigt bereits enthaltene Wörter an. |
 | **Vokabeln** | Hier stehen deine selbst gewählten und die im Pack bearbeiteten Wörter. **3× richtig** bedeutet, dass du das Wort dreimal auf Anhieb gelöst hast. Beide Lernrichtungen zählen. Jeder Treffer füllt ein Kreissegment. Ab sechs Treffern erscheint ein Haken, der Zähler läuft weiter. Das PDF-Symbol exportiert die gesamte Sammlung mit Übersetzungen. Blättere durch jeweils sechs Einträge oder filtere nach Wort oder Übersetzung. Ein Klick öffnet Beispiele, Verknüpfungen und geübte Formen. Über **Üben** startest du eine Runde aus der Sammlung. |
@@ -62,12 +63,30 @@ Lass beide Terminals geöffnet. Unter [localhost:3001/health](http://localhost:3
 
 **Lokale Speicherung.** Sammlung und Fortschritt liegen im Browser unter `french-course.learning.v1`. Jedes Browserprofil und jede Adresse einschließlich Port haben ihren eigenen Lernstand. Nutze zum Weiterlernen dieselbe Adresse. Beim Löschen der Websitedaten geht der dort gespeicherte Stand verloren.
 
+## Wörter im Netz entdecken
+
+Öffne **Entdecken** und wähle einen Suchtreffer oder starte in einer Wortansicht über **Im Wortnetz entdecken**. Bei deutschen Treffern nutzt die App die erste verknüpfte französische Übersetzung.
+
+- **Navigieren.** Ziehe das Netz mit der Maus oder einem Finger. Zoome mit dem Mausrad, mit zwei Fingern oder mit **+** und **−** im Netz. Die Zielscheibe holt das gewählte Wort und seine Umgebung wieder ins Bild. Wenn das Netz den Tastaturfokus hat, funktionieren auch die Pfeiltasten, **+**, **−** und **Pos1**.
+- **Wörter auswählen.** Jeder Punkt steht für ein Wort. Fahre mit der Maus darüber, um die Übersetzung und die Beziehung zum nächsten Wort auf dem Weg zur Mitte zu sehen. Tippe auf einen Punkt, um ihn zum neuen Mittelpunkt zu machen. Der Pfeil oben führt zur vorherigen Auswahl zurück. Das gelb markierte Wort und die Übersetzung unten öffnen die Beispielsätze. Ein gelber Ring um einen Nachbarpunkt markiert ein Wort aus deiner Sammlung.
+- **Umgebung eingrenzen.** Jede Linie zählt als ein Schritt. Standardmäßig siehst du bis zu **3** Schritte vom gewählten Wort aus. Mit **2** erhältst du eine kleinere Auswahl. Beim Hineinzoomen erscheinen weitere Beschriftungen.
+
+Bei jeder Auswahl berechnet der Browser die Umgebung neu. Manuell gepflegte Beziehungen haben Vorrang. Weitere Verbindungen ergeben sich aus gemeinsamen Übersetzungen, ähnlichen Kontexten und Beispielsätzen. Bei wenigen Treffern ergänzen Themen und Wortarten das Netz. Pro Wort folgt die App einer begrenzten Zahl von Verbindungen und zeigt insgesamt höchstens 112 Punkte an. So bleibt das Netz auch bei einem großen Wortschatz bedienbar.
+
+**Ähnlicher Kontext** kennzeichnet automatisch berechnete Vorschläge auf Basis [französischer fastText-Wortvektoren](https://fasttext.cc/docs/en/crawl-vectors.html) von Édouard Grave, Piotr Bojanowski, Prakhar Gupta, Armand Joulin und Tomas Mikolov. Solche Vorschläge können unterschiedliche Bedeutungen vermischen und auch Gegenteile enthalten. Die [berechnete Nachbarliste](public/data/word_neighbors.csv) wird unter [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) weitergegeben.
+
 ## Inhalte im Editor pflegen
+
+**Offene Aufgaben** ist bei Vokabeln und Beispielsätzen vorausgewählt. Fehlende Angaben, Übersetzungen, Beispiele und unvollständige Verweise stehen vor fehlenden oder veralteten Aufnahmen. Themen, Bilder und eine als Übung geeignete Lücke sind optional. Sobald die letzte Aufgabe erledigt ist, verschwindet die Zeile aus der Liste. Die geöffnete Detailansicht bleibt zum Weiterbearbeiten stehen.
+
+Während du suchst, enthält die Standardansicht auch fertige Einträge. Leere die Suche, um zu den offenen Aufgaben zurückzukehren. Manuell eingestellte Filter bleiben bei der Suche aktiv. Über **Datenqualität · Alle** kannst du den vollständigen Bestand durchblättern.
 
 1. **Vokabeln** öffnen und ein Wort suchen oder anlegen. Verknüpfe Übersetzungen und verwandte Wörter. Schreibe Zusätze in geschweifte Klammern, zum Beispiel `{s'}inscrire {à qc.}`. Die App zeigt diese Zusätze und automatisch ergänzte Artikel kleiner und grau an. Optionale Themengebiete kannst du eintippen und mit Enter übernehmen. Unter **Niveau für Lernpacks** ordnest du jeder Sprachfassung eine grobe Stufe zu. **Nur gemischt** belässt neue Wörter in gemischten Packs, bis sie eingestuft sind. Die Einstufungen sind redaktionelle Schätzungen. Die Suche und die eigene Sammlung umfassen alle Stufen.
 2. Unter **Verwendung** einen Beispielsatz öffnen oder hinzufügen. Prüfe beide Sprachen, markiere die Wortform im Satz und wähle **Markierung verknüpfen**. Ordne die passende Grundform zu. Wenn du eine verknüpfte Wortform änderst, verknüpfe sie erneut.
 3. Unter **Lückenübungen** beide Richtungen testen. Die Vorschau verändert deinen Lernstand nicht. Deaktivierte Lücken bleiben als Wortverweise erhalten. Auch Ausdrücke ohne geeignete Einzelwortlücke lassen sich nachschlagen.
 4. Über **Datenqualität** findest du zum Beispiel fehlende Übersetzungen, Beispiele oder Aufnahmen. Neue Sätze kannst du direkt unter **Beispielsätze** anlegen. Eine Lektionszuordnung ist nicht nötig.
+
+Für das Wortnetz wähle unter **Verwandte Wörter** eine Beziehung, suche den zweiten Begriff und bestätige mit **+**. Die Verbindung gilt in beide Richtungen. Unter **Themengebiete** kannst du Kategorien ergänzen. Themen der Übersetzung werden mit berücksichtigt. Nach dem Speichern die Lern-App neu laden.
 
 Für die Verb-Packs gib dem französischen Eintrag die Wortart **Verb** und das Themengebiet **Grundverben**. Verknüpfe die französische und die deutsche Wortform im Beispielsatz. Neue Einträge haben zunächst keine Aufnahme. Der Lautsprecher bleibt bis zur manuellen Audioerzeugung deaktiviert.
 
@@ -110,11 +129,22 @@ Die Tabellen in [public/data](public/data/) sind UTF-8-kodierte CSV-Dateien mit 
 | `terms.csv`, `sentences.csv` | Vokabeln mit optionalem Niveau (`level` · A, B oder C), Beispielsätze, Zeichnungen (`image`) und Audiostatus |
 | `term_links.csv`, `term_relations.csv` | Übersetzungspaare und weitere Wortbeziehungen |
 | `exercise_overrides.csv` | Deaktivierte Lücken nach Satz- und Zielwort-ID |
+| `word_neighbors.csv` | Automatisch abgeleitete Wortbeziehungen, die erst beim Öffnen von **Entdecken** geladen werden |
 | `quellen.csv` | Quellenverzeichnis zum Herunterladen, getrennt von den fünf bearbeitbaren Kurstabellen |
 
 [course-files.ts](src/shared/course-files.ts) liest die Tabellen für App und Editor. [course.ts](src/shared/course.ts) verknüpft die Inhalte und leitet Übungen ab. [course-search.ts](src/shared/course-search.ts) verwaltet die Suchindizes. [course-export.ts](src/features/editor/services/course-export.ts) schreibt geänderte Tabellen im CSV-Format.
 
 Die [Suchformen](src/shared/verb-forms.json) sind im Projekt enthalten. Nach Änderungen an den Grundverben kannst du sie mit `python3 tools/build_verb_forms.py /Pfad/zu/Lexique383.tsv` aus der entpackten Lexique-Tabelle neu erstellen. Markierte Formen aus Beispielsätzen findet die Suche auch ohne diesen Schritt.
+
+### Wortnetz aktualisieren
+
+Neue Einträge sind über ihre Beziehungen, Themen und Satzverweise direkt verfügbar. Nur die automatisch ermittelten Nachbarn benötigen gelegentlich einen neuen Export. Das optionale Skript braucht Python mit NumPy und die [komprimierte französische Vektordatei](https://dl.fbaipublicfiles.com/fasttext/vectors-crawl/cc.fr.300.vec.gz). Es vergleicht die passenden Kurswörter aus den ersten 135.000 Vektoren und speichert pro Grundform bis zu acht Nachbarn ab einer Kosinusähnlichkeit von 0,4. Die Vektordatei selbst bleibt außerhalb des Projekts.
+
+```bash
+python3 tools/build_word_neighbors.py /Pfad/zu/cc.fr.300.vec.gz
+```
+
+Die Lern-App ordnet die Nachbarn über die Grundform zu und ignoriert unbekannte Wörter. Bei einem Ladefehler bleiben die übrigen Kursverbindungen verfügbar. Weder der Editor noch der Produktionsbuild müssen die Vektordatei laden.
 
 ### Prüfen und bauen
 

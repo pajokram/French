@@ -1,0 +1,114 @@
+<div
+  class="flex shrink-0 items-center gap-2 [&>button]:grid [&>button]:size-10 [&>button]:shrink-0 [&>button]:place-items-center [&>button]:rounded-xl [&>button:enabled:hover]:bg-neutral-100 [&>button:disabled]:text-neutral-300"
+>
+  <button
+    aria-label="Zum vorherigen Wort"
+    title="Zurück"
+    [disabled]="!explore.canGoBack()"
+    (click)="explore.back()"
+  >
+    <mat-icon>arrow_back</mat-icon>
+  </button>
+  <h1 class="text-lg font-bold tracking-tight max-[371px]:sr-only sm:text-xl">Wortnetz</h1>
+  <select
+    #group
+    aria-label="Wortnetz nach Thema oder Wortart filtern"
+    class="ml-auto h-10 min-w-0 max-w-56 max-[371px]:flex-1 rounded-xl border border-neutral-300 bg-white px-2 text-base font-semibold sm:text-sm"
+    (change)="explore.chooseFilter(group.value)"
+  >
+    <option value="" [selected]="!explore.filter()">Alle Bereiche</option>
+    <optgroup label="Themen">
+      @for (topic of topics(); track topic) {
+        <option [value]="'topic:' + topic" [selected]="explore.filter() === 'topic:' + topic">
+          {{ topic }}
+        </option>
+      }
+    </optgroup>
+    <optgroup label="Wortarten">
+      @for (category of categories(); track category) {
+        <option
+          [value]="'category:' + category"
+          [selected]="explore.filter() === 'category:' + category"
+        >
+          {{ category }}
+        </option>
+      }
+    </optgroup>
+  </select>
+  <button
+    aria-label="Zufälliges Wort entdecken"
+    title="Zufälliges Wort entdecken"
+    [disabled]="explore.network().group(explore.filter())?.length === 1"
+    (click)="explore.shuffle()"
+  >
+    <mat-icon>shuffle</mat-icon>
+  </button>
+</div>
+<section
+  aria-label="Verwandte Wörter"
+  class="flex min-h-0 flex-1 flex-col overflow-hidden rounded-3xl border border-neutral-300 bg-white"
+>
+  @if (explore.graph(); as graph) {
+    <word-map
+      [graph]="graph"
+      [saved]="trainer.vocabulary().included"
+      (preview)="hover.set($event)"
+      (choose)="choose($event)"
+    />
+  } @else if (explore.loading()) {
+    <p role="status" class="m-auto text-sm text-neutral-600">Wortnetz wird geladen …</p>
+  }
+  @if (explore.center(); as center) {
+    <div
+      class="flex shrink-0 items-center gap-2 px-3 h-12 text-xs text-neutral-600 sm:px-5 [@media(max-height:500px)]:h-10"
+    >
+      <div role="group" aria-label="Sichtbare Ebenen" class="flex items-center shrink-0 gap-1">
+        <span class="hidden sm:inline mr-1">Ebenen</span>
+        @for (depth of depths; track depth) {
+          <button
+            [attr.aria-pressed]="explore.depth() === depth"
+            [attr.aria-label]="depth + ' Ebenen anzeigen'"
+            (click)="explore.depth.set(depth)"
+            class="size-8 rounded-lg border border-neutral-200 text-sm font-semibold text-neutral-900 aria-pressed:border-neutral-950 aria-pressed:bg-neutral-950 aria-pressed:text-white"
+          >
+            {{ depth }}
+          </button>
+        }
+      </div>
+      @if (explore.failed()) {
+        <button class="truncate underline ml-auto" (click)="explore.load()">
+          Ähnliche Wörter neu laden
+        </button>
+      } @else if (explore.graph()?.nodes?.length === 1) {
+        <span>Keine weiteren Wörter in diesem Bereich.</span>
+      } @else {
+        <span class="line-clamp-2 ml-auto text-right">{{ hint() }}</span>
+      }
+    </div>
+    <footer
+      class="flex shrink-0 items-center gap-2 border-t border-neutral-200 px-4 py-4 sm:px-6 sm:py-5 [@media(max-height:520px)]:py-1"
+    >
+      <button
+        class="min-w-0 flex-1 text-left hover:underline"
+        aria-live="polite"
+        [title]="label(center) + ' · Details und Beispiele'"
+        (click)="openWord.emit(center.id)"
+      >
+        <span class="flex min-w-0 items-center text-lg font-bold tracking-tight sm:text-xl"
+          ><term-label class="truncate" [term]="center" /><mat-icon
+            class="shrink-0 text-neutral-500"
+            >chevron_right</mat-icon
+          ></span
+        >
+        <term-translations
+          class="block truncate text-sm text-neutral-600 sm:text-base"
+          [terms]="trainer.course().translations.get(center.id)"
+        />
+      </button>
+      <recording-button [src]="termRecording(center)" />
+      <add-word [term]="center" />
+    </footer>
+  } @else {
+    <p class="m-auto p-4">Noch keine französischen Wörter vorhanden.</p>
+  }
+</section>

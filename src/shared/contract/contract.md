@@ -36,6 +36,10 @@ fr_id;de_id;priority
 
 Weitere Beziehungen wie Wortfamilien stehen in `term_relations.csv`. Die Felder `source` und `target` enthalten Wort-IDs, `kind` die Art der Beziehung. Solche Verweise erzeugen keine Übersetzungslücke.
 
+## Automatische Wortbeziehungen
+
+`word_neighbors.csv` enthält `word` und `neighbors`. Links steht eine französische Grundform in Kleinschreibung ohne geklammerte Zusätze, rechts eine durch Leerzeichen getrennte Rangliste einzelner Wörter. Der [Generator](../../../tools/build_word_neighbors.py) erzeugt diese Tabelle getrennt von den fünf editierbaren Tabellen. Halte redaktionelle Beziehungen in `term_relations.csv` fest, damit sie bei einer Neuberechnung erhalten bleiben. Das Wortnetz kennzeichnet automatische Treffer als „Ähnlicher Kontext“.
+
 ## Sätze und Lücken
 
 In `sentences.csv` stehen beide Sprachfassungen zusammen. `unit_id`, `note` und `image` sind optional. Die Audiofelder geben an, ob `public/sounds/fr{id}.mp3` und `public/sounds/de{id}.mp3` verfügbar sind.

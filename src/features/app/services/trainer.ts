@@ -8,7 +8,7 @@ import { editorLink } from '../../../shell/editor-routes';
 import { Learning, planRound } from './learning';
 import { filterPackGaps, parsePackFilter, makePacks, packState, pending } from './packs';
 
-export type Tab = 'Üben' | 'Vokabeln' | 'Fortschritt';
+export type Tab = 'Üben' | 'Vokabeln' | 'Entdecken' | 'Fortschritt';
 export type RoundKind = 'Pack' | 'Meine Vokabeln' | 'Wiederholung' | 'Einzelübung';
 export function vocabularyFor(course: Course, saved: ReadonlySet<number>) {
   const words: TermRow[] = [];

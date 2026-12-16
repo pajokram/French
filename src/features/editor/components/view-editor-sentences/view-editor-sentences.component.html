@@ -17,6 +17,7 @@
         aria-label="Themengebiet"
         class="rounded-xl border border-neutral-300 p-2 text-sm"
         [(ngModel)]="topic"
+        (change)="table.scrollToStart()"
       >
         <option value="">Themengebiete</option>
         @for (name of store.course().topicNames; track name) {
@@ -27,9 +28,10 @@
         aria-label="Datenqualität"
         class="rounded-xl border border-slate-200 p-2 text-sm"
         [(ngModel)]="quality"
+        (change)="table.scrollToStart()"
       >
         <option value="">Datenqualität · Alle</option>
-        <option value="issues">Prüfbedarf</option>
+        <option value="issues">{{ query().trim() ? 'Suche · Alle' : 'Offene Aufgaben' }}</option>
         <option value="invalid">Ungültige Verweise</option>
         <option value="unresolved">Unvollständig verknüpft</option>
         <option value="audio">Audio fehlt oder veraltet</option>
@@ -40,7 +42,8 @@
         #table
         class="h-full min-h-0 flex flex-col"
         [sentences]="filteredSentences()"
-        [onlyIssues]="quality() === 'issues'"
+        [quality]="quality()"
+        [(query)]="query"
         [selectedSentenceId]="selectedSentenceId()"
         (selectSentence)="selectSentence($event)"
         (clearSelection)="selectedSentenceId.set(null)"

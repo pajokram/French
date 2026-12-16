@@ -68,6 +68,14 @@
             }
           </div>
 
+          @if (t.lang === 'fr' || trainer.course().translations.get(t.id)?.length) {
+            <button
+              class="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold hover:underline"
+              (click)="detail.close(); openNetwork.emit(t.id)"
+            >
+              <mat-icon>explore</mat-icon> Im Wortnetz entdecken
+            </button>
+          }
           @if (examples()[exampleIndex()]; as ex) {
             <section class="mt-5">
               <div class="mb-1 flex items-center justify-between gap-2">

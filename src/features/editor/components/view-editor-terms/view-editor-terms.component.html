@@ -43,7 +43,8 @@
         <option value="fr">FR</option>
         <option value="de">DE</option>
       </select>
-      <select aria-label="Datenqualität" [(ngModel)]="quality">
+      <select aria-label="Datenqualität" [(ngModel)]="quality" (change)="viewport.scrollToIndex(0)">
+        <option value="issues">{{ query().trim() ? 'Suche · Alle' : 'Offene Aufgaben' }}</option>
         <option value="">Datenqualität · Alle</option>
         @for (q of checks; track q) {
           <option [value]="q">{{ q }}</option>
@@ -68,7 +69,13 @@
       </select>
     </div>
     @if (!filteredTerms().length) {
-      <p>Keine passenden Einträge</p>
+      <p>
+        {{
+          activeQuality() === 'issues'
+            ? 'Keine offenen Aufgaben in dieser Auswahl.'
+            : 'Keine passenden Einträge.'
+        }}
+      </p>
     }
     <cdk-virtual-scroll-viewport class="min-h-0 flex-1" [itemSize]="rowHeight">
       <div
@@ -98,7 +105,7 @@
             }}</small>
           }
         </button>
-        <span class="text-xs text-amber-800">{{ !t.has_audio ? 'Audio fehlt' : '' }}</span>
+        <span class="max-w-24 text-right text-xs text-amber-800">{{ tasks().get(t.id) }}</span>
       </div>
     </cdk-virtual-scroll-viewport>
   </section>

@@ -1,4 +1,5 @@
 import { CdkVirtualScrollViewport, ScrollingModule } from '@angular/cdk/scrolling';
+import { activeQuality, missingDetails, openTasks, termTask } from '../editor-tasks';
 import { revealRow } from '../editor-list';
 import { CommonModule } from '@angular/common';
 import {
@@ -56,7 +57,8 @@ export class ViewEditorTermsComponent {
   adding = signal(false);
   relatedQuery = signal('');
   query = signal('');
-  quality = signal('');
+  quality = signal<string>(openTasks);
+  readonly activeQuality = computed(() => activeQuality(this.quality(), this.query()));
   category = signal('');
   topic = signal('');
   categories = termCategories;
@@ -64,6 +66,7 @@ export class ViewEditorTermsComponent {
   checks = [
     'Ohne Übersetzung',
     'Ohne Beispiel',
+    'Verweis fehlt',
     'Ohne Übung',
     'Audio fehlt oder veraltet',
     'Angaben fehlen',
@@ -120,11 +123,16 @@ export class ViewEditorTermsComponent {
       .map((entry) => entry.term),
   );
 
+  readonly tasks = computed(() => {
+    const course = this.store.course();
+    return new Map(this.store.terms().map((t) => [t.id, termTask(t, course)]));
+  });
+
   readonly filteredTerms = computed(() => {
     const course = this.store.course();
     const query = this.query().trim();
     const sort = this.sortKey();
-    const quality = this.quality();
+    const quality = this.activeQuality();
     const language = this.languageFilter();
     const category = this.category();
     const topic = this.topic();
@@ -138,6 +146,10 @@ export class ViewEditorTermsComponent {
       if (category && category !== t.category) return false;
       if (topic && !course.topics.get(t.id)?.includes(topic)) return false;
       switch (quality) {
+        case openTasks:
+          return !!this.tasks().get(t.id);
+        case 'Verweis fehlt':
+          return this.tasks().get(t.id) === quality;
         case 'Ohne Übersetzung':
           return !course.translations.has(t.id);
         case 'Ohne Thema':
@@ -149,7 +161,7 @@ export class ViewEditorTermsComponent {
         case 'Audio fehlt oder veraltet':
           return !t.has_audio;
         case 'Angaben fehlen':
-          return !t.category || (t.category === 'noun' && !t.genus);
+          return missingDetails(t);
         case 'Mögliche Dubletten':
           return this.duplicates().has(t.lang + fold(t.term_text));
         default:
@@ -163,6 +175,12 @@ export class ViewEditorTermsComponent {
           (course.translations.get(b.id)?.length ?? 0) -
             (course.translations.get(a.id)?.length ?? 0) || a.id - b.id,
       );
+    if (quality === openTasks) {
+      // Surface unfinished content before the much larger recording backlog.
+      const tasks = this.tasks();
+      const audioOnly = (term: TermRow) => Number(tasks.get(term.id) === 'Audio fehlt');
+      visible.sort((a, b) => audioOnly(a) - audioOnly(b));
+    }
     return visible;
   });
 

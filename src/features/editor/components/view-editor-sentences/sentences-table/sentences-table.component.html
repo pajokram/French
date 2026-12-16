@@ -20,7 +20,13 @@
     ><span>Prüfen</span>
   </div>
   @if (!filteredRows().length) {
-    <p class="p-3 text-slate-600">Keine passenden Sätze.</p>
+    <p class="p-3 text-slate-600">
+      {{
+        activeQuality() === 'issues'
+          ? 'Keine offenen Aufgaben in dieser Auswahl.'
+          : 'Keine passenden Sätze.'
+      }}
+    </p>
   }
   <cdk-virtual-scroll-viewport
     class="min-h-0 flex-1"
@@ -58,6 +64,15 @@
         class="block w-full px-3 text-left leading-5"
         [title]="row.stats.frRep + ' · ' + row.stats.deRep"
       >
+        @if (row.stats.task) {
+          <span
+            class="float-right ml-2 rounded-md px-1.5 text-xs leading-5"
+            [class]="
+              row.stats.task === 'Audio fehlt' ? 'bg-neutral-100 text-neutral-600' : 'bg-amber-100'
+            "
+            >{{ row.stats.description }}</span
+          >
+        }
         <span class="line-clamp-2" lang="fr">{{ row.stats.frRep }}</span>
         <span class="line-clamp-2 text-slate-500" lang="de">{{ row.stats.deRep }}</span>
       </button>

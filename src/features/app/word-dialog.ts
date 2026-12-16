@@ -5,6 +5,7 @@ import {
   inject,
   linkedSignal,
   signal,
+  output,
   viewChild,
 } from '@angular/core';
 import { DatePipe } from '@angular/common';
@@ -38,6 +39,7 @@ import { AddWord } from './add-word';
 })
 export class WordDialog {
   readonly trainer = inject(Trainer);
+  readonly openNetwork = output<number>();
   readonly languages = languages;
   readonly genus = beautifyGenus;
   readonly categories = categories;

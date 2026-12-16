@@ -6,13 +6,15 @@ import {
   inject,
   input,
   output,
-  signal,
+  model,
   ViewChild,
   computed,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { SentenceRow, TermRow } from '../../../../../shared/contract/contract';
+import { SentenceRow } from '../../../../../shared/contract/contract';
 import { CdkVirtualScrollViewport, ScrollingModule } from '@angular/cdk/scrolling';
+import { activeQuality, openTasks, sentenceStats } from '../../editor-tasks';
+import { fold } from '../../../../../shared/course';
 import { revealRow } from '../../editor-list';
 import { EditorStore } from '../../../services/editor-store.service';
 import { SentenceAudioButtonComponent } from '../../shared/audio-button/sentence-audio-button.component';
@@ -28,7 +30,7 @@ export class SentencePairsTableComponent {
 
   // Inputs
   sentences = input.required<SentenceRow[]>();
-  onlyIssues = input(false);
+  quality = input<string>(openTasks);
   selectedSentenceId = input<number | null>(null);
 
   // Outputs
@@ -39,7 +41,11 @@ export class SentencePairsTableComponent {
   readonly trackRow = (_: number, row: { sentence: SentenceRow }) => row.sentence.id;
 
   // UI
-  query = signal('');
+  query = model('');
+  readonly activeQuality = computed(() => activeQuality(this.quality(), this.query()));
+  scrollToStart() {
+    this.viewport.scrollToIndex(0);
+  }
   resetSearch() {
     this.query.set('');
     this.viewport.scrollToIndex(0);
@@ -47,48 +53,52 @@ export class SentencePairsTableComponent {
 
   @ViewChild('searchInput') searchInput?: ElementRef<HTMLInputElement>;
 
-  private isInvalidTerm(termRow: TermRow | null | undefined): boolean {
-    if (!termRow) {
-      return true;
-    }
-    const categoryMissing = !(termRow.category ?? '').trim();
-    const isNoun = (termRow.category ?? '') === 'noun';
-    const genusMissing = isNoun && !(termRow.genus ?? '').trim();
-    return categoryMissing || genusMissing;
-  }
-
   private readonly rows = computed(() => {
-    const { bySentence, byId } = this.store.course();
-    return this.sentences().map((sentence) => {
-      const { fr, de } = bySentence.get(sentence.id)!;
-      const refs = [...fr.refs, ...de.refs];
-      return {
-        sentence,
-        search: [sentence.fr, sentence.de, sentence.note].join(' ').toLowerCase(),
-        stats: {
-          frRep: fr.text || '—',
-          deRep: de.text || '—',
-          linkedCount: refs.length,
-          unlinkedCount: fr.unlinkedCount + de.unlinkedCount,
-          invalidLinkedCount: refs.filter((ref) => this.isInvalidTerm(byId.get(ref.id))).length,
-        },
-      };
-    });
+    const course = this.store.course();
+    return this.sentences()
+      .map((sentence) => {
+        const example = course.bySentence.get(sentence.id)!;
+        return {
+          sentence,
+          search: fold(
+            [
+              sentence.id,
+              example.fr.text,
+              example.de.text,
+              sentence.note,
+              sentence.fr,
+              sentence.de,
+            ].join(' '),
+          ),
+          stats: sentenceStats(example, course),
+        };
+      })
+      .sort((a, b) => b.sentence.id - a.sentence.id);
   });
 
   readonly filteredRows = computed(() => {
-    const query = this.query().trim().toLowerCase();
-    const onlyIssues = this.onlyIssues();
-    return this.rows().filter(({ search, stats, sentence }) => {
+    const query = fold(this.query());
+    const quality = this.activeQuality();
+    const visible = this.rows().filter(({ search, stats }) => {
       if (query && !search.includes(query)) return false;
-      return (
-        !onlyIssues ||
-        stats.unlinkedCount > 0 ||
-        stats.invalidLinkedCount > 0 ||
-        !sentence.has_audio_fr ||
-        !sentence.has_audio_de
-      );
+      switch (quality) {
+        case openTasks:
+          return !!stats.task;
+        case 'invalid':
+          return stats.invalid;
+        case 'unresolved':
+          return stats.unresolved;
+        case 'audio':
+          return stats.audio;
+        default:
+          return true;
+      }
     });
+    if (quality === openTasks) {
+      const audioOnly = (row: (typeof visible)[number]) => Number(row.stats.task === 'Audio fehlt');
+      visible.sort((a, b) => audioOnly(a) - audioOnly(b));
+    }
+    return visible;
   });
 
   onRowClick(id: number) {
