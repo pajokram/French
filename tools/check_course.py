@@ -26,6 +26,28 @@ def indexed(name):
     return rows
 
 
+def check_sources(sentences):
+    credited = set()
+    for row in read_table("quellen"):
+        if row["Inhalt"] != "Tatoeba":
+            continue
+        key = row["ID im Kurs"]
+        if key not in sentences or key in credited:
+            raise ValueError(f"Unbekannter oder doppelt belegter Satz {key}")
+        credited.add(key)
+        for lang, suffix in (("fr", "FR / Quelle"), ("de", "DE")):
+            link = row[f"Link {suffix}"]
+            if not row[f"Urheber {suffix}"].strip() or not re.fullmatch(
+                rf"https://tatoeba\.org/{lang}/sentences/show/[1-9]\d*", link
+            ):
+                raise ValueError(f"Urheber oder Original fehlt bei Satz {key} ({lang})")
+        if not row["Zuordnung / Bearbeitung"].strip() or row["Lizenz"] != "CC BY 2.0 FR":
+            raise ValueError(f"Zuordnung oder Lizenz prüfen bei Satz {key}")
+    if not credited:
+        raise ValueError("Tatoeba-Einzelbelege fehlen")
+    print(f"{len(credited)} Satzpaare mit Tatoeba-Einzelbelegen")
+
+
 def check():
     terms = indexed("terms")
     sentences = indexed("sentences")
@@ -71,9 +93,7 @@ def check():
         if row["sentence"] not in sentences or row["term"] not in terms:
             raise ValueError(f"Ungültige Übungsausnahme {row}")
 
-    for row in read_table("quellen"):
-        if row["Inhalt"] == "Tatoeba" and row["ID im Kurs"] not in sentences:
-            raise ValueError(f"Quellenangabe ohne Satz {row['ID im Kurs']}")
+    check_sources(sentences)
 
     counts = Counter(t["lang"] for t in terms.values())
     verbs = {key for key, t in terms.items() if t["lang"] == "fr" and t["category"] == "verb"}

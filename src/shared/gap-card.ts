@@ -17,6 +17,7 @@ import { fold, Gap } from './course';
 import { sentenceRecording, termRecording, Voice } from './voice';
 import { reducedMotion } from './motion';
 import { RecordingButton } from './recording-button';
+import { SentenceCredit } from './sentence-credit';
 import { shuffled } from './helpers/shuffle';
 
 const isLetter = (char: string) => /^\p{L}$/u.test(char);
@@ -43,7 +44,7 @@ export function tileForKey(key: string, tiles: string[], selected: number[], exp
 
 @Component({
   selector: 'gap-card',
-  imports: [MatIcon, RecordingButton, TermLabel, CardIllustration],
+  imports: [MatIcon, RecordingButton, TermLabel, CardIllustration, SentenceCredit],
   templateUrl: './gap-card.html',
   host: {
     class: 'block w-full min-h-0 flex-1 touch-manipulation focus:outline-none',
@@ -157,7 +158,7 @@ export class GapCard {
     if (this.done()) {
       if (
         event.key === 'Enter' &&
-        !(target instanceof HTMLElement && target.closest('a, button'))
+        !(target instanceof HTMLElement && target.closest('a, button, summary'))
       ) {
         event.preventDefault();
         if (!event.repeat) this.advance.emit();

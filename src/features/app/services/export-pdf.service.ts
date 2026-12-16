@@ -33,10 +33,10 @@ export class ExportPdfService {
       didDrawPage: ({ pageNumber }) => {
         doc.setFontSize(8);
         doc.textWithLink(
-          'Grundwortschatz · Wiktionary / WikDict · Lexique · CC BY-SA 4.0',
+          'Quellen und Lizenzen · Wiktionary / WikDict · Lexique · CC BY-SA 4.0',
           40,
           doc.internal.pageSize.getHeight() - 20,
-          { url: new URL('data/quellen.csv', document.baseURI).href },
+          { url: new URL('rechtliches.html#quellen', document.baseURI).href },
         );
         doc.setFontSize(10);
         doc.text(

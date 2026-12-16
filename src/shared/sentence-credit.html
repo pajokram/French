@@ -1,0 +1,40 @@
+<details
+  #credit
+  class="[&_a]:underline [&_a]:underline-offset-2"
+  (toggle)="credit.open && sources.requested.set(true)"
+>
+  <summary class="cursor-pointer py-1 hover:underline">Satzquelle · Nr. {{ sentenceId() }}</summary>
+  @if (sources.index.error()) {
+    <p>
+      Quelle nicht verfügbar.
+      <button class="underline" (click)="sources.index.reload()">Erneut versuchen</button>
+    </p>
+  } @else if (sources.index.value(); as index) {
+    @if (index.get(sentenceId()); as row) {
+      <p>
+        Tatoeba · {{ row['Zuordnung / Bearbeitung'] }} ·
+        <a [href]="row['Link FR / Quelle']" target="_blank" rel="noreferrer"
+          >FR von {{ row['Urheber FR / Quelle'] }}</a
+        >
+        ·
+        <a [href]="row['Link DE']" target="_blank" rel="noreferrer"
+          >DE von {{ row['Urheber DE'] }}</a
+        >
+        ·
+        <a
+          href="https://creativecommons.org/licenses/by/2.0/fr/"
+          target="_blank"
+          rel="noreferrer"
+          >{{ row['Lizenz'] }}</a
+        >
+      </p>
+    } @else {
+      <p>Eigener Kursinhalt aus selbst verfassten oder mit KI erstellten Sätzen.</p>
+    }
+  } @else {
+    <p role="status">Quelle wird geladen …</p>
+  }
+  <a href="rechtliches.html#quellen" target="_blank" rel="noopener"
+    >Bearbeitungen, Lizenzen und KI-Stimmen</a
+  >
+</details>

@@ -24,7 +24,7 @@
             "inlineStyleLanguage": "scss",
             "assets": [
               {
-                "glob": "favicon.png",
+                "glob": "{favicon.png,rechtliches.html}",
                 "input": "public"
               },
               {
@@ -64,7 +64,7 @@
               "outputHashing": "all"
             },
             "local": {
-              "assets": [{ "glob": "favicon.png", "input": "public" }],
+              "assets": [{ "glob": "{favicon.png,rechtliches.html}", "input": "public" }],
               "fileReplacements": [
                 {
                   "replace": "src/shell/editor-routes.ts",

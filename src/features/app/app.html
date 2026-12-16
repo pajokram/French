@@ -49,7 +49,7 @@
   [appEnter]="trainer.loading() ? null : trainer.tab()"
   [class.max-w-xl]="trainer.tab() !== 'Entdecken'"
   [class.max-w-5xl]="trainer.tab() === 'Entdecken'"
-  class="relative mx-auto flex min-h-0 w-full flex-1 flex-col px-4 pt-1 pb-[calc(4.5rem+env(safe-area-inset-bottom))] sm:px-5 sm:pb-4 [@media(max-height:600px)]:pt-0"
+  class="relative mx-auto flex min-h-0 w-full flex-1 flex-col px-4 pt-1 sm:px-5 [@media(max-height:600px)]:pt-0"
 >
   @if (trainer.error()) {
     <p role="alert">Kursdaten konnten nicht geladen werden. <a href="./">Erneut versuchen</a></p>
@@ -76,4 +76,11 @@
     }
   }
 </main>
+<footer
+  class="flex shrink-0 flex-wrap justify-center gap-x-4 px-2 pb-[calc(4.25rem+env(safe-area-inset-bottom))] text-[11px] text-neutral-600 sm:pb-1 sm:text-xs [&>a]:py-2 [&>a]:underline-offset-2 [&>a:hover]:underline"
+>
+  <a href="rechtliches.html#quellen" target="_blank" rel="noopener">Quellen &amp; Lizenzen</a>
+  <a href="rechtliches.html#datenschutz" target="_blank" rel="noopener">Datenschutz</a>
+  <a href="rechtliches.html#impressum" target="_blank" rel="noopener">Impressum</a>
+</footer>
 <word-dialog #detail (openNetwork)="discovery.open($event)" />

@@ -13,10 +13,16 @@ jobs:
       - name: Checkout 🛎️
         uses: actions/checkout@v4
 
-      - name: Install and Build 🔧 # This example project is built using npm and outputs the result to the 'build' folder. Replace with the commands required to build your project, or remove this step entirely if your site is pre-built.
-        run: |
-          npm ci
-          npm run build -- --base-href /French/
+      - run: npm ci
+      - run: python3 tools/check_course.py
+
+      - name: Build GitHub Pages
+        env:
+          SITE_PUBLISH: 'true'
+          SITE_NAME: ${{ vars.SITE_NAME }}
+          SITE_ADDRESS: ${{ vars.SITE_ADDRESS }}
+          SITE_EMAIL: ${{ vars.SITE_EMAIL }}
+        run: npm run build -- --base-href /French/
 
       - name: Deploy 🚀
         uses: JamesIves/github-pages-deploy-action@v4

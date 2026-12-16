@@ -13,7 +13,7 @@ export class RecordingButton {
   readonly src = input.required<string | undefined>();
   readonly label = input('Wort anhören');
   readonly available = computed(() => this.voice.available(this.src()));
-  readonly description = computed(() =>
-    this.available() ? this.label() : this.label() + ' – keine Aufnahme verfügbar',
+  readonly description = computed(
+    () => this.label() + (this.available() ? ' – KI-Stimme' : ' – keine Aufnahme verfügbar'),
   );
 }

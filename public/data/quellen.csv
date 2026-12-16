@@ -4,9 +4,11 @@ Wortschatz;ab Wort-ID 2585;Wiktionary-Mitwirkende via DBnary und WikDict;https:/
 Wortschatz FR;ab Wort-ID 2585;Französischsprachige Wiktionary-Mitwirkende;https://fr.wiktionary.org/;;;Aufbereitung über https://download.wikdict.com/dictionaries/sqlite/2/;https://creativecommons.org/licenses/by-sa/4.0/
 Wortschatz DE;ab Wort-ID 2585;Deutschsprachige Wiktionary-Mitwirkende;https://de.wiktionary.org/;;;Aufbereitung über https://download.wikdict.com/dictionaries/sqlite/2/;https://creativecommons.org/licenses/by-sa/4.0/
 Nomen DE;ab Wort-ID 2585;Deutschsprachige Wiktionary-Mitwirkende / gambolputty;https://github.com/gambolputty/german-nouns;;;Genus und Formenabgleich;https://creativecommons.org/licenses/by-sa/4.0/
-Verben DE;ab Wort-ID 2585;Deutschsprachige Wiktionary-Mitwirkende / viorelsfetea;https://github.com/viorelsfetea/german-verbs-database;;;Formenabgleich;https://creativecommons.org/licenses/by-sa/4.0/
-Wortnetz;word_neighbors.csv;Édouard Grave, Piotr Bojanowski, Prakhar Gupta, Armand Joulin und Tomas Mikolov · fastText (2018);https://fasttext.cc/docs/en/crawl-vectors.html;;;Französische Vektoren aus cc.fr.300.vec.gz. Auswahl der Kurswörter und Berechnung von bis zu acht Nachbarn je Grundform mittels Kosinusähnlichkeit.;https://creativecommons.org/licenses/by-sa/3.0/
+Verben DE;ab Wort-ID 2585;Deutschsprachige Wiktionary-Mitwirkende / viorelsfetea;https://github.com/viorelsfetea/german-verbs-database;;;Interner Abgleich beim Import zur Zuordnung deutscher Satzformen zu Grundformen. Die Verbtabelle wird nicht mitgeliefert.;Wiktionary: https://creativecommons.org/licenses/by-sa/4.0/ · keine separate Repository-Lizenz ausgewiesen
+Wortnetz;word_neighbors.csv;Édouard Grave, Piotr Bojanowski, Prakhar Gupta, Armand Joulin und Tomas Mikolov · fastText · Learning Word Vectors for 157 Languages (2018);https://fasttext.cc/docs/en/crawl-vectors.html;;;Französische Vektoren aus cc.fr.300.vec.gz. Auswahl der Kurswörter und Berechnung von bis zu acht Nachbarn je Grundform mittels Kosinusähnlichkeit.;https://creativecommons.org/licenses/by-sa/3.0/
 Satzkorpus;siehe Einzelbelege;Tatoeba · Export vom 12. Dezember 2026;https://tatoeba.org/de/downloads;;;Auswahl, Paarbildung, Vereinheitlichung von Leerzeichen und Apostrophen, einzelne Korrekturen und Wortmarkierungen. Indirekte Paare haben eine gemeinsame Übersetzung in einer weiteren Sprache.;https://creativecommons.org/licenses/by/2.0/fr/
+Eigene Satzpaare;ohne Tatoeba-Eintrag;Kursredaktion;;;;Selbst verfasst oder mit KI erstellt.;
+Sprachausgabe;Wörter und Sätze;KI-generierte Stimmen;;;;Vorab erzeugte Aufnahmen für den Kurs. Satzquellen siehe Einzelbelege.;
 Tatoeba;1269;sacredceltic;https://tatoeba.org/fr/sentences/show/7351;Ullalia;https://tatoeba.org/de/sentences/show/476793;direkt;CC BY 2.0 FR
 Tatoeba;1270;lbdx;https://tatoeba.org/fr/sentences/show/10968860;Pfirsichbaeumchen;https://tatoeba.org/de/sentences/show/12395878;direkt;CC BY 2.0 FR
 Tatoeba;1271;michelnialon;https://tatoeba.org/fr/sentences/show/12710;Hans_Adler;https://tatoeba.org/de/sentences/show/799807;direkt;CC BY 2.0 FR
@@ -1907,7 +1909,7 @@ Tatoeba;3165;Rovo;https://tatoeba.org/fr/sentences/show/2436031;Pfirsichbaeumche
 Tatoeba;3166;sacredceltic;https://tatoeba.org/fr/sentences/show/895375;MUIRIEL;https://tatoeba.org/de/sentences/show/424577;direkt;CC BY 2.0 FR
 Tatoeba;3167;sacredceltic;https://tatoeba.org/fr/sentences/show/839063;Ole;https://tatoeba.org/de/sentences/show/381658;direkt;CC BY 2.0 FR
 Tatoeba;3168;sacredceltic;https://tatoeba.org/fr/sentences/show/4957387;Esperantostern;https://tatoeba.org/de/sentences/show/3687258;direkt;CC BY 2.0 FR
-Tatoeba;3169;Ioan_Cristian;https://tatoeba.org/fr/sentences/show/14069865;Ioan_Cristian;https://tatoeba.org/de/sentences/show/14069862;direkt;CC BY 2.0 FR
+Tatoeba;3169;Ioan_Cristian;https://tatoeba.org/fr/sentences/show/14069865;Ioan_Cristian;https://tatoeba.org/de/sentences/show/14069862;direkt · deutscher Text korrigiert;CC BY 2.0 FR
 Tatoeba;3170;felix63;https://tatoeba.org/fr/sentences/show/11189681;felix63;https://tatoeba.org/de/sentences/show/11189682;direkt;CC BY 2.0 FR
 Tatoeba;3171;sacredceltic;https://tatoeba.org/fr/sentences/show/938323;Manfredo;https://tatoeba.org/de/sentences/show/786083;direkt;CC BY 2.0 FR
 Tatoeba;3172;felix63;https://tatoeba.org/fr/sentences/show/7296742;raggione;https://tatoeba.org/de/sentences/show/7295918;direkt;CC BY 2.0 FR
@@ -6151,7 +6153,7 @@ Tatoeba;7420;shekitten;https://tatoeba.org/fr/sentences/show/10117989;shekitten;
 Tatoeba;7421;al_ex_an_der;https://tatoeba.org/fr/sentences/show/1348130;al_ex_an_der;https://tatoeba.org/de/sentences/show/1348123;direkt;CC BY 2.0 FR
 Tatoeba;7422;sacredceltic;https://tatoeba.org/fr/sentences/show/901685;futureboy;https://tatoeba.org/de/sentences/show/901677;direkt;CC BY 2.0 FR
 Tatoeba;7423;lbdx;https://tatoeba.org/fr/sentences/show/12915670;Pfirsichbaeumchen;https://tatoeba.org/de/sentences/show/5984821;indirekt;CC BY 2.0 FR
-Tatoeba;7424;MUIRIEL;https://tatoeba.org/fr/sentences/show/354530;MUIRIEL;https://tatoeba.org/de/sentences/show/354531;direkt;CC BY 2.0 FR
+Tatoeba;7424;MUIRIEL;https://tatoeba.org/fr/sentences/show/354530;MUIRIEL;https://tatoeba.org/de/sentences/show/354531;direkt · deutscher Text korrigiert;CC BY 2.0 FR
 Tatoeba;7425;Rovo;https://tatoeba.org/fr/sentences/show/2225080;al_ex_an_der;https://tatoeba.org/de/sentences/show/2225018;direkt;CC BY 2.0 FR
 Tatoeba;7426;Adelpa;https://tatoeba.org/fr/sentences/show/5542134;Adelpa;https://tatoeba.org/de/sentences/show/5542144;direkt;CC BY 2.0 FR
 Tatoeba;7427;sacredceltic;https://tatoeba.org/fr/sentences/show/457575;xtofu80;https://tatoeba.org/de/sentences/show/368523;direkt;CC BY 2.0 FR
@@ -7859,13 +7861,13 @@ Tatoeba;9147;Corvus;https://tatoeba.org/fr/sentences/show/343207;Pfirsichbaeumch
 Tatoeba;9148;marioo;https://tatoeba.org/fr/sentences/show/8020901;Pfirsichbaeumchen;https://tatoeba.org/de/sentences/show/7898013;direkt;CC BY 2.0 FR
 Tatoeba;9149;Ioan_Cristian;https://tatoeba.org/fr/sentences/show/14151925;Ioan_Cristian;https://tatoeba.org/de/sentences/show/14151920;direkt;CC BY 2.0 FR
 Tatoeba;9151;Blabla;https://tatoeba.org/fr/sentences/show/3357307;Waldelfe;https://tatoeba.org/de/sentences/show/13231704;direkt;CC BY 2.0 FR
-Tatoeba;9152;Micsmithel;https://tatoeba.org/fr/sentences/show/993858;MUIRIEL;https://tatoeba.org/de/sentences/show/1086;direkt;CC BY 2.0 FR
+Tatoeba;9152;Micsmithel;https://tatoeba.org/fr/sentences/show/993858;MUIRIEL;https://tatoeba.org/de/sentences/show/1086;direkt · deutscher Text korrigiert;CC BY 2.0 FR
 Tatoeba;9153;sacredceltic;https://tatoeba.org/fr/sentences/show/801514;MUIRIEL;https://tatoeba.org/de/sentences/show/1021364;direkt;CC BY 2.0 FR
 Tatoeba;9154;felix63;https://tatoeba.org/fr/sentences/show/11196940;felix63;https://tatoeba.org/de/sentences/show/11196946;direkt;CC BY 2.0 FR
 Tatoeba;9155;pfpillon;https://tatoeba.org/fr/sentences/show/4526919;Esperantostern;https://tatoeba.org/de/sentences/show/1443724;indirekt;CC BY 2.0 FR
 Tatoeba;9157;Rovo;https://tatoeba.org/fr/sentences/show/12756564;Rovo;https://tatoeba.org/de/sentences/show/12756565;direkt;CC BY 2.0 FR
 Tatoeba;9158;Adelpa;https://tatoeba.org/fr/sentences/show/7787873;manese;https://tatoeba.org/de/sentences/show/9958723;direkt;CC BY 2.0 FR
-Tatoeba;9159;felix63;https://tatoeba.org/fr/sentences/show/12828599;felix63;https://tatoeba.org/de/sentences/show/12828600;direkt;CC BY 2.0 FR
+Tatoeba;9159;felix63;https://tatoeba.org/fr/sentences/show/12828599;felix63;https://tatoeba.org/de/sentences/show/12828600;direkt · deutscher Text korrigiert;CC BY 2.0 FR
 Tatoeba;9160;Rovo;https://tatoeba.org/fr/sentences/show/3501225;al_ex_an_der;https://tatoeba.org/de/sentences/show/2683432;direkt;CC BY 2.0 FR
 Tatoeba;9161;carlosalberto;https://tatoeba.org/fr/sentences/show/11660989;carlosalberto;https://tatoeba.org/de/sentences/show/11660875;indirekt;CC BY 2.0 FR
 Tatoeba;9163;totochka;https://tatoeba.org/fr/sentences/show/1040346;Pfirsichbaeumchen;https://tatoeba.org/de/sentences/show/7852415;direkt;CC BY 2.0 FR

@@ -21,6 +21,7 @@ import { categoryLabels as categories } from '../../shared/contract/contract';
 import { correctCount, Trainer } from './services/trainer';
 import { beautifyGenus } from '../../shared/helpers/language';
 import { AddWord } from './add-word';
+import { SentenceCredit } from '../../shared/sentence-credit';
 
 @Component({
   selector: 'word-dialog',
@@ -34,6 +35,7 @@ import { AddWord } from './add-word';
     MatIcon,
     RecordingButton,
     AddWord,
+    SentenceCredit,
   ],
   templateUrl: './word-dialog.html',
 })

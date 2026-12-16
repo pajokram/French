@@ -152,6 +152,9 @@
       @if (!preview() && !result()) {
         <small>Zur Wiederholung in 10 Minuten vorgemerkt.</small>
       }
+      @if (!preview()) {
+        <sentence-credit [sentenceId]="ex.row.id" />
+      }
     </div>
     @if (!preview()) {
       <button

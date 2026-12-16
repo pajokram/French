@@ -1,10 +1,14 @@
 const { readFile, readdir } = require('node:fs/promises');
 const { join } = require('node:path');
+const { licenseText } = require('./web-assets.cjs');
 
 const publicRoot = join(__dirname, '../public');
 const isDrawing = (name) => /^[^.\\/\x00-\x1f][^\\/\x00-\x1f]*\.(svg|png)$/i.test(name);
 
 async function asset(path) {
+  if (path === '/3rdpartylicenses.txt') {
+    return ['text/plain; charset=utf-8', Buffer.from(licenseText())];
+  }
   if (path === '/sounds/index.json') {
     const entries = await readdir(join(publicRoot, 'sounds'), { withFileTypes: true });
     const files = entries
@@ -34,7 +38,7 @@ async function asset(path) {
 
 // Read mutable files directly from disk so editing the course never triggers an Angular reload.
 module.exports = {
-  '^/(data|sounds|illustrations)/': {
+  '^/((data|sounds|illustrations)/|3rdpartylicenses\\.txt$)': {
     async bypass(request, response) {
       if (!['GET', 'HEAD'].includes(request.method)) return false;
       try {
