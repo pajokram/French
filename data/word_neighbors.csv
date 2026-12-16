@@ -40,7 +40,7 @@ absence;présence manque existence incapacité impossibilité cause irrégularit
 absent;omniprésent inactif présent incomplet occupé éloigné impuissant exclu
 absolu;inconditionnel éternel divin exceptionnel infini intemporel illusoire idéal
 absolument;vraiment pas rien totalement réellement évidemment pourtant simplement
-absolution;indulgence pénitence bénédiction absoudre aumône confesser repentir punition
+absolution;indulgence pénitence bénédiction absoudre pardon aumône confesser repentir
 absorber;digérer accumuler diminuer capter éliminer évacuer absorbé engloutir
 absorbé;absorber retiré abandonné concentré affaibli rejeté fondu intégré
 absoudre;expier pardonner confesser condamner accuser punir accabler absolution
@@ -158,9 +158,9 @@ admirateur;admiratif ami fervent fan adepte partisan admiration passionné
 admiratif;admiration stupéfait admirateur étonné enthousiaste ému impatient perplexe
 admiration;admiratif enthousiasme fascination sympathie gratitude affection ferveur étonnement
 admirer;contempler observer apprécier apercevoir découvrir déambuler flâner photographier
-ado;adolescent adolescente gamin gamine adolescence enfant garçon gosse
-adolescence;enfance adolescent adolescente puberté ado jeunesse âge insouciance
-adolescent;ado adolescente enfant garçon adolescence gamin lycéen jeune
+ado;adolescent adolescente adulte gamin gamine adolescence enfant garçon
+adolescence;enfance adolescent adolescente puberté ado jeunesse adulte âge
+adolescent;ado adolescente adulte enfant garçon adolescence gamin lycéen
 adolescente;adolescent fillette ado gamine lycéenne fille adolescence écolière
 adopter;opter imposer approuver élaborer essayer abandonner adapter intégrer
 adorable;gentil charmant sympathique mignon ravissant magnifique jolie superbe
@@ -170,6 +170,7 @@ adresse;adresser indiquer donnée destination invitation envoyer courrier copie
 adresser;envoyer demander solliciter communiquer informer adresse inviter transmettre
 adroit;habile doué maladroit rusé inventif intelligent convaincant perspicace
 adroitement;soigneusement habile délibérément remarquablement solidement efficacement merveilleusement constamment
+adulte;enfant adolescent ado adolescente adolescence nourrisson immature juvénile
 adultère;infidélité infidèle inceste polygamie divorce péché trahison amour
 advenir;surgir pressentir naître exister imaginer engendrer survenir disparaître
 adverbe;adjectif préposition verbe infinitif substantif grammatical superlatif accusatif
@@ -476,8 +477,9 @@ appuyé;appuyer appui défendu accompagné engagé fermement accentué développ
 appât;hameçon avidité opportunisme prédateur attrait piège ruse gain
 appétissant;délicieux savoureux gourmand croustillant attrayant joli mignon surprenant
 appétit;insatiable faim soif affamé avidité goût désir estomac
-après;avant tard pendant début avoir mois quand fin
+après;avant tard pendant début avoir quelques mois quand
 après-demain;demain soir avant-hier venir hier prochain peut-être prochainement
+après-midi;matinée midi matin soir dimanche samedi mercredi week-end
 après-rasage;rasage déodorant parfum
 apte;inapte capable incapable susceptible disposé sensé compétent doué
 aptitude;habileté capacité compétence intelligence incapacité endurance utilité efficacité
@@ -516,7 +518,7 @@ ardoise;craie tuile granit pierre zinc brique argile nappe
 ardu;difficile fastidieux compliqué périlleux laborieux pénible délicat facile
 argent;dépenser thune or argenterie argenté bronze amasser gaspiller
 argenterie;vaisselle étain bijouterie porcelaine argent monnaie céramique faïence
-argenté;doré noir blanc métal gris brun bleu marron
+argenté;doré noir blanc métal gris brun bleu violet
 argile;poterie céramique calcaire pierre roche plâtre brique résine
 argileux;sablonneux calcaire marécageux boueux gravier humide sol minéral
 argon;xénon azote hélium plasma hydrogène alliage oxygène gaz
@@ -617,7 +619,7 @@ astuce;méthode idée solution explication trouvaille anecdote recette invention
 astucieux;ingénieux audacieux habile inventif intelligent innovant malin judicieux
 astéroïde;cratère météorite comète orbite
 asymétrique;symétrique linéaire symétrie rectangulaire classique oblique unilatéral minimaliste
-atelier;dessin séminaire chantier salon espace stage entrepôt travail
+atelier;dessin séminaire chantier après-midi salon espace stage entrepôt
 athlète;coureur nageuse nageur athlétisme footballeur boxeur lutteur entraîneur
 athlétique;sportif musclé physique svelte athlète gymnastique athlétisme costaud
 athlétisme;natation basket-ball cyclisme athlète football handball judo triathlon
@@ -662,6 +664,7 @@ aubaine;opportunité formidable trouvaille énorme véritable surprise avantage 
 aube;aurore crépuscule heure minuit fin nuit avant obscurité
 auberge;hôtel taverne restaurant dortoir chambre ruelle grange brasserie
 aubergine;tomate courge courgette poivron épinard salade olive pastèque
+aucun;sans doute pas moindre rien seul quelconque jamais
 audace;ingéniosité impertinence insolence habileté créativité honnêteté ténacité élégance
 audacieux;ambitieux aventureux astucieux inventif courageux ingénieux innovant vigoureux
 audible;sonore visible assourdissant compréhensible entendre acceptable sourd bruit
@@ -701,7 +704,7 @@ automatique;automatiquement manuel électronique involontaire aléatoire électr
 automatiquement;instantanément automatique correctement simultanément continuellement régulièrement immédiatement rapidement
 automatiser;simplifier programmer industrialiser synchroniser contrôler accélérer gérer effectuer
 automnal;pluvieux automne maussade printemps matinal brumeux ensoleillé frisquet
-automne;printemps hiver année automnal octobre septembre début prochain
+automne;printemps hiver année automnal après-midi octobre septembre début
 automobile;auto voiture moto industrie véhicule aviation industriel textile
 automobiliste;motard piéton conducteur cycliste camionneur policier véhicule chauffeur
 autonome;indépendant autonomie tranquille économe libre capable polyvalent dynamique
@@ -734,7 +737,7 @@ avant;après attendre juste pour fin début commencer pendant
 avant-bras;bras poignet épaule torse jambe genou nuque abdomen
 avant-dernier;dernier premier douzième quatrième cinquième treizième troisième deuxième
 avant-garde;révolutionnaire modernité moderne contemporain révolution pionnier innovateur innovation
-avant-hier;hier matin soir jeudi mardi mercredi dernièrement récemment
+avant-hier;hier matin après-midi soir jeudi mardi mercredi dernièrement
 avant-propos;préface ouvrage introduction livre extrait texte allocution chapitre
 avantage;désavantage inconvénient atout intérêt aspect attrait opportunité écart
 avantageux;onéreux attrayant attractif abordable coûteux intéressant compétitif judicieux
@@ -801,7 +804,7 @@ baignade;baigner piscine plage natation pêche balade promenade randonnée
 baigner;promener balader nager baignade plonger pique-niquer doucher mouiller
 baignoire;douche lavabo bain jacuzzi toilette piscine chaise salle
 bail;contrat loyer locataire fermage location immeuble mandat congé
-bain;douche baignoire toilette lavabo salle cuisine chambre serviette
+bain;douche baignoire toilette lavabo salle toilettes cuisine chambre
 baisse;hausse augmentation baisser chute inflation augmenter chuter fluctuation
 baisser;augmenter diminuer abaisser hausser chuter baisse réduire grimper
 bal;banquet dîner carnaval danse défilé concert ballet soirée
@@ -973,7 +976,7 @@ blasphème;outrage délit péché hérésie offense parjure diffamation fanatism
 blazer;cardigan chemisier veste pantalon pull blouson gilet parka
 bled;patelin village là-bas désert banlieue bourgade sud bidonville
 blesser;tuer heurter choquer nuire mutiler vexer endommager mordre
-bleu;jaune rouge gris vert blanc noir turquoise marron
+bleu;violet jaune rouge gris vert blanc noir turquoise
 bloc;mur système front cube module secteur segment type
 bloc-notes;carnet stylo classeur porte-documents crayon marque-page cahier agenda
 blond;brun châtain roux rouquin blonde bronzé barbu musclé
@@ -1130,7 +1133,7 @@ bru;belle-fille belle-mère tante cousine beau-père fille petite-fille gendre
 bruit;vacarme bruyant assourdissant tumulte sonore silence hurlement nuisance
 brume;brouillard brumeux fumée lueur lumière obscurité ombre rosée
 brumeux;brouillard pluvieux venteux nébuleux maussade automnal brume boueux
-brun;marron blond roux gris châtain noir blanc bleu
+brun;marron blond roux gris châtain noir blanc violet
 brunch;dîner déjeuner restaurant petit-déjeuner repas pique-nique apéro goûter
 brunâtre;jaunâtre rougeâtre grisâtre pâle brun marron translucide terne
 brusque;brutal soudain changement involontaire lent abrupt brusquement chute
@@ -1257,7 +1260,9 @@ canal;pont fleuve tunnel bassin quai rivière estuaire tronçon
 canapé;sofa fauteuil lit meuble matelas salon coussin tabouret
 canard;lapin poulet cochon homard pigeon volaille oie poisson
 canari;perroquet merle perruche chardonneret pigeon jaune poussin oiseau
-candidature;postuler proposition réélection démission élection motivation présidence présentation
+candidat;candidate candidature élu élection électeur député politicien socialiste
+candidate;candidat candidature présidente élection présentatrice collaboratrice présidence femme
+candidature;candidat candidate postuler proposition réélection démission élection motivation
 canevas;broder récit dessin scénario tableau modèle schéma texte
 canicule;sécheresse chaleur froid hiver pluvieux tempête inondation grippe
 caniveau;trottoir égout fange gouttière boue mare marécage poubelle
@@ -1375,7 +1380,10 @@ cavalier;cheval galop cavalerie poney poulain archer chevalier jument
 cave;cellier sous-sol grenier grange bouteille garage vin cuve
 caverne;grotte cabane hutte roche cave forteresse taverne falaise
 caviar;saumon homard thon champagne melon langouste cognac luxe
+ce;un il si ça là on je que
+ceci;cela tout simplement donc évidemment rien dire pareil
 ceinture;veste cravate bretelle écharpe chemise sacoche casquette boucle
+cela;ceci tout que car évident rien mais autant
 cellier;cave placard grenier garde-manger sous-sol garage réfectoire congélateur
 cellule;structure matrice paroi unité molécule zone colonne protéine
 cellulose;amidon gélatine sciure paraffine laine soie papier résine
@@ -1386,8 +1394,8 @@ cendrier;briquet couvercle gobelet bougeoir poubelle paillasson coffre vase
 cendrillon;princesse fée pantoufle sorcière citrouille conte ballerine soulier
 censure;censurer répression dictature tyrannie désinformation restriction provocation publicité
 censurer;censure critiquer interdire diffuser sanctionner restreindre ridiculiser taxer
-cent;dix mille trente huit douze dix-huit onze trois
-centaine;vingtaine douzaine millier quarantaine milliers million multitude huit
+cent;cinquante dix vingt quarante mille soixante trente quinze
+centaine;vingtaine douzaine millier quarantaine milliers plusieurs million cinquante
 centime;dépenser million euro milliard millième gramme moindre thune
 centimètre;millimètre mètre kilomètre gramme épaisseur largeur carré millième
 central;principal fondamental national local centre permanent régional essentiel
@@ -1413,7 +1421,7 @@ cervelet;cerveau neurone amygdale nerveux muscle rétine crâne lobe
 cervelle;cerveau grenouille chair moelle graisse tête crâne saucisse
 cesser;arrêter continuer interrompre renoncer vouloir faire empêcher poursuivre
 chacal;hyène vautour lion serpent renard hippopotame buffle rat
-chacun;chaque individuellement ensemble tout choisir différent individu seul
+chacun;chaque tous individuellement ensemble tout choisir différent individu
 chagrin;tristesse désespoir remords deuil inconsolable douleur souffrance mélancolie
 chair;viande poule volaille cervelle peau créature âme moelle
 chaise;tabouret fauteuil table canapé balançoire étagère baignoire sofa
@@ -1421,7 +1429,7 @@ chalet;bungalow gîte cabane maisonnette village lac logement igloo
 chaleur;humidité fraîcheur canicule transpiration température froid énergie chaud
 chaleureusement;gentiment poliment chaleureux gracieusement remercier agréablement cordialement volontiers
 chaleureux;convivial sympathique accueillant agréable charmant généreux bienveillant attentionné
-challenger;concurrent outsider rival champion vainqueur adversaire favori tournoi
+challenger;concurrent outsider rival champion vainqueur adversaire favori candidat
 chaman;sorcier paladin conteur magicien forgeron elfe rituel bûcheron
 chambouler;bouleverser changer perturber contrarier troubler casser ébranler compliquer
 chambre;salle maison dortoir lit coucher hôtel bain nuit
@@ -1437,7 +1445,7 @@ chancelier;président recteur monarque gouverneur prélat ministre consul parlem
 chanceux;malchanceux heureux malheureux talentueux courageux curieux chance gars
 chandail;pull manteau gilet vêtement costume pyjama maillot cardigan
 chandelle;bougie lueur lanterne lampe torche cierge allumette flamme
-change;changer changeant changement différent rien varier bizarre trompe
+change;changer changeant changement différent rien cela varier bizarre
 changeant;change changer changement différent remplaçant continuellement adapter modifier
 changement;changer modification change nouveau brusque changeant radical transformation
 changer;change modifier changement évoluer transformer adapter chambouler remettre
@@ -1595,6 +1603,8 @@ cil;paupière sourcil ongle cheveu
 ciment;béton plâtre gravier carrelage brique granit sable marbre
 cimetière;tombeau mémorial sépulture monument ossuaire église chapelle sanctuaire
 cinglé;fou paranoïaque dingue schizophrène menteur enragé méchant obsédé
+cinq;six huit quatre dix trois douze quinze treize
+cinquante;soixante quarante trente vingt soixante-dix dix quinze quatre-vingt-dix
 cinquième;sixième quatrième troisième huitième neuvième dixième deuxième douzième
 cintre;tablier vélo potence balustrade tympan arc crochet pignon
 ciné;cinéma film bowling théâtre pop-corn festival western sport
@@ -1724,7 +1734,7 @@ colonie;colonisation république garnison bourgade ruche île nation tribu
 colonisation;colonie conquête coloniser civilisation invasion domination émigration occupation
 coloniser;peupler envahir conquérir colonisation détruire piller proliférer prospérer
 colonne;droite section matrice gauche flèche case page rangée
-colorant;arôme solvant gélatine sucre poudre liquide ingrédient colorer
+colorant;arôme solvant gélatine sucre poudre liquide violet ingrédient
 colorer;teindre décorer caraméliser dorer illuminer embellir parfumer blanchir
 coloriage;colorier dessin dessiner puzzle mandala imprimer cahier crayon
 colorier;coloriage dessiner imprimer découper peindre décorer dessin colorer
@@ -1736,7 +1746,7 @@ coma;malade sommeil accident hôpital paralysé cauchemar syncope dépressif
 combat;combattant affrontement lutte bataille combattre adversaire conflit ennemi
 combattant;combat héros boxeur lutteur légionnaire ennemi survivant héroïque
 combattre;lutter vaincre affronter battre éradiquer attaquer défendre triompher
-combien;comment quoi que pourquoi autant quand encore beaucoup
+combien;quel comment quoi que pourquoi autant quand encore
 combinaison;combine combiner conjonction formule méthode veste paire une
 combine;combinaison combiner intègre mélange offre illustre montre merveille
 combiner;associer conjuguer utiliser combine alterner concilier allier concevoir
@@ -1755,8 +1765,8 @@ commander;acheter procurer commande demander réserver tester livrer renseigner
 comme;mais que alors tant car surtout considérer pourtant
 commencement;début achèvement fin départ moment aboutissement premier siècle
 commencer;débuter finir terminer démarrer entamer continuer faire lancer
-comment;pourquoi comprendre expliquer quoi savoir dire montrer combien
-commentaire;commenter message témoignage billet réponse texte avis article
+comment;pourquoi comprendre expliquer quoi quel savoir dire montrer
+commentaire;commenter message témoignage billet réponse ceci texte avis
 commentateur;présentateur journaliste rédacteur analyste philosophe orateur penseur traducteur
 commenter;critiquer publier réagir partager contredire poster lire argumenter
 commerce;industrie commercial commerçant secteur marchand magasin marché tourisme
@@ -2015,7 +2025,7 @@ convaincant;crédible décevant surprenant séduisant intéressant maladroit él
 convaincre;persuader rassurer démontrer dissuader prouver tenter motiver impressionner
 convaincu;étonné déçu intéressé convaincant conscient sceptique ravi réticent
 convenable;raisonnable satisfaisant correct acceptable adéquat décent suffisant médiocre
-convenance;discrétion fonction convenir librement préférence propre gré circonstance
+convenance;discrétion fonction convenir librement préférence propre votre gré
 convenir;correspondre plaire suffire arranger permettre adapter approprié satisfaire
 convention;signature clause contrat proposition négociation accord réunion déclaration
 conventionnel;formel classique traditionnel contraignant habituel naturel différent ambigu
@@ -2098,7 +2108,7 @@ coude;genou bras avant-bras jambe poignet épaule hanche tibia
 coudre;broder tricoter tricot bricoler couturière laver machine fabriquer
 couffin;landau poussette bébé hamac matelas coussin langer berceau
 couler;écouler déborder mouiller jaillir tremper fondre plonger verser
-couleur;teinte marron jaune bleu rouge texture rose noir
+couleur;teinte marron jaune bleu violet rouge texture rose
 coulisse;scène rainure pupitre estrade trombone manivelle incognito baguette
 couloir;corridor hall mur escalier tunnel placard sous-sol balcon
 coup;tonnerre pouce poing moment foudre gros oeil petit
@@ -2259,7 +2269,7 @@ curseur;bouton cran souris barre flèche doigt clavier écran
 cursive;écriture calligraphie alphabet ponctuation dictée italique lecture grammaire
 cuticule;muqueuse larve carapace peau cheveu ongle écaille paroi
 cuve;citerne pompe couvercle récipient chaudière bouteille filtration carafe
-cyan;jaune bleu
+cyan;violet jaune bleu
 cyberespace;numérique virtuel internet
 cyclisme;cycliste triathlon sport athlétisme natation coureur football vélo
 cycliste;coureur cyclisme vélo grimpeur motard athlète randonneur automobiliste
@@ -2314,9 +2324,10 @@ demande;demander proposition requête remarque confirmation question solliciter 
 demander;solliciter réclamer exiger demande faire suggérer dire penser
 demeure;reste demeurer est maison néanmoins cependant toujours pourtant
 demeurer;rester demeure résider garder maintenir tenir éternellement reste
-demi;quart mois douzaine environ huit dix trois trente
+demi;quart mois six vingt douzaine environ huit quinze
 demi-finale;finale match tournoi victoire championnat compétition disputer défaite
 demi-frère;frère neveu beau-père père beau-frère aîné demi-sœur oncle
+demi-heure;heure minute pause semaine vingtaine trente environ journée
 demi-pension;pension petit-déjeuner déjeuner réservation forfait repas excursion formule
 demi-sœur;sœur demi-frère cousine nièce petite-fille belle-fille mère belle-mère
 demoiselle;fille dame blonde mademoiselle femme princesse fillette mariée
@@ -2351,7 +2362,7 @@ destructeur;dévastateur destruction nuisible puissant détruire brutal néfaste
 destruction;reconstruction disparition ruine détruire perte préservation pillage transformation
 dette;emprunt inflation crise déficit rembourser monnaie dépense endetté
 deuil;chagrin tristesse funérailles désespoir souffrance drame inconsolable tragique
-deux;trois quatre huit douze dix sept onze douzaine
+deux;trois quatre cinq six huit plusieurs douze dix
 deuxième;troisième quatrième cinquième première sixième seconde huitième premier
 deuxièmement;premièrement car mais surtout justement donc sinon évidemment
 devant;derrière face sur au-dessus assis côté dans avec
@@ -2473,10 +2484,10 @@ distrayant;amusant captivant attrayant réjouissant intéressant inintéressant 
 distribuer;diffuser produire collecter fournir fabriquer récolter répandre délivrer
 distributeur;fournisseur fabricant magasin vendeur exportateur supermarché partenaire éditeur
 district;canton province village quartier tribunal nord-est département centre
-dit;appris dire fait donné écrit convaincu voulu confirmé
+dit;appris dire fait ceci donné écrit convaincu voulu
 divergence;désaccord différence contradiction diverger corrélation confrontation confusion controverse
 diverger;converger différer divergence rapprocher évoluer varier dévier convergent
-divers;nombreux multitude tas éventail myriade ensemble deux douteux
+divers;nombreux plusieurs multitude tous tas éventail myriade ensemble
 diversification;diversifier croissance développement diversité modernisation stratégie évolution transformation
 diversifier;développer élargir enrichir augmenter accroître diversification moderniser renforcer
 diversité;richesse variété singularité multitude culture universalité biodiversité diversification
@@ -2490,9 +2501,11 @@ divisé;diviser composé scinder amputé déterminé organisé affaibli différe
 divorce;divorcer mariage divorcé séparation célibat adultère ex-mari polygamie
 divorcer;divorce marier divorcé épouser séparer ex-mari quitter mariage
 divorcé;célibataire veuf divorcer divorce fiancé ex-mari mariée ex-femme
-dix;huit douze trente dix-huit quatre trois onze sept
-dix-huit;douze huit dix onze trente quatre trois sept
+dix;vingt quinze cinq huit six douze trente quarante
+dix-huit;seize dix-sept quinze treize dix-neuf douze quatorze huit
+dix-neuf;dix-sept seize treize dix-huit quatorze onze douze quinze
 dix-neuvième;seizième treizième douzième neuvième huitième dixième sixième cinquième
+dix-sept;seize dix-neuf dix-huit treize quatorze douze quinze onze
 dixième;douzième neuvième cinquième huitième treizième sixième seizième septième
 diète;nutrition alimentation collation assemblée végétalienne maigrir végétarienne constipation
 diététicien;médecin pédiatre psychologue psychiatre pharmacien thérapeute vétérinaire infirmier
@@ -2531,7 +2544,7 @@ dorer;cuire rôtir frire caraméliser badigeonner colorer griller suer
 dormir;endormir manger coucher reposer loger réveiller respirer sieste
 dorsale;épine nageoire vertèbre nuque crête abdomen ceinture tibia
 dortoir;réfectoire chambre bungalow auberge lit orphelinat couloir cabane
-doré;argenté blanc brun noir bleu bronze jaune marron
+doré;argenté blanc brun noir bleu violet bronze jaune
 dorénavant;désormais donc également aussi maintenant évidemment toujours néanmoins
 dos;ventre cou torse nuque sac épaule genou abdomen
 dosage;mélange dose traitement médicament contrôle colorant rendement diagnostic
@@ -2544,17 +2557,17 @@ doubler;tripler augmenter diminuer multiplier réduire dépasser baisser décupl
 doublure;veste parka semelle chemise laine jupe fourrure chaussette
 doucement;lentement calmement progressivement vite inexorablement brusquement gaiement rapidement
 douceur;légèreté tendresse fraîcheur simplicité subtilité souplesse volupté gaieté
-douche;bain baignoire lavabo toilette doucher serviette salle gel
+douche;bain baignoire lavabo toilette doucher toilettes serviette salle
 doucher;douche laver baigner mouiller déshabiller transpirer réveiller rincer
 douleur;souffrance tristesse fatigue angoisse migraine déchirure crampe frustration
 douloureux;traumatisant pénible délicat angoissant embarrassant brutal glorieux honteux
-doute;douter peut-être certainement sûrement assurément probablement forcément pas
+doute;douter peut-être certainement sûrement assurément probablement aucun forcément
 douter;doute croire soupçonner penser admettre affirmer inquiéter étonner
 douteux;scandaleux discutable honteux choquant confus dangereux malsain sournois
 douve;muraille digue mare forteresse fossé marais haie
 doux;voluptueux mélodieux affectueux vigoureux rugueux moelleux chaud sensuel
-douzaine;vingtaine centaine quarantaine trois quatre huit millier douze
-douze;huit dix dix-huit quatre onze trois sept trente
+douzaine;vingtaine centaine quarantaine plusieurs six cinq trois quatre
+douze;huit six treize cinq dix dix-huit quatorze quinze
 douzième;treizième neuvième dixième huitième seizième sixième cinquième quatrième
 doué;habile adroit surdoué maladroit intelligent inventif passionné capable
 dragon;serpent monstre tigre démon lion phénix scorpion licorne
@@ -2607,7 +2620,7 @@ décapiter;tuer poignarder étrangler décapitation abattre punir venger empriso
 décapotable;voiture berline camionnette bagnole limousine jeep portière bicyclette
 décembre;novembre janvier février octobre mars septembre avril juin
 décence;honnêteté modestie dignité politesse respect morale honte tolérance
-décennie;année période fin début siècle dernière génération trente
+décennie;année période soixante-dix fin début siècle quatre-vingt-dix soixante
 décent;convenable indécent satisfaisant abordable adéquat acceptable correct suffisant
 déception;frustration tristesse surprise lassitude inquiétude amertume insatisfaction réticence
 décevant;médiocre déçu satisfaisant surprenant catastrophique convaincant frustrant inintéressant
@@ -2801,8 +2814,8 @@ désirable;séduisant attrayant excitant acceptable durable sensuel illusoire ra
 désirer;penser espérer craindre croire vouloir regretter désespérer reprocher
 désiré;recherché attendu approprié voulu désir adéquat désirable déterminé
 désobéir;obéir enfreindre punir refuser contraindre renoncer réprimander mépriser
-désoler;désolé excuser décevoir pardonner contredire excuse vexer déranger
-désolé;désoler excuse merci mais oui excuser malheureusement heureusement
+désoler;désolé excuser décevoir pardonner excusez-moi contredire excuse vexer
+désolé;désoler excusez-moi excuse merci mais oui excuser malheureusement
 désordre;chaos ordre bazar trouble pagaille tumulte désastre vacarme
 désormais;dorénavant également donc toujours quasiment néanmoins maintenant aussi
 détacher;attacher accrocher défaire dégager séparer rapprocher arracher retirer
@@ -2914,7 +2927,7 @@ emprunt;crédit investissement dette emprunter emprunté prêt épargne amortiss
 emprunter;emprunté acheter traverser accéder bifurquer prêter utiliser parcourir
 emprunté;emprunter utilisé employé emprunt donné volé connu développé
 empêcher;éviter arrêter dissuader permettre autoriser interdire obliger inciter
-en;et un revanche ou là
+en;et un revanche ou là il
 en-cas;petit-déjeuner casse-croûte déjeuner repas délicieux sandwich collation goûter
 encadrer;organiser réguler encourager autoriser accompagner animer interdire limiter
 encaisser;subir payer supporter gérer infliger accepter absorber accumuler
@@ -2948,7 +2961,7 @@ endroit;lieu moment espace coin côté instant hôtel idéal
 endurance;course entraînement épreuve aptitude ténacité performance longévité souplesse
 endurer;subir souffrir supporter tolérer infliger éprouver résister accepter
 enfance;adolescence jeunesse enfant adolescent éducation adolescente grands-parents nostalgie
-enfant;bambin bébé adolescent garçon nourrisson nouveau-né parent fille
+enfant;bambin bébé adulte adolescent garçon nourrisson nouveau-né parent
 enfer;paradis infernal cauchemar épouvantable apocalypse horreur éternel abominable
 enfermer;isoler sortir emprisonner éloigner rentrer abandonner échapper refermer
 enfiler;enlever porter chausser glisser attacher déshabiller habiller endosser
@@ -2989,9 +3002,9 @@ enseignant;enseignante professeur instituteur élève étudiant éducateur cherc
 enseignante;institutrice enseignant éducatrice professeur étudiante infirmière écrivaine assistante
 enseignement;éducation apprentissage enseigner enseignant supérieur pédagogie école académique
 enseigner;apprendre étudier dispenser éduquer inculquer enseignement pratiquer enseignant
-ensemble;essentiel séparément tout chacun autour intérieur éventail sur
+ensemble;tous essentiel séparément tout chacun autour intérieur éventail
 ensevelir;enterrer enfouir périr déterrer souiller engloutir dépouiller accabler
-ensoleillé;pluvieux maussade automnal dégagé radieux ombragé soleil brumeux
+ensoleillé;pluvieux maussade automnal dégagé radieux ombragé après-midi soleil
 ensuite;puis donc aussitôt également alors progressivement enfin brièvement
 entamer;poursuivre commencer achever terminer débuter lancer effectuer engager
 entendement;intellect raisonnement esprit amour-propre imagination intuition intelligence appréhension
@@ -3007,7 +3020,7 @@ entonnoir;récipient tuyau vase bocal trou goulot couvercle bouchon
 entorse;fracture genou commotion cheville règle jambe déchirure clavicule
 entourage;conjoint ami mari beau-père beau-frère collaborateur neveu parent
 entourer;isoler associer attacher placer envelopper encadrer éloigner former
-entracte;spectacle souper concert scène apéritif orchestre dîner banquet
+entracte;spectacle souper concert demi-heure scène apéritif orchestre dîner
 entraide;solidarité amitié aide abus assistance
 entrain;train surpris incapable envie impatient capable essayer étonné
 entraver;nuire freiner perturber gêner empêcher contrarier favoriser compromettre
@@ -3015,7 +3028,7 @@ entraînement;apprentissage intensif musculation endurance effort exercice sport
 entraîner;provoquer amener engendrer entraîné impliquer engager empêcher enchaîner
 entraîneur;joueur footballeur athlète coéquipier club éducateur adjoint attaquant
 entraîné;entraîner subit connu touché menacé engagé accentué contraint
-entre;avec deux autour dans relation trois chez près
+entre;avec deux autour dans relation plusieurs trois chez
 entre-temps;finalement récemment alors auparavant tard subitement aussitôt ultérieurement
 entrejambe;cuisse hanche jambe pantalon avant-bras élastique torse aisselle
 entreposer;stocker transporter ranger conserver expédier décharger exposer récupérer
@@ -3039,7 +3052,7 @@ enviable;misérable respectable modeste médiocre convenable comparable déplora
 envie;irrépressible besoin idée peur hâte voulu impression plaisir
 envier;comparable rougir rien reprocher pâlir déplaire incomparable redire
 envieux;jaloux orgueilleux vaniteux curieux présomptueux malheureux heureux furieux
-environ;vingtaine près douzaine centaine trente dix demi cent
+environ;vingtaine près douzaine centaine trente dix vingt demi
 environnement;écosystème écologie climat habitat paysage durable biodiversité écologique
 envisager;imaginer espérer considérer penser évoquer suggérer entamer songer
 envoi;envoyer acheminement expédier livraison courrier réception coup expéditeur
@@ -3096,7 +3109,7 @@ estomac;intestin ventre abdomen utérus foie digestion pancréas ulcère
 estonien;letton lituanien finlandais finnois norvégien suédois islandais danois
 estrade;pupitre assis escabeau autel salle étagère chaise scène
 estuaire;fleuve océan rivière golfe marais rive rivage baie
-et;ou où si en puis y là
+et;ou où il si en je puis y
 ethnique;sociologique linguistique autochtone nationaliste culturel politique discrimination religieux
 ethnologie;anthropologie sociologie archéologie géographie zoologie histoire sociologique littérature
 eucalyptus;acacia ananas conifère palmier romarin anis menthe lavande
@@ -3129,12 +3142,13 @@ exclu;rejeté autorisé retiré interdit absent abandonné annulé convaincu
 exclusion;discrimination absence sanction intégration humiliation restriction oppression inégalité
 exclusivement;uniquement principalement entièrement spécialement traditionnellement habituellement réservé dorénavant
 excursion;balade virée promenade visite randonnée voyage croisière journée
-excuse;excuser désolé explication faute impardonnable raison habitude blague
-excuser;excuse pardonner expliquer accuser insister offusquer désolé plaindre
+excuse;excuser désolé explication faute excusez-moi impardonnable raison habitude
+excuser;excuse pardonner expliquer accuser excusez-moi insister offusquer désolé
+excusez-moi;désolé excuser excuse oui désoler pardon monsieur embêtant
 excès;abus exagération accumulation débauche excessif égoïsme agressivité arrogance
 excédent;surplus déficit bénéfice impôt excès amortissement montant équilibre
 exemplaire;remarquable ouvrage irréprochable admirable exceptionnel manuscrit livre modèle
-exemple;ailleurs effet cas autre comme justement argument illustre
+exemple;ailleurs effet cas autre comme ceci justement argument
 exercer;pratiquer occuper exprimer agir exercice enseigner travailler revendiquer
 exercice;exercer activité entraînement périlleux examen effort séance bilan
 exhorter;inciter encourager contraindre inviter obliger persuader convaincre dissuader
@@ -3398,7 +3412,7 @@ foi;conviction croyance sincérité chrétienne vérité bonté profession volon
 foie;pancréas rein poumon gras thyroïde bœuf estomac moelle
 foin;fumier blé paille crottin sciure seigle maïs pâturage
 foire;brocante fête braderie manifestation parade exposition vide-grenier festival
-fois;dernière première chaque semaine seconde même encore année
+fois;dernière première chaque semaine seconde même encore plusieurs
 folie;cruauté terreur mélancolie délire schizophrénie bêtise hystérie névrose
 foncer;précipiter ruer sauter pousser attaquer aller arrêter oser
 fonction;variable position configuration charge structure fréquence fonctionnalité valeur
@@ -3448,7 +3462,7 @@ forteresse;garnison muraille château château-fort colline rempart ville poudri
 fortifier;édifier renforcer affaiblir assiéger défendre construire préserver maintenir
 fortuit;accidentel inattendu involontaire anodin intentionnel hasard imprévu inhabituel
 fortune;richesse célébrité prospérité réputation gloire modeste misère opulence
-forum;site sujet poster monde discussion
+forum;site sujet poster monde ce discussion
 forêt;foret clairière prairie savane végétation plaine montagne rivière
 fossile;dinosaure préhistorique mammifère mammouth reptile minéral herbivore charbon
 fossé;gouffre ravin trou mur écart sillon parapet étroit
@@ -3637,7 +3651,7 @@ gendarme;policier sergent flic pompier officier tireur fonctionnaire motard
 gendre;beau-père beau-frère neveu petit-fils beau-fils père mari oncle
 genou;hanche jambe tibia mollet cuisse épaule cheville clavicule
 genre;type truc style même machin pareil banal vrai
-gens;gars ils beaucoup nombreux curieux parents chanceux flics
+gens;gars ils beaucoup nombreux tous curieux parents chanceux
 gentiane;ortie sauge camomille pivoine lavande myrtille jonquille tisane
 gentil;adorable sympathique aimable sympa serviable méchant mignon affable
 gentillesse;amabilité générosité sympathie bienveillance bonté compassion hospitalité simplicité
@@ -3756,7 +3770,7 @@ grecque;grec antique bulgare hébraïque orthodoxe chrétienne antiquité russe
 green;vert golf
 greffer;adjoindre amputer développer remplacer détacher introduire planter casser
 grenade;roquette pastèque mitrailleuse balle munition tomate figue mangue
-grenat;jaune bleu rouge rose doré brun minéral turquoise
+grenat;jaune violet bleu rouge rose doré brun minéral
 grenier;placard cave vide sous-sol brocante grange hangar cellier
 grenouille;crapaud coccinelle limace fourmi salamandre sauterelle loutre libellule
 grief;reproche reprocher argument jugement fondement motif préjudice requérant
@@ -3774,7 +3788,7 @@ grincer;claquer hurler trembler tordre ronger bondir casser résonner
 grincheux;grognon paresseux peureux vaniteux frileux acariâtre jaloux têtu
 griotte;framboise prune réglisse cerise abricot pistache myrtille coing
 grippe;pandémie épidémie rougeole rhume bronchite varicelle peste pneumonie
-gris;noir bleu blanc marron brun jaune argenté vert
+gris;noir bleu blanc marron brun violet jaune argenté
 grisâtre;jaunâtre brunâtre rougeâtre terne sombre pâle gris translucide
 grive;merle mésange tourterelle corneille hirondelle moineau sauterelle faisan
 grognon;grincheux têtu lunatique peureux irritable gentil méchant bavard
@@ -3905,7 +3919,7 @@ hermaphrodite;transsexuel femelle mâle méduse hétéro embryon humanoïde obè
 hermine;belette fourrure lys licorne
 hermétique;étanche impénétrable fermé couvercle classique récipient stérile imperméable
 herse;charrue meule muraille charrette grue haie pelle tracteur
-heure;minuit minute date aube semaine journée avant quart
+heure;demi-heure minuit minute date aube semaine journée avant
 heureusement;malheureusement certes mais apparemment évidemment surtout pourtant car
 heureux;malheureux ravi chanceux fier content impatient joyeux réjouir
 heuristique;méthode mathématique algorithme théorique analytique analyse outil ontologique
@@ -3967,14 +3981,14 @@ hublot;cockpit vitre couvercle capot pare-brise compartiment avion fenêtre
 huile;olive graisse paraffine essence arachide eau tournesol cire
 huiler;frotter poncer beurrer polir nettoyer brosser badigeonner laver
 huis;clos
-huit;douze quatre dix trois onze dix-huit sept trente
+huit;six cinq douze quatre dix treize trois quinze
 huitième;neuvième douzième sixième septième cinquième treizième dixième quatrième
 humain;animal humanité individu homme intellectuel spirituel émotionnel naturel
 humanisme;universalisme idéalisme humanité pacifisme athéisme socialisme matérialisme optimisme
 humanité;civilisation humain humanisme planète éternité universalité âme conscience
 humanoïde;créature extraterrestre robot bipède monstre androïde mutant humain
 humble;modeste humblement honnête serviteur misérable indulgent aimable sincère
-humblement;humble sincèrement volontiers poliment humilité honnêtement reconnaissant prier
+humblement;humble sincèrement volontiers poliment humilité honnêtement reconnaissant pardon
 humer;renifler respirer imprégner tâter flâner savourer déambuler palper
 humeur;gaieté joie ambiance convivialité rigolade nervosité humour optimisme
 humide;sec aride mouillé chaud pluvieux tiède froid humidité
@@ -4032,7 +4046,7 @@ hôtelier;hôtel établissement touristique industriel hospitalier restaurant r�
 hôtesse;serveuse hôte infirmière vendeuse réceptionniste patronne dame institutrice
 ibis;hôtel
 iceberg;océan naufrage navire sous-marin visible glacier bateau
-ici;ailleurs maintenant là-bas donc voir aussi juste certainement
+ici;ailleurs maintenant là-bas donc voir ceci aussi juste
 icône;image affiche flèche symbole idole écran cliquer légende
 identifier;repérer déterminer détecter distinguer analyser reconnaître évaluer caractériser
 identique;semblable similaire comparable analogue différent équivalent exactement symétrique
@@ -4045,6 +4059,7 @@ igloo;cabane chalet hutte yourte pingouin polaire glaçon ourson
 ignorance;stupidité arrogance indifférence hypocrisie incompétence crédulité absurdité bêtise
 ignorant;méprisant croyant ignorer conscient méfiant arrogant incapable reconnaissant
 ignorer;oublier nier admettre accepter considérer affirmer reconnaître préoccuper
+il;y on où si ça ce je là
 illettré;incompétent érudit ignorant fainéant instituteur autodidacte écolier gamin
 illico;aussitôt immédiatement instantanément vite rapidement brusquement spontanément définitivement
 illimité;limité gratuit infini forfait abonnement gratuitement payant indéfini
@@ -4072,7 +4087,7 @@ imberbe;barbu poilu hirsute bronzé torse musclé barbe moustache
 imbuvable;insipide antipathique inintéressant incompréhensible insupportable minable pitoyable ridicule
 imitation;imiter parodie ressemblance invention illusion attitude distraction copie
 imiter;reproduire inspirer ressembler imitation calquer associer encourager inciter
-immature;égocentrique mature arrogant irresponsable puéril égoïste juvénile inexpérimenté
+immature;égocentrique mature arrogant irresponsable puéril égoïste juvénile adulte
 immense;énorme gigantesque vaste incommensurable grand formidable incroyable véritable
 immeuble;appartement bâtiment étage quartier gratte-ciel ascenseur copropriété locataire
 immigrant;migrant immigrer réfugié autochtone chômeur travailleur entrepreneur touriste
@@ -4501,6 +4516,7 @@ irrévocable;définitif inévitable catégorique renoncement décision irréfuta
 islandais;danois norvégien suédois irlandais estonien finlandais finnois gallois
 isolation;rénovation acoustique humidité chauffage optimisation cloison épaisseur isoler
 isoler;enfermer séparer éloigner éliminer affaiblir détacher introduire écarter
+isoloir;urne vote voter électeur scrutin élection dépouillement
 isolé;éloigné protégé coincé indépendant inhabité isoler tranquille hostile
 issu;issue originaire composé apparenté origine extrait accompagné représentatif
 issue;issu fin une aboutissement ultime dernière phase origine
@@ -4527,10 +4543,11 @@ jardiner;jardinage potager cultiver jardinier bricoler jardin cuisiner tondre
 jardinier;potager jardinage jardin jardiner agriculteur cuisinier bricoleur paysan
 jardinière;potager jardin plante haie potée jardinier fleur jardinage
 jauger;mesurer évaluer juger analyser déterminer apprécier connaître calibrer
-jaune;rouge bleu vert orange blanc noir rose marron
+jaune;rouge bleu vert violet orange blanc noir rose
 jaunisse;maladie bronchite conjonctivite rougeole peste angine tuberculose varicelle
 jaunâtre;brunâtre rougeâtre grisâtre pâle translucide terne brun jaune
 jazz;rock reggae pianiste musique saxophone tango musical musicien
+je;me tu te ça on si là il
 jean;pantalon marc chemisier blouson blazer chemise pull blouse
 jeep;camionnette ambulance décapotable camion voiture caravane hélicoptère véhicule
 jeter;précipiter balancer ramasser tomber plonger retirer vider ruer
@@ -4564,7 +4581,7 @@ journal;magazine hebdomadaire quotidien éditorial rédacteur journaliste mensue
 journalier;mensuel annuel régulier habituel hebdomadaire saisonnier global maximal
 journaliste;écrivain rédacteur romancier commentateur présentateur photographe historien juriste
 journellement;quotidiennement régulièrement continuellement quelquefois annuellement constamment occasionnellement incessamment
-journée;matinée soirée semaine nuit séance réunion week-end année
+journée;matinée soirée semaine nuit après-midi séance réunion week-end
 jouvence;élixir fontaine immortalité miracle bain
 jovial;affable sympathique bienveillant taciturne gentil décontracté joyeux placide
 joyau;bijou écrin perle diamant trésor inestimable majestueux magnifique
@@ -4580,7 +4597,7 @@ jumeau;frère demi-frère cousin aîné père jumelle cadet neveu
 jumelle;sœur cousine jumeau voisine demi-sœur nièce amie fille
 jument;cheval poulain poney vache alezan selle étalon écurie
 jungle;savane forêt sauvage mangrove végétation panthère labyrinthe foret
-junior;senior hockey cadet champion pro championnat benjamin soccer
+junior;senior hockey cadet champion adulte pro championnat benjamin
 jupe;robe pantalon blouse veste chemise chemisier minijupe jupon
 jupon;robe chemisier corset jupe pantalon costume gilet kimono
 jurer;promettre mentir trahir dire affirmer serment prouver parler
@@ -4595,7 +4612,7 @@ justicier;flic héros chevalier méchant brigand voleur policier vagabond
 justification;justifier explication argumentation affirmation pertinence raison objection preuve
 justifier;justification argumenter expliquer contester démontrer prouver étayer prétendre
 juteux;savoureux fructueux véreux douteux délicieux fruité rentable croustillant
-juvénile;immature infantile adolescente adolescent jeunesse précoce adolescence mâle
+juvénile;immature infantile adulte adolescente adolescent jeunesse précoce adolescence
 jésuite;catholique prélat cardinal laïc protestant moine abbé érudit
 kabuki;samouraï kimono geisha japonais théâtre maquillage saké
 kangourou;crocodile koala singe mouton peluche pingouin hippopotame lapin
@@ -4670,7 +4687,7 @@ lassitude;frustration fatigue déception insatisfaction tristesse ennui réticen
 lasso;western corde
 latin;grec romain étymologique germanique occitan italien gaulois espagnol
 laurier;thym romarin basilic persil lierre sauge origan coriandre
-lavabo;baignoire douche robinet bain toilette meuble miroir carrelage
+lavabo;baignoire douche robinet toilettes bain toilette meuble miroir
 lavage;nettoyage laver lessive détergent linge lave vidange sèche-linge
 lavande;romarin sauge menthe thym géranium camomille myrtille pivoine
 lave;laver vaisselle lavage linge volcan lave-vaisselle lave-linge lessive
@@ -4688,6 +4705,7 @@ lecture;écriture réflexion compréhension rédaction séance publication lire 
 lent;laborieux rapide ralenti brutal léger pénible brusque lentement
 lentement;doucement progressivement inexorablement vite silencieusement rapidement brusquement calmement
 lentille;optique caméra ampoule bague lunettes rétine pellicule vitre
+lequel;que lorsque quand qui car où supposé quel
 lesbien;lesbienne érotique hétéro transsexuel féminin féminisme gai couple
 lesbienne;lesbien hétéro transsexuel femme blonde érotique bisexualité adolescente
 lessive;détergent vaisselle lavage laver savon linge shampoing toilette
@@ -4695,7 +4713,7 @@ letton;lituanien estonien finlandais finnois balte norvégien russe slovène
 lettre;missive phrase déclaration recommandation courrier proposition télégramme réponse
 leu;pou leur
 leucémie;maladie tuberculose pneumonie tumeur mucoviscidose chimiothérapie arthrite diabète
-leur;son propre ton une même véritable nouvelle lui
+leur;son votre notre propre mon ton une même
 levain;pain levure pâte farine seigle gluten boulanger kéfir
 levant;lever soleil coucher matin matinal voile vent brusquement
 lever;coucher réveiller levant soulever relever abaisser bouger endormir
@@ -4718,7 +4736,7 @@ licencier;embaucher démissionner recruter licenciement délocaliser salarié vi
 licite;condamnable illégal légitime interdit immoral acceptable autorisé légal
 licorne;corne panthère dragon peluche girafe crinière fée léopard
 lie;lier amitié relation intègre combine rompre pacte entre
-lien;site direct rapport contenu texte causalité étroit document
+lien;site direct rapport contenu texte ceci causalité étroit
 lier;relier créer associer attacher combiner mêler séparer lie
 lierre;feuillage laurier thym figuier romarin saule basilic géranium
 lieu;endroit moment donné samedi premier temps dimanche dérouler
@@ -4790,7 +4808,7 @@ longtemps;encore toujours maintenant depuis pourtant jamais longuement certainem
 longuement;brièvement abondamment longtemps calmement patiemment ensuite sagement fréquemment
 longueur;largeur hauteur épaisseur profondeur courbure durée diagonale taille
 longévité;solidité fiabilité performance efficacité qualité durée rigidité souplesse
-lorsque;quand que car alors même mais contrairement surtout
+lorsque;quand que car alors lequel même mais contrairement
 losange;rectangle triangle carré trapèze trèfle rond ovale rectangulaire
 lot;paquet tirage set consolation gagnant assortiment sort joli
 loterie;loto jackpot poker gagnant roulette tirage fortune malchance
@@ -4838,7 +4856,7 @@ lycéenne;lycéen adolescente étudiante écolière gamine lycée jeune enseigna
 lynx;loup ours chamois chevreuil renard félin tigre loutre
 lyre;harpe flûte luth trompette corne guitare corde tambourin
 lys;fleur lilas rose laurier narcisse trèfle pivoine lotus
-là;où si y ici là-bas justement quand dedans
+là;ça où si je y il on ce
 là-bas;ici partout là-haut loin là-dedans maintenant longtemps peut-être
 là-dedans;dedans là-bas truc rien honnêtement chose pareil bizarre
 là-haut;là-bas ciel au-dessus montagne haut sommet au-dessous dessus
@@ -4992,7 +5010,7 @@ marquer;célébrer symboliser souligner commémorer placer frapper sceller montr
 marraine;parrain nièce filleul petite-fille cousine maman amie fille
 marrant;rigolo drôle bizarre amusant cool intéressant sympa bizarrement
 marre;foutre plaindre peur honte chialer envie énervé fatigué
-marron;brun gris noir bleu jaune blanc rouge orange
+marron;brun gris noir violet bleu jaune blanc rouge
 marronnier;châtaignier cerisier figuier arbre pommier arbuste mélèze chêne
 mars;février avril novembre octobre janvier juin mai septembre
 marteau;enclume faucille tournevis clou bâton glaive couteau poing
@@ -5026,11 +5044,11 @@ mathématique;arithmétique maths algèbre algébrique géométrie mathématicie
 mathématiquement;scientifiquement mathématique techniquement équation mentalement calculer probabilité prédire
 matin;soir dimanche vendredi matinée lundi samedi jeudi midi
 matinal;matin tardif réveil automnal régulier soir habituel brumeux
-matinée;journée matin soirée midi semaine séance soir dimanche
+matinée;après-midi journée matin soirée midi semaine séance soir
 matière;technologie structure transparence qualité science domaine discipline référence
 matou;chat chaton félin chien rouquin loulou rongeur lapin
 matrice;structure dimension cellule colonne équation spirale vecteur forme
-mature;mûre immature mûr maturité jeune lesbienne timide énergique
+mature;mûre immature mûr maturité jeune adulte lesbienne timide
 maturité;précoce mature mûrir mûr puberté fraîcheur souplesse capacité
 matérialisme;idéalisme athéisme égoïsme socialisme métaphysique fanatisme universalisme nationalisme
 matériau;alliage plastique métal élément béton minéral combustible tissu
@@ -5050,6 +5068,7 @@ maîtresse;maître mère fille nièce amante amie belle-mère femme
 maîtrise;maîtriser connaissance compétence gestion virtuosité aisance subtilité technique
 maîtriser;contrôler gérer apprivoiser maîtrise comprendre apprendre appréhender réussir
 maïs;blé riz tournesol quinoa céréale haricot betterave pop-corn
+me;te je ça tu on il si ce
 meilleur;meilleure pire excellent bon seul mauvais moyen grand
 meilleure;bonne meilleur belle nouvelle qualité solution première une
 melon;pastèque concombre pamplemousse kiwi courge raisin ananas poivron
@@ -5107,7 +5126,7 @@ microbe;bactérie virus parasite moustique infection vaccin bactérien antibioti
 microbiologie;biochimie biologie chimie pharmacologie médecine géologie laboratoire nutrition
 microphone;haut-parleur écouteur micro magnétophone casque condensateur pupitre clavier
 microscope;télescope loupe labo laboratoire scanner lentille optique radiographie
-midi;soir matin matinée dimanche samedi minuit vendredi hier
+midi;après-midi soir matin matinée dimanche samedi minuit vendredi
 mie;pain chapelure croûte pâte farine baguette levure seigle
 miel;sirop nectar lait confiture sucre cannelle vinaigre thym
 miette;bouchée perdre larme poussière goutte perdu trace boulette
@@ -5124,11 +5143,11 @@ milieu;dans début fond secteur paysage monde terrain dehors
 militaire;armée officier diplomatique politique marine infanterie garnison tactique
 militarisme;impérialisme pacifisme nationalisme impérialiste socialisme fanatisme patriotisme chauvinisme
 militer;revendiquer soutenir engager continuer défendre plaider lutter dénoncer
-mille;cent dix huit douze trois trente quatre milliers
+mille;cent dix vingt cinq cinquante huit quarante douze
 milliard;million millier milliers centaine cent centime mille environ
 milliardaire;millionnaire banquier escroc politicien aristocrate investisseur entrepreneur dictateur
 millier;centaine milliers million vingtaine douzaine quarantaine mille nombre
-milliers;millier centaine million vingtaine douzaine mille multitude nombreux
+milliers;millier centaine plusieurs million vingtaine douzaine mille quelques
 millimètre;centimètre mètre millième gramme kilomètre épaisseur pixel largeur
 million;milliard millier milliers centaine mille cent douzaine environ
 millionnaire;milliardaire escroc banquier investisseur politicien entrepreneur arnaqueur rentier
@@ -5146,7 +5165,7 @@ ministère;ministre gouvernement préfet organisme chargé département fonction
 minorité;majorité population communauté caste opposition nation élite mentalité
 minuit;soir matin midi heure aube dimanche nuit vendredi
 minuscule;gigantesque majuscule petit petite modeste énorme immense misérable
-minute;heure seconde semaine dernière fois pause peine séance
+minute;demi-heure heure seconde semaine dernière fois pause peine
 minuteur;chronomètre interrupteur thermomètre horloge robot bip télécommande compteur
 minutie;précision méticuleux habileté ingéniosité subtilité patience virtuosité exactitude
 minéral;végétal calcaire naturel matériau soufre organique cobalt roche
@@ -5184,12 +5203,12 @@ modération;prudence consommer censure restriction bienveillance discrétion vig
 modéré;agressif excessif tolérant prudent régulier significatif sévère radical
 moelle;foie cervelle rein chair tumeur sève ronger nerf
 moelleux;croustillant crémeux délicieux doux mousseux biscuit savoureux épais
-moi;toi oui quand pareil mais sinon car donc
-moindre;sans quelconque même doute énorme faible soucier souci
+moi;toi oui quand mon pareil mais sinon car
+moindre;aucun sans quelconque même doute énorme faible soucier
 moine;ermite monastère clerc bouddhiste pèlerin abbé disciple nonne
 moineau;oiseau mésange pigeon écureuil renard merle hirondelle cormoran
 moins;plus peu nettement assez trop suffisamment relativement encore
-mois;semaine demi début trimestre jour semestre pendant tard
+mois;semaine six demi début quinze trimestre jour semestre
 moisi;puant moisissure poussiéreux vomi crasseux immonde minable odeur
 moisissure;poussière rouille vermine moisi humidité bactérie infection fissure
 moisson;récolte semence blé vendange labourer floraison abondance laboureur
@@ -5199,6 +5218,7 @@ mollet;genou cuisse tibia poignet orteil jambe cheville tendon
 molécule;protéine enzyme substance bactérie atome chimique hormone proton
 moment;instant temps début quand tout soir endroit lieu
 momie;pharaon cercueil squelette papyrus cire girafe chauve-souris amulette
+mon;ton son votre moi notre petit premier leur
 monarchie;république monarque aristocratie dictature démocratie souveraineté révolution nation
 monarque;roi souverain prince monarchie tyran peuple royaume empereur
 monastère;ermitage abbaye moine sanctuaire ermite temple église chapelle
@@ -5280,11 +5300,11 @@ muffin;gâteau biscuit muesli pancake pudding hamburger tarte chocolat
 muguet;lilas fleur cerisier chrysanthème porte-bonheur pommier lavande jonquille
 mule;mulet âne chameau jument charrette vache cheval brouette
 mulet;chameau mule âne cheval buffle veau taureau bœuf
-multicolore;coloré turquoise rose bleu jaune translucide noir rouge
+multicolore;coloré turquoise violet rose bleu jaune translucide noir
 multiculturel;culturel festif bilingue urbain musical créatif familial contemporain
 multiple;unique double aléatoire complexe différent univoque simple individuel
 multiplier;augmenter diminuer doubler diviser croître diversifier décupler limiter
-multitude;myriade innombrable variété nombreux douzaine centaine foule milliers
+multitude;myriade plusieurs innombrable variété nombreux douzaine centaine foule
 municipal;maire mairie délibération régional conseil local urbain national
 munir;disposer procurer retirer doter fournir prévoir utiliser équiper
 munition;mitrailleuse artillerie balle détonation grenade poudre torpille tactique
@@ -5312,7 +5332,7 @@ mutuel;réciproque mutuellement coopératif amitié coopération réciprocité s
 mutuellement;mutuel réciproque continuellement davantage ouvertement naturellement coopérer individuellement
 myope;myopie borgne aveugle perspicace timide obèse égocentrique lunettes
 myopie;myope glaucome conjonctivite calvitie timidité schizophrénie déficience migraine
-myriade;multitude douzaine centaine innombrable tas vingtaine milliers variété
+myriade;multitude douzaine centaine innombrable plusieurs tas vingtaine milliers
 myrtille;framboise châtaigne rhubarbe noisette réglisse prune cannelle pistache
 mystère;énigme secret mystérieux énigmatique caché surnaturel paradoxe suspense
 mystérieux;énigmatique intrigant étrange mystère fascinant terrifiant inconnu inquiétant
@@ -5438,7 +5458,7 @@ net;internet résultat brut moyen bénéfice mensuel site total
 nettement;légèrement assez largement étonnamment plus relativement plutôt guère
 nettoyage;nettoyer lavage entretien ménage vidange désinfectant restauration détergent
 nettoyer;désinfecter vider enlever débarrasser laver nettoyage frotter rincer
-neuf;huit dix onze douze quatre trois dix-huit sept
+neuf;huit cinq dix six onze douze quatre vingt
 neurochirurgien;chirurgien psychiatre médecin pédiatre physicien psychologue docteur astrophysicien
 neurone;cerveau cervelet rétine transistor électron nerveux stimulus cervelle
 neutraliser;éliminer détruire anéantir contrôler protéger bloquer affaiblir dégager
@@ -5460,14 +5480,14 @@ noblesse;aristocratie noble aristocratique dignité élégance caste majesté fi
 noce;mariage mariée fiancée voyage banquet soirée fiançailles bal
 nocif;néfaste nuisible dangereux inoffensif bénéfique malsain dommageable contre-productif
 nocturne;nuit intense matinal solitaire obscurité crépuscule balade insolite
-noir;blanc gris bleu rouge marron jaune brun vert
+noir;blanc gris bleu rouge marron jaune brun violet
 noirceur;mélancolie sombre obscurité étrangeté laideur horreur cruauté tristesse
 noisette;amande pistache châtaigne noix crème vanille cannelle truffe
 noix;noisette muscade courge châtaigne pistache coquille mangue beurre
 nom;prénom surnom sobriquet titre mot logo numéro symbole
 nomade;domestique citadin mobile autonome moderne solitaire minimaliste tribu
 nombre;pourcentage certain millier total croissant maximum chiffre milliers
-nombreux;divers multitude milliers beaucoup également deux aussi trois
+nombreux;plusieurs tous quelques divers multitude milliers beaucoup également
 nombril;ventre menton torse cou crâne fesse téton doigt
 nommer;désigner distinguer décrire associer reconnaître attribuer convoquer représenter
 nommé;élu nommer distingué chargé adjoint occupé connu employé
@@ -5492,15 +5512,16 @@ note;remarque recommandation phrase conclusion facture critique part demande
 noter;souligner préciser remarquer rappeler constater mentionner cependant toutefois
 notion;définition problématique terminologie théorie signification concept perception distinction
 notoire;involontaire remarquable considérable discutable réputé respectable connu dommageable
+notre;votre mon son leur nous propre chaque ton
 nouer;tisser lier attacher rompre entretenir développer établir maintenir
 nouille;soupe sauce cruche boulette crêpe frite salade crevette
 nounou;baby-sitter maman crèche fille maternelle mamie copine institutrice
 nounours;peluche ourson ours poupon lapin loulou chaton pingouin
 nourrir;alimenter nourrissant abreuver cultiver soigner loger entretenir éduquer
 nourrissant;nourrir nutritif apaisant rafraîchissant réconfortant nutriment sain attirant
-nourrisson;nouveau-né bébé enfant bambin biberon garçon adolescent fillette
+nourrisson;nouveau-né bébé enfant bambin biberon adulte garçon adolescent
 nourriture;boisson bouffe alimentation viande manger abondance aliment nutrition
-nous;vous lui qui quand que donc ils enfin
+nous;vous lui qui cela notre quand que donc
 nouveau;nouvel premier petit dernier son futur nouvelle véritable
 nouveau-né;nourrisson bébé bambin enfant garçon poupon accouchement naissance
 nouvel;nouveau premier dernier prochain petit son futur vieil
@@ -5543,7 +5564,7 @@ négociation;négocier médiation coopération discussion confrontation dialogue
 négocier;négociation coopérer signer accepter céder contraindre imposer engager
 nénuphar;lotus fleur coquelicot jacinthe vase grenouille roseau palmier
 néologisme;anglicisme mot-valise adjectif substantif mot euphémisme concept terme
-néon;aquarium lampadaire multicolore éclairage rouge bleu clignotant lampe
+néon;aquarium lampadaire multicolore éclairage rouge violet bleu clignotant
 népotisme;corruption opportunisme cynisme scandale hypocrisie mensonge chauvinisme chantage
 névrose;schizophrénie psychose hystérie narcissisme pathologique psychanalyse angoisse dépression
 nœud;lacet papillon triangle ruban anneau élastique graphe tissu
@@ -5620,12 +5641,13 @@ omettre;oublier mentionner négliger ignorer préciser rappeler exagérer insist
 omission;négligence erreur involontaire imprécision maladresse falsification imprudence impardonnable
 omniprésent;absent répandu incontournable invisible inquiétant présent évident discret
 oméga;alpha vitamine nutriment
+on;il ça je si où y tu là
 oncle;neveu frère père grand-père beau-père beau-frère cousin petit-fils
 onde;micro longueur fréquence spectre intensité antenne lumière impulsion
 ongle;orteil pinceau bec doigt cuticule lèvre gencive pansement
 onomatopée;mot-valise phrase syllabe néologisme exclamation expression prononciation consonne
 ontologique;métaphysique philosophique théologique théorique sociologique psychique psychologique cosmique
-onze;huit douze dix-huit dix quatre sept trois trente
+onze;treize huit douze seize dix-neuf quatorze six dix-huit
 onéreux;coûteux avantageux abordable cher payant rentable contraignant gracieux
 opinion;indignation conviction affirmation croyance perception attitude expression influencer
 opium;morphine somnifère coca élixir analgésique
@@ -5656,7 +5678,7 @@ or;argent bronze lingot étain cuivre
 oracle;devin dieu sage magicien prophétie horoscope prédiction prophète
 orage;averse tempête pluie foudre tornade grêle ouragan pluvieux
 oral;grammatical examen apprentissage vocabulaire grammaire intensif langage anglais
-orange;jaune rouge bleu marron vert rose citron turquoise
+orange;jaune rouge bleu violet marron vert rose citron
 oranger;amandier citronnier fleur abricot romarin acacia amande origan
 orangerie;jardin terrasse véranda château chapelle grange piscine
 orateur;auditoire politicien conférencier commentateur éloquence conteur écrivain éminent
@@ -5717,7 +5739,7 @@ ourson;ours pingouin nounours peluche lapin écureuil éléphant hippopotame
 outil;instrument logiciel levier indicateur accessoire indispensable système mécanisme
 outrage;offense blasphème délit humiliation irrespect parjure provocation odieux
 outrepasser;enfreindre contourner dépasser respecter imposer restreindre contrevenir affranchir
-outsider;challenger rival favori concurrent vainqueur champion adversaire invaincu
+outsider;challenger rival favori concurrent vainqueur champion adversaire candidat
 ouvert;fermé ouvrir réservé ouverture verrouillé accessible dégagé organisé
 ouvertement;publiquement explicitement clairement délibérément bruyamment fermement volontiers davantage
 ouverture;fermeture réouverture ouvrir entrée ouvert élargissement clôture extension
@@ -5730,7 +5752,7 @@ ovale;rectangulaire rond rectangle carré losange convexe argenté trapèze
 ovule;embryon utérus féconder éjaculation semence œuf ménopause anus
 oxygène;azote hydrogène hélium ozone glucose eau soufre air
 ozone;oxygène azote pollution hydrogène fluor ultraviolet mercure humidité
-où;là y si et ou quand
+où;là il on y si je et tu
 pacifique;pacifiquement démocratique sauvage paisible paix hostile chaotique énergique
 pacifiquement;pacifique paisiblement démocratiquement calmement manifester efficacement équitablement bruyamment
 pacifisme;militarisme patriotisme idéalisme nationalisme humanisme féminisme socialisme universalisme
@@ -5820,7 +5842,8 @@ paraître;sembler apparaître révéler être publier surprenant parfois ressemb
 parc;château zoo jardin zoologique musée manège attraction stationnement
 parcelle;surface terrain hectare portion terre plantation prairie propriété
 parcourir;arpenter traverser naviguer explorer découvrir voyager promener survoler
-pardonner;excuser repentir confesser punir venger souffrir consoler accepter
+pardon;pardonner repentir excusez-moi désolé indulgence humblement compassion absolution
+pardonner;excuser repentir pardon confesser punir venger souffrir consoler
 pare-balles;gilet bouclier armure pare-brise titane
 pare-brise;vitre pare-chocs capot rétroviseur portière toit véhicule essuie-glace
 pare-chocs;capot pare-brise essuie-glace rétroviseur portière caoutchouc véhicule clignotant
@@ -5919,7 +5942,7 @@ patte;griffe jambe cuisse queue main tige fesse épaule
 patère;étagère bougeoir guirlande armoire commode lavabo cruche lampe
 paume;main cuisse poignet jambe balle nuque menton gant
 paupière;lèvre sourcil muqueuse cil teinte narine gencive contour
-pause;sieste parenthèse interruption repos journée collation détente accalmie
+pause;sieste parenthèse demi-heure interruption repos journée collation détente
 pauvre;misérable riche brave minable pitoyable maigre malheureux malade
 pauvreté;misère famine corruption richesse injustice inégalité opulence chômage
 pavillon;bâtiment mât navire hall voilier château drapeau toit
@@ -5934,7 +5957,7 @@ païen;christianisme romain celtique athée chrétienne celte laïc divin
 peau;lisse teint chevelure visage texture muqueuse crème couleur
 peigne;brosse cheveu balai brosser pinceau râteau tamis ruban
 peindre;dessiner peinture décorer sculpter poncer bricoler tapisser fabriquer
-peine;seulement encore moins pourtant pas déjà demi presque
+peine;seulement encore moins demi-heure pourtant pas déjà demi
 peintre;artiste sculpteur poète dessinateur écrivain sculptrice photographe musicien
 peinture;sculpture aquarelle peindre calligraphie tapisserie fresque peintre photographie
 pelage;plumage museau félin crinière poil fourrure animal roux
@@ -6161,6 +6184,7 @@ plume;crayon main stylo écriture encre mouche patte prose
 plumer;arnaquer escroquer pigeon dépouiller voler payer piquer volaille
 pluriel;singulier substantif adjectif féminin verbe masculin préposition subjonctif
 plus;moins assez peu trop encore très suffisamment nettement
+plusieurs;trois deux quelques quatre douzaine cinq vingtaine six
 plutôt;bien assez donc nettement effectivement forcément aussi vraiment
 pluvieux;maussade venteux ensoleillé frisquet automnal brumeux pluie orage
 plâtre;ciment marbre résine béton argile carrelage brique bois
@@ -6328,7 +6352,7 @@ pratique;théorique pratiquer méthode théorie technique simple efficace discip
 pratiquer;enseigner pratique expérimenter apprendre exercer faire développer loisir
 premier;second dernier deuxième troisième nouveau quatrième avant-dernier cinquième
 première;deuxième dernière seconde troisième nouvelle quatrième cinquième une
-premièrement;deuxièmement donc justement dernièrement ensuite effectivement alors principalement
+premièrement;deuxièmement donc justement dernièrement ensuite effectivement ceci alors
 prendre;reprendre donner tenir faire mettre laisser prise lâcher
 presbytère;église chapelle clocher village hameau grange château cimetière
 prescrire;ordonner autoriser administrer dispenser appliquer imposer interdire délivrer
@@ -6437,7 +6461,7 @@ proportion;pourcentage augmentation quantité majorité moitié différence faib
 propos;sujet discours égard avis préciser noter souligner contredire
 proposer;offrir suggérer présenter fournir permettre apporter élaborer concevoir
 proposition;recommandation idée suggestion formulation demande initiative décision présentation
-propre;son confortable leur impeccable jolie bien moderne vaste
+propre;son confortable leur impeccable jolie notre bien moderne
 proprement;véritablement simplement autrement strictement absolument non pas donc
 propreté;hygiène ponctualité qualité irréprochable tranquillité gentillesse impeccable décoration
 propriétaire;locataire gérant possesseur gérante vendeur beau-père voisin fermier
@@ -6472,7 +6496,7 @@ provoquer;déclencher engendrer causer entraîner occasionner empêcher favorise
 proximité;proche centre-ville ville distance centre près situé présence
 prudence;précaution vigilance prudent modestie méfiance imprudence patience honnêteté
 prudent;vigilant méfiant attentif prudence imprudent confiant inquiet avisé
-prune;framboise rose marron abricot teinte figue myrtille mandarine
+prune;framboise rose marron abricot teinte figue violet myrtille
 prunier;cerisier pommier magnolia poirier figuier bourgeon pivoine peuplier
 près;loin environ au-dessus au-dessous autour moins proche presque
 pré;carré
@@ -6521,14 +6545,14 @@ présent;maintenant passé absent moment toujours reste désormais encore
 présentable;satisfaisant convaincant crédible moche acceptable honnête lisible impeccable
 présentateur;présentatrice commentateur journaliste comédien conférencier rédacteur chanteur émission
 présentation;introduction démonstration proposition description présenter conférence explication documentation
-présentatrice;présentateur journaliste actrice comédienne chanteuse télévision starlette invitée
+présentatrice;présentateur journaliste actrice comédienne chanteuse télévision starlette candidate
 présenter;exposer proposer montrer représenter introduire réaliser détailler fournir
 préservatif;contraceptif caleçon déodorant vaccin médicament pilule chewing-gum pansement
 préservation;conservation préserver protection biodiversité destruction sauvegarder patrimoine restauration
 préserver;conserver protéger maintenir sauvegarder garder valoriser préservation rétablir
 présidence;président élection présidente réélection secrétaire mandat démission république
 président;présidence présidente secrétaire dirigeant élu fondateur ministre directeur
-présidente;président directrice secrétaire présidence administratrice avocate patronne collaboratrice
+présidente;président directrice secrétaire présidence administratrice candidate avocate patronne
 présomption;preuve suspicion innocence culpabilité causalité hypothèse notion certitude
 présomptueux;prétentieux vaniteux arrogant orgueilleux imprudent naïf méprisant maladroit
 présumé;suspect supposé coupable victime accusé complice innocent fictif
@@ -6648,32 +6672,39 @@ qualité;fiabilité performance médiocre irréprochable meilleure solidité eff
 quand;lorsque alors même car que mais surtout sinon
 quantitatif;significatif global financier rationnel subjectif positif négatif sélectif
 quantité;proportion dose abondance qualité variété taille masse intensité
-quarantaine;vingtaine centaine douzaine millier trente huit dix dix-huit
+quarantaine;vingtaine centaine douzaine quarante millier trente cinquante vingt
+quarante;trente vingt cinquante soixante quinze dix soixante-dix dix-huit
 quark;neutron atome proton électron
 quart;moitié demi tiers siècle environ dixième heure seizième
 quartier;centre-ville ville village banlieue immeuble centre rue bidonville
 quasiment;presque totalement désormais pourtant toujours complètement donc pas
-quatre;trois huit deux douze dix sept onze dix-huit
+quatorze;treize seize dix-sept douze quinze dix-huit dix-neuf huit
+quatre;trois cinq six huit deux douze dix treize
+quatre-vingt-dix;soixante-dix soixante cinquante trente vingt quarante quatre-vingts quinze
+quatre-vingts;soixante quarante cinquante soixante-dix quatre-vingt-dix vingt trente dix
 quatrième;troisième cinquième sixième deuxième huitième neuvième douzième septième
-que;lorsque quand alors car dire sinon mais surtout
-quelconque;autre moindre sorte hypothétique une spécifique justification adéquat
+que;lorsque quand alors car dire sinon cela mais
+quel;quoi combien comment que exactement pourquoi certain vrai
+quelconque;aucun autre moindre sorte hypothétique une spécifique justification
 quelquefois;parfois souvent rarement fréquemment habituellement aussi toujours occasionnellement
+quelques;plusieurs trois deux quinze vingtaine cinq dix quatre
 quenelle;saucisse boulette farce tarte mayonnaise choucroute frite sauce
 querelle;controverse rivalité polémique bagarre dispute confrontation discorde conflit
 question;problématique interrogation réponse poser remarque réflexion préoccupation problème
 questionnaire;sondage formulaire quiz échantillon test enquête détaillé document
 questionner;interroger réfléchir confronter poser interpeller repenser documenter parler
 queue;tête crinière museau nageoire raie patte corne bouche
-qui;ils elle lui mais nous car elles pourtant
+qui;ils elle lui mais nous car lequel cela
 quille;cale mât voilier gouvernail bouée coque bateau tribord
 quincaillerie;devanture bijouterie papeterie boutique poissonnerie vitrine épicerie usine
 quinoa;riz maïs chou-fleur brocoli sarrasin tofu céréale muesli
+quinze;vingt dix trente dix-huit quarante quatorze douze huit
 quiproquo;malentendu drame incident comique confusion conflit canular désaccord
 quittance;facture attestation photocopie caution donation chèque provision acompte
 quitte;quitter rejoindre abandonner délaisser rentrer éloigner retourner revenir
 quitter;quitte abandonner rentrer rejoindre retourner revenir fuir déménager
 quiz;questionnaire test devinette concours jeu sondage puzzle lexique
-quoi;pourquoi dire comment rien exactement chose penser pareil
+quoi;pourquoi dire quel comment rien exactement chose penser
 quorum;vote assemblée scrutin
 quotidien;journal quotidiennement hebdomadaire vie habituel travail banal magazine
 quotidiennement;régulièrement journellement continuellement constamment quotidien mensuellement annuellement occasionnellement
@@ -6747,7 +6778,7 @@ rapace;vautour prédateur faucon aigle corbeau oiseau héron passereau
 rapide;facile efficace simple fiable lent spectaculaire aisé immédiat
 rapidement;vite facilement progressivement immédiatement instantanément efficacement aussitôt lentement
 rapidité;facilité efficacité souplesse simplicité précision fiabilité vitesse solidité
-rappel;rappeler avertissement dernier préciser souvenir oublier constat noter
+rappel;rappeler avertissement ceci dernier préciser souvenir oublier constat
 rappeler;souligner préciser oublier remémorer évoquer mentionner dire insister
 rapport;comparaison comparatif bilan annuel relatif récent passage comparable
 rapporter;ramener faire rappeler amener recueillir distribuer présenter penser
@@ -6916,7 +6947,7 @@ repartir;revenir ramener retourner reprendre rentrer refaire recommencer retrouv
 repas;dîner déjeuner petit-déjeuner souper pique-nique apéritif banquet brunch
 repasser;passer laver lisser refaire friser revenir fer coudre
 repenser;réfléchir réinventer penser reconsidérer questionner revoir changer reconstruire
-repentir;pardonner pénitence confesser pécheur remords péché miséricorde pécher
+repentir;pardonner pénitence pardon confesser pécheur remords péché miséricorde
 reportage;documentaire témoignage interview vidéo portrait montage reporter cliché
 reporter;référer journaliste reportage rapporter consulter présenter demander renoncer
 repos;sommeil détente congé reposer calme pause sieste tranquillité
@@ -7003,7 +7034,7 @@ rideau;drap mur volet plafond ruban vitre voile tapis
 ridicule;grotesque absurde pathétique pitoyable dérisoire inutile exagéré aberrant
 ridiculement;ridicule dérisoire horriblement incroyablement assez mesquin minable certes
 ridiculiser;moquer dénigrer humilier narguer critiquer insulter contredire vexer
-rien;pas jamais absolument tout quoi vraiment chose guère
+rien;pas jamais absolument tout quoi aucun vraiment chose
 rigidité;solidité souplesse légèreté élasticité nervosité faiblesse structure courbure
 rigolade;plaisanterie blague rigoler rire drôle joie délire humeur
 rigoler;rire plaisanter délirer déconner moquer amuser pleurer taquiner
@@ -7049,7 +7080,7 @@ ronger;mordre mâcher déchirer traîner briser dévorer pourrir grignoter
 rongeur;rat mammifère hamster chat animal écureuil félin lapin
 roquette;grenade salade mozzarella tomate ciboulette courgette coriandre basilic
 rosaire;chapelet cierge prière calice messe prier méditation
-rose;rouge jaune bleu turquoise prune lilas bonbon framboise
+rose;violet rouge jaune bleu turquoise prune lilas bonbon
 roseau;saule bambou chêne figuier palmier peuplier bois nénuphar
 rossignol;merle moineau grillon chant cygne corbeau oiseau chardonneret
 rosé;vin champagne fruité raisin blanc mousseux rouge pastis
@@ -7059,7 +7090,7 @@ rotin;bambou teck résine parasol canapé métal bois
 rouble;dollar yuan russe euro yen monnaie krach soviétique
 roue;moyeu meule manivelle roulette charrette bicyclette béquille hélice
 rouet;manivelle meule roue balancier broche moulin
-rouge;jaune bleu vert noir blanc rose orange marron
+rouge;jaune bleu vert violet noir blanc rose orange
 rougeole;varicelle variole vaccination grippe paludisme tuberculose malaria épidémie
 rougeâtre;jaunâtre brunâtre grisâtre pâle brun marron translucide sombre
 rougir;pâlir baver envier craindre vanter trembler honte frissonner
@@ -7302,7 +7333,7 @@ salive;bave bouche urine mucus sang vomi baver gorgée
 salle;chambre hall cafétéria bain bibliothèque réunion table pièce
 salon;stand canapé hall coin jardin bureau balcon salle
 saluer;féliciter remercier applaudir souligner rappeler souhaiter acclamer encourager
-salut;bonjour bonsoir coucou sauveur salutation miracle merci bonheur
+salut;bonjour bonsoir pardon coucou sauveur salutation miracle merci
 salutation;prière bonjour politesse salut cordialement remerciement bonsoir bise
 salve;rafale vague torpille avalanche nouvelle dernière seconde première
 salé;sucré épicé glacé gourmand beurre croustillant fumé curry
@@ -7317,7 +7348,7 @@ sandale;chaussure soulier semelle pantoufle ballerine chaussette talon chausson
 sandwich;hamburger hot-dog steak pizza casse-croûte fast-food kebab pain
 sang;plasma glacer urine salive lait liquide vomi glucose
 sanglier;chevreuil cerf loup blaireau chasseur buffle lièvre cochon
-sans;doute moindre soucier pas autant jamais oublier toutefois
+sans;aucun doute moindre soucier pas autant jamais oublier
 santé;nutrition bien-être sécurité éducation médecine hygiène vie médical
 sapin;noël conifère arbre pin bûche hêtre bois guirlande
 sarcasme;ironie cynisme sarcastique humour ironique méchanceté acerbe arrogance
@@ -7381,7 +7412,7 @@ scorbut;variole rhume malaria maladie choléra paludisme rhumatisme famine
 scorpion;serpent lézard reptile dragon lion scarabée vipère araignée
 scotch;ruban carton colle mastic rouleau coller whisky papier
 scout;camp chasseur légionnaire bûcheron bonhomme quaker pompier gamin
-scrupule;pitié remords doute cynisme abuser avidité soucier moindre
+scrupule;pitié remords aucun doute cynisme abuser avidité soucier
 scrutin;élection vote référendum suffrage réélection électeur dépouillement voter
 sculpter;dessiner peindre fabriquer embellir mouler tailler sculpture découper
 sculpteur;peintre sculptrice artiste sculpture architecte dessinateur poète menuisier
@@ -7407,6 +7438,7 @@ segment;marché secteur volume bloc losange abdominal concept type
 seiche;poulpe encre poisson cabillaud crevette langouste anguille méduse
 seigle;blé froment sarrasin avoine pain maïs orge foin
 seigneur;sire suzerain chevalier roi serviteur noble duc château
+seize;treize dix-sept dix-huit quatorze dix-neuf douze huit onze
 seizième;douzième treizième huitième dix-neuvième dixième neuvième sixième cinquième
 sel;poivre sucre grain sable vinaigre soufre beurre potassium
 selle;guidon jument sacoche cheval moto harnais béquille cavalier
@@ -7419,7 +7451,7 @@ semence;graine récolte moisson germe féconder maïs terre blé
 semer;cultiver récolter germer planter répandre labourer cueillir pousser
 semestre;trimestre année mois cours début dernier second septembre
 semi-conducteur;silicium transistor matériau magnétique électron électronique condensateur alliage
-senior;junior retraité manager champion entraîneur diplômé stagiaire célibataire
+senior;junior adulte retraité manager champion entraîneur diplômé stagiaire
 sens;littéral terme contraire strict étymologique goût non-sens raisonnement
 sensation;sentiment impression ressentir frisson excitation légèreté émotion appréhension
 sensibiliser;inciter promouvoir éduquer informer alerter interpeller valoriser encourager
@@ -7433,7 +7465,7 @@ sentiment;désir sensation pressentiment ressentir frustration contentement épr
 sentimental;affectif émotionnel émotif mélancolique psychologique romantique sensuel familial
 sentinelle;gardienne recrue gardien patrouille forteresse défense garnison garde
 sentir;ressentir respirer penser percevoir bouger apprécier rester souffrir
-sept;huit douze quatre dix trois onze dix-huit trente
+sept;huit six cinq douze quatre treize dix trois
 septembre;octobre novembre juin juillet mars août février avril
 septième;neuvième huitième sixième cinquième douzième quatrième treizième dixième
 serbe;bulgare albanais slovène slovaque roumain russe tchèque hongrois
@@ -7460,11 +7492,11 @@ serviteur;maître disciple dévoué prophète humble valet souverain fidèle
 session;séance réunion journée conférence soirée semaine formation dernière
 set;lot gobelet tournoi paquet match morceau jeu party
 seuil;niveau plafond dépassé montant limite taux franchir au-delà
-seul;petit grand premier tout même vrai certain reste
+seul;petit aucun grand premier tout même vrai certain
 seulement;non pas uniquement mais alors moins donc juste
 shampoing;shampooing savon déodorant dentifrice détergent lessive maquillage cheveu
 shampooing;shampoing savon déodorant dentifrice détergent cheveu gel désinfectant
-si;où là ou quand sinon et y que
+si;tu je on ça il où là ce
 sidéré;stupéfait étonné choqué surpris perplexe ému ébloui énervé
 sieste;pause dodo dormir endormir journée sommeil balade coucher
 siffler;chanter gronder hurler sifflet crier fredonner sonner tousser
@@ -7492,7 +7524,7 @@ simplicité;légèreté facilité élégance modestie souplesse subtilité sinc�
 simplifier;faciliter compliquer automatiser clarifier améliorer réduire accélérer limiter
 simulation;simuler calcul démonstration prédiction jeu méthode analyse stratégie
 simuler;simulation déclencher contrôler calculer détecter générer analyser minimiser
-simultanément;séparément individuellement différemment instantanément régulièrement parallèlement continuellement quotidiennement
+simultanément;séparément plusieurs individuellement différemment instantanément régulièrement parallèlement continuellement
 sincère;honnête sincérité authentique loyal enthousiaste sincèrement hypocrite affable
 sincèrement;honnêtement personnellement sûr bien vraiment franchement évidemment certainement
 sincérité;honnêteté sincère modestie simplicité générosité vérité authenticité conviction
@@ -7510,6 +7542,7 @@ site;internet web officiel portail forum catalogue contenu lien
 situation;problématique perspective crise position difficulté catastrophique condition contexte
 situer;distinguer repérer placer rapprocher définir différencier comprendre déterminer
 situé;équipé centre-ville centre spacieux quartier proche endroit hôtel
+six;cinq huit quatre douze trois dix quinze treize
 sixième;cinquième quatrième neuvième huitième septième troisième douzième dixième
 siècle;millénaire début décennie dix-neuvième quart dernier seizième tard
 siège;bureau fauteuil social situé tribunal capital centre passager
@@ -7544,7 +7577,9 @@ soigneusement;délibérément adroitement correctement longuement remarquablemen
 soigneux;méticuleux consciencieux attentif rigoureux respectueux laborieux méthodique pointilleux
 soin;prendre soigner visage bien-être soigneux méticuleux souci soigneusement
 soir;matin dimanche samedi vendredi mercredi jeudi midi mardi
-soirée;journée matinée semaine soir nuit cérémonie réunion fête
+soirée;journée matinée semaine soir nuit après-midi cérémonie réunion
+soixante;cinquante quarante soixante-dix trente vingt quatre-vingt-dix quinze dix
+soixante-dix;soixante cinquante quarante quatre-vingt-dix trente vingt quatre-vingts quinze
 sol;sous-sol plancher carrelage terre gazon mur gravier tapis
 soleil;vent ciel levant radieux crépuscule coucher lumière pluie
 solennel;formel festif inhabituel grandiose pompeux serment rituel exceptionnel
@@ -7570,7 +7605,7 @@ sommet;haut rang au-dessus gravir niveau ascension colline là-haut
 somnifère;morphine analgésique tisane médicament antidote caféine sommeil endormir
 somnolence;fatigue insomnie torpeur nervosité sommeil rêverie migraine lassitude
 somptueux;majestueux luxueux fabuleux splendide magnifique merveilleux délicieux grandiose
-son;leur ton propre nouveau premier petit dernier nouvel
+son;mon leur ton votre propre nouveau notre premier
 sonate;symphonie fugue mélodie piano valse partition clarinette harmonique
 sondage;baromètre questionnaire vote enquête référendum test échantillon étude
 songe;songer rêve penser rêver croire douter imaginer doute
@@ -7590,7 +7625,7 @@ sortir;rentrer entrer enfermer quitter enfoncer ouvrir plonger finir
 sosie;imposteur chanteur jumeau comédien costume demi-frère clown fiancé
 souabe;germanique germanophone suisse allemand autrichien slovène slovaque
 souche;bactérie culture autochtone plante nationalité racine langue espèce
-souci;problème doute évident besoin inconvénient hic manque intérêt
+souci;problème aucun doute évident besoin inconvénient hic manque
 soucier;préoccuper inquiéter sans oublier plaindre encombrer déranger craindre
 soucieux;respectueux attentif consciencieux inquiet préoccupé avide curieux pointilleux
 soucoupe;tasse théière fusée boule capsule extraterrestre porcelaine cuillère
@@ -7770,7 +7805,7 @@ suggérer;proposer indiquer penser demander envisager évoquer amener sous-enten
 suie;cendre fumée poussière sciure rouille soufre charbon combustion
 suisse;belge autrichien allemand slovène slovaque germanophone canadien russe
 suite;après conséquence première lire réaction immédiatement dernière réponse
-suivant;précédent ci-dessous schéma détaillé correspondant sur dernier lien
+suivant;précédent ci-dessous schéma détaillé correspondant ceci sur dernier
 suivre;poursuivre continuer commencer surveiller tracer connaître mener observer
 sujet;débat thème propos problème problématique question controverse contexte
 super;sympa très génial chouette cool vraiment incroyablement tellement
@@ -7787,7 +7822,7 @@ superstition;croyance superstitieux sorcellerie religiosité crédulité fanatis
 supplanter;substituer remplacer dominer imposer éclipser disparaître affaiblir transformer
 supplice;atroce bûcher cachot pilori décapitation pénitence punition endurer
 supplier;implorer prier obliger exhorter agenouiller contraindre vouloir bénir
-suppléant;adjoint député commissaire remplaçant élu administrateur secrétaire membre
+suppléant;adjoint député commissaire remplaçant élu candidat administrateur secrétaire
 suppléer;remplacer substituer compenser combler remplaçant remédier convoquer servir
 supplément;supplémentaire payant petit-déjeuner tarif spécial mensuel déjeuner nécessaire
 supplémentaire;supplément complémentaire nécessaire négligeable spécifique considérable énorme maximal
@@ -7949,13 +7984,13 @@ tarir;assécher épuiser abreuver couler inonder jaillir puiser croître
 tarte;crème pâte tourte confiture gâteau rhubarbe compote tiramisu
 tartine;tartiner confiture crème beurrée tarte crêpe compote salade
 tartiner;tartine pâte crème beurrer étaler confiture tarte yaourt
-tas;multitude gros fatras plein myriade milliers truc ramasser
+tas;multitude gros fatras plein myriade quelques milliers truc
 tasse;théière cuillère thé café soucoupe soupe tisane cuiller
 tata;mamie maman tonton tante copine papa grand-mère cousine
 tatar;russe turc azerbaïdjanais persan soviétique bulgare slave arménien
 tatouage;tatouer piercing bracelet dessin visage torse collier poignet
 tatouer;tatouage piercing dessiner graver mutiler piquer avant-bras torse
-taupe;marron prune gris renard rose brun bleu turquoise
+taupe;marron prune gris violet renard rose brun bleu
 taureau;bélier buffle bœuf bovin lion cheval corne vache
 tautologie;négation assertion absurde absurdité métaphore contradiction logique non-sens
 taux;pourcentage rendement seuil montant indice nombre niveau prix
@@ -7965,6 +8000,7 @@ taxer;interdire pénaliser sanctionner rémunérer censurer payer critiquer cond
 taxi;chauffeur bus autobus voiture camion trajet ambulance ferry
 taïga;forêt russe prairie jungle soviétique montagne fourrure martre
 tchèque;slovaque slovène polonais hongrois bulgare serbe russe autrichien
+te;me tu je ça on si il ce
 technicien;mécanicien électricien ingénieur informaticien plombier professionnel expert contremaître
 technique;technologique méthode tactique scientifique artistique technologie pratique théorique
 techniquement;certes financièrement physiquement faisable politiquement pourtant mais effectivement
@@ -7973,7 +8009,7 @@ technologique;technologie technique économique scientifique innovation numériq
 teck;bois chêne bambou merisier hêtre acacia mélèze rotin
 teindre;colorer maquiller teinte teint polir sécher peindre coiffer
 teint;maquillage teinte peau visage maquiller bronzé terne crème
-teinte;couleur texture teint prune palette marron patine teindre
+teinte;couleur texture teint prune palette marron patine violet
 tellement;vraiment assez trop incroyablement franchement pourtant beaucoup bien
 tempe;nuque menton épaule torse poignet poing cuisse balle
 temple;sanctuaire autel monastère dieu pagode palais tombeau monument
@@ -8075,9 +8111,10 @@ tiède;bouillant humide chaud glacé tremper eau froid refroidir
 toast;grille-pain pain apéritif cocktail bacon hamburger sandwich apéro
 tofu;curry poulet saumon quinoa riz fromage gingembre végétarien
 toge;soutane cape chasuble cravate costume robe blouse habit
-toi;moi ton chérie chéri surtout oui quand pareil
+toi;moi ton chérie tu chéri surtout oui quand
 toile;araignée peinture aquarelle tapisserie fresque fond huile canevas
-toilette;douche bain lavabo serviette baignoire lessive vaisselle papier
+toilette;toilettes douche bain lavabo serviette baignoire lessive vaisselle
+toilettes;toilette lavabo douche bain baignoire doucher salle placard
 toit;auvent pare-brise dôme capot balcon plancher terrasse chaume
 tolérable;acceptable intolérable supportable inacceptable insupportable inadmissible imaginable raisonnable
 tolérance;intolérance tolérant sensibilité bienveillance compassion efficacité honnêteté liberté
@@ -8090,7 +8127,7 @@ tomber;tombe tombée chuter sombrer casser laisser briser sortir
 tombeur;rival champion vainqueur arrogant favori copain séduisant admirateur
 tombée;tombe tomber jetée amoureuse allée nuit soudainement hasard
 tome;chapitre livre roman trilogie épisode bouquin manga ouvrage
-ton;son toi joli beau petit leur nouveau bon
+ton;mon son toi votre joli beau petit leur
 tondre;brouter labourer raser laver faucher jardiner nettoyer arroser
 tonne;kilo kilogramme cargaison gramme litre ferraille quantité million
 tonneau;bouteille cuve cercueil récipient charrette vin bocal brouette
@@ -8134,8 +8171,9 @@ tourné;tourner tournant engagé abandonné tournée développé déplacé ralen
 tournée;concert scène virée tourné carrière promotion première soirée
 tourte;tarte dinde saucisse omelette salade farce potiron truite
 tourterelle;mésange perruche merle chardonneret femelle hirondelle grive moineau
+tous;nombreux tout deux ensemble chacun trois plusieurs autant
 tousser;respirer siffler vomir cracher souffler hurler gronder transpirer
-tout;simplement juste même bien autant rien évidemment donc
+tout;simplement ceci juste cela même bien autant rien
 toutefois;cependant néanmoins également donc pas guère évidemment pourtant
 toux;bronchite rhume constipation fièvre angine asthme migraine pneumonie
 trac;timidité stress angoisse nervosité trouille fatigue peur
@@ -8199,10 +8237,11 @@ traçage;tracer contrôle vérification dessin outil forage nettoyage optimisati
 traîneau;luge renne chariot canot chien charrette cheval patin
 traîner;marcher courir filer balancer bouger pousser laisser balader
 traître;trahison imposteur espion méchant ennemi tyran maudit brigand
+treize;seize quatorze douze dix-sept dix-neuf dix-huit huit onze
 treizième;douzième neuvième huitième dixième seizième sixième cinquième quatrième
 trembler;vaciller vibrer frissonner exploser ébranler hurler résonner chatouiller
 tremper;sécher rincer bouillir mouiller ramollir plonger égoutter cuire
-trente;dix dix-huit douze huit cent onze quatre trois
+trente;quarante vingt quinze cinquante soixante dix soixante-dix quatre-vingt-dix
 tresse;tresser chevelure mèche guirlande crinière broche couronne ficelle
 tresser;tresse tisser coiffer attacher enrouler couper arracher fabriquer
 triangle;rectangle losange cercle quadrilatère équilatéral polygone trapèze carré
@@ -8230,7 +8269,7 @@ tristement;triste tragiquement étonnamment étrangement pourtant vaguement cél
 tristesse;mélancolie joie déception amertume chagrin frustration souffrance émotion
 trivial;banal absurde grotesque paradoxal anodin grossier inutile vulgaire
 troc;échange troquer vide-grenier covoiturage brocante braderie commerce monnaie
-trois;quatre deux huit douze dix sept onze dix-huit
+trois;quatre deux cinq six huit douze dix treize
 trois-mâts;voilier navire paquebot bateau yacht cargo mât canot
 troisième;deuxième quatrième cinquième sixième huitième neuvième septième première
 troll;méchant vilain nain blaireau sarcasme délire blague monstre
@@ -8266,13 +8305,14 @@ truffe;châtaigne noisette figue tomate dinde courge carotte pistache
 truie;vache cochon louve bovin lubrique porcherie garce tigresse
 truite;brochet saumon anguille carpe pêche poisson pêcher mouche
 truquer;falsifier tricher mentir saboter manipuler simuler ridiculiser bluffer
-trèfle;losange carreau lierre lys fleur poireau porte-bonheur carré
+trèfle;losange carreau lierre lys fleur poireau violet porte-bonheur
 très;extrêmement assez étonnamment relativement particulièrement incroyablement bien trop
 trébucher;tomber vaciller attraper écraser traîner glisser chuter rattraper
 trésor;butin joyau secret coffre patrimoine inestimable caché précieux
 trône;roi monarque royaume règne majestueusement souverain autel couronne
 tsar;grand-duc empereur russe roi prince monarque bulgare pape
 tsunami;séisme typhon ouragan catastrophe cyclone déluge désastre tempête
+tu;te je si on ça me toi il
 tuba;saxophone trombone trompette basson clarinette plongeur masque piano
 tube;tuyau morceau dentifrice bouchon pot trou néon plastique
 tuberculose;pneumonie maladie paludisme malaria rougeole variole choléra leucémie
@@ -8283,7 +8323,7 @@ tumeur;leucémie infection inflammation pancréas thyroïde chimiothérapie mala
 tumulte;vacarme agitation cohue fracas tourbillon bruit chaos silence
 tunnel;souterrain pont tronçon couloir corridor rail trou canal
 turc;arménien iranien russe égyptien bulgare azerbaïdjanais roumain irakien
-turquoise;bleu émeraude rose marron multicolore lagon jaune gris
+turquoise;bleu émeraude violet rose marron multicolore lagon jaune
 tutoyer;moquer flirter vexer insulter converser taquiner rapprocher parler
 tuyau;robinet tube bouchon entonnoir réservoir pompe trou seau
 tva;taxe facturer facture douane cotisation
@@ -8330,9 +8370,9 @@ ultime;véritable inévitable unique hypothétique tentative dernier première t
 ultrason;laser capteur scanner microscope aspirateur chirurgical robot plasma
 ultraviolet;gamma ozone spectre radiation microscope laser télescope lumière
 ultérieurement;prochainement éventuellement ensuite vraisemblablement rapidement séparément immédiatement probablement
-un;petit seul premier grand une ou nouveau véritable
+un;ce petit seul il premier grand une ou
 une;petite première nouvelle belle bonne sorte autre véritable
-uni;unir bleu coloré rayé distinct blanc gris union
+uni;unir bleu coloré rayé distinct blanc gris violet
 unification;réunification intégration réconciliation union unité fusion modernisation renaissance
 uniforme;képi insigne accoutrement costume habit habillé officier lisse
 unilatéral;formel spontané brutal contraignant définitif excessif asymétrique hâtif
@@ -8352,7 +8392,7 @@ uranium;nucléaire radioactif hélium combustible pétrole cobalt hydrogène rad
 urbain;rural citadin architectural contemporain culturel industriel territorial habitat
 urgent;impératif nécessaire besoin vital insuffisant évident important indispensable
 urine;vomi salive sang eau odeur flaque mucus sécrétion
-urne;cercueil tirelire enveloppe vote élection vase autel électeur
+urne;isoloir cercueil tirelire enveloppe vote élection vase autel
 urètre;anus intestin cathéter utérus abdomen urine gland muqueuse
 usage;utilisation habituel aspect utiliser vocabulaire équipement outil employer
 user;abuser employer utiliser outrepasser exercer forcer déployer épuiser
@@ -8453,7 +8493,7 @@ verseau;horoscope scorpion bélier
 verser;payer acquitter déposer remuer retirer condamner couvrir couler
 version;variante déclinaison nouvelle bêta configuration traduction sortie dernière
 verso;papier dos logo dépliant livret photocopie dessin
-vert;bleu rouge jaune blanc noir orange marron brun
+vert;bleu rouge jaune violet blanc noir orange marron
 vertical;horizontal diagonal oblique carré central linéaire compact diagonale
 vertigineux;fascinant inouï sinueux impressionnant périlleux fabuleux somptueux spectaculaire
 vertu;conformément bonté morale sagesse loi présomption charité prévaloir
@@ -8505,7 +8545,9 @@ village;hameau bourgade quartier pittoresque ville presbytère patelin rural
 ville;capitale région bourgade banlieue centre-ville province quartier commune
 vin;rosé champagne vignoble raisin whisky cognac bouteille vigne
 vinaigre;citron cidre sirop savon poivre ketchup sel miel
-vingtaine;douzaine centaine quarantaine millier trente dix huit trois
+vingt;trente quarante dix quinze cinquante soixante dix-huit cinq
+vingtaine;douzaine centaine quarantaine millier plusieurs trente quinze vingt
+violet;bleu rouge jaune vert rose marron gris noir
 vipère;serpent hyène panthère scorpion grenouille crapaud guêpe lézard
 virage;tournant freinage angle glissement rond-point saut cap changement
 virer;supprimer enlever retirer débarrasser bousiller casser balancer bannir
@@ -8573,11 +8615,12 @@ volupté;luxure douceur tendresse opulence voluptueux extase pureté beauté
 volé;perdu voler brûlé voleur abandonné confisquer cassé ruiné
 vomi;vomir urine moisi puant nausée crevé dégoûtant immonde
 vomir;vomi gerber nausée cracher baver avaler hurler pleurer
-vote;voter scrutin référendum suffrage élection sondage électeur dépouillement
-voter;vote élire participer décider approuver manifester demander référendum
+vote;voter scrutin référendum suffrage élection sondage isoloir électeur
+voter;vote élire participer décider isoloir approuver manifester demander
+votre;notre mon son leur ton vous propre chaque
 vouloir;croire penser dire cesser obliger préférer renoncer prétendre
 voulu;décidé réussi cru appris avoir vouloir fait fini
-vous;nous lui moi que donc qui falloir quand
+vous;nous lui cela moi que votre donc qui
 voyage;séjour voyager trajet voyageur excursion pèlerinage récit safari
 voyager;voyage transporter vivre embarquer emmener rêver parcourir découvrir
 voyageur;touriste pèlerin voyage randonneur vagabond visiteur passager écrivain
@@ -8617,13 +8660,13 @@ vêtir;habiller déguiser déshabiller nourrir vêtement habillé porter accoutr
 vœu;souhait exaucer pieux rêve désir solennel serment sentiment
 wagon;train locomotive rail camion fourgon chariot compartiment quai
 web;internet site média portfolio navigateur mobile serveur marketing
-week-end;dimanche samedi soir vendredi semaine mercredi lundi jeudi
+week-end;dimanche samedi soir vendredi semaine après-midi mercredi lundi
 western;polar cinéma mélodrame spaghetti film rock classique fantastique
 whisky;rhum cognac gin bourbon vodka vin spiritueux saké
 xénon;argon plasma lithium hydrogène gaz iode néon fluor
 xénophobe;xénophobie nationaliste nationalisme hypocrite paranoïaque patriote impérialiste cynique
 xénophobie;xénophobe nationalisme intolérance discrimination chauvinisme hostilité fanatisme méfiance
-y;où là si compris un et an
+y;il où on là ça si je ce
 yacht;voilier bateau navire paquebot luxueux trois-mâts canot cargo
 yang;yin yuan
 yaourt;muesli fromage lait mascarpone compote confiture concombre miel
@@ -8648,12 +8691,13 @@ zèbre;léopard guépard tigre éléphant lapin dinosaure mouton rhinocéros
 zénith;soleil apogée astre crépuscule équateur sommet éclipse sud
 zéro;repartir recommencer déchet égal défaut tolérance compteur degré
 âcre;amer aigre odeur amertume épicé puanteur jaunâtre rougeâtre
-âge;adolescence enfant âgé adolescent puberté mûr niveau maturité
+âge;adolescence adulte enfant âgé adolescent puberté mûr niveau
 âgé;adolescent veuf jeune vieillard aîné âge garçon célibataire
 âme;esprit conscience intellect humanité corps immortalité éternité bonté
 âne;chameau cheval éléphant mulet cochon poney mule mouton
 ânerie;blague bêtise stupidité plaisanterie absurdité bouse désinformation erreur
 âtre;cheminée poêle fourneau foyer feu chaudron autel réchauffer
+ça;on là je me si il te ce
 ère;époque millénaire révolution nouvelle décennie période transition génération
 ébauche;esquisse brouillon proposition esquisser inachevé encyclopédie idée biographie
 ébloui;stupéfait illuminé ému étonné surpris enchanté admiratif éblouir
@@ -8748,8 +8792,8 @@ zéro;repartir recommencer déchet égal défaut tolérance compteur degré
 élargissement;élargir extension intégration augmentation amélioration ouverture appauvrissement aménagement
 élasticité;rigidité souplesse élastique solidité épaisseur courbure efficacité légèreté
 élastique;élasticité souple lacet corde lisse tissu pantalon ficelle
-électeur;citoyen élection scrutin vote voter élu député politicien
-élection;réélection scrutin présidence assemblée élire élu vote proclamation
+électeur;citoyen candidat élection scrutin vote isoloir voter élu
+élection;réélection scrutin présidence assemblée élire élu vote candidat
 électricien;plombier technicien artisan mécanicien serrurier menuisier bricoleur soudeur
 électricité;énergie électrique potable eau chauffage gaz éolienne électricien
 électrique;électricité magnétique électronique acoustique chauffage énergie éolienne domestique
@@ -8766,7 +8810,7 @@ zéro;repartir recommencer déchet égal défaut tolérance compteur degré
 éloigné;proche éloigner loin éloignement isolé lointain distant opposé
 éloquence;rhétorique érudition habileté admirable élégance intelligence aisance orateur
 éloquent;convaincant admirable flatteur instructif paradoxal remarquable étonnant révélateur
-élu;élire président député maire élection nommé démocratiquement présidence
+élu;élire président député maire candidat élection nommé démocratiquement
 élève;enseignant enseignante professeur étudiant instituteur écolier institutrice lycéen
 élégance;légèreté simplicité subtilité audace insolence modernité aisance splendeur
 élégant;raffiné chic attrayant sobre luxueux intemporel décontracté séduisant
