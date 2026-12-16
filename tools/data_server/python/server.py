@@ -1,11 +1,42 @@
 from http.server import HTTPServer, BaseHTTPRequestHandler
 import json
 import urllib.parse
-from .csv_utils import EDITABLE_TABLES, merge_terms, publish_csv, reconcile_audio, recording_names
+from .csv_utils import (
+    EDITABLE_TABLES, merge_external_edits, merge_terms, publish_csv, reconcile_audio, recording_names,
+)
 from .config import OUTPUT_BASE, PROJECT_ROOT
 from .tts_core import CHIRP, LANGUAGES, generate_single_sentence, generate_single_term
 
 DATA_DIR = PROJECT_ROOT / "public/data"
+
+
+class EditorTables:
+    """Track what the local editor last submitted, independently of disk imports."""
+
+    def __init__(self, directory, sounds):
+        self.directory = directory
+        self.sounds = sounds
+        self.reset()
+
+    def reset(self):
+        self.previous = {
+            name: (self.directory / name).read_text(encoding="utf-8-sig")
+            for name in EDITABLE_TABLES
+        }
+
+    def save(self, filename, content, baseline=None):
+        path = self.directory / filename
+        current = path.read_text(encoding="utf-8-sig")
+        previous = self.previous[filename] if baseline is None else baseline
+        if not isinstance(previous, str) or not previous:
+            raise ValueError("Ungültige Ausgangstabelle.")
+        merged = merge_external_edits(filename, previous, content, current)
+        checked = reconcile_audio(filename, merged, self.sounds)
+        if path.read_text(encoding="utf-8-sig") != current:
+            raise ValueError(f"{filename} wurde während des Speicherns geändert.")
+        publish_csv(path, checked)
+        # A tab can continue working with its previous rows until the next reload.
+        self.previous[filename] = content
 
 
 class TTSHandler(BaseHTTPRequestHandler):
@@ -154,6 +185,7 @@ class TTSHandler(BaseHTTPRequestHandler):
                 raise ValueError("Ein JSON-Objekt wird erwartet.")
             if parsed.path == "/merge/terms":
                 target = merge_terms(DATA_DIR, data.get("term_ids"))
+                self.server.tables.reset()
                 self._send_json({"success": True, "target_id": target})
                 return
             filename = data.get("filename")
@@ -161,7 +193,7 @@ class TTSHandler(BaseHTTPRequestHandler):
             if filename not in EDITABLE_TABLES or not isinstance(content, str) or not content:
                 raise ValueError("Ungültige Kurstabelle.")
             path = DATA_DIR / filename
-            publish_csv(path, reconcile_audio(filename, content, OUTPUT_BASE))
+            self.server.tables.save(filename, content, data.get("baseline"))
             self._send_json({"success": True, "path": str(path)})
         except ValueError as error:
             self._send_json({"success": False, "error": str(error)}, 400)
@@ -173,6 +205,7 @@ class TTSHandler(BaseHTTPRequestHandler):
 
 def run_server(port: int = 3001):
     server = HTTPServer(("localhost", port), TTSHandler)
+    server.tables = EditorTables(DATA_DIR, OUTPUT_BASE)
     print(f"TTS Server läuft auf http://localhost:{port}")
     print(f"Projekt-Root: {PROJECT_ROOT}")
     print(f"Output: {OUTPUT_BASE}")

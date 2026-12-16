@@ -4,6 +4,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from .csv_utils import merge_terms, reconcile_audio, recording_names
+from .server import EditorTables
 
 
 class CourseTableTest(unittest.TestCase):
@@ -39,6 +40,48 @@ class CourseTableTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 merge_terms(self.directory, ids)
         self.assertEqual(set(self.files), {p.name for p in self.directory.iterdir()})
+
+    def test_audio_approval_from_open_tab_keeps_imports_across_multiple_saves(self):
+        path = self.directory / "terms.csv"
+        before = "id;lang;term_text;has_audio\n1;fr;lire;false\n2;de;lesen;false\n"
+        path.write_text(before)
+        tables = EditorTables(self.directory, self.directory)
+        extra = "3;fr;trois;false\n"
+        path.write_text(before + extra)
+        (self.directory / "term_fr1.mp3").write_bytes(b"fixture")
+        approved = before.replace("lire;false", "lire;true")
+        tables.save(path.name, approved)
+        self.assertEqual(path.read_text(), approved + extra)
+        revised = approved.replace("lesen", "vorlesen")
+        tables.save(path.name, revised)
+        self.assertEqual(path.read_text(), revised + extra)
+        tables.save(path.name, revised + extra)
+        self.assertEqual(path.read_text(), revised + extra)
+
+    def test_parallel_translation_changes_keep_additions_and_explicit_removals(self):
+        tables = EditorTables(self.directory, self.directory)
+        path = self.directory / "term_links.csv"
+        path.write_text(self.files[path.name] + "4;5;\n")
+        tables.save(path.name, self.files[path.name].replace("2;3;\n", "") + "6;7;\n")
+        self.assertEqual(path.read_text(), "fr_id;de_id;priority\n1;3;1\n4;5;\n6;7;\n")
+
+    def test_first_edit_after_reload_can_change_an_imported_row(self):
+        path = self.directory / "sentences.csv"
+        tables = EditorTables(self.directory, self.directory)
+        imported = self.files[path.name] + "3;Salut !;Hallo!\n"
+        path.write_text(imported)
+        updated = imported.replace("Hallo!", "Hi!")
+        tables.save(path.name, updated, baseline=imported)
+        self.assertIn("3;Salut !;Hi!", path.read_text())
+
+    def test_parallel_edit_of_same_row_never_overwrites_disk(self):
+        tables = EditorTables(self.directory, self.directory)
+        path = self.directory / "sentences.csv"
+        external = self.files[path.name].replace("viens", "pars")
+        path.write_text(external)
+        with self.assertRaisesRegex(ValueError, "Parallel"):
+            tables.save(path.name, self.files[path.name].replace("viens", "cours"))
+        self.assertEqual(path.read_text(), external)
 
     def test_index_includes_unapproved_audio_and_saving_preserves_it(self):
         names = {"term_de4.mp3", "fr1.mp3", "de1.mp3"}

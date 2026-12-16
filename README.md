@@ -8,7 +8,7 @@ Für die wichtigsten Verben öffne **Üben** und wähle im Menü **Gemischt** di
 
 ## Wortschatz und Quellen
 
-Der Kurs umfasst 10.000 französische Einträge, 8.590 deutsche Einträge und 9.214 zweisprachige Beispielsätze. Unter den französischen Einträgen sind 1.899 Verben. Mitgezählt sind Ausdrücke, reflexive Varianten und unterschiedliche Bedeutungen. Die Auswahl orientiert sich an der Häufigkeit in Filmen und Büchern und daran, ob sich ein passendes Satzpaar finden ließ. Die Niveaustufen sind grobe Schätzungen. Kurze Wörter und ganze Wendungen kannst du auch dann nachschlagen, wenn sie sich nicht als einzelne Lücke eignen.
+Der Kurs umfasst 10.111 französische Einträge, 8.700 deutsche Einträge und 9.346 zweisprachige Beispielsätze. Unter den französischen Einträgen sind 1.901 Verben. Mitgezählt sind Ausdrücke, reflexive Varianten und unterschiedliche Bedeutungen. Die Auswahl orientiert sich an der Häufigkeit in Filmen und Büchern und daran, ob sich ein passendes Satzpaar finden ließ. Die Niveaustufen sind grobe Schätzungen. Kurze Wörter und ganze Wendungen kannst du auch dann nachschlagen, wenn sie sich nicht als einzelne Lücke eignen.
 
 Für den erweiterten Wortschatz wurden [Lexique 3.83](https://www.lexique.org/databases/Lexique383/), [WikDict](https://www.wikdict.com/de-fr/) mit Daten aus Wiktionary sowie deutsche [Nomen](https://github.com/gambolputty/german-nouns) und [Verbformen](https://github.com/viorelsfetea/german-verbs-database) verwendet. Die bearbeiteten Wörterbuchdaten stehen unter [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
@@ -92,7 +92,9 @@ Für die Verb-Packs gib dem französischen Eintrag die Wortart **Verb** und das 
 
 ### Automatisches Speichern
 
-Nach einer halben Sekunde Eingabepause speichert der Editor die geänderten Tabellen. Warte vor dem Schließen oben auf **Gespeichert**. Bei einem Fehler bleiben die Änderungen im offenen Tab und der Editor versucht es nach fünf Sekunden erneut. Bearbeite die Daten in nur einem Tab, weil der Server jeweils die gesamte geänderte Tabelle ersetzt.
+Nach einer halben Sekunde Eingabepause speichert der Editor die geänderten Tabellen. Warte vor dem Schließen oben auf **Gespeichert**. Bei einem Fehler bleiben die Änderungen im offenen Tab und der Editor versucht es nach fünf Sekunden erneut. Arbeite immer nur in einem Editor-Tab.
+
+Wenn während der Bearbeitung weitere Einträge in die CSV-Dateien importiert werden, behält der Datenserver sie beim Speichern anderer Zeilen bei. Bei unterschiedlichen Änderungen an derselben Zeile wird der Speichervorgang abgebrochen. Sichere in diesem Fall deine Eingabe vor dem Neuladen. Lade nach einem Import den gespeicherten Editor neu, bevor du weitere Wörter oder Sätze anlegst, damit er die neuen IDs kennt.
 
 Änderungen an CSV-Dateien, Zeichnungen und Aufnahmen lösen keinen automatischen Seitenreload aus. Lade eine bereits geöffnete Lern-App einmal manuell neu, um den aktualisierten Kurs einzulesen.
 

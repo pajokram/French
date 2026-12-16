@@ -8,6 +8,7 @@ export class EditorAutosave implements OnDestroy {
   private readonly store = inject(EditorStore);
   private readonly files = computed(() => this.store.exportCSVs());
   private readonly saved = signal<Tables | null>(null);
+  private readonly unsynced = new Set<string>();
   private timer?: ReturnType<typeof setTimeout>;
   private writing?: Promise<boolean>;
   private destroyed = false;
@@ -37,6 +38,8 @@ export class EditorAutosave implements OnDestroy {
     this.saved.set(null);
     await this.store.loadAll();
     this.saved.set(this.files());
+    this.unsynced.clear();
+    for (const name of Object.keys(this.files())) this.unsynced.add(name);
     this.reloadRequired.set(false);
     this.error.set(null);
   }
@@ -65,13 +68,17 @@ export class EditorAutosave implements OnDestroy {
   private async writeChanges(): Promise<boolean> {
     while (this.dirty().length) {
       const [filename, content] = this.dirty()[0];
+      // On the first save after loading, the server needs the exact version
+      // this tab opened. Later saves use the previous successful submission.
+      const baseline = this.unsynced.has(filename) ? this.saved()?.[filename] : undefined;
       try {
         const response = await fetch(DATA_SERVER + '/save/csv', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ filename, content }),
+          body: JSON.stringify({ filename, content, baseline }),
         });
         if (!response.ok || !(await response.json()).success) throw new Error(filename);
+        this.unsynced.delete(filename);
         this.saved.update((files) => ({ ...files, [filename]: content }));
       } catch (error) {
         const hint =

@@ -162,6 +162,11 @@ describe('Automatisches Speichern im lokalen Editor', () => {
     finish(Response.json({ success: true }));
     expect(await writing).toBeTrue();
     expect(request).toHaveBeenCalledTimes(2);
+    const [first, second] = request.calls
+      .allArgs()
+      .map(([, opts]) => JSON.parse(String(opts?.body)));
+    expect(first.baseline).toContain(';jour;');
+    expect(second.baseline).toBeUndefined();
     expect(String(request.calls.mostRecent().args[1]?.body)).toContain(';jour;');
     expect(save.dirty()).toEqual([]);
   });

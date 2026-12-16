@@ -57,6 +57,49 @@ def _encode(columns, rows):
     return output.getvalue()
 
 
+def merge_external_edits(filename: str, previous: str, submitted: str, current: str) -> str:
+    """Keep parallel imports when the single editor tab saves its older snapshot."""
+    if current == previous or current == submitted:
+        return submitted
+
+    # Rows are identified by ID, or by the full relation excluding its priority.
+    key_size = {"term_links.csv": 2, "term_relations.csv": 3, "exercise_overrides.csv": 2}
+    size = key_size.get(filename, 1)
+    columns = next(csv.reader(io.StringIO(current), delimiter=";"))
+
+    def indexed(content):
+        reader = csv.reader(io.StringIO(content), delimiter=";", strict=True)
+        if next(reader, None) != columns:
+            raise ValueError(f"Geänderte Spalten in {filename}.")
+        rows = {}
+        for row in reader:
+            key = tuple(row[:size])
+            if len(row) != len(columns) or key in rows:
+                raise ValueError(f"Ungültige oder doppelte Zeile in {filename}: {key}")
+            rows[key] = row
+        return rows
+
+    base = indexed(previous)
+    result = indexed(current)
+    incoming = indexed(submitted)
+    for key in [*incoming, *(base.keys() - incoming.keys())]:
+        old, edit, disk = base.get(key), incoming.get(key), result.get(key)
+        if edit == old or edit == disk:
+            continue
+        if disk != old:
+            raise ValueError(f"Parallel geänderte Zeile in {filename}: {key}")
+        if edit is None:
+            del result[key]
+        else:
+            result[key] = edit
+
+    output = io.StringIO()
+    writer = csv.writer(output, delimiter=";", lineterminator="\n")
+    writer.writerow(columns)
+    writer.writerows(result.values())
+    return output.getvalue()
+
+
 def recording_names(sounds: Path) -> set[str]:
     return {
         path.name for path in sounds.glob("*.mp3")
