@@ -15,21 +15,7 @@
     >
       {{ trainer.mode() === 'de-fr' ? 'DE → FR' : 'FR → DE' }} <mat-icon>swap_horiz</mat-icon>
     </button>
-    <select
-      aria-label="Auswahl für neue Packs"
-      title="Auswahl für neue Packs"
-      class="h-10 min-w-0 rounded-xl border border-neutral-300 bg-white px-2 text-base font-semibold sm:text-sm"
-      #level
-      (change)="trainer.changeLevel(level.value)"
-    >
-      <option value="" [selected]="!trainer.learning.level()">Gemischt</option>
-      <option value="verbs" [selected]="trainer.learning.level() === 'verbs'">Grundverben</option>
-      @for (option of levels; track option.id) {
-        <option [value]="option.id" [selected]="trainer.learning.level() === option.id">
-          {{ option.label }}
-        </option>
-      }
-    </select>
+    <path-chooser />
   }
 </div>
 @if (trainer.round().length) {
@@ -64,8 +50,12 @@
         class="mb-2 flex items-center justify-between gap-3 text-sm text-neutral-600 [@media(max-height:600px)]:hidden"
       >
         <span class="min-w-0 truncate italic">{{
-          trainer.course().topics.get(g.term.id)?.join(' · ') ||
-            (g.term.category ? categories[g.term.category] : 'Vokabel')
+          g.wordOnly
+            ? 'Wortkarte · Lesewortschatz'
+            : trainer
+                .course()
+                .topics.get(g.term.lang === 'fr' ? g.term.id : g.cue.id)
+                ?.join(' · ') || (g.term.category ? categories[g.term.category] : 'Vokabel')
         }}</span>
         <span class="shrink-0 text-xs font-bold"
           >{{ g.cue.lang.toUpperCase() }} → {{ g.term.lang.toUpperCase() }}</span
@@ -97,12 +87,18 @@
           >
             <mat-icon>done_all</mat-icon>
           </span>
-          <h1 class="text-2xl font-bold">{{ special() || 'Pack' }} geschafft!</h1>
+          <h1 class="text-2xl font-bold">
+            {{ retry() ? 'Noch einmal üben' : (special() || 'Pack') + ' geschafft!' }}
+          </h1>
           <p class="text-neutral-600">
             {{ trainer.score() }} von {{ trainer.round().length }} direkt richtig
           </p>
           @if (!special() && !hasNextPack() && trainer.state().finished) {
             <p class="font-bold">Du hast alle Packs dieser Auswahl geschafft!</p>
+          } @else if (retry()) {
+            <p class="text-sm text-neutral-600">
+              Übe die offenen Wörter, bis du sie direkt richtig löst.
+            </p>
           }
         </div>
         <div
@@ -132,7 +128,7 @@
               "
               (click)="trainer.openPack(trainer.packIndex())"
             >
-              <mat-icon>replay</mat-icon> Pack wiederholen
+              <mat-icon>replay</mat-icon> {{ retry() ? 'Offene Wörter üben' : 'Pack wiederholen' }}
             </button>
             @if (hasNextPack()) {
               <button
@@ -141,6 +137,13 @@
                 (click)="trainer.openPack(trainer.state().current)"
               >
                 Nächstes Pack <mat-icon>arrow_forward</mat-icon>
+              </button>
+            } @else if (trainer.state().finished && trainer.nextStage()) {
+              <button
+                class="bg-amber-300 hover:bg-amber-200"
+                (click)="trainer.changeLevel(trainer.nextStage()!.id)"
+              >
+                Weiter zu „{{ trainer.nextStage()!.label }}“ <mat-icon>arrow_forward</mat-icon>
               </button>
             }
           }

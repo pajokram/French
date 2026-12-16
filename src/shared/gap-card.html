@@ -5,7 +5,16 @@
   [class]="preview() ? 'h-[440px]' : 'h-full'"
 >
   <div class="flex min-h-0 items-center gap-3">
-    <card-illustration class="size-[clamp(3rem,16cqw,6rem)]" [file]="ex.row.image" />
+    @if (g.wordOnly) {
+      <span
+        class="grid size-12 shrink-0 place-items-center rounded-xl bg-amber-300"
+        aria-label="Wortkarte"
+      >
+        <mat-icon>menu_book</mat-icon>
+      </span>
+    } @else {
+      <card-illustration class="size-[clamp(3rem,16cqw,6rem)]" [file]="ex.row.image" />
+    }
     <div
       class="flex min-w-0 flex-1 max-h-[50cqh] flex-col justify-center-safe gap-4 overflow-y-auto [@media(max-height:740px)]:gap-1.5"
     >
@@ -56,7 +65,7 @@
             }
           </div>
           <div class="size-9 shrink-0">
-            @if (lang === source() || done()) {
+            @if (!g.wordOnly && (lang === source() || done())) {
               <recording-button
                 [src]="sentenceRecording(ex.row, lang)"
                 [label]="'Satz anhören ' + lang"
@@ -150,7 +159,7 @@
       @if (!preview() && !result()) {
         <small>Zur Wiederholung in 10 Minuten vorgemerkt.</small>
       }
-      @if (!preview()) {
+      @if (!preview() && !g.wordOnly) {
         <sentence-credit [sentenceId]="ex.row.id" />
       }
     </div>

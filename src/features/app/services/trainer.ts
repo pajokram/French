@@ -5,6 +5,7 @@ import { loadCourse } from '../../../shared/course-files';
 import { TermRow } from '../../../shared/contract/contract';
 import { Voice } from '../../../shared/voice';
 import { editorLink } from '../../../shell/editor-routes';
+import { stages, pathProgress } from './learning-path';
 import { Learning, planRound } from './learning';
 import { filterPackGaps, parsePackFilter, makePacks, packState, pending } from './packs';
 
@@ -65,13 +66,32 @@ export class Trainer implements OnDestroy {
     return this.course().gaps.filter((g) => !g.disabled && history[g.term.id]?.due <= now);
   });
   readonly vocabulary = computed(() => vocabularyFor(this.course(), this.learning.vocabulary()));
+  readonly stage = computed(() => stages.find((s) => s.id === this.learning.level()));
+  readonly direction = computed(() => (this.mode() === 'de-fr' ? 'fr' : 'de'));
+  readonly path = computed(() => {
+    const { gaps, readingOrder } = this.course();
+    const lang = this.direction();
+    return pathProgress(
+      gaps.filter((g) => g.term.lang === lang),
+      readingOrder,
+      this.learning.seen(),
+    );
+  });
+  readonly nextStage = computed(() => {
+    const index = this.path().findIndex((s) => s.id === this.stage()?.id);
+    return index < 0
+      ? undefined
+      : this.path()
+          .slice(index + 1)
+          .find((s) => s.done < s.total);
+  });
   readonly packs = computed(() => {
-    const level = this.learning.level();
-    const gaps = this.course().gaps;
+    const { gaps, readingOrder } = this.course();
     return makePacks(
-      filterPackGaps(gaps, level),
-      this.mode() === 'de-fr' ? 'fr' : 'de',
+      filterPackGaps(gaps, this.learning.level(), readingOrder),
+      this.direction(),
       this.learning.packSeed(),
+      this.stage() ? readingOrder : undefined,
     );
   });
   readonly state = computed(() => packState(this.packs(), this.learning.seen()));
@@ -156,7 +176,8 @@ export class Trainer implements OnDestroy {
   }
 
   private begin(pool: Gap[], kind: RoundKind) {
-    const round = planRound(pool, this.learning.history(), Date.now());
+    const history = this.learning.history();
+    const round = planRound(pool, history, Date.now(), kind === 'Pack' && !!this.stage());
     if (!round.length) return;
     this.navigate('Üben');
     this.kind.set(kind);
@@ -180,7 +201,12 @@ export class Trainer implements OnDestroy {
 
   solve(gap: Gap) {
     this.solved.set(true);
-    if (this.kind() === 'Pack') this.learning.complete(gap.term.id);
+    if (this.kind() !== 'Pack') return;
+    if (this.stage() && !this.learning.history()[gap.term.id]?.streak) {
+      this.learning.addWord(gap.term.id);
+      return;
+    }
+    this.learning.complete(gap.term.id);
   }
 
   grade(gap: Gap, ok: boolean) {

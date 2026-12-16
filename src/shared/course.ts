@@ -1,6 +1,6 @@
 import { Lang, SentenceRow, TermLinkRow, TermRow } from './contract/contract';
 import { createSearch } from './course-search';
-import { fold } from './term-display';
+import { articlePrefix, fold } from './term-display';
 import {
   parseSentenceMarkup,
   previewSegments,
@@ -19,6 +19,7 @@ export interface Relation {
 export interface Extras {
   relations: Relation[];
   disabled: string[];
+  reading?: Map<number, string>;
 }
 
 export interface Part {
@@ -47,6 +48,7 @@ export interface Example {
   de: ReturnType<typeof side>;
 }
 export interface Gap {
+  wordOnly?: boolean;
   key: string;
   example: Example;
   term: TermRow;
@@ -55,6 +57,37 @@ export interface Gap {
   before: string;
   after: string;
   disabled: boolean;
+}
+
+// Reading cards reuse the letter exercise. Their negative keys never enter the
+// sentence index, source list, editor exports or audio catalogue.
+function readingCard(fr: TermRow, de: TermRow): Gap[] {
+  const display = (term: TermRow) => {
+    const word = term.term_text.replace(/[{}]/g, '');
+    const ref = { id: term.id, text: word };
+    const article = articlePrefix(term);
+    return {
+      parts: article ? [{ text: article }, ref] : [ref],
+      text: article + word,
+      refs: [ref],
+      unlinkedCount: 0,
+    };
+  };
+  const french = display(fr);
+  const german = display(de);
+  const row = { id: -fr.id, fr: french.text, de: german.text };
+  const example = { row, fr: french, de: german };
+  return [fr, de].map((term) => ({
+    wordOnly: true,
+    key: row.id + '/' + term.id,
+    term,
+    cue: term === fr ? de : fr,
+    example,
+    answer: example[term.lang].refs[0].text,
+    before: articlePrefix(term),
+    after: '',
+    disabled: false,
+  }));
 }
 
 // Alternatives, repeated references and phrases remain navigable examples.
@@ -158,6 +191,19 @@ export function buildCourse(
       }
     }
   }
+  const readingOrder = new Map<number, number>();
+  for (const [id, variants] of extras.reading ?? []) {
+    if (byId.get(id)?.lang !== 'fr') continue;
+    readingOrder.set(id, readingOrder.size);
+    if (variants) {
+      forms.set(id, [...new Set([...(forms.get(id) ?? []), ...fold(variants).split(' ')])]);
+    }
+  }
+  for (const fr of terms) {
+    if (fr.lang !== 'fr' || !fr.tags?.includes('Lesewortschatz') || examples.has(fr.id)) continue;
+    const de = translations.get(fr.id)?.[0];
+    if (de?.term_text && fr.term_text) gaps.push(...readingCard(fr, de));
+  }
   // A translation shares its partner's topics without duplicating them in the CSV.
   const topics = new Map(
     terms.map((t) => [
@@ -175,6 +221,7 @@ export function buildCourse(
   );
   return {
     byId,
+    readingOrder,
     translations,
     related,
     examples,

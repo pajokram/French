@@ -146,6 +146,8 @@
               </article>
               <sentence-credit [sentenceId]="ex.row.id" />
             </section>
+          } @else if (t.tags?.includes('Lesewortschatz')) {
+            <p class="mt-4 text-neutral-600">Als Wortkarte ohne Beispielsatz üben.</p>
           } @else {
             <p class="mt-4 text-neutral-600">Noch kein Beispielsatz vorhanden.</p>
           }

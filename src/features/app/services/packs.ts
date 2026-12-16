@@ -1,23 +1,7 @@
 import { Lang } from '../../../shared/contract/contract';
-import { Level, parseLevel } from '../../../shared/levels';
 import { Gap } from '../../../shared/course';
-
-export type PackFilter = Level | 'verbs';
-export function parsePackFilter(value: unknown): PackFilter | undefined {
-  return value === 'verbs' ? value : parseLevel(value);
-}
-
-// In both directions it is the French word that determines the verb collection.
-export function filterPackGaps(gaps: Gap[], filter?: PackFilter) {
-  if (!filter) return gaps;
-  if (filter === 'verbs') {
-    return gaps.filter(({ term, cue }) => {
-      const french = term.lang === 'fr' ? term : cue;
-      return french.category === 'verb' && french.tags?.includes('Grundverben');
-    });
-  }
-  return gaps.filter((gap) => gap.term.level === filter);
-}
+import { frenchTerm } from './learning-path';
+export { filterPackGaps, parsePackFilter, type PackFilter } from './learning-path';
 
 export const packSize = 8;
 export interface Pack {
@@ -53,12 +37,23 @@ function shuffleIds(ids: number[], seed: number) {
   }
 }
 
-export function makePacks(gaps: Gap[], lang: Lang, seed?: number): Pack[] {
+export function makePacks(
+  gaps: Gap[],
+  lang: Lang,
+  seed?: number,
+  order?: ReadonlyMap<number, number>,
+): Pack[] {
   const byWord = groupByWord(gaps, lang);
   const packs: Pack[] = [];
   const open: { pack: Pack; reserved: Set<string> }[] = [];
   const ids = [...byWord.keys()].sort((a, b) => a - b);
-  if (seed !== undefined) shuffleIds(ids, seed);
+  if (order) {
+    const ranks = new Map<number, number>();
+    for (const [id, variants] of byWord) {
+      ranks.set(id, Math.min(...variants.map((g) => order.get(frenchTerm(g).id) ?? Infinity)));
+    }
+    ids.sort((a, b) => ranks.get(a)! - ranks.get(b)! || a - b);
+  } else if (seed !== undefined) shuffleIds(ids, seed);
   for (const id of ids) {
     const options = byWord.get(id)!;
     // Reserve all variants together so even a resumed pack cannot reuse an earlier sentence.

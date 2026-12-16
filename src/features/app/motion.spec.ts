@@ -189,6 +189,21 @@ describe('Übergänge der Lern-App', () => {
     expect(find('gap-card')).toBeTruthy();
   });
 
+  it('öffnet den Lernweg erst auf Wunsch und behält bei gleicher Auswahl die aktuelle Karte', () => {
+    const { trainer, load, render, find } = setup(true);
+    load();
+    const card = trainer.current();
+    find('path-chooser button').click();
+    render();
+    const dialog = find('path-chooser dialog') as HTMLDialogElement;
+    expect(dialog.open).toBeTrue();
+    expect(dialog.textContent).toContain('Umgangssprache');
+    dialog.querySelector<HTMLButtonElement>('button[aria-pressed=true]')!.click();
+    render();
+    expect(dialog.open).toBeFalse();
+    expect(trainer.current()).toBe(card);
+  });
+
   it('setzt ein bekanntes Pack direkt ohne Packmenü und PDF-Download fort', () => {
     const { find, load } = setup(false);
     load();

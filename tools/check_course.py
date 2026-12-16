@@ -80,7 +80,25 @@ def check():
             if refs.intersection(links[key]):
                 examples.add(key)
 
-    missing = terms.keys() - examples
+    # A reading card is an explicit, bilingual alternative to a sentence pair.
+    # A tag alone must never mask a missing translation or a broken sentence.
+    cards = set()
+    for key, term in terms.items():
+        if term["lang"] != "fr" or "Lesewortschatz" not in term["tags"].split(","):
+            continue
+        if key in examples:
+            continue
+        if len(links[key]) != 1:
+            raise ValueError(f"Wortkarte {key} braucht genau eine Übersetzung")
+        partner = next(iter(links[key]))
+        for word in (key, partner):
+            if not re.fullmatch(r"[^\W\d_]+(?:-[^\W\d_]+)*", terms[word]["term_text"]):
+                raise ValueError(f"Ungeeignete Wortkarte {word}")
+        cards.add(key)
+        if "Lesewortschatz" in terms[partner]["tags"].split(","):
+            cards.add(partner)
+
+    missing = terms.keys() - examples - cards
     if missing:
         ids = ", ".join(sorted(missing, key=int)[:20])
         raise ValueError(f"{len(missing)} Einträge ohne verknüpftes Satzpaar. Wort-IDs: {ids}")
@@ -101,6 +119,7 @@ def check():
     print(f"{counts['fr']} FR · {counts['de']} DE · {len(sentences)} Satzpaare")
     print(f"{len(verbs)} französische Verben, davon {len(basic)} Grundverben")
     print(f"{len(examples)} Einträge mit beidseitig verknüpften Beispielen")
+    print(f"{sum(terms[k]['lang'] == 'fr' for k in cards)} französische Lesekarten")
 
 
 if __name__ == "__main__":

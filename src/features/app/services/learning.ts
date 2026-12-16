@@ -84,7 +84,7 @@ export function grade(
 }
 
 // Mixed rounds (collection and reviews) can also contain both directions of the same sentence.
-export function planRound(pool: Gap[], history: History, now: number) {
+export function planRound(pool: Gap[], history: History, now: number, guided = false) {
   const options = groupByWord(shuffled(pool));
   const priority = (id: number) => history[id]?.due ?? now;
   const ids = [...options.keys()].sort((a, b) => priority(a) - priority(b));
@@ -96,6 +96,10 @@ export function planRound(pool: Gap[], history: History, now: number) {
     const candidates = options.get(id)!;
     const last = history[id]?.lastSentence;
     const repeated = (gap: Gap) => Number(gap.example.row.id === last);
+    if (guided && !history[id]?.streak) {
+      const length = (g: Gap) => g.example.fr.text.length + g.example.de.text.length;
+      candidates.sort((a, b) => length(a) - length(b));
+    }
     candidates.sort((a, b) => repeated(a) - repeated(b));
     const free = candidates.find((gap) => !assigned.has(exampleKey(gap)));
     if (free) {
@@ -178,7 +182,7 @@ export class Learning {
     } catch {
       this.unavailable.set(true);
     }
-    return { history: {}, vocabulary: [], seen: [] };
+    return { history: {}, vocabulary: [], seen: [], level: 'start' };
   }
 
   private save(profile: Profile) {

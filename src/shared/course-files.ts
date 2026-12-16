@@ -16,14 +16,16 @@ export async function loadCourse(mode: 'app' | 'editor' = 'app') {
   const editor = mode === 'editor';
   const base = editor ? '/data/' : 'data/';
   const read = (file: string, header: string) => readFile(base, file, header, editor);
-  const [terms, links, sentences, relations, overrides] = await Promise.all([
+  const [terms, links, sentences, relations, overrides, reading] = await Promise.all([
     read('terms.csv', 'id;lang;term_text').then(parseTerms),
     read('term_links.csv', 'fr_id;de_id').then(parseLinks),
     read('sentences.csv', 'id;unit_id;fr;de').then(parseSentences),
     read('term_relations.csv', 'source;target;kind').then(parseCSV),
     read('exercise_overrides.csv', 'sentence;term').then(parseCSV),
+    editor ? [] : read('reading.csv', 'fr_id;forms').then(parseCSV),
   ]);
   const extras: Extras = {
+    reading: new Map(reading.map((r) => [+r['fr_id'], r['forms']])),
     relations: relations.map((r) => ({
       source: +r['source'],
       target: +r['target'],

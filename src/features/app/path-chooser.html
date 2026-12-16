@@ -1,0 +1,112 @@
+<button
+  type="button"
+  class="flex h-11 max-w-full items-center gap-2 rounded-xl bg-amber-300 px-3 text-left hover:bg-amber-200"
+  aria-haspopup="dialog"
+  (click)="visible.set(true)"
+>
+  <mat-icon class="shrink-0">route</mat-icon>
+  <span class="min-w-0">
+    <span class="block text-[11px] leading-4"
+      >Lernweg
+      @if (trainer.pack()) {
+        · {{ trainer.packIndex() + 1 }} / {{ trainer.packs().length }}
+      }
+    </span>
+    <span class="block truncate text-sm font-bold">{{ title() }}</span>
+  </span>
+  <mat-icon class="shrink-0">expand_more</mat-icon>
+</button>
+@if (visible()) {
+  <dialog
+    #picker
+    (close)="visible.set(false)"
+    appDialogMotion
+    aria-labelledby="path-heading"
+    class="m-auto w-[min(94%,500px)] overflow-hidden rounded-3xl border border-neutral-200 bg-white text-neutral-950 backdrop:bg-black/35"
+  >
+    <div class="flex max-h-[88dvh] flex-col">
+      <header class="flex items-center justify-between px-5 pt-4">
+        <h1 id="path-heading" class="text-xl font-bold">Dein Lernweg</h1>
+        <button
+          type="button"
+          class="grid size-10 place-items-center rounded-xl hover:bg-neutral-100"
+          aria-label="Schließen"
+          (click)="picker.close()"
+        >
+          <mat-icon>close</mat-icon>
+        </button>
+      </header>
+      <div class="min-h-0 overflow-y-auto overscroll-contain px-5 pb-5 text-sm">
+        <p class="mb-3 text-neutral-600">
+          Steig auf deiner Stufe ein. Die Niveaus sind Richtwerte. Nach jedem Pack übst du noch
+          einmal, was dir schwerfiel.
+        </p>
+        <div class="space-y-1">
+          @for (step of trainer.path(); track step.id; let i = $index) {
+            <button
+              type="button"
+              class="flex w-full items-center gap-3 rounded-xl px-2.5 py-2 text-left enabled:hover:bg-neutral-100 aria-pressed:bg-amber-100 aria-pressed:hover:bg-amber-100 disabled:opacity-40"
+              [attr.aria-pressed]="step.id === current()"
+              [disabled]="!step.total"
+              (click)="choose(picker, step.id)"
+            >
+              <span
+                class="grid size-8 shrink-0 place-items-center rounded-full bg-neutral-100 text-sm font-bold"
+                [class]="step.id === current() ? 'bg-amber-300!' : ''"
+              >
+                @if (step.total && step.done === step.total) {
+                  <mat-icon>done</mat-icon>
+                } @else {
+                  {{ i + 1 }}
+                }
+              </span>
+              <span class="min-w-0 flex-1">
+                <span class="flex flex-wrap items-baseline justify-between gap-x-1">
+                  <strong
+                    >{{ step.label }}
+                    <small class="font-medium text-neutral-600">{{ step.level }}</small></strong
+                  >
+                  <span class="text-xs tabular-nums text-neutral-600"
+                    >{{ step.done }} / {{ step.total }}</span
+                  >
+                </span>
+                <span class="block text-xs text-neutral-600">{{ step.hint }}</span>
+                <progress
+                  class="mt-1 block h-1 w-full overflow-hidden rounded-full accent-amber-400"
+                  [attr.aria-label]="step.label"
+                  [value]="step.done"
+                  [max]="step.total || 1"
+                ></progress>
+              </span>
+            </button>
+          }
+        </div>
+        <h2 class="mb-2 mt-4 font-bold">Gezielt üben</h2>
+        <div class="flex flex-wrap gap-1.5">
+          @for (choice of collections; track choice.id) {
+            <button
+              class="rounded-xl border border-neutral-300 px-3 py-2 font-semibold hover:bg-neutral-100 aria-pressed:bg-amber-300"
+              [attr.aria-pressed]="current() === choice.id"
+              (click)="choose(picker, choice.id)"
+            >
+              {{ choice.label }}
+            </button>
+          }
+        </div>
+        <p class="mt-1 text-xs text-neutral-600">Umgangssprache enthält auch derbe Ausdrücke.</p>
+        <h2 class="mb-2 mt-4 font-bold">Zufällige Packs</h2>
+        <div class="flex flex-wrap gap-1.5">
+          @for (choice of filters; track choice.id) {
+            <button
+              class="rounded-xl border border-neutral-300 px-3 py-2 font-semibold hover:bg-neutral-100 aria-pressed:bg-amber-300"
+              [attr.aria-pressed]="current() === choice.id"
+              (click)="choose(picker, choice.id)"
+            >
+              {{ choice.label }}
+            </button>
+          }
+        </div>
+      </div>
+    </div>
+  </dialog>
+}

@@ -1,4 +1,4 @@
-import { levels } from '../../shared/levels';
+import { PathChooser } from './path-chooser';
 import { Component, computed, inject, output } from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
 import { EnterMotion } from '../../shared/motion';
@@ -9,7 +9,7 @@ import { Trainer } from './services/trainer';
 
 @Component({
   selector: 'app-practice',
-  imports: [GapCard, PackPreview, MatIcon, EnterMotion],
+  imports: [GapCard, PackPreview, MatIcon, EnterMotion, PathChooser],
   templateUrl: './practice.html',
   host: {
     '(document:keydown)': 'onEnter($event)',
@@ -20,7 +20,12 @@ export class PracticeComponent {
   readonly trainer = inject(Trainer);
   readonly openWord = output<number>();
   readonly categories = categories;
-  readonly levels = levels;
+  readonly retry = computed(
+    () =>
+      !this.special() &&
+      !!this.trainer.stage() &&
+      this.trainer.pack()?.ids.some((id) => !this.trainer.learning.seen().has(id)),
+  );
   readonly special = computed(() => (this.trainer.kind() === 'Pack' ? '' : this.trainer.kind()));
 
   readonly hasNextPack = computed(
@@ -54,6 +59,9 @@ export class PracticeComponent {
     if (this.trainer.preview()) {
       event.preventDefault();
       this.trainer.startQuestions();
+    } else if (!this.trainer.current() && this.retry()) {
+      event.preventDefault();
+      this.trainer.openPack(this.trainer.packIndex());
     } else if (!this.trainer.current() && this.hasNextPack()) {
       event.preventDefault();
       this.trainer.openPack(this.trainer.state().current);
