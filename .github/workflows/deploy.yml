@@ -21,7 +21,6 @@ jobs:
           SITE_PUBLISH: 'true'
           SITE_NAME: ${{ vars.SITE_NAME }}
           SITE_ADDRESS: ${{ vars.SITE_ADDRESS }}
-          SITE_EMAIL: ${{ vars.SITE_EMAIL }}
         run: npm run build -- --base-href /French/
 
       - name: Deploy 🚀

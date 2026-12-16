@@ -40,7 +40,7 @@ for (const page of ['index.html', 'rechtliches.html']) {
     html = providerHtml(template, process.env);
     if (html === template)
       console.warn(
-        'Lokale Vorschau ohne Anbieterangaben. Vor der Veröffentlichung Impressum ergänzen.',
+        '::warning::Im Impressum fehlen Name und Anschrift. SITE_NAME und SITE_ADDRESS prüfen.',
       );
   }
   writeFileSync(

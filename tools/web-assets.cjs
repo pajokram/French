@@ -33,29 +33,13 @@ function licenseText(bundleLicenses) {
 function providerHtml(template, env) {
   const name = env.SITE_NAME?.trim();
   const address = env.SITE_ADDRESS?.trim();
-  const email = env.SITE_EMAIL?.trim();
-  if (!name || !address || !email) {
-    if (env.SITE_PUBLISH === 'true' || name || address || email) {
-      throw new Error('Impressum unvollständig. SITE_NAME, SITE_ADDRESS und SITE_EMAIL angeben.');
-    }
-    return template;
-  }
-  if (!/^[^\s<>"?&@]+@[^\s<>"?&@]+\.[^\s<>"?&@]+$/.test(email)) {
-    throw new Error('SITE_EMAIL muss eine einzelne E-Mail-Adresse sein.');
-  }
+  // Keep the public email in the static page, including during local development.
+  if (!name || !address) return template;
+  const marker = '<!-- Anbieter -->';
+  if (!template.includes(marker)) throw new Error('Anbieterfeld fehlt in rechtliches.html.');
   const escape = (text) =>
     text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
-  const contact = [
-    escape(name),
-    escape(address),
-    '<a href="mailto:' + email + '">' + email + '</a>',
-  ];
-  const marker = /<address id="anbieter">[^<]*<\/address>/;
-  if (!marker.test(template)) throw new Error('Anbieterfeld fehlt in rechtliches.html.');
-  return template.replace(
-    marker,
-    () => '<address id="anbieter">' + contact.join('\n') + '</address>',
-  );
+  return template.replace(marker, () => escape(name) + '\n' + escape(address) + '\n');
 }
 
 function approvedAudio(dataDir) {

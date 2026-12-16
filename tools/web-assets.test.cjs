@@ -9,18 +9,20 @@ const page = readFileSync(join(__dirname, '../src/rechtliches.html'), 'utf8');
 const provider = {
   SITE_NAME: 'Test & Beispiel <Kurs>',
   SITE_ADDRESS: 'Teststraße 1\n12345 Teststadt',
-  SITE_EMAIL: 'kurs@example.org',
   SITE_PUBLISH: 'true',
 };
 
-test('Nur eine lokale Vorschau darf ohne Anbieterangaben entstehen', () => {
-  assert.equal(providerHtml(page, {}), page);
-  assert.throws(() => providerHtml(page, { SITE_PUBLISH: 'true' }), /Impressum/);
-  assert.throws(() => providerHtml(page, { ...provider, SITE_ADDRESS: '  ' }), /Impressum/);
-  assert.throws(
-    () => providerHtml(page, { ...provider, SITE_EMAIL: 'keine Adresse' }),
-    /SITE_EMAIL/,
-  );
+test('Die Rechtslinks und der Mailkontakt funktionieren auch ohne Anbieter-Variablen', () => {
+  const links = readFileSync(join(__dirname, '../src/features/app/app.html'), 'utf8');
+  for (const env of [{}, { SITE_PUBLISH: 'true' }, { ...provider, SITE_ADDRESS: ' ' }]) {
+    const html = providerHtml(page, env);
+    assert.ok(html.includes('href="mailto:mail@pajokram.de"'));
+    assert.doesNotMatch(html, /Vorschau|Test &amp; Beispiel/);
+    for (const id of ['impressum', 'datenschutz', 'quellen']) {
+      assert.ok(links.includes('href="rechtliches.html#' + id + '"'));
+      assert.ok(html.includes('id="' + id + '"'));
+    }
+  }
 });
 
 test('Die Seite enthält eine einzige, maskierte Anschrift und einen E-Mail-Link', () => {
@@ -28,10 +30,7 @@ test('Die Seite enthält eine einzige, maskierte Anschrift und einen E-Mail-Link
   assert.doesNotMatch(html, /Vorschau/);
   assert.match(html, /Test &amp; Beispiel &lt;Kurs&gt;/);
   assert.equal(html.split(provider.SITE_ADDRESS).length, 2);
-  assert.ok(html.includes('href="mailto:kurs@example.org"'));
-  for (const id of ['impressum', 'datenschutz', 'quellen']) {
-    assert.ok(html.includes('id="' + id + '"'));
-  }
+  assert.ok(html.includes('href="mailto:mail@pajokram.de"'));
 });
 
 test('Schrift-, Icon- und CSS-Lizenzen ergänzen die Angular-Ausgabe', () => {

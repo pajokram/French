@@ -1,13 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="#0a0a0a">
-  <title>Smiley mit Baskenmütze und Schnurrbart</title>
-  <path d="M56 19.58A28 28 0 1 1 5 26.58L32 14Z" fill="#ffd230" stroke="#0a0a0a" stroke-width="3.5"/>
-  <!-- Baskenmütze -->
-  <path d="M37 9q0-5 5-6" fill="none" stroke="#0a0a0a" stroke-width="5" stroke-linecap="round"/>
-  <path d="M5 30C-2 29-1 21 6 15 14 8 30 4 42 6 53 7 61 12 60 18L57 23Q36 16 5 30Z"/>
-  <path d="M10 21Q16 15 26 13" fill="none" stroke="#ffd230" stroke-width="3" stroke-linecap="round"/>
-  <!-- Gesicht -->
-  <ellipse cx="22" cy="32" rx="3.3" ry="4.3"/>
-  <ellipse cx="42" cy="32" rx="3.3" ry="4.3"/>
-  <path d="M32 41C24 33 20 48 11 40 12 50 25 52 32 46 39 52 52 50 53 40 44 48 40 33 32 41Z"/>
-  <path d="M26 52Q32 57 38 52" fill="none" stroke="#0a0a0a" stroke-width="3.3" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Goldgelbes Croissant</title>
+  <g transform="rotate(-12 32 32)" fill="#ffd230" stroke="#15110a" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Die nach innen gebogenen Spitzen -->
+    <path d="M5 31C0 42 7 55 21 55Q25 55 22 51Q16 44 19 36Z"/>
+    <path d="M59 31C64 42 57 55 43 55Q39 55 42 51Q48 44 45 36Z"/>
+    <!-- Blätterteig -->
+    <path d="M23 13Q10 10 5 25C1 34 4 41 8 41L24 35Q29 23 23 13Z"/>
+    <path d="M41 13Q54 10 59 25C63 34 60 41 56 41L40 35Q35 23 41 13Z"/>
+    <path d="M17 16C15 4 49 4 47 16L42 34Q41 38 36 37Q32 36 28 37Q23 38 22 34Z"/>
+    <path d="M25 16Q29 13 35 14M11 26L13 22M51 21L53 24" fill="none" stroke="#fff5a8" stroke-width="3.6"/>
+  </g>
 </svg>
