@@ -1,7 +1,7 @@
 <details
   #credit
-  class="[&_a]:underline [&_a]:underline-offset-2"
-  (toggle)="credit.open && sources.requested.set(true)"
+  class="scroll-mb-2 [&_a]:underline [&_a]:underline-offset-2"
+  (toggle)="toggle(credit)"
 >
   <summary class="cursor-pointer py-1 hover:underline">Satzquelle · Nr. {{ sentenceId() }}</summary>
   @if (sources.index.error()) {

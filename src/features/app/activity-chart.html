@@ -60,22 +60,27 @@
         "
         (click)="selection.set($index)"
       >
-        <span
+        <svg
           [appEnter]="period()"
           enterAs="chart"
-          class="flex origin-bottom h-[clamp(52px,calc(34dvh-120px),192px)] w-3/5 max-w-7 flex-col justify-end overflow-hidden"
+          class="h-[clamp(52px,calc(34dvh-120px),192px)] w-3/5 max-w-7 origin-bottom"
+          [attr.viewBox]="'0 0 1 ' + data.scale"
+          preserveAspectRatio="none"
           aria-hidden="true"
         >
-          <span
-            class="rounded-t bg-neutral-950"
-            [style.height.%]="(100 * (bar.attempts - bar.correct)) / data.scale"
-          ></span>
-          <span
-            class="bg-amber-300"
-            [class.rounded-t]="bar.correct === bar.attempts"
-            [style.height.%]="(100 * bar.correct) / data.scale"
-          ></span>
-        </span>
+          <rect
+            width="1"
+            [attr.y]="data.scale - bar.attempts"
+            [attr.height]="bar.attempts"
+            class="fill-neutral-950"
+          />
+          <rect
+            width="1"
+            [attr.y]="data.scale - bar.correct"
+            [attr.height]="bar.correct"
+            class="fill-amber-300"
+          />
+        </svg>
         <span
           class="mt-2 text-[10px] leading-5 text-neutral-600 group-aria-pressed:font-bold group-aria-pressed:text-black group-aria-pressed:underline group-aria-pressed:decoration-amber-400 group-aria-pressed:decoration-2 group-aria-pressed:underline-offset-4"
         >

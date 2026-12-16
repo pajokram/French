@@ -1,16 +1,8 @@
 <div
   #surface
-  class="absolute inset-0 isolate touch-none select-none overflow-clip outline-hidden focus-visible:ring-inset focus-visible:ring-2 focus-visible:ring-neutral-500 bg-[radial-gradient(#dedede_0.8px,transparent_0.95px)]"
+  class="absolute inset-0 isolate touch-none select-none overflow-clip outline-hidden focus-visible:ring-inset focus-visible:ring-2 focus-visible:ring-neutral-500"
   [class.cursor-grab]="!dragging()"
   [class.cursor-grabbing]="dragging()"
-  [style.background-size]="32 * camera().scale + 'px ' + 32 * camera().scale + 'px'"
-  [style.background-position]="
-    'calc(50% - ' +
-    camera().x * camera().scale +
-    'px) calc(50% - ' +
-    camera().y * camera().scale +
-    'px)'
-  "
   role="group"
   tabindex="0"
   aria-label="Wortnetz. Mit Pfeiltasten bewegen, mit Plus und Minus zoomen, mit Pos1 zentrieren."
@@ -23,7 +15,20 @@
   (keydown)="keydown($event)"
 >
   @if (view(); as scene) {
-    <svg aria-hidden="true" class="pointer-events-none absolute inset-0 size-full">
+    <svg class="absolute inset-0 size-full">
+      <defs>
+        <pattern
+          id="map-grid"
+          patternUnits="userSpaceOnUse"
+          [attr.width]="scene.pitch"
+          [attr.height]="scene.pitch"
+          [attr.x]="scene.origin.x"
+          [attr.y]="scene.origin.y"
+        >
+          <circle cx="0.9" cy="0.9" r="0.9" class="fill-neutral-200" />
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#map-grid)" aria-hidden="true" />
       @for (edge of scene.edges; track $index) {
         <line
           [attr.x1]="edge.from.x"
@@ -42,81 +47,80 @@
           [attr.stroke-width]="edge.highlighted ? 2 : edge.from.selected ? 1.4 : 1"
         />
       }
-    </svg>
-    @for (p of scene.points; track p.node.term.id) {
-      <button
-        type="button"
-        class="absolute top-0 left-0 grid size-7 -translate-1/2 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-1"
-        [class]="
-          p.selected
-            ? 'z-20'
-            : p.highlighted
-              ? 'z-10'
-              : p.node.depth === 1
-                ? 'z-[3]'
-                : p.node.depth === 2
-                  ? 'z-[2]'
-                  : 'z-[1]'
-        "
-        [class.cursor-pointer]="!dragging()"
-        [class.cursor-grabbing]="dragging()"
-        [style.transform]="'translate3d(' + p.x + 'px,' + p.y + 'px,0)'"
-        [attr.data-depth]="p.node.depth"
-        [attr.aria-label]="
-          p.title +
-          (p.selected ? ' · Details' : ' · ' + p.node.reason) +
-          (saved().has(p.node.term.id) ? ' · In meinen Vokabeln' : '')
-        "
-        [attr.aria-current]="p.selected ? 'true' : null"
-        (mouseenter)="hover(p.node)"
-        (mouseleave)="hover(null)"
-        (focus)="focus($event, p.node)"
-        (blur)="hover(null)"
-        (click)="select($event, p.node)"
-      >
-        <span
-          class="rounded-full pointer-events-none"
-          [style.width.px]="2 * p.radius"
-          [style.height.px]="2 * p.radius"
-          [class]="
-            p.selected
-              ? 'bg-amber-300 ring-2 ring-neutral-950 shadow-[0_0_0_7px_#feefac]'
-              : p.highlighted
-                ? 'bg-neutral-950 ring-4 ring-amber-300'
-                : p.node.depth === 1
-                  ? 'bg-neutral-950 ring-2 ring-white'
-                  : p.node.depth === 2
-                    ? 'bg-neutral-600 ring-2 ring-white'
-                    : 'bg-neutral-400 ring-1 ring-white'
-          "
-        ></span>
-        @if (saved().has(p.node.term.id) && !p.selected) {
-          <span
-            class="pointer-events-none absolute rounded-full border-[1.5px] border-amber-400"
-            [style.width.px]="p.radius * 2 + 8"
-            [style.height.px]="p.radius * 2 + 8"
-          ></span>
-        }
-        @if (p.caption) {
-          <span
-            lang="fr"
-            class="absolute max-w-44 -translate-1/2 truncate rounded-md px-1 text-[11px] leading-5 whitespace-nowrap"
-            [style.top.px]="14 + p.offsetY"
-            [style.left.px]="14 + p.offsetX"
+      @for (p of scene.points; track p.node.term.id) {
+        <g
+          [attr.transform]="'translate(' + p.x + ' ' + p.y + ')'"
+          [attr.data-depth]="p.node.depth"
+          [class.cursor-pointer]="!dragging()"
+          [class.cursor-grabbing]="dragging()"
+          (mouseenter)="hover(p.node)"
+          (mouseleave)="hover(null)"
+          (click)="select($event, p.node)"
+        >
+          @if (p.selected) {
+            <circle r="16" class="fill-amber-100" />
+          }
+          <circle
+            [attr.r]="p.radius"
             [class]="
               p.selected
-                ? 'bg-amber-300 px-2! text-sm! font-bold'
+                ? 'fill-amber-300 stroke-neutral-950 stroke-2'
                 : p.highlighted
-                  ? 'bg-neutral-950 text-xs! text-white'
+                  ? 'fill-neutral-950 stroke-amber-300 stroke-4'
                   : p.node.depth === 1
-                    ? 'bg-white/95 text-xs! font-semibold'
-                    : 'bg-white/95 text-neutral-600'
+                    ? 'fill-neutral-950 stroke-white stroke-2'
+                    : p.node.depth === 2
+                      ? 'fill-neutral-600 stroke-white stroke-2'
+                      : 'fill-neutral-400 stroke-white'
             "
-            >{{ p.title }}</span
-          >
-        }
-      </button>
-    }
+          />
+          @if (saved().has(p.node.term.id) && !p.selected) {
+            <circle [attr.r]="p.radius + 3.25" class="fill-none stroke-amber-400 stroke-[1.5]" />
+          }
+          <foreignObject x="-14" y="-14" width="28" height="28">
+            <button
+              type="button"
+              class="block size-full cursor-inherit! rounded-full focus-visible:outline-2 focus-visible:-outline-offset-2!"
+              [attr.aria-label]="
+                p.title +
+                (p.selected ? ' · Details' : ' · ' + p.node.reason) +
+                (saved().has(p.node.term.id) ? ' · In meinen Vokabeln' : '')
+              "
+              [attr.aria-current]="p.selected ? 'true' : null"
+              (focus)="focus($event, p.node)"
+              (blur)="hover(null)"
+            ></button>
+          </foreignObject>
+          @if (p.caption) {
+            <foreignObject
+              [attr.x]="p.offsetX - 88"
+              [attr.y]="p.offsetY - 10"
+              width="176"
+              height="20"
+              aria-hidden="true"
+              class="pointer-events-none"
+            >
+              <div class="flex justify-center">
+                <span
+                  lang="fr"
+                  class="pointer-events-auto truncate rounded-md px-1 text-[11px] leading-5"
+                  [class]="
+                    p.selected
+                      ? 'bg-amber-300 px-2! text-sm! font-bold'
+                      : p.highlighted
+                        ? 'bg-neutral-950 text-xs! text-white'
+                        : p.node.depth === 1
+                          ? 'bg-white/95 text-xs! font-semibold'
+                          : 'bg-white/95 text-neutral-600'
+                  "
+                  >{{ p.title }}</span
+                >
+              </div>
+            </foreignObject>
+          }
+        </g>
+      }
+    </svg>
   }
 </div>
 <div

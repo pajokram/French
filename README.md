@@ -10,11 +10,15 @@ Für die wichtigsten Verben öffne **Üben** und wähle im Menü **Gemischt** di
 
 Der Kurs umfasst 10.111 französische Einträge, 8.700 deutsche Einträge und 9.346 zweisprachige Beispielsätze. Unter den französischen Einträgen sind 1.901 Verben. Mitgezählt sind Ausdrücke, reflexive Varianten und unterschiedliche Bedeutungen. Die Auswahl orientiert sich an der Häufigkeit in Filmen und Büchern und daran, ob sich ein passendes Satzpaar finden ließ. Die Niveaustufen sind grobe Schätzungen. Kurze Wörter und ganze Wendungen kannst du auch dann nachschlagen, wenn sie sich nicht als einzelne Lücke eignen.
 
-Für den erweiterten Wortschatz wurden [Lexique 3.83](https://www.lexique.org/databases/Lexique383/), [WikDict](https://www.wikdict.com/de-fr/) mit Daten aus Wiktionary sowie deutsche [Nomen](https://github.com/gambolputty/german-nouns) und [Verbformen](https://github.com/viorelsfetea/german-verbs-database) verwendet. Die bearbeiteten Wörterbuchdaten stehen unter [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+Für den erweiterten Wortschatz wurden [Lexique 3.83](https://www.lexique.org/databases/Lexique383/), [WikDict](https://www.wikdict.com/de-fr/) mit Daten aus Wiktionary sowie deutsche [Nomen](https://github.com/gambolputty/german-nouns) verwendet. Die bearbeiteten Wörterbuchdaten stehen unter [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+Beim Import diente die [deutsche Verbtabelle von viorelsfetea](https://github.com/viorelsfetea/german-verbs-database) als Nachschlagewerk. Das Importskript ordnete damit gebeugte Verben in deutschen Sätzen möglichen Grundformen zu. Der Kurs enthält die Wortmarkierungen. Die Verbtabelle selbst wird nicht ausgeliefert. Im Repository ist keine eigene Lizenz ausgewiesen. Vor einer erneuten Nutzung oder Weitergabe der Tabelle die Rechte gesondert klären. Der französische Suchindex entsteht aus Lexique.
 
 7.913 Satzpaare stammen aus [Tatoeba](https://tatoeba.org/de/downloads) unter [CC BY 2.0 FR](https://creativecommons.org/licenses/by/2.0/fr/). Davon waren 6.737 direkt miteinander verknüpft. Bei 1.176 Paaren ergab sich die Zuordnung über eine gemeinsame Übersetzung in einer weiteren Sprache. Auswahl und Wortmarkierungen erfolgten weitgehend automatisch. Besonders bei indirekten Paaren können Bedeutungen oder Anrede abweichen. Die Sätze sind nicht vollständig von Hand geprüft.
 
-Unter **Fortschritt → Quellen (CSV)** findest du [Urheber, Originale, Bearbeitungen und Lizenzen](public/data/quellen.csv) nach Satz-ID. Bitte erhalte diese Zuordnung bei weiteren Importen und bei der Weitergabe der Daten.
+Die übrigen 1.433 Satzpaare wurden selbst verfasst oder mit KI erstellt. Die Stimmen sind KI-generiert. Beim Anhören werden fertige MP3-Dateien abgerufen.
+
+**Quellen & Lizenzen** führt von jeder Lernansicht zur [Übersicht](src/rechtliches.html). Unter **Satzquelle** in der Wortansicht und nach dem Lösen einer Aufgabe stehen beide Tatoeba-Namen mit Links zu den Originalen. Unter **Fortschritt → Quellen (CSV)** findest du das [vollständige Verzeichnis](public/data/quellen.csv) nach Satz-ID. Ergänze bei weiteren Importen die Einzelbelege, bevor du neue Sätze veröffentlichst. Sätze ohne Tatoeba-Eintrag behandelt die App als eigene Kursinhalte.
 
 ## Wo finde ich den Editor?
 
@@ -162,13 +166,32 @@ Der Kurscheck läuft offline. Die Python-Tests verwenden die lokale Umgebung des
 
 ```bash
 python3 tools/check_course.py
+node --test tools/web-assets.test.cjs
 .venv-data-server/bin/python -B -m unittest discover -s tools/data_server/python -t .
 npm run format:check
 npm test -- --watch=false --browsers=ChromeHeadless
 npm run build -- --base-href /French/
 ```
 
+### Seitenicon austauschen
+
+Ersetze [`public/favicon.svg`](public/favicon.svg) durch ein quadratisches SVG mit demselben Dateinamen. Lern-App, Editor und Rechtstexte verwenden diese Datei gemeinsam. Beim nächsten `npm run build` erhält ein geändertes Icon automatisch eine neue URL für den Browser-Cache.
+
+### Veröffentlichung auf GitHub Pages
+
 Der [GitHub-Workflow](.github/workflows/deploy.yml) veröffentlicht bei einem Push auf `main` den Inhalt von `dist/browser/`. Der Produktionsbuild enthält keinen Editor und benötigt keinen Python-Server.
+
+Hinterlege vor dem Veröffentlichen unter **Settings → Secrets and variables → Actions → Variables** drei Repository-Variablen. Sie werden im Impressum öffentlich sichtbar und gelten auch für den Datenschutzkontakt.
+
+| Variable | Öffentliche Angabe |
+| --- | --- |
+| `SITE_NAME` | Vollständiger Name oder Anbieter |
+| `SITE_ADDRESS` | Ladungsfähige Anschrift mit Straße, Hausnummer, PLZ, Ort und Land, auch mehrzeilig |
+| `SITE_EMAIL` | Kontakt-E-Mail-Adresse |
+
+Der Workflow setzt `SITE_PUBLISH=true` und bricht vor dem Upload ab, wenn Angaben fehlen. Zum lokalen Prüfen kannst du dieselben Werte als Umgebungsvariablen für `npm run build` setzen. Ohne Anbieterangaben zeigen der lokale Build und `npm start` einen Vorschauhinweis. Prüfe [Impressum und Datenschutz](src/rechtliches.html) vor dem Start und bei Änderungen am Hosting, an der Bearbeitung von E-Mails oder an der Speicherung von Lernständen.
+
+Verwende für die Veröffentlichung **`npm run build`**. Das [Buildskript](tools/build.cjs) ergänzt die von Angular ermittelten Softwarelizenzen um Schrift-, Icon- und CSS-Lizenzen und schreibt sie nach `dist/browser/3rdpartylicenses.txt`. Es übernimmt nur Aufnahmen mit aktiver Freigabe in `terms.csv` oder `sentences.csv`. Verwaiste und veraltete Aufnahmen bleiben in `public/sounds/` erhalten. Bei einem öffentlichen Repository bleiben dort eingecheckte Dateien auch außerhalb der Website einsehbar.
 
 Für die manuelle Datenpflege gibt es außerdem das [Skript zur Stapelerzeugung von Audio](tools/data_server/batch_generate_tts.sh) und das [Bereinigungsskript](tools/data_server/python/cleanup_audio_and_refs.py). Die Stapelerzeugung kann Kosten verursachen. Das Bereinigungsskript löscht verwaiste Audiodateien und entfernt ungültige Verweise. Sichere die Kursdaten vor dem Einsatz.
 

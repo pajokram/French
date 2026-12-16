@@ -37,9 +37,8 @@
     <div
       *cdkVirtualFor="let row of filteredRows(); trackBy: trackRow; templateCacheSize: 0"
       role="listitem"
-      [style.height.px]="rowHeight"
       [attr.data-sentence-row]="row.sentence.id"
-      class="cursor-pointer border-t border-slate-100 hover:bg-slate-50"
+      class="h-[136px] cursor-pointer border-t border-slate-100 hover:bg-slate-50"
       [class.bg-slate-100]="selectedSentenceId() === row.sentence.id"
       (click)="onRowClick(row.sentence.id)"
     >

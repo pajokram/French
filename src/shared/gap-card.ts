@@ -95,7 +95,15 @@ export class GapCard {
     return {
       grid: grids[columns],
       firstInLastRow: count - lastRow,
-      start: columns - lastRow + 1,
+      start: [
+        'col-start-1',
+        'col-start-2',
+        'col-start-3',
+        'col-start-4',
+        'col-start-5',
+        'col-start-6',
+        'col-start-7',
+      ][columns - lastRow],
     };
   });
   readonly selected = linkedSignal<Gap, number[]>({ source: this.gap, computation: () => [] });

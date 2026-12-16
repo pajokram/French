@@ -1,8 +1,0 @@
-@import "tailwindcss" source(none);
-@import "@fontsource/inter/latin-400.css";
-@import "@fontsource/inter/latin-600.css";
-@import "@fontsource/inter/latin-700.css";
-@import "material-design-icons/iconfont/material-icons.css";
-
-/* Course files change during editing. Only app templates contain Tailwind classes. */
-@source "./**/*.{html,ts}";

@@ -55,7 +55,14 @@ export class WordMap {
     const pos = this.positions();
     const graph = this.graph();
     if (!pos.size || graph.nodes.some((n) => !pos.has(n.term.id))) return null;
-    return projectGraph(graph, pos, this.camera(), this.size(), this.active());
+    const camera = this.camera();
+    const size = this.size();
+    const scene = projectGraph(graph, pos, camera, size, this.active());
+    return {
+      ...scene,
+      pitch: 32 * camera.scale,
+      origin: project({ x: 0, y: 0 }, camera, size),
+    };
   });
 
   constructor() {
@@ -155,9 +162,9 @@ export class WordMap {
       this.hover(null);
     }
     this.pointers.set(event.pointerId, p);
-    // Keep the tap on its button. Pointer events still bubble to the surface
-    // when the user drags outside the map or pinches with a second finger.
-    const target = (event.target as Element).closest('button') ?? this.surface().nativeElement;
+    // Both the label and the button belong to the same draggable point.
+    const target =
+      (event.target as Element).closest('button, [data-depth]') ?? this.surface().nativeElement;
     if (event.isTrusted) target.setPointerCapture(event.pointerId);
   }
 

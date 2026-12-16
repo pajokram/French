@@ -99,9 +99,7 @@
       >
         @for (tile of tiles(); track $index) {
           <button
-            [style.grid-column-start]="
-              $index === tileLayout().firstInLastRow ? tileLayout().start : null
-            "
+            [class]="$index === tileLayout().firstInLastRow ? tileLayout().start : ''"
             class="col-span-2 h-full min-h-0 w-full touch-manipulation rounded-xl bg-amber-300 text-xl font-semibold leading-none motion-safe:transition motion-safe:duration-150 motion-safe:enabled:active:scale-95 enabled:hover:bg-amber-200 enabled:active:bg-amber-400 disabled:bg-neutral-100 disabled:text-neutral-400"
             [disabled]="selected().includes($index)"
             (click)="pick($index)"

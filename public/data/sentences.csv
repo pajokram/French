@@ -9328,9 +9328,9 @@ id;unit_id;fr;de;note;has_audio_fr;has_audio_de;image
 9330;;Pour cette {soupe|#4861}, il faut de la {crème|#18886}.;Für diese {Suppe|#4862} braucht man {Sahne|#18887}.;;false;false;
 9331;;Peux-tu {épeler|#2847} ton {nom de famille|#18888} ?;Kannst du deinen {Nachnamen|#18889} {buchstabieren|#2848}?;;false;false;
 9332;;Après le {changement d’heure|#18890}, je suis {fatigué|#4842}.;Nach der {Zeitumstellung|#18891} bin ich {müde|#4843}.;;false;false;
-9333;;Je l’ai {entendu dire|#18892}, {mais|#2945} je n’étais pas {là|#18423}.;Ich {weiß|#18893} es {vom Hörensagen|#18893}, {aber|#2946} ich war nicht {da|#18424}.;;false;false;
-9334;;Le {vote|#7491} {commence|#2321} à {dix|#2330} heures.;Die {Abstimmung|#18894} {beginnt|#2322} um {zehn|#2331} Uhr.;;false;false;
-9335;;Le {deuxième|#4328} {tour|#18895} aura lieu {demain|#2270}.;Der {zweite|#3966} {Wahlgang|#18896} findet {morgen|#2271} statt.;;false;false;
+9333;;Je l’ai {entendu dire|#18892}, {mais|#2945} je n’étais pas {là|#18423}.;Ich {weiß|#18893} es {vom Hörensagen|#18893}, {aber|#2946} ich war nicht {da|#18424}.;;true;true;
+9334;;Le {vote|#7491} {commence|#2321} à {dix|#2330} heures.;Die {Abstimmung|#18894} {beginnt|#2322} um {zehn|#2331} Uhr.;;true;true;
+9335;;Le {deuxième|#4328} {tour|#18895} aura lieu {demain|#2270}.;Der {zweite|#3966} {Wahlgang|#18896} findet {morgen|#2271} statt.;;true;true;
 9336;;Notre {bureau de vote|#18897} se trouve dans l’{école|#2289}.;Unser {Wahllokal|#18898} befindet sich in der {Schule|#2290}.;;true;true;
 9337;;Sur le {bulletin de vote|#18899}, il y a {cinq|#18705} {noms|#2534}.;Auf dem {Stimmzettel|#18900} stehen {fünf|#18706} {Namen|#2535}.;;true;true;
 9338;;L’{urne|#12582} est posée sur une {table|#2498}.;Die {Wahlurne|#18901} steht auf einem {Tisch|#2499}.;;true;true;

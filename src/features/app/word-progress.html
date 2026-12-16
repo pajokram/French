@@ -20,9 +20,8 @@
       d="M 19.3 3.06 A 15 15 0 0 1 30.29 9.4"
       [attr.transform]="'rotate(' + angle + ' 18 18)'"
       stroke-width="4.5"
-      class="motion-safe:transition-colors motion-safe:duration-300 motion-safe:starting:stroke-neutral-200"
+      class="motion-safe:transition-colors motion-safe:duration-300 motion-safe:starting:stroke-neutral-200 nth-2:delay-65 nth-3:delay-130 nth-4:delay-195 nth-5:delay-260 nth-6:delay-325"
       [class]="$index < correct() ? 'stroke-amber-400' : 'stroke-neutral-200'"
-      [style.transition-delay.ms]="$index * 65"
     />
   }
   @if (correct() >= segments.length) {

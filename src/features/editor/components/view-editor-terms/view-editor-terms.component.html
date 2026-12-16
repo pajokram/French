@@ -80,8 +80,7 @@
     <cdk-virtual-scroll-viewport class="min-h-0 flex-1" [itemSize]="rowHeight">
       <div
         *cdkVirtualFor="let t of filteredTerms(); trackBy: trackTerm"
-        [style.height.px]="rowHeight"
-        class="flex items-center gap-2 border-t border-slate-100 px-2 hover:bg-neutral-50"
+        class="flex h-[92px] items-center gap-2 border-t border-slate-100 px-2 hover:bg-neutral-50"
         [class.bg-neutral-100]="selectedTermId() === t.id"
         [attr.data-term-row]="t.id"
       >

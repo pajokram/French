@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="#0a0a0a">
+  <title>Smiley mit Baskenmütze und Schnurrbart</title>
+  <path d="M56 19.58A28 28 0 1 1 5 26.58L32 14Z" fill="#ffd230" stroke="#0a0a0a" stroke-width="3.5"/>
+  <!-- Baskenmütze -->
+  <path d="M37 9q0-5 5-6" fill="none" stroke="#0a0a0a" stroke-width="5" stroke-linecap="round"/>
+  <path d="M5 30C-2 29-1 21 6 15 14 8 30 4 42 6 53 7 61 12 60 18L57 23Q36 16 5 30Z"/>
+  <path d="M10 21Q16 15 26 13" fill="none" stroke="#ffd230" stroke-width="3" stroke-linecap="round"/>
+  <!-- Gesicht -->
+  <ellipse cx="22" cy="32" rx="3.3" ry="4.3"/>
+  <ellipse cx="42" cy="32" rx="3.3" ry="4.3"/>
+  <path d="M32 41C24 33 20 48 11 40 12 50 25 52 32 46 39 52 52 50 53 40 44 48 40 33 32 41Z"/>
+  <path d="M26 52Q32 57 38 52" fill="none" stroke="#0a0a0a" stroke-width="3.3" stroke-linecap="round"/>
+</svg>

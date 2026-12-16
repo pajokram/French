@@ -35,8 +35,8 @@
           [itemSize]="68"
           [minBufferPx]="408"
           [maxBufferPx]="544"
-          [style.height.px]="results().length * 68"
-          class="max-h-[min(55dvh,408px)] overscroll-contain"
+          [attr.data-rows]="results().length"
+          class="h-[408px] max-h-[55dvh] overscroll-contain data-[rows=1]:h-[68px] data-[rows=2]:h-[136px] data-[rows=3]:h-[204px] data-[rows=4]:h-[272px] data-[rows=5]:h-[340px]"
           role="list"
           aria-label="Suchergebnisse"
         >

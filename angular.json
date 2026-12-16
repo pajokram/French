@@ -21,11 +21,14 @@
               "zone.js"
             ],
             "tsConfig": "tsconfig.app.json",
-            "inlineStyleLanguage": "scss",
             "assets": [
               {
-                "glob": "{favicon.png,rechtliches.html}",
+                "glob": "favicon.svg",
                 "input": "public"
+              },
+              {
+                "glob": "rechtliches.html",
+                "input": "src"
               },
               {
                 "glob": "*.csv",
@@ -44,11 +47,18 @@
               }
             ],
             "styles": [
-              "src/styles.css"
+              "node_modules/tailwindcss/index.css",
+              "node_modules/@fontsource/inter/latin-400.css",
+              "node_modules/@fontsource/inter/latin-600.css",
+              "node_modules/@fontsource/inter/latin-700.css",
+              "node_modules/material-design-icons/iconfont/material-icons.css"
             ]
           },
           "configurations": {
             "production": {
+              "optimization": {
+                "styles": { "inlineCritical": false }
+              },
               "budgets": [
                 {
                   "type": "initial",
@@ -64,7 +74,10 @@
               "outputHashing": "all"
             },
             "local": {
-              "assets": [{ "glob": "{favicon.png,rechtliches.html}", "input": "public" }],
+              "assets": [
+                { "glob": "favicon.svg", "input": "public" },
+                { "glob": "rechtliches.html", "input": "src" }
+              ],
               "fileReplacements": [
                 {
                   "replace": "src/shell/editor-routes.ts",
@@ -111,7 +124,11 @@
             "karmaConfig": "tools/karma.conf.cjs",
             "assets": [],
             "styles": [
-              "src/styles.css"
+              "node_modules/tailwindcss/index.css",
+              "node_modules/@fontsource/inter/latin-400.css",
+              "node_modules/@fontsource/inter/latin-600.css",
+              "node_modules/@fontsource/inter/latin-700.css",
+              "node_modules/material-design-icons/iconfont/material-icons.css"
             ]
           }
         }

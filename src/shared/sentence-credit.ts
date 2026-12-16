@@ -1,4 +1,12 @@
-import { Component, inject, Injectable, input, resource, signal } from '@angular/core';
+import {
+  afterRenderEffect,
+  Component,
+  inject,
+  Injectable,
+  input,
+  resource,
+  signal,
+} from '@angular/core';
 import { parseCSV } from './helpers/csv-utils';
 
 // Keep the full attribution index out of the initial course load and share it across views.
@@ -25,4 +33,20 @@ class SentenceSources {
 export class SentenceCredit {
   readonly sentenceId = input.required<number>();
   readonly sources = inject(SentenceSources);
+  private readonly expanded = signal<HTMLDetailsElement | null>(null);
+
+  constructor() {
+    // The exercise feedback scrolls independently on smaller screens.
+    afterRenderEffect(() => {
+      const details = this.expanded();
+      if (details && !this.sources.index.isLoading()) {
+        details.scrollIntoView({ block: 'nearest' });
+      }
+    });
+  }
+
+  toggle(details: HTMLDetailsElement) {
+    this.expanded.set(details.open ? details : null);
+    if (details.open) this.sources.requested.set(true);
+  }
 }
