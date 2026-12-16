@@ -1,6 +1,6 @@
 # FrenchCourse – Französisch im Kontext
 
-[Zur Lern-App](https://joscco.github.io/French/)
+[Zur Lern-App](https://pajokram.github.io/French/)
 
 Du lernst französische und deutsche Wörter mit Beispielsätzen. In jedem Satz fehlt genau ein Wort. Du kannst mit einem kleinen Pack anfangen oder deinen eigenen Wortschatz zusammenstellen.
 
