@@ -57,9 +57,11 @@ export class WordMap {
     if (!pos.size || graph.nodes.some((n) => !pos.has(n.term.id))) return null;
     const camera = this.camera();
     const size = this.size();
-    const scene = projectGraph(graph, pos, camera, size, this.active());
+    const { points, edges } = projectGraph(graph, pos, camera, size, this.active());
     return {
-      ...scene,
+      // The graph starts at the center. SVG paints the last node on top.
+      points: points.reverse(),
+      edges,
       pitch: 32 * camera.scale,
       origin: project({ x: 0, y: 0 }, camera, size),
     };

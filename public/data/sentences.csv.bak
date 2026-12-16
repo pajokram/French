@@ -9323,12 +9323,12 @@ id;unit_id;fr;de;note;has_audio_fr;has_audio_de;image
 9325;;{Qui|#2923} va {faire la vaisselle|#18877} {après|#3284} le {repas|#109} ?;{Wer|#2924} wird {nach|#3285} dem {Essen|#110} das {Geschirr spülen|#18878}?;;false;false;
 9326;;Peux-tu {mettre la table|#18879} pour {six|#18707} {personnes|#18738} ?;Kannst du für {sechs|#18708} {Personen|#18739} {den Tisch decken|#18880}?;;false;false;
 9327;;On va {prendre le petit déjeuner|#18881} sur la {plage|#448}.;Wir werden am {Strand|#451} {frühstücken|#18882}.;;false;false;
-9328;;Je dois {aller chercher|#18883} ma {sœur|#3280} à la {gare|#3061}.;Ich muss meine {Schwester|#3281} vom {Bahnhof|#3062} {abholen|#3979}.;;false;false;
-9329;;Je {travaille|#2364} {souvent|#2274} {à la maison|#18884}.;Ich {arbeite|#2365} {oft|#2275} {zu Hause|#18885}.;;false;false;
-9330;;Pour cette {soupe|#4861}, il faut de la {crème|#18886}.;Für diese {Suppe|#4862} braucht man {Sahne|#18887}.;;false;false;
-9331;;Peux-tu {épeler|#2847} ton {nom de famille|#18888} ?;Kannst du deinen {Nachnamen|#18889} {buchstabieren|#2848}?;;false;false;
-9332;;Après le {changement d’heure|#18890}, je suis {fatigué|#4842}.;Nach der {Zeitumstellung|#18891} bin ich {müde|#4843}.;;false;false;
-9333;;Je l’ai {entendu dire|#18892}, {mais|#2945} je n’étais pas {là|#18423}.;Ich {weiß|#18893} es {vom Hörensagen|#18893}, {aber|#2946} ich war nicht {da|#18424}.;;true;false;
+9328;;Je dois {aller chercher|#18883} ma {sœur|#3280} à la {gare|#3061}.;Ich muss meine {Schwester|#3281} vom {Bahnhof|#3062} {abholen|#3979}.;;true;false;
+9329;;Je {travaille|#2364} {souvent|#2274} {à la maison|#18884}.;Ich {arbeite|#2365} {oft|#2275} {zu Hause|#18885}.;;true;true;
+9330;;Pour cette {soupe|#4861}, il faut de la {crème|#18886}.;Für diese {Suppe|#4862} braucht man {Sahne|#18887}.;;true;true;
+9331;;Peux-tu {épeler|#2847} ton {nom de famille|#18888} ?;Kannst du deinen {Nachnamen|#18889} {buchstabieren|#2848}?;;true;true;
+9332;;Après le {changement d’heure|#18890}, je suis {fatigué|#4842}.;Nach der {Zeitumstellung|#18891} bin ich {müde|#4843}.;;true;true;
+9333;;Je l’ai {entendu dire|#18892}, {mais|#2945} je n’étais pas {là|#18423}.;Ich {weiß|#18893} es {vom Hörensagen|#18893}, {aber|#2946} ich war nicht {da|#18424}.;;true;true;
 9334;;Le {vote|#7491} {commence|#2321} à {dix|#2330} heures.;Die {Abstimmung|#18894} {beginnt|#2322} um {zehn|#2331} Uhr.;;true;true;
 9335;;Le {deuxième|#4328} {tour|#18895} aura lieu {demain|#2270}.;Der {zweite|#3966} {Wahlgang|#18896} findet {morgen|#2271} statt.;;true;true;
 9336;;Notre {bureau de vote|#18897} se trouve dans l’{école|#2289}.;Unser {Wahllokal|#18898} befindet sich in der {Schule|#2290}.;;true;true;

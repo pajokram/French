@@ -8,14 +8,22 @@ describe('Gesten im Wortnetz', () => {
     const graph = neighborhood(
       { id: 1, lang: 'fr', term_text: 'chat', has_audio: false },
       3,
-      () => [],
+      (term) =>
+        term.id === 1
+          ? [
+              {
+                term: { id: 2, lang: 'fr', term_text: 'chaton', has_audio: false },
+                reason: 'Wortfamilie',
+              },
+            ]
+          : [],
     );
     fixture.componentRef.setInput('graph', graph);
     fixture.componentRef.setInput('saved', new Set<number>());
     fixture.detectChanges();
     const map = fixture.componentInstance;
     const surface = fixture.nativeElement.querySelector('[role=group]') as HTMLElement;
-    const point = fixture.nativeElement.querySelector('[data-depth]') as HTMLElement;
+    const point = surface.querySelector('[data-depth="0"]')!;
     const choose = spyOn(map.choose, 'emit');
     const send = (type: string, x: number, id = 1) =>
       point.dispatchEvent(
@@ -30,6 +38,16 @@ describe('Gesten im Wortnetz', () => {
     const click = () => point.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 }));
     return { map, send, choose, click, surface };
   }
+
+  it('zeichnet das Zentrum über den Nachbarn und öffnet es über die Schaltfläche', () => {
+    const { surface, choose } = setup();
+    const points = surface.querySelectorAll('[data-depth]');
+    expect(points.length).toBe(2);
+    const center = points[1];
+    expect(center.getAttribute('data-depth')).toBe('0');
+    center.querySelector('button')!.click();
+    expect(choose).toHaveBeenCalledOnceWith(jasmine.objectContaining({ depth: 0 }));
+  });
 
   it('verschiebt auch direkt auf einem Punkt und öffnet ihn erst beim nächsten Tippen', () => {
     const { map, send, choose, click } = setup();
