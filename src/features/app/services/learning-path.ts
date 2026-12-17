@@ -1,68 +1,20 @@
 import { Gap } from '../../../shared/course';
-import { levels, parseLevel, Level } from '../../../shared/levels';
-
-export const stages = [
-  { id: 'start', label: 'Erste Wörter', level: 'A1', hint: 'Begrüßen, Familie, Essen und Zeit' },
-  {
-    id: 'everyday',
-    label: 'Alltag',
-    level: 'A2',
-    hint: 'Häufige Wörter für unterwegs und zu Hause',
-  },
-  {
-    id: 'conversation',
-    label: 'Gespräche',
-    level: 'B1',
-    hint: 'Meinungen, Erlebnisse und Zusammenhänge',
-  },
-  {
-    id: 'reports',
-    label: 'Berichte',
-    level: 'B2',
-    hint: 'Längere Sätze und genauere Beschreibungen',
-  },
-  { id: 'nuance', label: 'Feine Unterschiede', level: 'C1', hint: 'Seltener Wortschatz im Satz' },
-  {
-    id: 'reading',
-    label: 'Lesewortschatz',
-    level: 'C1+',
-    hint: 'Zusätzliche Wortkarten nach Häufigkeit',
-  },
-  {
-    id: 'specialist',
-    label: 'Vertiefung',
-    level: 'C2',
-    hint: 'Wortkarten mit seltenen und speziellen Begriffen',
-  },
-] as const;
-
-export const collections = [
-  { id: 'spoken', label: 'Umgangssprache', tags: ['Umgangssprache', 'Derbe Sprache'] },
-  { id: 'stories', label: 'Erzählen', tags: ['Ausdruck & Verhalten', 'Bewegung & Veränderung'] },
-  { id: 'connectors', label: 'Satzbau', tags: ['Satzbau'] },
-  { id: 'verbs', label: 'Grundverben', tags: ['Grundverben'] },
-] as const;
-
-export type Stage = (typeof stages)[number]['id'];
-export type PackFilter = Stage | Level | (typeof collections)[number]['id'];
-export const selections = [...stages, ...collections, ...levels];
-
-export function parsePackFilter(value: unknown): PackFilter | undefined {
-  return selections.find((item) => item.id === value)?.id;
-}
+import {
+  collections,
+  inCollection,
+  PackFilter,
+  Stage,
+  stages,
+  termStage,
+} from '../../../shared/learning-categories';
+import { parseLevel } from '../../../shared/levels';
 
 export function frenchTerm(gap: Gap) {
   return gap.term.lang === 'fr' ? gap.term : gap.cue;
 }
 
-// The index is ordered by the French lemma. A German synonym can have a different level.
 export function stageFor(gap: Gap, order: ReadonlyMap<number, number>): Stage {
-  const term = frenchTerm(gap);
-  const position = order.get(term.id) ?? Infinity;
-  if (gap.wordOnly) return position < 14500 ? 'reading' : 'specialist';
-  if (term.level === 'A') return position < 320 ? 'start' : 'everyday';
-  if (term.level === 'B') return position < 4200 ? 'conversation' : 'reports';
-  return 'nuance';
+  return termStage(frenchTerm(gap), !!gap.wordOnly, order);
 }
 
 export function filterPackGaps(
@@ -73,15 +25,7 @@ export function filterPackGaps(
   if (!filter) return gaps;
   if (parseLevel(filter)) return gaps.filter((gap) => gap.term.level === filter);
   const collection = collections.find((item) => item.id === filter);
-  if (collection) {
-    return gaps.filter((gap) => {
-      const term = frenchTerm(gap);
-      return (
-        (filter !== 'verbs' || term.category === 'verb') &&
-        collection.tags.some((tag) => term.tags?.includes(tag))
-      );
-    });
-  }
+  if (collection) return gaps.filter((gap) => inCollection(frenchTerm(gap), collection));
   return gaps.filter((gap) => stageFor(gap, order) === filter);
 }
 

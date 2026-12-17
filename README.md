@@ -2,7 +2,7 @@
 
 [**Lern-App öffnen**](https://pajokram.github.io/French/)
 
-Übe französische Wörter in Lückensätzen, hör dir die Aussprache an und entdecke verwandte Begriffe im Wortnetz. Dein Lernstand bleibt im Browser.
+Lerne Französisch in kleinen Packs mit Beispielsätzen und Wortkarten. Wähle deine Stufe oder ein Thema. Dein Lernstand bleibt im Browser.
 
 ## Lokal starten
 

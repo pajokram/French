@@ -4,15 +4,15 @@
 
 ## Wortschatz und Quellen
 
-Der Kurs umfasst 10.111 französische Einträge, 8.700 deutsche Einträge und 9.346 zweisprachige Beispielsätze. Unter den französischen Einträgen sind 1.901 Verben. Mitgezählt sind Ausdrücke, reflexive Varianten und unterschiedliche Bedeutungen. Die Auswahl orientiert sich an der Häufigkeit in Filmen und Büchern und daran, ob sich ein passendes Satzpaar finden ließ. Die Niveaustufen sind grobe Schätzungen. Kurze Wörter und ganze Wendungen kannst du auch dann nachschlagen, wenn sie sich nicht als einzelne Lücke eignen.
+Der Kurs umfasst 19.837 französische Einträge, darunter 3.339 Verben, und 16.632 deutsche Einträge. Ausdrücke, reflexive Varianten und einzelne Bedeutungen zählen mit. Es gibt 20.403 zweisprachige Satzpaare. Für 9.299 französische Einträge ohne Beispielsatz gibt es eine Wortkarte mit Übersetzung. Kurze Wörter und Wendungen kannst du auch dann nachschlagen, wenn sie sich nicht als einzelne Lücke eignen.
 
 Für den erweiterten Wortschatz wurden [Lexique 3.83](https://www.lexique.org/databases/Lexique383/), [WikDict](https://www.wikdict.com/de-fr/) mit Daten aus Wiktionary sowie deutsche [Nomen](https://github.com/gambolputty/german-nouns) verwendet. Die bearbeiteten Wörterbuchdaten stehen unter [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
 Beim Import diente die [deutsche Verbtabelle von viorelsfetea](https://github.com/viorelsfetea/german-verbs-database) als Nachschlagewerk. Das Importskript ordnete damit gebeugte Verben in deutschen Sätzen möglichen Grundformen zu. Der Kurs enthält die Wortmarkierungen. Die Verbtabelle selbst wird nicht ausgeliefert. Im Repository ist keine eigene Lizenz ausgewiesen. Vor einer erneuten Nutzung oder Weitergabe der Tabelle die Rechte gesondert klären. Der französische Suchindex entsteht aus Lexique.
 
-7.913 Satzpaare stammen aus [Tatoeba](https://tatoeba.org/de/downloads) unter [CC BY 2.0 FR](https://creativecommons.org/licenses/by/2.0/fr/). Davon waren 6.737 direkt miteinander verknüpft. Bei 1.176 Paaren ergab sich die Zuordnung über eine gemeinsame Übersetzung in einer weiteren Sprache. Auswahl und Wortmarkierungen erfolgten weitgehend automatisch. Besonders bei indirekten Paaren können Bedeutungen oder Anrede abweichen. Die Sätze sind nicht vollständig von Hand geprüft.
+18.697 Satzpaare stammen aus [Tatoeba](https://tatoeba.org/de/downloads) unter [CC BY 2.0 FR](https://creativecommons.org/licenses/by/2.0/fr/). Davon waren 17.521 direkt miteinander verknüpft. Bei 1.176 Paaren ergab sich die Zuordnung über eine gemeinsame Übersetzung in einer weiteren Sprache. Auswahl und Wortmarkierungen erfolgten weitgehend automatisch. Besonders bei indirekten Paaren können Bedeutungen oder Anrede abweichen. Die Sätze und Übersetzungen sind nur teilweise von Hand geprüft.
 
-Die übrigen 1.433 Satzpaare wurden selbst verfasst oder mit KI erstellt. Die Stimmen sind KI-generiert. Beim Anhören werden fertige MP3-Dateien abgerufen.
+Die übrigen 1.706 Satzpaare wurden selbst verfasst oder mit KI erstellt. Die Stimmen sind KI-generiert. Beim Anhören werden fertige MP3-Dateien abgerufen.
 
 **Quellen & Lizenzen** führt von jeder Lernansicht zur [Übersicht](../src/rechtliches.html). Unter **Satzquelle** in der Wortansicht und nach dem Lösen einer Aufgabe stehen beide Tatoeba-Namen mit Links zu den Originalen. Unter **Fortschritt → Quellen (CSV)** findest du das [vollständige Verzeichnis](../public/data/quellen.csv) nach Satz-ID. Ergänze bei weiteren Importen die Einzelbelege, bevor du neue Sätze veröffentlichst. Sätze ohne Tatoeba-Eintrag behandelt die App als eigene Kursinhalte.
 
@@ -48,8 +48,9 @@ Lass beide Terminals geöffnet. Unter [localhost:3001/health](http://localhost:3
 | --- | --- |
 | **Üben** | Wähle Deutsch → Französisch oder Französisch → Deutsch. Ergänze die markierte Lücke mit den angebotenen Buchstaben. Nach dem Lösen kannst du die unterstrichenen Wörter im Satz öffnen. Die Wortansicht zeigt Übersetzungen und jeweils ein Beispiel. Mit den Pfeilen blätterst du durch die übrigen Sätze. |
 | **Entdecken** | Verschiebe das Wortnetz frei und tippe einen Punkt an, um von diesem Wort aus weiterzusuchen. Mit **+** neben der Übersetzung übernimmst du das Wort in deine Sammlung. Über **Alle Bereiche** wählst du ein Thema oder eine Wortart. Die Zufallstaste bevorzugt neue Wörter. |
-| **Packs** | Du startest mit bis zu acht zufällig zusammengestellten Wörtern und unterschiedlichen Beispielsätzen. Wähle **Gemischt**, **Grundverben** oder eine Stufe von **A1–A2** bis **C1–C2**. Das Niveau gilt für die Zielwörter in den Packs. Die App merkt sich deine Auswahl und die Reihenfolge im Browser. Nach einer Pause geht es mit den offenen Wörtern weiter. Sobald du alle Wörter gelöst oder aufgedeckt hast, kannst du das Pack wiederholen oder zum nächsten wechseln. |
-| **Suchleiste** | Tippe oben ein Wort oder eine Satzform ein. Die Treffer erscheinen über der aktuellen Ansicht. Mit Escape, dem Kreuz oder einem Klick daneben schließt du die Liste und kannst deine Antwort fortsetzen. Auch „les legumes“ findet „le légume“. Unter jedem Treffer steht die Übersetzung. Mit **+** übernimmst du das Wort in deine Sammlung. Ein Häkchen zeigt bereits enthaltene Wörter an. |
+| **Lernweg** | Wähle eine von sieben Stufen anhand der Beispielwörter. Die Angaben A1 bis C2 sind Richtwerte. Die ersten fünf Stufen verwenden Sätze, die letzten beiden Wortkarten. Jedes Pack enthält bis zu acht Zielwörter. Löse die offenen Wörter auf Anhieb, um weiterzukommen. Die App merkt sich deine Auswahl und deinen Fortschritt im Browser. |
+| **Gezielt üben** | Unter **Lernweg** findest du auch zehn Themen, darunter Umgangssprache, Satzbau, Schule und Beruf. Für zufällige Packs wählst du **Gemischt** oder eine der drei Niveaugruppen. In diesen Themen- und Zufallspacks zählt auch eine aufgedeckte Lösung als bearbeitet. |
+| **Suchleiste** | Suche nach einer Grundform oder einer gebeugten Form. So findet `peter` auch `péter` und `fanfaronnais` führt zu `fanfaronner`. Ein Klick öffnet Übersetzungen, verfügbare Beispiele und verwandte Wörter. Mit **Wort üben** startest du direkt eine Einzelübung. Mit **+** übernimmst du den Eintrag in deine Sammlung. |
 | **Vokabeln** | Hier stehen deine selbst gewählten und die im Pack bearbeiteten Wörter. **3× richtig** bedeutet, dass du das Wort dreimal auf Anhieb gelöst hast. Beide Lernrichtungen zählen. Jeder Treffer füllt ein Kreissegment. Ab sechs Treffern erscheint ein Haken, der Zähler läuft weiter. Das PDF-Symbol exportiert die gesamte Sammlung mit Übersetzungen. Blättere durch jeweils sechs Einträge oder filtere nach Wort oder Übersetzung. Ein Klick öffnet Beispiele, Verknüpfungen und geübte Formen. Über **Üben** startest du eine Runde aus der Sammlung. |
 | **Fortschritt** | Vergleiche die letzten 7 Tage, 8 Kalenderwochen oder 12 Kalendermonate einschließlich des aktuellen Zeitabschnitts. Tippe auf einen Balken für Details. Darunter siehst du die Gesamtstatistik und kannst fällige Wörter wiederholen. |
 
@@ -57,7 +58,7 @@ Lass beide Terminals geöffnet. Unter [localhost:3001/health](http://localhost:3
 
 **Tastatur.** Tippe direkt los. Die Rücktaste entfernt den letzten Buchstaben, Enter geht nach dem Lösen weiter und startet auf der Abschlusskarte das nächste freigeschaltete Pack. Für „é“ kannst du auch „e“ tippen. Bindestriche und Apostrophe stehen schon an der richtigen Stelle.
 
-**Audio.** Der Lautsprecher spielt vorhandene MP3-Aufnahmen aus dem Kurs ab. Fehlt eine Aufnahme, ist er grau. Nach dem Lösen hörst du den französischen Satz, sofern eine Aufnahme vorliegt.
+**Audio.** Der Lautsprecher spielt vorhandene MP3-Aufnahmen aus dem Kurs ab. Fehlt eine Aufnahme, ist er grau. Nach dem Lösen hörst du den französischen Satz oder bei einer Wortkarte das französische Wort, sofern eine Aufnahme vorliegt.
 
 **Lernstand.** Gelb steht im Diagramm für direkt richtige Antworten, Schwarz für Fehler oder aufgedeckte Lösungen. Beide Übungsrichtungen zählen. Nach einem Fehler oder dem Aufdecken wird das Wort nach zehn Minuten wieder fällig. Bei richtigen Antworten in Folge wachsen die Abstände auf 1, 3, 7, 14 und 30 Tage. Ältere Ergebnisse ohne Datum zählen nur zur Gesamtstatistik.
 
@@ -80,6 +81,8 @@ Bei jeder Auswahl berechnet der Browser die Umgebung neu. Manuell gepflegte Bezi
 **Offene Aufgaben** ist bei Vokabeln und Beispielsätzen vorausgewählt. Fehlende Angaben, Übersetzungen, Beispiele und unvollständige Verweise stehen vor fehlenden oder veralteten Aufnahmen. Themen, Bilder und eine als Übung geeignete Lücke sind optional. Sobald die letzte Aufgabe erledigt ist, verschwindet die Zeile aus der Liste. Die geöffnete Detailansicht bleibt zum Weiterbearbeiten stehen.
 
 Während du suchst, enthält die Standardansicht auch fertige Einträge. Leere die Suche, um zu den offenen Aufgaben zurückzukehren. Manuell eingestellte Filter bleiben bei der Suche aktiv. Über **Datenqualität · Alle** kannst du den vollständigen Bestand durchblättern.
+
+Mit **Alle Kategorien** filterst du Vokabeln und Beispielsätze nach Lernstufe, Übungsbereich oder Niveau. Die Auswahl bleibt beim Wechsel zwischen beiden Listen erhalten. Für Lernstufen und Übungsbereiche zeigt die Vokabelliste auch die deutschen Übersetzungen. In der Satzliste muss mindestens ein markiertes französisches Wort zur Auswahl passen. Du kannst zusätzlich nach Themengebiet und Wortart filtern. Die Stufen **Lesewortschatz** und **Vertiefung** enthalten ausschließlich Wortkarten.
 
 1. **Vokabeln** öffnen und ein Wort suchen oder anlegen. Verknüpfe Übersetzungen und verwandte Wörter. Schreibe Zusätze in geschweifte Klammern, zum Beispiel `{s'}inscrire {à qc.}`. Die App zeigt diese Zusätze und automatisch ergänzte Artikel kleiner und grau an. Optionale Themengebiete kannst du eintippen und mit Enter übernehmen. Unter **Niveau für Lernpacks** ordnest du jeder Sprachfassung eine grobe Stufe zu. **Nur gemischt** belässt neue Wörter in gemischten Packs, bis sie eingestuft sind. Die Einstufungen sind redaktionelle Schätzungen. Die Suche und die eigene Sammlung umfassen alle Stufen.
 2. Unter **Verwendung** einen Beispielsatz öffnen oder hinzufügen. Prüfe beide Sprachen, markiere die Wortform im Satz und wähle **Markierung verknüpfen**. Ordne die passende Grundform zu. Wenn du eine verknüpfte Wortform änderst, verknüpfe sie erneut.
@@ -139,12 +142,25 @@ Die Tabellen in [public/data](../public/data/) sind UTF-8-kodierte CSV-Dateien m
 | `terms.csv`, `sentences.csv` | Vokabeln mit optionalem Niveau (`level` · A, B oder C), Beispielsätze, Zeichnungen (`image`) und Audiostatus |
 | `term_links.csv`, `term_relations.csv` | Übersetzungspaare und weitere Wortbeziehungen |
 | `exercise_overrides.csv` | Deaktivierte Lücken nach Satz- und Zielwort-ID |
+| `reading.csv` | Reihenfolge der französischen Einträge und zusätzliche Wortformen für die Suche in der Lern-App |
 | `word_neighbors.csv` | Automatisch abgeleitete Wortbeziehungen, die erst beim Öffnen von **Entdecken** geladen werden |
 | `quellen.csv` | Quellenverzeichnis zum Herunterladen, getrennt von den fünf bearbeitbaren Kurstabellen |
 
 [course-files.ts](../src/shared/course-files.ts) liest die Tabellen für App und Editor. [course.ts](../src/shared/course.ts) verknüpft die Inhalte und leitet Übungen ab. [course-search.ts](../src/shared/course-search.ts) verwaltet die Suchindizes. [course-export.ts](../src/features/editor/services/course-export.ts) schreibt geänderte Tabellen im CSV-Format.
 
-Die [Suchformen](../src/shared/verb-forms.json) sind im Projekt enthalten. Nach Änderungen an den Grundverben kannst du sie mit `python3 tools/build_verb_forms.py /Pfad/zu/Lexique383.tsv` aus der entpackten Lexique-Tabelle neu erstellen. Markierte Formen aus Beispielsätzen findet die Suche auch ohne diesen Schritt.
+### Lernweg und Suche aktualisieren
+
+Mit `python3 tools/build_reading.py /Pfad/zu/Lexique383.tsv` erzeugst du den Leseindex nach Änderungen am Wortschatz neu. Der Kurs beginnt mit häufigen Alltagswörtern. Die weiteren Stufen starten jeweils mit einer kleinen thematischen Auswahl aus [reading-plan.json](../src/shared/reading-plan.json). Dort stehen auch die Grenzen innerhalb der Niveaugruppen. Die übrige Reihenfolge berücksichtigt Häufigkeiten in Büchern zu 75 % und in Filmen zu 25 %. Markierte Grundwörter und Grundverben bekommen einen kleinen Vorrang.
+
+Die [Suchformen der Grundverben](../src/shared/verb-forms.json) lassen sich mit `python3 tools/build_verb_forms.py /Pfad/zu/Lexique383.tsv` aktualisieren. Wörter und markierte Formen aus Beispielsätzen findet die Suche auch vor dem nächsten Indexlauf.
+
+### Wortformen in eigenen Texten prüfen
+
+`python3 tools/check_reading.py roman.txt artikel.txt` vergleicht lokale UTF-8-Texte mit den französischen Grundformen und dem Leseindex. Die Prüfung zählt jedes Vorkommen, auch Eigennamen. Sie ignoriert Großschreibung, trennt an Apostrophen und Bindestrichen und berücksichtigt Akzente. Treffer können eine andere Bedeutung haben. Mehrteilige Ausdrücke werden nicht als Einheit geprüft.
+
+In sechs Büchern waren 632.631 von 665.583 Wortvorkommen im Index enthalten (95,05 %). Verwendet wurden die französischen Textausgaben von [Le Horla](https://www.gutenberg.org/ebooks/10775), [Madame Bovary](https://www.gutenberg.org/ebooks/14155), [Les Misérables I](https://www.gutenberg.org/ebooks/17489), [Le Comte de Monte-Cristo I](https://www.gutenberg.org/ebooks/17989), [Germinal](https://www.gutenberg.org/ebooks/5711) und [Le Tour du monde en quatre-vingts jours](https://www.gutenberg.org/ebooks/800). Die Bücher selbst gehören nicht zum Kurs.
+
+Eine zweite Prüfung mit `python3 tools/check_reading.py --tatoeba fra_sentences_detailed.tsv.bz2` verwendete den französischen Tatoeba-Export vom 12. Dezember 2026. Nach Ausschluss der im Kurs belegten Satz-IDs und textgleicher französischer Sätze blieben 714.259 Sätze. Von 5.673.721 Wortvorkommen erkannte der Index 5.473.179 (96,47 %). Die Aufteilung an Apostrophen zählt auch bekannte Wörter wie `aujourd’hui` in zwei Teilen. Aus beiden Stichproben lässt sich weder das Leseverständnis noch die Abdeckung anderer Textsorten ableiten.
 
 ### Wortnetz aktualisieren
 

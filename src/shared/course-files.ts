@@ -11,6 +11,15 @@ async function readFile(base: string, file: string, header: string, editor: bool
   return csv;
 }
 
+// The editor only needs the ID sequence when a learning stage is selected.
+export async function loadReadingIds() {
+  const csv = await readFile('/data/', 'reading.csv', 'fr_id;forms', true);
+  const ids = parseCSV(csv).map((row) => Number(row['fr_id']));
+  if (!ids.length || ids.some((id) => !Number.isSafeInteger(id) || id < 1))
+    throw new Error('Ungültiger Leseindex');
+  return ids;
+}
+
 // Load a complete snapshot before exposing any table. Only the editor retains unfinished drafts.
 export async function loadCourse(mode: 'app' | 'editor' = 'app') {
   const editor = mode === 'editor';

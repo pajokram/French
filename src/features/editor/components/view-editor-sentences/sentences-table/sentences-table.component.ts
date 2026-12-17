@@ -27,6 +27,7 @@ import { EditorAudio } from '../../shared/audio-button/editor-audio';
 })
 export class SentencePairsTableComponent {
   private readonly store = inject(EditorStore);
+  readonly categories = this.store.categories;
 
   // Inputs
   sentences = input.required<SentenceRow[]>();

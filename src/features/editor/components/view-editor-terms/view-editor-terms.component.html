@@ -50,7 +50,8 @@
           <option [value]="q">{{ q }}</option>
         }
       </select>
-      <select aria-label="Themengebiet" [(ngModel)]="topic">
+      <editor-category-filter (changed)="viewport.scrollToIndex(0)" />
+      <select aria-label="Themengebiet" [(ngModel)]="topic" (change)="viewport.scrollToIndex(0)">
         <option value="">Themengebiete</option>
         @for (name of store.course().topicNames; track name) {
           <option>{{ name }}</option>
@@ -68,7 +69,7 @@
         <option value="id">ID</option>
       </select>
     </div>
-    @if (!filteredTerms().length) {
+    @if (!filteredTerms().length && !store.categories.loading() && !store.categories.failed()) {
       <p>
         {{
           activeQuality() === 'issues'

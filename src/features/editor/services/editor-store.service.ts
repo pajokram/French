@@ -5,6 +5,7 @@ import { computed, Injectable, signal } from '@angular/core';
 import { Lang, SentenceRow, TermLinkRow, TermRow } from '../../../shared/contract/contract';
 import { buildCourse, Example, Extras, Relation } from '../../../shared/course';
 import { EditorRecordings, Recording } from './editor-recordings';
+import { EditorCategories } from './editor-categories';
 
 export const DATA_SERVER = 'http://localhost:3001';
 export const DATA_SERVER_HINT =
@@ -22,6 +23,7 @@ export class EditorStore {
   readonly course = computed(() =>
     buildCourse(this.terms(), this.links(), this.sentences(), this.extras(), this.parsed),
   );
+  readonly categories = new EditorCategories(this.course);
   readonly selectedTerm = signal<number | null>(null);
   readonly selectedSentence = signal<number | null>(null);
 
@@ -110,6 +112,7 @@ export class EditorStore {
     this.extras.set(extras);
   }
   createSentence(term?: TermRow) {
+    void this.categories.select('');
     const id = this.sentences().reduce((max, row) => Math.max(max, row.id), 0) + 1;
     const row: SentenceRow = { id, fr: '', de: '' };
     if (term) {

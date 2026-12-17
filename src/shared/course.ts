@@ -126,6 +126,14 @@ function createGap(
   return { key, example, term, cue, answer, before, after, disabled: disabled.has(key) };
 }
 
+export function readingRanks(ids: Iterable<number>, byId: ReadonlyMap<number, TermRow>) {
+  const ranks = new Map<number, number>();
+  for (const id of ids) {
+    if (byId.get(id)?.lang === 'fr' && !ranks.has(id)) ranks.set(id, ranks.size);
+  }
+  return ranks;
+}
+
 export function buildCourse(
   terms: TermRow[],
   links: TermLinkRow[],
@@ -191,18 +199,22 @@ export function buildCourse(
       }
     }
   }
-  const readingOrder = new Map<number, number>();
+  const readingOrder = readingRanks(extras.reading?.keys() ?? [], byId);
   for (const [id, variants] of extras.reading ?? []) {
-    if (byId.get(id)?.lang !== 'fr') continue;
-    readingOrder.set(id, readingOrder.size);
-    if (variants) {
+    if (variants && readingOrder.has(id)) {
       forms.set(id, [...new Set([...(forms.get(id) ?? []), ...fold(variants).split(' ')])]);
     }
   }
+  const readingWords = new Set<number>();
   for (const fr of terms) {
     if (fr.lang !== 'fr' || !fr.tags?.includes('Lesewortschatz') || examples.has(fr.id)) continue;
-    const de = translations.get(fr.id)?.[0];
-    if (de?.term_text && fr.term_text) gaps.push(...readingCard(fr, de));
+    const partners = translations.get(fr.id);
+    if (partners?.length !== 1) continue;
+    const de = partners[0];
+    if (![fr, de].every((t) => /^\p{L}+(?:-\p{L}+)*$/u.test(t.term_text))) continue;
+    readingWords.add(fr.id);
+    readingWords.add(de.id);
+    gaps.push(...readingCard(fr, de));
   }
   // A translation shares its partner's topics without duplicating them in the CSV.
   const topics = new Map(
@@ -222,6 +234,7 @@ export function buildCourse(
   return {
     byId,
     readingOrder,
+    readingWords,
     translations,
     related,
     examples,

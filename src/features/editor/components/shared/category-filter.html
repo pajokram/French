@@ -1,0 +1,34 @@
+<select
+  aria-label="Lernweg-Kategorie"
+  class="w-full min-w-0 rounded-xl border border-neutral-300 p-2 text-sm"
+  [ngModel]="filter.selected()"
+  (ngModelChange)="filter.select($event); changed.emit()"
+>
+  <option value="">Alle Kategorien</option>
+  <optgroup label="Lernweg">
+    @for (step of stages; track step.id) {
+      <option [value]="step.id">{{ step.level }} · {{ step.label }}</option>
+    }
+  </optgroup>
+  <optgroup label="Gezielt üben">
+    @for (item of collections; track item.id) {
+      <option [value]="item.id">{{ item.label }}</option>
+    }
+  </optgroup>
+  <optgroup label="Niveau">
+    @for (level of levels; track level.id) {
+      <option [value]="level.id">{{ level.label }}</option>
+    }
+    <option value="unassigned">Ohne Niveau</option>
+  </optgroup>
+</select>
+@if (filter.loading()) {
+  <p class="mt-1 text-xs text-neutral-600" role="status">Lernweg wird geladen …</p>
+} @else if (filter.failed()) {
+  <p class="mt-1 text-xs text-rose-800" role="alert">
+    Leseindex fehlt.
+    <button class="underline" type="button" (click)="filter.select(filter.selected())">
+      Erneut versuchen
+    </button>
+  </p>
+}

@@ -5,7 +5,8 @@ import { loadCourse } from '../../../shared/course-files';
 import { TermRow } from '../../../shared/contract/contract';
 import { Voice } from '../../../shared/voice';
 import { editorLink } from '../../../shell/editor-routes';
-import { stages, pathProgress } from './learning-path';
+import { collections, stages } from '../../../shared/learning-categories';
+import { pathProgress } from './learning-path';
 import { Learning, planRound } from './learning';
 import { filterPackGaps, parsePackFilter, makePacks, packState, pending } from './packs';
 
@@ -87,11 +88,13 @@ export class Trainer implements OnDestroy {
   });
   readonly packs = computed(() => {
     const { gaps, readingOrder } = this.course();
+    const filter = this.learning.level();
+    const ordered = this.stage() || collections.some((choice) => choice.id === filter);
     return makePacks(
-      filterPackGaps(gaps, this.learning.level(), readingOrder),
+      filterPackGaps(gaps, filter, readingOrder),
       this.direction(),
       this.learning.packSeed(),
-      this.stage() ? readingOrder : undefined,
+      ordered ? readingOrder : undefined,
     );
   });
   readonly state = computed(() => packState(this.packs(), this.learning.seen()));
@@ -165,10 +168,14 @@ export class Trainer implements OnDestroy {
     this.begin(this.vocabulary().gaps, 'Meine Vokabeln');
   }
 
-  practiceWord(id: number) {
-    const gaps = this.vocabulary().gaps.filter((g) => g.term.id === id || g.cue.id === id);
-    const direct = gaps.filter((g) => g.term.id === id);
-    this.begin(direct.length ? direct : gaps, 'Einzelübung');
+  wordExercises(id: number) {
+    const gaps = this.course().gaps;
+    const direct = gaps.filter((g) => !g.disabled && g.term.id === id);
+    return direct.length ? direct : gaps.filter((g) => !g.disabled && g.cue.id === id);
+  }
+
+  practiceWord(exercises: Gap[]) {
+    this.begin(exercises, 'Einzelübung');
   }
 
   review() {

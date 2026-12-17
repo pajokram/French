@@ -1,5 +1,10 @@
+import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { TermRow } from '../../../shared/contract/contract';
 import { buildCourse } from '../../../shared/course';
+import { GapCard } from '../../../shared/gap-card';
+import { Voice } from '../../../shared/voice';
+import { Trainer } from './trainer';
 import { filterPackGaps, pathProgress, stageFor } from './learning-path';
 import { makePacks, packState, pending } from './packs';
 import { grade, planRound, readProfile } from './learning';
@@ -32,7 +37,7 @@ function sample() {
       category: 'noun',
       genus: 'f',
       level: 'C',
-      tags: ['Lesewortschatz'],
+      tags: ['Lesewortschatz', 'Verkehr'],
       has_audio: false,
     },
     { id: 6, lang: 'de', term_text: 'Steg', category: 'noun', genus: 'm', has_audio: false },
@@ -66,6 +71,64 @@ function sample() {
 }
 
 describe('Lernweg', () => {
+  it('wiederholt aufgedeckte Wörter vor dem Wechsel zur nächsten offenen Stufe', () => {
+    spyOn(Storage.prototype, 'getItem').and.returnValue(null);
+    spyOn(Storage.prototype, 'setItem');
+    TestBed.configureTestingModule({ providers: [provideRouter([]), Trainer] });
+    const trainer = TestBed.inject(Trainer);
+    trainer.course.set(sample());
+    trainer.changeLevel('conversation');
+    trainer.startQuestions();
+    const first = trainer.current()!;
+    trainer.grade(first, false);
+    trainer.solve(first);
+    trainer.next();
+    expect(trainer.learning.vocabulary().has(first.term.id)).toBeTrue();
+    expect(trainer.state().finished).toBeFalse();
+    trainer.openPack(trainer.state().current);
+    const second = trainer.current()!;
+    expect(trainer.preview()).toBeFalse();
+    expect(second.term.id).toBe(first.term.id);
+    expect(second.example.row.id).not.toBe(first.example.row.id);
+    trainer.grade(second, true);
+    trainer.solve(second);
+    trainer.next();
+    expect(trainer.state().finished).toBeTrue();
+    expect(trainer.nextStage()?.id).toBe('nuance');
+    trainer.changeLevel(trainer.nextStage()!.id);
+    expect(trainer.current()?.term.term_text).toBe('fanfaronner');
+  });
+
+  it('spielt bei Wortkarten in beiden Richtungen die vorhandene französische Wortaufnahme ab', () => {
+    const course = sample();
+    course.byId.get(5)!.has_audio = true;
+    const play = spyOn(TestBed.inject(Voice), 'play');
+    const fixture = TestBed.createComponent(GapCard);
+    for (const gap of course.gaps.filter((g) => g.wordOnly)) {
+      fixture.componentRef.setInput('gap', gap);
+      fixture.detectChanges();
+      expect(fixture.componentInstance.recording('de')).toBeUndefined();
+      expect(fixture.componentInstance.recording('fr')).toBe('sounds/term_fr5.mp3');
+      fixture.componentInstance.reveal();
+      expect(play).toHaveBeenCalledOnceWith('sounds/term_fr5.mp3');
+      play.calls.reset();
+    }
+  });
+
+  it('übt Suchtreffer außerhalb des Lernwegs ohne vorheriges Speichern', () => {
+    spyOn(Storage.prototype, 'getItem').and.returnValue(null);
+    TestBed.configureTestingModule({ providers: [provideRouter([]), Trainer] });
+    const trainer = TestBed.inject(Trainer);
+    trainer.course.set(sample());
+    const result = trainer.course().dictionary('peter')[0];
+    trainer.practiceWord(trainer.wordExercises(result.id));
+    expect(trainer.kind()).toBe('Einzelübung');
+    expect(trainer.current()?.term.term_text).toBe('péter');
+    expect(trainer.learning.level()).toBe('start');
+    expect(trainer.learning.vocabulary().size).toBe(0);
+    expect(trainer.wordExercises(5)[0].wordOnly).toBeTrue();
+  });
+
   it('findet Akzentvarianten und Formen auch ohne exaktes Satzbeispiel', () => {
     const { dictionary } = sample();
     expect(dictionary('peter')[0].id).toBe(1);
@@ -109,6 +172,8 @@ describe('Lernweg', () => {
     const course = sample();
     const cards = filterPackGaps(course.gaps, 'reading', course.readingOrder);
     expect(cards.map((g) => g.answer)).toEqual(['passerelle', 'Steg']);
+    expect(filterPackGaps(course.gaps, 'travel')).toEqual(cards);
+    expect(filterPackGaps(course.gaps, 'food')).toEqual([]);
     expect(cards.every((g) => g.wordOnly && !course.bySentence.has(g.example.row.id))).toBeTrue();
     expect(cards[0].example.fr.text).toBe('la passerelle');
     expect(cards[0].example.de.text).toBe('der Steg');
@@ -125,7 +190,7 @@ describe('Lernweg', () => {
       'stories',
       'specialist',
       undefined,
-    ]) {
+    ] as const) {
       const profile = readProfile(
         JSON.stringify({ history: {}, level, seen: [3], vocabulary: [5] }),
       );

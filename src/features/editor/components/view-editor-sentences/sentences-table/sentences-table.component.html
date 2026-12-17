@@ -19,13 +19,17 @@
     <span>ID</span><span>FR</span><span>DE</span><span>Offen</span><span>Links</span
     ><span>Prüfen</span>
   </div>
-  @if (!filteredRows().length) {
+  @if (!filteredRows().length && !categories.loading() && !categories.failed()) {
     <p class="p-3 text-slate-600">
-      {{
-        activeQuality() === 'issues'
-          ? 'Keine offenen Aufgaben in dieser Auswahl.'
-          : 'Keine passenden Sätze.'
-      }}
+      @if (categories.selected() === 'reading' || categories.selected() === 'specialist') {
+        Diese Stufe enthält nur Wortkarten. Du findest sie unter „Vokabeln“.
+      } @else {
+        {{
+          activeQuality() === 'issues'
+            ? 'Keine offenen Aufgaben in dieser Auswahl.'
+            : 'Keine passenden Sätze.'
+        }}
+      }
     </p>
   }
   <cdk-virtual-scroll-viewport

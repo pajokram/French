@@ -10,7 +10,7 @@ import {
 import { MatIcon } from '@angular/material/icon';
 import { DialogMotion } from '../../shared/motion';
 import { levels } from '../../shared/levels';
-import { collections, selections } from './services/learning-path';
+import { collections, selections } from '../../shared/learning-categories';
 import { Trainer } from './services/trainer';
 
 @Component({

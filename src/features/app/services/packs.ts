@@ -1,7 +1,8 @@
 import { Lang } from '../../../shared/contract/contract';
 import { Gap } from '../../../shared/course';
 import { frenchTerm } from './learning-path';
-export { filterPackGaps, parsePackFilter, type PackFilter } from './learning-path';
+export { filterPackGaps } from './learning-path';
+export { parsePackFilter, type PackFilter } from '../../../shared/learning-categories';
 
 export const packSize = 8;
 export interface Pack {

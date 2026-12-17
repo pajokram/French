@@ -18,9 +18,10 @@ export function termTask(term: TermRow, course: Course, recordings?: EditorRecor
   const translations = course.translations.get(term.id);
   if (!translations?.length) return 'Ohne Übersetzung';
   const examples = course.examples.get(term.id);
-  if (!examples?.length) return 'Ohne Beispiel';
+  if (!examples?.length && !course.readingWords.has(term.id)) return 'Ohne Beispiel';
   const opposite = term.lang === 'fr' ? 'de' : 'fr';
   if (
+    examples?.length &&
     !examples.some((ex) =>
       ex[opposite].refs.some((ref) => translations.some((t) => ref.id === t.id)),
     )

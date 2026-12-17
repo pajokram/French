@@ -52,4 +52,15 @@ describe('Offene Aufgaben', () => {
     const tasks = [...course.bySentence.values()].map((ex) => sentenceStats(ex, course).task);
     expect(tasks).toEqual(['', 'Text fehlt', 'Ungültiger Verweis', 'Audio fehlt']);
   });
+
+  it('akzeptiert vollständige Wortkarten in beiden Sprachen und meldet fehlendes Audio', () => {
+    const card = { ...fr, tags: ['Lesewortschatz'] };
+    const reading = buildCourse([card, de], [{ fr_id: 1, de_id: 2 }], [], {
+      relations: [],
+      disabled: [],
+    });
+    expect(termTask(card, reading)).toBe('');
+    expect(termTask(de, reading)).toBe('');
+    expect(termTask({ ...card, has_audio: false }, reading)).toBe('Audio fehlt');
+  });
 });

@@ -65,10 +65,10 @@
             }
           </div>
           <div class="size-9 shrink-0">
-            @if (!g.wordOnly && (lang === source() || done())) {
+            @if (lang === source() || done()) {
               <recording-button
-                [src]="sentenceRecording(ex.row, lang)"
-                [label]="'Satz anhören ' + lang"
+                [src]="recording(lang)"
+                [label]="(g.wordOnly ? 'Wort anhören ' : 'Satz anhören ') + lang"
               />
             }
           </div>
@@ -152,7 +152,9 @@
         }
         <div class="min-w-0">
           <strong class="text-lg"><term-label [term]="g.term" /></strong>
-          <recording-button [src]="termRecording(g.term)" />
+          @if (!g.wordOnly) {
+            <recording-button [src]="termRecording(g.term)" />
+          }
           <div class="text-sm text-neutral-700"><term-label [term]="g.cue" /></div>
         </div>
       </div>

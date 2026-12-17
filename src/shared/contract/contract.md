@@ -36,6 +36,14 @@ fr_id;de_id;priority
 
 Weitere Beziehungen wie Wortfamilien stehen in `term_relations.csv`. Die Felder `source` und `target` enthalten Wort-IDs, `kind` die Art der Beziehung. Solche Verweise erzeugen keine Übersetzungslücke.
 
+## Lernweg und Wortkarten
+
+`reading.csv` enthält je französischer ID eine Zeile mit den Spalten `fr_id` und `forms`. Die Zeilenfolge bestimmt die Reihenfolge im Lernweg. Die zweite Spalte enthält zusätzliche, durch Leerzeichen getrennte Suchformen. [build_reading.py](../../../tools/build_reading.py) erzeugt die Datei aus `terms.csv` und Lexique 3.83. Der Editor lädt die Datei erst beim Filtern nach einer Lernstufe. Er verwendet nur die Reihenfolge und schreibt den Index beim Speichern der Grunddaten nicht zurück.
+
+Für eine Wortkarte ohne Satz braucht ein französischer Eintrag das Thema `Lesewortschatz` und genau eine deutsche Übersetzung. Beide Grundformen dürfen nur Buchstaben und verbindende Bindestriche enthalten. Markiere deutsche Einträge ohne eigenen Satz ebenfalls mit `Lesewortschatz`. Artikel ergeben sich aus dem Genus. Die App erzeugt beide Übungsrichtungen und nutzt vorhandene Wortaufnahmen. Die interne negative Nummer der Karte wird nie als Satz-ID exportiert.
+
+Sobald ein verknüpftes Beispiel vorliegt, verwendet die App den Satz. Entferne dann das Thema `Lesewortschatz` bei den betreffenden Wörtern und aktualisiere den Leseindex, damit die Vokabel in ihrer Niveaugruppe einsortiert wird.
+
 ## Automatische Wortbeziehungen
 
 `word_neighbors.csv` enthält `word` und `neighbors`. Links steht eine französische Grundform in Kleinschreibung ohne geklammerte Zusätze, rechts eine durch Leerzeichen getrennte Rangliste einzelner Wörter. Der [Generator](../../../tools/build_word_neighbors.py) erzeugt diese Tabelle getrennt von den fünf editierbaren Tabellen. Halte redaktionelle Beziehungen in `term_relations.csv` fest, damit sie bei einer Neuberechnung erhalten bleiben. Das Wortnetz kennzeichnet automatische Treffer als „Ähnlicher Kontext“.

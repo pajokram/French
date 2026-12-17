@@ -62,9 +62,9 @@ export class WordDialog {
     this.exampleIndex.update((index) => index + delta);
   }
 
-  readonly canPractice = computed(() => {
+  readonly exercises = computed(() => {
     const id = this.word()?.id;
-    return this.trainer.vocabulary().gaps.some((g) => g.term.id === id || g.cue.id === id);
+    return id ? this.trainer.wordExercises(id) : [];
   });
 
   open(id: number) {

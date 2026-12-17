@@ -26,6 +26,7 @@ Ziel ist eine kurze Übung per Buchstabenauswahl oder Tastatur. Eine Aufgabe ent
 - [x] FC-20 · Fehlende Wortverweise und Beispielsätze ergänzen und den gesprochenen Text vorhandener Sätze erhalten.
 - [x] FC-21 · Suchtreffer über der aktuellen Ansicht öffnen und Wörter direkt hinzufügen.
 - [x] FC-22 · Zufällige Packs, optionale Niveauwahl und bearbeitbare Einstufung im Editor.
+- [x] FC-23 · Sieben Stufen, Themen und Wortkarten. Nach einem Fehler offene Wörter wiederholen. Suchtreffer direkt üben.
 
 ## Abgrenzung
 
@@ -33,9 +34,9 @@ Die erste Version verwendet ausschließlich die Buchstaben der Lösung. Zusätzl
 
 ## Lernregeln
 
-Ein Pack enthält je Richtung bis zu acht verschiedene Zielvokabeln. Die App filtert optional nach dem Niveau des Zielworts und mischt die Wort-IDs mit einem lokal gespeicherten Zufallswert. Bei gleichbleibenden Kursdaten bleibt die Zuordnung auch beim Neuladen erhalten. Jedes Wort kommt ins erste Pack mit Platz und passenden Beispielen. Teilen sich zwei Wörter einen möglichen Beispielsatz, kommen sie in unterschiedliche Packs. So dürfen die Beispiele beim Wiederholen wechseln, ohne dass derselbe Satz innerhalb eines Packs mehrfach auftaucht.
+Ein Pack enthält je Richtung bis zu acht verschiedene Zielwörter. Im Lernweg und bei Themen bestimmt die Reihenfolge der französischen Einträge die Packfolge in beiden Richtungen. Die Zufallspacks verwenden das Niveau des Zielworts und einen im Browser gespeicherten Zufallswert. Teilen sich zwei Wörter einen möglichen Beispielsatz, kommen sie in unterschiedliche Packs. So dürfen Beispiele wechseln, ohne dass derselbe Satz innerhalb eines Packs mehrfach auftaucht.
 
-Die App merkt sich durchgearbeitete Ziel-IDs unabhängig von der Fehlerstatistik. Eine gelöste oder aufgedeckte Karte zählt für die Freischaltung, eine noch unkorrigierte Falschantwort nicht. Einzelübungen, eigene Runden und Wiederholungen zählen nur für die Statistik. Der ältere Lernstand bleibt erhalten. Neue oder deaktivierte Lücken können die Einteilung ändern.
+Bei den sieben Stufen bleibt ein neues Wort nach einem Fehler oder Aufdecken im Pack offen. Es erscheint in der Sammlung und wird beim nächsten Durchgang möglichst mit einem anderen Beispiel abgefragt. Sobald alle Wörter auf Anhieb gelöst sind, folgt das nächste Pack oder die nächste offene Stufe. Bei Themen und Zufallspacks genügt auch eine korrigierte oder aufgedeckte Lösung. Bereits abgeschlossene Ziel-IDs gelten in allen Auswahlen. Einzelübungen, eigene Runden und Wiederholungen zählen nur für die Statistik. Neue oder deaktivierte Lücken können die Einteilung ändern.
 
 Innerhalb einer Runde gilt die bisherige Priorisierung. Überfällige Wörter kommen zuerst, danach neue Wörter und bei Bedarf bereits geübte Wörter. Gibt es mehrere geeignete Beispiele, wird beim nächsten Mal ein anderes gewählt. Die separate Wiederholungsrunde im Fortschritt enthält fällige Wörter aus den bisherigen Übungen.
 
@@ -45,8 +46,8 @@ Als richtig gilt eine beim ersten vollständigen Versuch gelöste Aufgabe. Eine 
 
 ## Abnahme
 
-- Der gemeinsame Index liefert 1.640 französische und 1.816 deutsche Einzelwortlücken aus dem geprüften Datenstand. Die ursprüngliche Wortform setzt jede Lücke wieder zum vollständigen Satz zusammen.
+- Die ursprüngliche Wortform setzt jede Satzlücke wieder zum vollständigen Satz zusammen. Wortkarten besitzen keine Satz-ID im Datenbestand und verweisen auf die Wortaufnahmen.
 - Mindestens drei Buchstaben, genau ein Vorkommen der Ziel-ID und genau eine passende Übersetzungsstelle in der anderen Sprachfassung sind erforderlich. Satzvarianten und mehrteilige Ziele bleiben im Wörterbuch verfügbar. Bindestriche und Apostrophe stehen fest.
-- Die Kursdateien enthalten 2.545 eindeutige Vokabel-IDs, 1.376 Übersetzungspaare und 872 Satzpaare. Jede Vokabel hat mindestens ein Beispiel. Die doppelt belegten IDs 1146 und 1147 wurden für das Wärmepumpen-Paar durch 1747 und 1748 ersetzt. Für die intransitive Bedeutung von „pousser“ und „wachsen“ sind 1749 und 1750 hinzugekommen.
+- Die Prüfung mit `python3 tools/check_course.py` ermittelt den aktuellen Umfang und prüft Übersetzungspaare, Verweise, Wortkarten, Leseindex und Quellen.
 - Manuell geprüft wurden die mobile Buchstabenauswahl, Suche, eigene Vokabeln, Direktstart, Fortschritt nach Neuladen und der Wechsel von der Editorvorschau zum Beispielsatz. Speichern und Zusammenführen liefen auf einer Datenkopie.
 - Die technische Prüfung bewertet die Verknüpfungen und die Lösbarkeit. Eine sprachliche Durchsicht jeder Aufgabe steht noch aus.

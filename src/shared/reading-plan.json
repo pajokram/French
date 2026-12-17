@@ -1,0 +1,23 @@
+{
+  "everyday": {
+    "from": 320,
+    "first": ["élève", "professeur", "cours", "leçon", "étudier", "lycée", "collège", "copain"]
+  },
+  "conversation": {
+    "first": ["doute", "hésiter", "argument", "débat", "vrai", "exagérer", "commentaire", "bavarder"]
+  },
+  "reports": {
+    "from": 4200,
+    "first": ["média", "reportage", "enquêter", "enquêteur", "publication", "chronique", "sondage", "électeur"]
+  },
+  "nuance": {
+    "first": ["fanfaronner", "vaniteux", "suffisance", "pavaner", "flatterie", "glorifier", "disgrâce", "médire"]
+  },
+  "reading": {
+    "first": ["comte", "baron", "marquis", "vicomte", "archiduc", "dynastie", "couronnement", "courtisan"]
+  },
+  "specialist": {
+    "from": 14500,
+    "first": ["plomberie", "chauffe-eau", "soupape", "clapet", "branchement", "soudure", "filetage", "adduction"]
+  }
+}

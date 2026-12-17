@@ -14,6 +14,7 @@ import { MatIcon } from '@angular/material/icon';
 import { TermLabel } from './term-label';
 import { CardIllustration } from './card-illustration';
 import { fold, Gap } from './course';
+import { Lang } from './contract/contract';
 import { sentenceRecording, termRecording, Voice } from './voice';
 import { reducedMotion } from './motion';
 import { RecordingButton } from './recording-button';
@@ -65,7 +66,6 @@ export class GapCard {
   readonly keyboard = input(false);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly voice = inject(Voice);
-  readonly sentenceRecording = sentenceRecording;
   readonly termRecording = termRecording;
   readonly source = computed(() => this.gap().cue.lang);
   readonly target = computed(() => this.gap().term.lang);
@@ -206,13 +206,20 @@ export class GapCard {
     this.finish(false);
   }
 
+  recording(lang: Lang) {
+    const gap = this.gap();
+    return gap.wordOnly
+      ? termRecording(gap.term.lang === lang ? gap.term : gap.cue)
+      : sentenceRecording(gap.example.row, lang);
+  }
+
   private finish(ok: boolean) {
     if (this.result() === null) {
       this.result.set(ok);
       if (!this.preview()) this.graded.emit(ok);
     }
     if (!this.done()) return;
-    const path = sentenceRecording(this.gap().example.row, 'fr');
+    const path = this.recording('fr');
     this.solved.emit();
     if (path) this.voice.play(path);
   }

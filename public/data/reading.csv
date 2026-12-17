@@ -84,6 +84,7 @@ fr_id;forms
 3070;
 2963;
 2467;peut peuvent peux pincer pourra pourrai pourraient pourrais pourrait pourras pourrez pourriez pourrions pourrons pourront pouvaient pouvais pouvait pouvant pouvez pouviez pouvions pouvons pu puis puisse puissent puisses puissiez puissions purent pus pusse pussent pusses pussiez put pûmes pût pûtes
+36546;tous toute toutes
 2470;veuille veuillent veuilles veuillez veulent veut veux voudra voudrai voudraient voudrais voudrait voudras voudrez voudriez voudrions voudrons voudront voulaient voulais voulait voulant voulez vouliez voulions voulons voulu voulue voulues voulurent voulus voulusse voulussent voulut voulûmes voulût
 2211;devaient devais devait devant devez deviez devions devons devra devrai devraient devrais devrait devras devrez devriez devrions devrons devront dois doit doive doivent doives due dues durent dus dusse dussent dusses dussiez dussions dut dû dûmes dût
 2595;passer prenaient prenais prenait prenant prend prendra prendrai prendraient prendrais prendrait prendras prendrez prendriez prendrions prendrons prendront prends prenez preniez prenions prenne prennent prennes prenons prirent pris prise prises prisse prissent prissions prit prîmes prît
@@ -242,6 +243,7 @@ fr_id;forms
 2479;change changea changeai changeaient changeais changeait changeant changeas changent changeons changera changerai changeraient changerais changerait changeras changerez changeriez changerons changeront changes changez changeâmes changeât changiez changions changèrent changé changée changées changés
 3261;reprenaient reprenais reprenait reprenant reprend reprendra reprendrai reprendraient reprendrais reprendrait reprendras reprendrez reprendriez reprendrions reprendrons reprendront reprends reprenez repreniez reprenions reprenne reprennent reprennes reprenons reprirent repris reprise reprises reprisse reprissent reprit reprîmes reprît
 2693;descend descendaient descendais descendait descendant descende descendent descendes descendez descendiez descendions descendirent descendis descendit descendons descendra descendrai descendraient descendrais descendrait descendras descendrez descendriez descendrions descendrons descendront descends descendu descendue descendues descendus descendîmes descendît
+36545;
 802;soleils
 3205;tours
 2680;continua continuai continuaient continuais continuait continuant continuassent continue continuent continuera continuerai continueraient continuerais continuerait continueras continuerez continueriez continuerons continueront continues continuez continuiez continuions continuons continuâmes continuât continuèrent continué continuée continuées continués
@@ -317,6 +319,14 @@ fr_id;forms
 3408;milieux
 3228;possibles
 2682;gagna gagnai gagnaient gagnais gagnait gagnant gagne gagnent gagnera gagnerai gagneraient gagnerais gagnerait gagneras gagnerez gagneriez gagnerions gagnerons gagneront gagnes gagnez gagniez gagnions gagnons gagnâmes gagnât gagnèrent gagné gagnée gagnées gagnés
+345;élèves
+2346;professeure professeurs
+2419;
+4465;leçons
+2817;étudia étudiai étudiaient étudiais étudiait étudiant étudie étudient étudiera étudierai étudierais étudierait étudieras étudierez étudierions étudierons étudies étudiez étudions étudièrent étudié étudiée étudiées étudiés
+336;lycées
+333;collèges
+3356;copains copine copines
 3315;générale générales généraux
 599;cria criai criaient criais criait criant crie crient criera crierai crieraient crierais crierait crieras crieront cries criez criions crions criât crièrent crié criée criées criés
 2272;
@@ -389,7 +399,6 @@ fr_id;forms
 773;traversa traversai traversaient traversais traversait traversant traverse traversent traversera traverserai traverseraient traverserais traverserait traverseras traverserez traverserons traverseront traverses traversez traversiez traversions traversons traversâmes traversèrent traversé traversée traversées traversés
 639;couleurs
 3561;serra serrai serraient serrais serrait serrant serre serrent serrera serrerai serreraient serrerais serrerait serrerez serrerons serreront serres serrez serriez serrions serrons serrâmes serrât serrèrent serré serrée serrées serrés
-2419;
 3350;chevaux
 2878;frappa frappai frappaient frappais frappait frappant frappe frappent frappera frapperai frapperaient frapperais frapperait frapperas frapperez frapperiez frapperons frapperont frappes frappez frappiez frappions frappons frappât frappèrent frappé frappée frappées frappés
 3502;haute hautes hauts
@@ -541,13 +550,13 @@ fr_id;forms
 610;escaliers
 3321;rois
 2796;nais naissaient naissais naissait naissant naisse naissent naisses naissez naissions naissons naquirent naquis naquisse naquissent naquit naquît naît naîtra naîtrai naîtraient naîtrait naîtrions naîtront né née nées nés
+36543;lendemains
 3519;exemples
 3767;ventres
 3310;amena amenai amenaient amenais amenait amenant amenez ameniez amenions amenons amenât amenèrent amené amenée amenées amenés amène amènent amènera amènerai amèneraient amènerais amènerait amèneras amènerez amèneriez amènerions amènerons amèneront amènes
 3480;groupes
 3441;souffert soufferte souffertes soufferts souffraient souffrais souffrait souffrant souffre souffrent souffres souffrez souffriez souffrions souffrira souffrirai souffriraient souffrirais souffrirait souffriras souffrirent souffrirez souffririez souffririons souffrirons souffriront souffris souffrisse souffrissent souffrit souffrons souffrît
 2342;films
-3356;copains copine copines
 936;secs sèche sèches
 3213;
 82;habita habitai habitaient habitais habitait habitant habitassent habite habitent habitera habiterai habiteraient habiterais habiterait habiteras habiterez habiterions habiterons habiteront habites habitez habitiez habitions habitons habitât habitèrent habité habitée habitées habités
@@ -870,7 +879,6 @@ fr_id;forms
 3618;calmes
 2809;referma refermai refermaient refermais refermait refermant refermassent referme referment refermera refermeraient refermerais refermerait refermeront refermes refermez refermons refermâmes refermât refermèrent refermé refermée refermées refermés
 3515;millions
-2346;professeure professeurs
 4195;ministres
 3971;importances
 4391;aventures
@@ -1169,7 +1177,6 @@ fr_id;forms
 4639;contenaient contenais contenait contenant contenez contenu contenue contenues contenus contiendra contiendrai contiendraient contiendrait contienne contiennent contiens contient continrent contins contint contînt
 1063;
 4668;qualités
-345;élèves
 5069;affirma affirmai affirmaient affirmais affirmait affirmant affirme affirment affirmerai affirmerait affirmeras affirmerez affirmeriez affirmeront affirmes affirmez affirmiez affirmions affirmons affirmât affirmèrent affirmé affirmée affirmées affirmés
 4664;
 4604;humeurs
@@ -1252,7 +1259,6 @@ fr_id;forms
 327;matières
 4621;fortunes
 4578;gloires
-4465;leçons
 2362;visita visitai visitaient visitais visitait visitant visite visitent visitera visiterai visiteraient visiterait visiteras visiterez visiterons visites visitez visitiez visitions visitons visitâmes visitât visitèrent visité visitée visitées visités
 4165;renverra renverrai renverraient renverrais renverrait renverras renverrez renverrions renverrons renverront renvoie renvoient renvoies renvoya renvoyai renvoyaient renvoyais renvoyait renvoyant renvoyez renvoyiez renvoyions renvoyons renvoyât renvoyèrent renvoyé renvoyée renvoyées renvoyés
 844;assiettes
@@ -1366,7 +1372,6 @@ fr_id;forms
 1252;bottes
 4815;secrétaires
 5059;épreuves
-2817;étudia étudiai étudiaient étudiais étudiait étudiant étudie étudient étudiera étudierai étudierais étudierait étudieras étudierez étudierions étudierons étudies étudiez étudions étudièrent étudié étudiée étudiées étudiés
 5023;
 2876;goûta goûtai goûtaient goûtais goûtait goûtant goûte goûtent goûtera goûterai goûterais goûterait goûteras goûterez goûterons goûteront goûtes goûtez goûtiez goûtions goûtons goûtâmes goûtèrent goûté goûtée goûtées goûtés
 4959;inspira inspirai inspiraient inspirais inspirait inspirant inspire inspirent inspirera inspireraient inspirerait inspireras inspireront inspires inspirez inspiriez inspirions inspirât inspirèrent inspiré inspirée inspirées inspirés
@@ -1405,7 +1410,6 @@ fr_id;forms
 4361;méchante méchantes méchants
 4687;séries
 4097;intéressante intéressantes intéressants
-336;lycées
 4898;centaines
 4418;tombes
 4231;cerveaux
@@ -1635,7 +1639,6 @@ fr_id;forms
 4999;maudite maudites maudits
 2568;matchs
 4854;empreintes
-333;collèges
 1538;timides
 941;pât pâtes
 1254;cassée cassées cassés
@@ -1673,6 +1676,7 @@ fr_id;forms
 4890;stops
 2812;déménage déménagea déménageaient déménageais déménageait déménageant déménagent déménageons déménagera déménagerai déménageraient déménagerais déménagerait déménageras déménagerez déménages déménagez déménagiez déménagions déménagèrent déménagé déménagée déménagés
 1578;jumeaux
+36552;chouettes
 1036;climats
 2580;tunnels
 3010;
@@ -1805,7 +1809,7 @@ fr_id;forms
 18813;
 18815;
 18817;
-18819;
+18819;quelle quelles quels
 18821;
 18822;c
 18824;
@@ -2010,12 +2014,18 @@ fr_id;forms
 19097;
 19099;
 19100;
-18999;sors sort sortaient sortais sortait sortant sorte sortent sortes sortez sorti sortie sorties sortiez sortions sortira sortirai sortiraient sortirais sortirait sortiras sortirent sortirez sortiriez sortirions sortirons sortiront sortis sortit sortons sortîmes sortît
+1853;doutes
+1501;hésita hésitai hésitaient hésitais hésitait hésitant hésite hésitent hésitera hésiterai hésiteraient hésiterais hésiterait hésiteras hésiterez hésiteriez hésiterions hésiterons hésiteront hésites hésitez hésitiez hésitions hésitons hésitât hésitèrent hésité
+7423;arguments
+2528;débats
 2428;vraie vraies vrais
+5413;exagère exagèrent exagères exagéra exagérai exagéraient exagérais exagérait exagérant exagérerais exagérerait exagérerons exagérez exagérions exagérons exagérèrent exagéré exagérée exagérées exagérés
+6598;commentaires
+6185;bavarda bavardai bavardaient bavardais bavardait bavardant bavarde bavardent bavardera bavarderai bavarderait bavarderas bavarderons bavardes bavardez bavardiez bavardions bavardons bavardèrent bavardé
+18999;sors sort sortaient sortais sortait sortant sorte sortent sortes sortez sorti sortie sorties sortiez sortions sortira sortirai sortiraient sortirais sortirait sortiras sortirent sortirez sortiriez sortirions sortirons sortiront sortis sortit sortons sortîmes sortît
 18495;tua tuai tuaient tuais tuait tuant tuas tue tuent tuera tuerai tuerais tuerait tueras tuerez tueriez tuerions tuerons tueront tues tuez tuiez tuions tuons tuât tuèrent tué tuée tuées tués
 172;posa posai posaient posais posait posant posas pose posent posera poserai poseraient poserais poserait poseras poserez poseriez poserions poserons poseront poses posez posiez posions posons posâmes posât posèrent posé posée posées posés
 718;regards
-1853;doutes
 18895;tours
 1749;poussa poussai poussaient poussais poussait poussant poussas pousse poussent poussera pousserai pousseraient pousserais pousserait pousseras pousserez pousseriez pousserions pousserons pousseront pousses poussez poussiez poussions poussons poussâmes poussât poussèrent poussé poussée poussées poussés
 1849;disparais disparaissaient disparaissais disparaissait disparaissant disparaisse disparaissent disparaisses disparaissez disparaissiez disparaissions disparaissons disparaît disparaîtra disparaîtrai disparaîtraient disparaîtrais disparaîtrait disparaîtras disparaîtrez disparaîtrions disparaîtrons disparaîtront disparu disparue disparues disparurent disparus disparut disparûmes disparût
@@ -2024,15 +2034,18 @@ fr_id;forms
 19185;mecs
 2546;rapports
 2390;
+19186;soldate soldats
 1120;échappa échappai échappaient échappais échappait échappant échappe échappent échappera échapperai échapperaient échapperais échapperait échapperas échapperez échapperiez échapperions échapperons échapperont échappes échappez échappiez échappions échappons échappâmes échappât échappèrent échappé échappée échappées échappés
 2447;couvert couverte couvertes couverts couvraient couvrais couvrait couvrant couvre couvrent couvres couvrez couvriez couvrira couvrirai couvriraient couvrirais couvrirait couvriras couvrirent couvrirez couvrirons couvriront couvris couvrit couvrons couvrît
+19188;gueules
 1171;atteignaient atteignais atteignait atteignant atteigne atteignent atteignes atteignez atteignions atteignirent atteignis atteignissent atteignit atteignons atteignîmes atteignît atteindra atteindrai atteindraient atteindrais atteindrait atteindras atteindrez atteindrons atteindront atteins atteint atteinte atteintes atteints
 1424;pouvoirs
+36558;cassa cassai cassaient cassais cassait cassant casse cassent cassera casserai casseraient casserais casserait casseras casserez casseriez casserons casseront casses cassez cassiez cassons cassèrent cassé cassée cassées cassés
 433;mesures
 985;inquiète inquiètent inquiètes inquiéta inquiétai inquiétaient inquiétais inquiétait inquiétant inquiétassent inquiétera inquiéterai inquiéteraient inquiéterais inquiéterait inquiéteras inquiéteriez inquiéteront inquiétez inquiétiez inquiétions inquiétons inquiétât inquiétèrent inquiété inquiétée inquiétées inquiétés
 19190;bêtes
 757;évita évitai évitaient évitais évitait évitant évite évitent évitera éviterai éviteraient éviterais éviterait éviteras éviterez éviteriez éviterons éviteront évites évitez évitiez évitions évitons évitâmes évitât évitèrent évité évitée évitées évités
-1501;hésita hésitai hésitaient hésitais hésitait hésitant hésite hésitent hésitera hésiterai hésiteraient hésiterais hésiterait hésiteras hésiterez hésiteriez hésiterions hésiterons hésiteront hésites hésitez hésitiez hésitions hésitons hésitât hésitèrent hésité
+19191;cigarettes
 19104;
 1302;mémoires
 1544;campagnes
@@ -2049,6 +2062,7 @@ fr_id;forms
 352;regretta regrettai regrettaient regrettais regrettait regrettant regrette regrettent regrettera regretterai regretteraient regretterais regretterait regretteras regretterez regretteriez regretterons regretteront regrettes regrettez regrettiez regrettions regrettons regrettât regrettèrent regretté regrettée regrettées regrettés
 1511;
 2382;partage partagea partageai partageaient partageais partageait partageant partagent partageons partagera partagerai partageraient partagerais partagerait partageras partagerez partageriez partagerions partagerons partageront partages partagez partageâmes partageât partagiez partagions partagèrent partagé partagée partagées partagés
+19200;creva crevaient crevais crevait crevant crevez creviez crevions crevons crevât crevèrent crevé crevée crevées crevés crève crèvent crèvera crèverai crèveraient crèverais crèverait crèveras crèverez crèveriez crèverons crèveront crèves
 19201;partis
 1214;preuves
 1373;réalités
@@ -2075,6 +2089,7 @@ fr_id;forms
 19209;amants
 19211;crimes
 8448;blessa blessaient blessais blessait blessant blesse blessent blessera blesserai blesseraient blesserais blesserait blesseras blesserez blesseriez blesserons blesseront blesses blessez blessiez blessât blessèrent blessé blessée blessées blessés
+19213;agente agents
 1596;distingua distinguai distinguaient distinguais distinguait distinguant distingue distinguent distinguera distingueraient distinguerait distinguerez distingues distinguez distinguions distinguons distinguât distinguèrent distingué distinguée distinguées distingués
 1454;études
 1480;relations
@@ -2125,9 +2140,12 @@ fr_id;forms
 2251;différences
 1556;rapprocha rapprochai rapprochaient rapprochais rapprochait rapprochant rapproche rapprochent rapprochera rapprocherais rapprocherait rapprocheront rapprochez rapprochiez rapprochions rapprochons rapprochât rapprochèrent rapproché rapprochée rapprochées rapprochés
 5828;boulevards
+19234;frics
 19236;prêtres prêtresse prêtresses
+19238;retomba retombai retombaient retombais retombait retombant retombe retombent retombera retomberai retomberaient retomberais retomberait retomberas retomberez retomberont retombes retombez retombions retombons retombâmes retombât retombèrent retombé retombée retombées retombés
 5724;mentons
 5313;angles
+19239;ficha fichaient fichais fichait fichant fiche fichent fichera ficherai ficheraient ficherais ficherait ficheras ficherons ficheront fiches fichez fichiez fichions fichons fichât fiché fichée fichées fichés
 19245;conneries
 1564;rassembla rassemblai rassemblaient rassemblais rassemblait rassemblant rassemble rassemblent rassemblera rassemblerai rassembleraient rassemblerais rassemblerait rassembleras rassemblerez rassemblerons rassembleront rassembles rassemblez rassemblons rassemblèrent rassemblé rassemblée rassemblées rassemblés
 5143;éveilla éveillai éveillaient éveillais éveillait éveillant éveille éveillent éveillera éveillerai éveilleraient éveillerait éveilleras éveillerez éveilleront éveilles éveillez éveillions éveillons éveillât éveillèrent éveillé éveillée éveillées éveillés
@@ -2253,6 +2271,7 @@ fr_id;forms
 5398;autos
 6169;granges
 5319;gaie gaies gais
+19268;décors
 6410;façades
 5709;gendarmes
 5214;transporta transportai transportaient transportais transportait transportant transporte transportent transportera transporteraient transporterais transporterait transporterons transportez transportiez transportions transportons transportâmes transportât transportèrent transporté transportée transportées transportés
@@ -2332,6 +2351,7 @@ fr_id;forms
 275;suspend suspendaient suspendais suspendait suspendant suspende suspendent suspendez suspendirent suspendit suspendons suspendra suspendrai suspendrait suspendrez suspendrons suspendront suspends suspendu suspendue suspendues suspendus suspendît
 951;fond fondirent fondis fondit fondra fondrai fondraient fondrait fondras fondriez fonds fondu fondue fondues fondus fondît
 6102;balcons
+19286;tarda tardai tardaient tardais tardait tardant tarde tardent tardera tarderai tarderaient tarderais tarderait tarderas tarderez tarderiez tarderions tarderons tarderont tardes tardez tardiez tardions tardons tardâmes tardèrent tardé tardée
 6284;photographies
 5472;volants
 5195;fidèles
@@ -2394,6 +2414,7 @@ fr_id;forms
 5953;atmosphères
 5588;conséquences
 5162;barra barrai barraient barrais barrait barrant barre barrent barrera barrerai barrerais barreront barres barrez barrons barrèrent barré barrée barrées barrés
+36556;barra barrai barraient barrais barrait barrant barre barrent barrera barrerai barrerais barreront barres barrez barrons barrèrent barré barrée barrées barrés
 5560;soupçonna soupçonnai soupçonnaient soupçonnais soupçonnait soupçonnant soupçonne soupçonnent soupçonnera soupçonnerais soupçonnerait soupçonneriez soupçonneront soupçonnes soupçonnez soupçonniez soupçonnions soupçonnons soupçonnât soupçonnèrent soupçonné soupçonnée soupçonnées soupçonnés
 5849;approuva approuvai approuvaient approuvais approuvait approuvant approuve approuvent approuvera approuverai approuverais approuverait approuveras approuverons approuveront approuves approuvez approuviez approuvions approuvons approuvâmes approuvât approuvèrent approuvé approuvée approuvées approuvés
 5839;justifia justifiaient justifiais justifiait justifiant justifie justifient justifiera justifierai justifieraient justifierais justifierait justifiez justifiât justifié justifiée justifiées justifiés
@@ -2563,6 +2584,7 @@ fr_id;forms
 5827;bâtons
 6118;
 6772;vitrines
+19328;défila défilaient défilais défilait défilant défile défilent défilera défileraient défilerait défileras défilerez défilerons défileront défilez défiliez défilions défilons défilèrent défilé défilée défilés
 7336;brusques
 6444;wagons
 776;boucles
@@ -2594,7 +2616,9 @@ fr_id;forms
 6063;moutons
 6339;phares
 5233;raccrocha raccrochai raccrochaient raccrochais raccrochait raccrochant raccroche raccrochent raccrochera raccrocherai raccrocheraient raccrocherais raccrocherait raccrocheras raccroches raccrochez raccrochons raccrochèrent raccroché raccrochée raccrochées raccrochés
+19339;replia repliai repliaient repliais repliait repliant replie replient repliera replierai replierez replierons replieront replies repliez replions repliât replièrent replié repliée repliées repliés
 6608;hanches
+19342;longe longea longeai longeaient longeais longeait longeant longent longeons longera longeraient longerait longerions longerons longeront longes longez longeâmes longiez longions longèrent longé longée longés
 6690;apparitions
 5728;blés
 6452;modestes
@@ -2625,6 +2649,7 @@ fr_id;forms
 6232;fiertés
 6747;définitifs définitive définitives
 5187;opère opèrent opéra opéraient opérais opérait opérant opérera opérerai opéreraient opérerait opéreras opérerez opérerons opéreront opérez opériez opérions opérons opérât opérèrent opéré opérée opérées opérés
+19356;explosions
 5425;ascenseurs
 636;mélanges
 6564;mèches
@@ -2662,6 +2687,7 @@ fr_id;forms
 6677;visibles
 5240;produits
 5558;vierges
+19362;dalles
 7369;carrés
 7542;passante passantes passants
 6768;
@@ -2672,6 +2698,7 @@ fr_id;forms
 7648;
 5490;méthodes
 5995;canaux
+19368;bascula basculai basculaient basculais basculait basculant bascule basculent basculera basculerai basculerais basculerait basculeront bascules basculez basculions basculâmes basculât basculèrent basculé basculée basculées basculés
 5403;télévisions
 6092;distraie distraient distraies distraira distrairaient distrairait distrairont distrais distrait distraite distraites distraits distrayaient distrayais distrayait distrayant distrayez distrayons
 6070;flottes
@@ -2707,6 +2734,7 @@ fr_id;forms
 7077;ruelles
 5939;loge logea logeai logeaient logeais logeait logeant logeassent logent logera logerai logeraient logerait logeras logerez logerions logerons logeront loges logez logiez logions logèrent logé logée logées logés
 5482;garages
+19370;apprêta apprêtai apprêtaient apprêtais apprêtait apprêtant apprête apprêtent apprêterait apprêtes apprêtez apprêtiez apprêtions apprêtèrent apprêté apprêtée apprêtées apprêtés
 7778;manivelles
 6463;récita récitai récitaient récitais récitait récitant récitassent récite récitent récitera réciterai réciteraient réciterait réciteras réciterez réciterons réciteront récites récitez récitions récitons récitèrent récité récitée récitées récités
 5186;
@@ -2728,6 +2756,7 @@ fr_id;forms
 6343;bouquins
 7588;orna ornaient ornait ornant orne ornent ornera ornerait orneront ornez ornât ornèrent orné ornée ornées ornés
 6187;terreurs
+19379;dégoûts
 330;concentra concentrai concentraient concentrais concentrait concentrant concentre concentrent concentrera concentrerai concentrerais concentrerait concentrerons concentreront concentres concentrez concentriez concentrions concentrons concentré concentrée concentrées concentrés
 6320;clous
 7473;
@@ -2753,17 +2782,18 @@ fr_id;forms
 6220;plaintes
 5676;kilos
 5307;
+19388;boucla bouclaient bouclais bouclait bouclant boucle bouclent bouclera bouclerai boucleraient bouclerais bouclerait boucleras bouclerons boucleront boucles bouclez bouclons bouclâmes bouclât bouclèrent bouclé bouclée bouclées bouclés
 7411;indifférente indifférentes indifférents
 6341;bouleversa bouleversaient bouleversait bouleversant bouleverse bouleversent bouleversera bouleverseraient bouleverserais bouleverserait bouleverseras bouleverserons bouleverseront bouleversions bouleversons bouleversèrent bouleversé bouleversée bouleversées bouleversés
 7354;parois
 6119;
 6749;longueurs
-5413;exagère exagèrent exagères exagéra exagérai exagéraient exagérais exagérait exagérant exagérerais exagérerait exagérerons exagérez exagérions exagérons exagérèrent exagéré exagérée exagérées exagérés
 5735;salades
 1790;chars
 5654;généreuse généreuses
 6391;catholiques
 2043;solitaires
+19393;immobilisa immobilisai immobilisaient immobilisais immobilisait immobilisant immobilise immobilisent immobilisera immobiliserait immobiliseront immobilises immobilisez immobilisons immobilisèrent immobilisé immobilisée immobilisées immobilisés
 5368;studios
 6090;collections
 6559;tâcha tâchai tâchaient tâchais tâchait tâchant tâche tâchent tâchera tâcherai tâcheraient tâcherait tâcheras tâcherez tâcherons tâcheront tâches tâchez tâchions tâchons tâchât tâchèrent tâché tâchée tâchés
@@ -2792,6 +2822,7 @@ fr_id;forms
 5252;sports
 5220;échoua échouai échouaient échouais échouait échouant échoue échouent échouera échouerai échoueraient échouerais échouerait échoueras échouerez échouerons échoueront échouez échouiez échouions échouons échouâmes échouât échouèrent échoué échouée échouées échoués
 5333;vœux
+19397;avisa avisai avisaient avisais avisait avisant avise avisent avisera aviserai aviseraient aviserais aviserait aviseras aviserons aviseront avises avisez avisions avisât avisèrent avisé avisée avisés
 5979;bâti bâtie bâties bâtira bâtirai bâtirais bâtirait bâtirent bâtirions bâtirons bâtiront bâtis bâtissaient bâtissais bâtissait bâtissant bâtisse bâtissent bâtissez bâtissions bâtissons bâtit
 5853;tournées
 6173;affecta affectai affectaient affectais affectait affectant affectassent affecte affectent affectera affecterai affecteraient affecterait affecteriez affecteront affectez affectiez affections affectons affectâmes affectât affectèrent affecté affectée affectées affectés
@@ -2828,7 +2859,6 @@ fr_id;forms
 6427;jalousies
 7377;
 5390;crédits
-6185;bavarda bavardai bavardaient bavardais bavardait bavardant bavarde bavardent bavardera bavarderai bavarderait bavarderas bavarderons bavardes bavardez bavardiez bavardions bavardons bavardèrent bavardé
 7071;buissons
 5834;réputations
 6906;écoula écoulaient écoulait écoulant écoule écoulent écoulera écouleraient écoulerait écouleront écoulât écoulèrent écoulé écoulée écoulées écoulés
@@ -2871,6 +2901,7 @@ fr_id;forms
 5980;sincères
 7338;marées
 6402;touristes
+19417;censée censées censés
 6955;
 5925;transports
 5329;dénonce dénoncent dénoncera dénoncerai dénonceraient dénoncerais dénoncerait dénonceras dénoncerez dénonceriez dénonceront dénonces dénoncez dénoncé dénoncée dénoncées dénoncés dénonça dénonçaient dénonçais dénonçait dénonçant dénonçons dénonçât
@@ -2889,6 +2920,7 @@ fr_id;forms
 7694;sonores
 6132;guides
 7808;bistrote bistrots
+19426;tronches
 1676;conférences
 5354;amusante amusantes amusants
 7689;souples
@@ -2923,16 +2955,19 @@ fr_id;forms
 7278;ardeurs
 7943;extrémités
 7206;cerfs
+19440;planqua planquaient planquais planquait planquant planque planquent planquera planquerai planquerais planquerait planqueras planques planquez planquiez planquions planquons planquèrent planqué planquée planquées planqués
 6587;désastres
 7659;fossés
 6757;nœuds
 762;doubla doublai doublaient doublais doublait doublant double doublent doublera doublerai doubleraient doublerait doublerez doublerons doubles doublez doubliez doublions doublons doublât doublèrent doublé doublée doublées doublés
 7425;lecteurs lectrice lectrices
+19442;relirai relirais relirait reliras relirez relirons relis relisaient relisais relisait relisant relise relisez relisions relit relu relue relues relus relut
 7148;tailleurs
 6364;reconnaissances
 5465;finie finies finis
 6925;immédiate immédiates immédiats
 7680;
+19444;foutue foutues foutus
 6479;lèche lèchent lèches lécha léchaient léchais léchait léchant léchassions léchera lécherai lécherais lécherait lécheras lécheront léchez léchèrent léché léchée léchées léchés
 19449;séduira séduirait séduiras séduis séduisaient séduisait séduisant séduise séduisent séduises séduisez séduisirent séduisit séduit séduite séduites séduits
 5656;motos
@@ -2951,6 +2986,7 @@ fr_id;forms
 6992;greniers
 5270;urgente urgentes urgents
 7373;adolescente adolescentes adolescents
+19455;flingues
 6573;fillettes
 6833;perles
 6666;calcula calculai calculaient calculais calculait calculant calcule calculent calculera calculerai calculerait calcules calculez calculiez calculons calculèrent calculé calculée calculées calculés
@@ -2962,6 +2998,7 @@ fr_id;forms
 7409;révoltes
 5556;insulta insultaient insultais insultait insultant insulte insultent insulterai insulterais insulteras insultes insultez insultions insultons insulté insultée insultées insultés
 5793;cirques
+19462;levée levées levés
 6804;pince pincent pincera pincerai pinceras pincerez pincerons pinces pincez pinciez pincions pincèrent pincé pincée pincées pincés pinça pinçai pinçaient pinçais pinçait pinçant pinçons
 6724;instituteurs institutrice institutrices
 1154;haies
@@ -2986,7 +3023,9 @@ fr_id;forms
 6990;ordonnances
 7702;bassins
 5264;assistante assistantes assistants
+19471;nanas
 18922;pète pètent pètes pétaient pétais pétait pétant pétera péterai péterais péterait péteras pétez pétiez pétons pété pétée pétés
+36559;pète pètent pètes pétaient pétais pétait pétant pétera péterai péterais péterait péteras pétez pétiez pétons pété pétée pétés
 814;chantiers
 6853;vanta vantai vantaient vantais vantait vantant vante vantent vantera vanterai vanterais vanterait vanteras vanteront vantes vantez vantiez vantions vantons vantât vanté vantée vantées vantés
 6574;géante géantes géants
@@ -3057,18 +3096,20 @@ fr_id;forms
 6502;actuelle actuelles actuels
 6346;exceptionnelle exceptionnelles exceptionnels
 5947;gouverneurs
+19490;confidences
 1550;gronda grondai grondaient grondais grondait grondant gronde grondent grondera gronderai gronderait grondes grondez grondèrent grondé grondée grondés
 5762;commissions
 8218;
 7597;bourgeoise bourgeoises
+19496;frémi frémirait frémirent frémiront frémis frémissaient frémissais frémissait frémissant frémisse frémissent frémissez frémit
 6859;
 6334;personnalités
 5855;agences
 7117;honteuse honteuses
 6218;finale finales finaux
-6598;commentaires
 7216;ressources
 6436;temples
+19500;subtile subtiles subtils
 6630;vedettes
 1094;intenses
 7576;redoutables
@@ -3094,6 +3135,7 @@ fr_id;forms
 6745;remplie remplies remplis
 5648;lâches
 5843;piscines
+19504;venues
 8518;chaussées
 7692;multiplia multipliai multipliaient multipliais multipliait multipliant multiplie multiplient multiplierai multiplieraient multiplierait multiplierons multiplieront multiplies multipliez multipliions multipliât multiplièrent multiplié multipliée multipliées multipliés
 8019;élégances
@@ -3297,6 +3339,7 @@ fr_id;forms
 7263;grava gravai gravaient gravais gravait gravant grave gravent graveraient graverais graverait graves gravez gravons gravât gravèrent gravé gravée gravées gravés
 7559;mérites
 7825;contourna contournai contournaient contournais contournait contournant contourne contournent contournera contournerai contournerais contournerez contournerons contournes contournez contournions contournons contournèrent contourné contournée contournées contournés
+36549;frangine frangines frangins
 6438;sali salie salies salira salirai saliraient salirais salirait salirez salis salissaient salissait salissant salisse salissent salisses salissez salissiez salit
 8186;prudences
 8720;murailles
@@ -3334,7 +3377,6 @@ fr_id;forms
 7014;défis
 7990;philosophes
 8635;
-7423;arguments
 7605;bonnets
 6375;signatures
 8530;éclatante éclatantes éclatants
@@ -3535,7 +3577,6 @@ fr_id;forms
 7132;baignoires
 19060;ruissela ruisselaient ruisselait ruisselant ruisselle ruissellent ruissellerait ruisselât ruisselèrent ruisselé
 19645;insultes
-2528;débats
 1819;crochets
 7316;gonzesses
 7696;clans
@@ -3780,6 +3821,7 @@ fr_id;forms
 8758;décourage découragea décourageai décourageaient décourageais décourageait décourageant découragent décourageons découragera découragerais découragerait décourages découragez décourageât découragèrent découragé découragée découragées découragés
 9404;
 10071;esquissa esquissai esquissaient esquissais esquissait esquissant esquisse esquissent esquisses esquissèrent esquissé esquissée esquissées esquissés
+36553;
 19737;haches
 7568;héritiers héritière héritières
 7245;querelles
@@ -3843,6 +3885,7 @@ fr_id;forms
 9183;tôles
 386;freins
 8485;calendriers
+19762;
 9925;accentua accentuai accentuaient accentuais accentuait accentuant accentue accentuent accentuerait accentuez accentuât accentuèrent accentué accentuée accentuées accentués
 7256;cicatrices
 9724;harems
@@ -4124,6 +4167,7 @@ fr_id;forms
 8549;minima
 7261;malédictions
 8672;renarde renardes renards
+19925;confère confèrent conféra conféraient conférais conférait conférant conférera conféreraient conférerait conférerez conféreront conférez conférât conférèrent conféré conférée conférées conférés
 8362;trompettes
 9430;dunes
 6978;agneaux
@@ -4155,6 +4199,14 @@ fr_id;forms
 9825;parallèles
 7043;
 6885;majors
+8961;médias
+8026;reportages
+6813;enquêta enquêtais enquêtait enquêtant enquête enquêtent enquêtes enquêtez enquêté
+464;enquêteurs enquêteuse enquêtrices
+11872;publications
+10819;chroniques
+11431;sondages
+1870;électeurs électrice électrices
 7572;certificats
 7391;bracelets
 9024;blanchi blanchie blanchies blanchira blanchiraient blanchirait blanchirent blanchirez blanchiront blanchis blanchissaient blanchissait blanchissant blanchisse blanchissent blanchisses blanchissez blanchit
@@ -4679,7 +4731,6 @@ fr_id;forms
 8508;horaires
 9391;maigri maigrie maigris maigrissais maigrissait maigrissant maigrisse maigrissent maigrisses maigrissez maigrit
 8340;fondations
-8026;reportages
 11573;hameaux
 8563;boxeurs boxeuse
 10607;tardifs tardive tardives
@@ -4980,7 +5031,6 @@ fr_id;forms
 11607;laideurs
 9494;perches
 11617;ravala ravalai ravalaient ravalais ravalait ravalant ravale ravalent ravalera ravaleront ravales ravalez ravalons ravalât ravalé ravalée ravalées ravalés
-6813;enquêta enquêtais enquêtait enquêtant enquête enquêtent enquêtes enquêtez enquêté
 9371;célestes
 7765;coucous
 11083;chavira chavirai chaviraient chavirait chavirant chavire chavirent chavireraient chavirerait chavireront chavirions chavirons chavirèrent chaviré chavirée chavirés
@@ -5093,6 +5143,7 @@ fr_id;forms
 12699;aquarelles
 11334;amandes
 11684;bahuts
+36550;clopes
 9126;sala salaient salait salant salas sale salera sales salez salons salé salée salées salés soigner
 11161;déplora déplorai déploraient déplorais déplorait déplorant déplore déplorent déplorerais déplorerait déplorerons déplorez déplorions déplorons déplorèrent déploré déplorée déplorés
 8000;requins
@@ -5369,7 +5420,6 @@ fr_id;forms
 11057;échauffa échauffaient échauffais échauffait échauffant échauffe échauffent échauffez échauffons échauffé échauffée échauffées échauffés
 8837;compétitions
 10455;combina combinaient combinait combinant combine combinent combineraient combinerait combinerons combines combinez combinons combiné combinée combinées combinés
-11872;publications
 10645;mendia mendiaient mendiais mendiait mendiant mendie mendient mendierait mendieras mendies mendiez mendions mendié mendiée mendiées
 12689;fanée fanées fanés
 10507;hygiènes
@@ -5996,7 +6046,6 @@ fr_id;forms
 1570;boums
 11211;croissances
 8265;chanceuse chanceuses
-10819;chroniques
 12435;cailles
 10933;irlandaise irlandaises
 12794;sucra sucrait sucrant sucre sucrent sucrerait sucres sucré sucrée sucrées sucrés
@@ -6184,7 +6233,6 @@ fr_id;forms
 12374;consoles
 11794;respectée respectées respectés
 140;hiboux
-8961;médias
 12139;aristocrates
 8179;thérapies
 12312;synagogues
@@ -6205,7 +6253,6 @@ fr_id;forms
 12790;rhumatismes
 9664;tumeurs
 11893;hystéries
-464;enquêteurs enquêteuse enquêtrices
 11171;sabotages
 11283;compréhensibles
 11199;jeeps
@@ -6251,7 +6298,6 @@ fr_id;forms
 12770;poulaillers
 12324;compotes
 12095;avancements
-1870;électeurs électrice électrices
 10683;salutations
 12400;rejets
 12745;insatiables
@@ -6356,7 +6402,6 @@ fr_id;forms
 2017;
 11932;consulats
 11662;
-11431;sondages
 12597;devinettes
 11708;cornichons
 11723;informateurs informatrice
@@ -6844,6 +6889,22 @@ fr_id;forms
 19180;
 19182;
 19184;
+36561;
+36563;
+36565;
+36567;
+36572;
+36574;
+36576;
+36578;
+19018;fanfaronna fanfaronnaient fanfaronnait fanfaronnant fanfaronne fanfaronnes fanfaronné
+13423;vaniteuse vaniteuses
+22527;suffisances
+19027;pavana pavanaient pavanait pavanant pavane pavanent pavanera pavanerez pavanes pavanons pavané
+14272;flatteries
+13342;glorifia glorifiaient glorifiait glorifiant glorifie glorifient glorifiez glorifions glorifié glorifiées glorifiés
+13036;disgrâces
+16956;médis médisaient médisait médisant médise médisent médisez médisons médit
 18580;fous fout foutaient foutais foutait foutant foute foutent foutes foutez foutiez foutions foutit foutons foutra foutrai foutraient foutrais foutrait foutras foutrez foutrons foutront foutu foutue foutues foutus foutît
 878;âmes
 1029;traîna traînai traînaient traînais traînait traînant traîne traînent traînera traînerai traîneraient traînerais traînerait traîneras traînerez traînerons traîneront traînes traînez traîniez traînions traînons traînâmes traînât traînèrent traîné traînée traînées traînés
@@ -6891,8 +6952,10 @@ fr_id;forms
 1440;cafards
 1082;
 20040;châles
+20063;militante militantes militants
 2153;délits
 553;écorces
+20081;pétards
 1710;rebondi rebondie rebondies rebondira rebondiraient rebondirait rebondirent rebondis rebondissaient rebondissais rebondissait rebondisse rebondissent rebondit
 20131;propagandes
 20134;effrayée effrayées effrayés
@@ -6981,6 +7044,7 @@ fr_id;forms
 20719;défunte défuntes défunts
 21210;coupante coupantes coupants
 12928;dilua diluaient diluait diluant dilue diluent diluerait diluons dilué diluée diluées dilués
+21229;chiante chiantes chiants
 1466;cargaisons
 13062;objecta objectai objectais objectait objectant objecte objectent objectera objecterez objecteront objectez objections objectèrent objecté
 13190;assourdissante assourdissantes assourdissants
@@ -7081,6 +7145,7 @@ fr_id;forms
 12975;fétiches
 19019;bougonna bougonnaient bougonnais bougonnait bougonnant bougonne bougonnent bougonné
 13017;thermomètres
+21660;grésilla grésillaient grésillait grésillant grésille grésillent grésillerait grésillé
 13268;rondelles
 13297;harpes
 13338;inédite inédites inédits
@@ -7182,7 +7247,6 @@ fr_id;forms
 13524;étains
 13545;jauge jaugea jaugeait jaugeant jaugent jauges jaugez jaugé jaugée jaugés
 14622;incolores
-13036;disgrâces
 12890;glaives
 13781;
 14187;sobriquets
@@ -7364,7 +7428,6 @@ fr_id;forms
 14056;symétriques
 13331;négations
 14077;exclusions
-13342;glorifia glorifiaient glorifiait glorifiant glorifie glorifient glorifiez glorifions glorifié glorifiées glorifiés
 14520;ininterrompue ininterrompues ininterrompus
 12985;accélérateurs
 13711;moisissures
@@ -7717,7 +7780,6 @@ fr_id;forms
 13771;stationnements
 13956;bijoutiers bijoutière
 14657;sanctionnaient sanctionnait sanctionnant sanctionne sanctionnera sanctionnerait sanctionnez sanctionnions sanctionnèrent sanctionné sanctionnée sanctionnées sanctionnés
-13423;vaniteuse vaniteuses
 14664;
 14666;théières
 14911;balayeurs balayeuse balayeuses
@@ -7777,7 +7839,6 @@ fr_id;forms
 14994;cultivateurs cultivatrice cultivatrices
 15545;préfaces
 13318;expiaient expiait expiant expie expieras expié expiée expiés
-14272;flatteries
 13845;frênes
 15333;baromètres
 15049;perruches
@@ -7837,6 +7898,7 @@ fr_id;forms
 13133;dynamiques
 15335;dogmes
 13503;serruriers serrurière
+23915;dégota dégotait dégote dégoterais dégoteras dégotez dégoté dégotée dégotées dégotés
 14343;cheminots
 15675;pagodes
 15678;
@@ -7962,7 +8024,6 @@ fr_id;forms
 14250;levante
 14818;frictions
 15094;
-19027;pavana pavanaient pavanait pavanant pavane pavanent pavanera pavanerez pavanes pavanons pavané
 13378;défectueuse défectueuses
 13565;orale orales oraux
 14379;participante participantes participants
@@ -8314,6 +8375,7 @@ fr_id;forms
 13891;planétaires
 15384;envieuse envieuses
 15628;inopportune inopportunes inopportuns
+25452;filous
 15402;costume costumes costumé costumée costumées costumés
 16773;carnassiers carnassière carnassières
 15432;pointilleuse pointilleuses
@@ -8361,6 +8423,7 @@ fr_id;forms
 14385;gourous
 16293;
 16297;rouquine rouquines rouquins
+25621;rouspète rouspètent rouspètes rouspéta rouspétaient rouspétais rouspétait rouspétant rouspétera rouspétez
 15486;
 15488;bouddhistes
 25630;oubliettes
@@ -8479,6 +8542,7 @@ fr_id;forms
 14902;obsédée obsédées obsédés
 16593;
 26022;épilogues
+26029;
 14649;impartiale impartiales impartiaux
 15178;cacaos
 15480;mélodrames
@@ -8553,6 +8617,7 @@ fr_id;forms
 15540;crédules
 15828;argumenta argumentait argumentant argumente argumentent argumenterai argumentes argumentez argumenté
 16680;goupillait goupille goupilles goupillé goupillée
+26204;baratinais baratinait baratine baratinent baratines baratinez baratiné baratinée baratinés
 16407;marécageuse marécageuses
 15009;utopies
 15299;autobiographies
@@ -8909,6 +8974,7 @@ fr_id;forms
 14822;dépressifs dépressive dépressives
 16514;
 16816;starlettes
+27447;fanfaronne fanfaronnes fanfarons
 15953;commerce commercent commerciez commercé commerçait commerçant commerçons
 15956;moissonnait moissonnant moissonne moissonnent moissonnera moissonnerai moissonnez moissonné moissonnée moissonnées moissonnés
 16844;désaccorda désaccordaient désaccordent désaccordé désaccordée désaccordées désaccordés
@@ -8944,6 +9010,7 @@ fr_id;forms
 16130;déverrouilla déverrouillait déverrouille déverrouillent déverrouillez déverrouillé déverrouillée déverrouillées
 16410;composée composés
 15494;oisifs
+27572;mentors
 15283;stérilisa stérilisait stérilisant stérilise stérilisent stérilisez stérilisé stérilisée stérilisées stérilisés
 16420;
 15883;potirons
@@ -8984,7 +9051,6 @@ fr_id;forms
 16626;tambourins
 17311;
 14027;mémorisaient mémorisait mémorise mémorisent mémoriserai mémoriserais mémorisez mémorisiez mémorisé mémorisée mémorisées mémorisés
-16956;médis médisaient médisait médisant médise médisent médisez médisons médit
 13609;immatures
 16641;éclairante éclairantes éclairants
 14225;hilarante hilarantes hilarants
@@ -9327,12 +9393,12 @@ fr_id;forms
 16550;tachycardies
 16567;intuitifs intuitive intuitives
 16864;viticulteurs viticultrice
-19018;fanfaronna fanfaronnaient fanfaronnait fanfaronnant fanfaronne fanfaronnes fanfaronné
 17539;
 17178;gargarisa gargarisaient gargarisait gargarisant gargarise gargarisent gargarisé
 15152;diplômée diplômées diplômés
 16289;déodorants
 17202;asociale asociales asociaux
+29273;fanfaronnades
 17580;grevaient grevé grevée grevés grève grèvent grèverait grèves
 17583;paladins
 16919;dérivations
@@ -9423,6 +9489,7 @@ fr_id;forms
 16796;messies
 17151;réouvertures
 17510;sensibilisait sensibilise sensibilisé sensibilisée sensibilisés
+36547;fanfaronne fanfarons
 17788;digitales
 16822;neutrons
 17169;
@@ -9498,6 +9565,7 @@ fr_id;forms
 17618;
 15515;
 16921;infectieuse infectieuses
+30108;accorte accortes accorts
 16650;acres
 16933;planctons
 17650;hexagones
@@ -9554,6 +9622,7 @@ fr_id;forms
 17943;grenats
 17945;zozotait zozotant zozote zozotes zozotez
 17272;carambolages
+30429;râleurs râleuse râleuses
 16093;électrons
 16652;golfeurs golfeuse golfeuses
 16654;
@@ -10028,6 +10097,7 @@ fr_id;forms
 18410;industrialisé industrialisée
 18414;transitifs
 34368;canneberges
+34369;chamanes
 1304;accumulateurs
 18443;américanisais américanisé américanisés
 18453;infinitifs
@@ -10464,22 +10534,24 @@ fr_id;forms
 18685;
 19015;
 19017;
-19186;soldate soldats
-19188;gueules
-19191;cigarettes
+36555;
+36568;
+36570;
+19215;comtes comtesse comtesses
+19346;baronne baronnes barons
+19527;marquise marquises
+21365;vicomtes vicomtesse vicomtesses
+22278;archiduchesse archiducs
+22412;dynasties
+24035;couronnements
+20927;courtisane courtisanes courtisans
 19197;arrières
-19200;creva crevaient crevais crevait crevant crevez creviez crevions crevons crevât crevèrent crevé crevée crevées crevés crève crèvent crèvera crèverai crèveraient crèverais crèverait crèveras crèverez crèveriez crèverons crèveront crèves
 19203;seins
 19207;cesses
-19213;agente agents
-19215;comtes comtesse comtesses
 19220;violences
 19222;sexes
 19226;redressa redressai redressaient redressais redressait redressant redresse redressent redressera redresserai redresserait redresserons redresses redressez redressons redressât redressèrent redressé redressée redressées redressés
 19232;haines
-19234;frics
-19238;retomba retombai retombaient retombais retombait retombant retombe retombent retombera retomberai retomberaient retomberais retomberait retomberas retomberez retomberont retombes retombez retombions retombons retombâmes retombât retombèrent retombé retombée retombées retombés
-19239;ficha fichaient fichais fichait fichant fiche fichent fichera ficherai ficheraient ficherais ficherait ficheras ficherons ficheront fiches fichez fichiez fichions fichons fichât fiché fichée fichées fichés
 19241;grilles
 19243;télés
 19247;violente violentes violents
@@ -10491,7 +10563,6 @@ fr_id;forms
 19262;mises
 19263;meurtres
 19267;flots
-19268;décors
 19269;divisions
 19271;portiers portière portières
 19274;tabacs
@@ -10500,7 +10571,6 @@ fr_id;forms
 19280;
 19282;races
 19284;regrets
-19286;tarda tardai tardaient tardais tardait tardant tarde tardent tardera tarderai tarderaient tarderais tarderait tarderas tarderez tarderiez tarderions tarderons tarderont tardes tardez tardiez tardions tardons tardâmes tardèrent tardé tardée
 19290;religions
 19291;débarqua débarquai débarquaient débarquais débarquait débarquant débarque débarquent débarquera débarquerai débarqueraient débarquerait débarqueras débarquerez débarquerons débarqueront débarques débarquez débarquiez débarquions débarquons débarquâmes débarquèrent débarqué débarquée débarquées débarqués
 19292;maréchale maréchaux
@@ -10515,41 +10585,29 @@ fr_id;forms
 19318;arma armai armaient armait armant arme arment armeraient armerais armeront armes armez armons armât armé armée armées armés
 19322;passes
 19327;fureurs
-19328;défila défilaient défilais défilait défilant défile défilent défilera défileraient défilerait défileras défilerez défilerons défileront défilez défiliez défilions défilons défilèrent défilé défilée défilés
 19330;assauts
 19331;excita excitaient excitais excitait excitant excite excitent excitera exciterait exciterez exciteriez exciteront excites excitez excitions excitons excitèrent excité excitée excitées excités
 19333;tranchées
 19337;
-19339;replia repliai repliaient repliais repliait repliant replie replient repliera replierai replierez replierons replieront replies repliez replions repliât replièrent replié repliée repliées repliés
 19340;civile civiles civils
-19342;longe longea longeai longeaient longeais longeait longeant longent longeons longera longeraient longerait longerions longerons longeront longes longez longeâmes longiez longions longèrent longé longée longés
 19344;succède succèdent succéda succédaient succédait succédant succédassent succédera succéderai succéderaient succéderait succéderas succéderez succéderiez succéderont succédions succédâmes succédât succédèrent succédé succédées
-19346;baronne baronnes barons
 19348;respirations
 19350;caresses
 19352;bourra bourrai bourraient bourrais bourrait bourrant bourre bourrent bourrera bourrerai bourres bourrez bourrons bourrèrent bourré bourrée bourrés
 19354;baraques
-19356;explosions
 19360;tueurs tueuses
-19362;dalles
 19364;saigna saignaient saignais saignait saignant saignasse saigne saignent saignera saignerai saignerais saignerait saigneras saignerez saigneront saignes saignez saigniez saignons saigné saignée saignées saignés
 19366;drogues
-19368;bascula basculai basculaient basculais basculait basculant bascule basculent basculera basculerai basculerais basculerait basculeront bascules basculez basculions basculâmes basculât basculèrent basculé basculée basculées basculés
-19370;apprêta apprêtai apprêtaient apprêtais apprêtait apprêtant apprête apprêtent apprêterait apprêtes apprêtez apprêtiez apprêtions apprêtèrent apprêté apprêtée apprêtées apprêtés
 19372;viola violaient violais violait violant viole violent violerai violerais violerait violeras violeront violes violez violons violé violée violées violés
 19375;buta butai butaient butais butait butant bute butent butera buterai buterais buterait buteras buterez buterions buteront butes butez butons butèrent buté butée butées butés
 19377;voyous voyoute
-19379;dégoûts
 19381;banquettes
 19383;plaqua plaquai plaquaient plaquais plaquait plaquant plaque plaquent plaquera plaquerai plaquerais plaquerait plaqueras plaques plaquez plaquèrent plaqué plaquée plaquées plaqués
 19385;
 19387;couvents
-19388;boucla bouclaient bouclais bouclait bouclant boucle bouclent bouclera bouclerai boucleraient bouclerais bouclerait boucleras bouclerons boucleront boucles bouclez bouclons bouclâmes bouclât bouclèrent bouclé bouclée bouclées bouclés
 19390;parisienne parisiennes parisiens
 19392;émerge émergea émergeai émergeaient émergeais émergeait émergeant émergent émergeons émergera émergerait émergeras émergerons émergeront émerges émergeât émergions émergèrent émergé émergée émergés
-19393;immobilisa immobilisai immobilisaient immobilisais immobilisait immobilisant immobilise immobilisent immobilisera immobiliserait immobiliseront immobilises immobilisez immobilisons immobilisèrent immobilisé immobilisée immobilisées immobilisés
 19395;paliers
-19397;avisa avisai avisaient avisais avisait avisant avise avisent avisera aviserai aviseraient aviserais aviserait aviseras aviserons aviseront avises avisez avisions avisât avisèrent avisé avisée avisés
 19401;sanglots
 19403;entassa entassaient entassait entassant entasse entassent entassera entasseraient entasserait entasseront entassez entassions entassons entassâmes entassèrent entassé entassée entassées entassés
 19406;régiments
@@ -10557,29 +10615,21 @@ fr_id;forms
 19410;tirs
 19412;aligna alignaient alignais alignait alignant aligne alignent alignera aligneraient alignerez alignerons aligneront alignes alignez alignons alignèrent aligné alignée alignées alignés
 19415;abandons
-19417;censée censées censés
 19420;abrita abritai abritaient abritais abritait abritant abrite abritent abritera abriterait abriterons abriteront abrites abritez abritiez abritions abritons abritâmes abritèrent abrité abritée abritées abrités
 19421;luisante luisantes luisants
-19426;tronches
 19428;pénombres
 19432;gênes
 19438;mortelle mortelles mortels
-19440;planqua planquaient planquais planquait planquant planque planquent planquera planquerai planquerais planquerait planqueras planques planquez planquiez planquions planquons planquèrent planqué planquée planquées planqués
-19442;relirai relirais relirait reliras relirez relirons relis relisaient relisais relisait relisant relise relisez relisions relit relu relue relues relus relut
-19444;foutue foutues foutus
 19445;voûtes
 19447;adjudants
 19451;intimités
 19453;pavés
-19455;flingues
 19457;bouffées
 19459;bonds
 19460;fatale fatales fatals
-19462;levée levées levés
 19466;revêt revêtaient revêtais revêtait revêtant revêtent revêtez revêtira revêtirait revêtirent revêtiront revêtis revêtit revêts revêtu revêtue revêtues revêtus revêtît
 19468;loges
 19470;frôla frôlai frôlaient frôlais frôlait frôlant frôle frôlent frôlerais frôlerait frôles frôlez frôlions frôlons frôlât frôlèrent frôlé frôlée frôlées frôlés
-19471;nanas
 19472;empoigna empoignai empoignaient empoignais empoignait empoignant empoigne empoignent empoignera empoigneront empoignes empoignez empoignons empoignèrent empoigné empoignée empoignées
 19474;dentelles
 19476;néants
@@ -10588,14 +10638,10 @@ fr_id;forms
 19482;vocations
 19484;
 19486;aérienne aériennes aériens
-19490;confidences
 19492;accroupi accroupie accroupies accroupirent accroupis accroupissaient accroupissais accroupissait accroupissant accroupisse accroupissent accroupissons accroupit
 19494;assassina assassinai assassinaient assassinais assassinait assassinant assassine assassinent assassinera assassinerai assassinerais assassinerez assassines assassinez assassinons assassiné assassinée assassinées assassinés
-19496;frémi frémirait frémirent frémiront frémis frémissaient frémissais frémissait frémissant frémisse frémissent frémissez frémit
 19498;maternelle maternelles maternels
-19500;subtile subtiles subtils
 19502;bustes
-19504;venues
 19506;métalliques
 19508;souriante souriantes souriants
 19509;suscita suscitaient suscitais suscitait suscitant suscite suscitent susciteraient susciterait susciteront suscites suscité suscitée suscitées suscités
@@ -10607,7 +10653,6 @@ fr_id;forms
 19522;sieurs
 19523;rondes
 19525;tortura torturai torturaient torturais torturait torturant torture torturent torturera torturerai tortureraient torturerez tortureront tortures torturez torturions torturons torturèrent torturé torturée torturées torturés
-19527;marquise marquises
 19529;monstrueuse monstrueuses
 19533;taules
 19535;buffets
@@ -10719,7 +10764,6 @@ fr_id;forms
 19756;plissa plissai plissaient plissais plissait plissant plisse plissent plisseront plissèrent plissé plissée plissées plissés
 19758;pommettes
 19760;bouges
-19762;
 19763;slips
 19764;inspecta inspectai inspectaient inspectais inspectait inspectant inspecte inspectent inspectera inspecterais inspecterez inspecteront inspectes inspectez inspectiez inspections inspectons inspectèrent inspecté inspectée inspectées inspectés
 19766;montées
@@ -10804,7 +10848,6 @@ fr_id;forms
 19920;hérissa hérissaient hérissait hérissant hérisse hérissent hérisseraient hérisses hérissons hérissât hérissèrent hérissé hérissée hérissées hérissés
 19922;pics
 19923;bâches
-19925;confère confèrent conféra conféraient conférais conférait conférant conférera conféreraient conférerait conférerez conféreront conférez conférât conférèrent conféré conférée conférées conférés
 19927;mondaine mondaines mondains
 19928;recroquevilla recroquevillai recroquevillaient recroquevillais recroquevillait recroquevillant recroqueville recroquevillent recroquevillions recroquevillé recroquevillée recroquevillées recroquevillés
 19930;ronces
@@ -10879,7 +10922,6 @@ fr_id;forms
 20058;obstinations
 20060;confrères
 20061;amorce amorcent amorcerait amorces amorcez amorcèrent amorcé amorcée amorcées amorcés amorça amorçai amorçaient amorçais amorçait amorçant amorçons
-20063;militante militantes militants
 20065;grillages
 20067;ondula ondulaient ondulait ondulant ondule ondulent ondulerait ondulons ondulèrent ondulé ondulée ondulées ondulés
 20069;foncée foncées foncés
@@ -10889,7 +10931,6 @@ fr_id;forms
 20076;décrète décrètent décrètes décréta décrétai décrétaient décrétais décrétait décrétant décrétera décréterai décréterais décréterait décréteront décrétez décrétons décrétèrent décrété décrétée décrétés
 20077;révolta révoltai révoltaient révoltais révoltait révoltant révolte révoltent révolteront révoltes révoltez révoltions révoltons révoltât révoltèrent révolté révoltée révoltées révoltés
 20079;resserra resserraient resserrait resserrant resserre resserrent resserrera resserrerai resserrerait resserres resserrez resserrions resserrons resserrèrent resserré resserrée resserrées resserrés
-20081;pétards
 20083;zèles
 20084;virile viriles virils
 20086;hésitante hésitantes hésitants
@@ -11333,7 +11374,6 @@ fr_id;forms
 20920;rubriques
 20924;éperdue éperdues éperdus
 20925;superposa superposaient superposait superposant superpose superposent superposez superposé superposée superposées superposés
-20927;courtisane courtisanes courtisans
 20929;jurée jurés
 20931;chétifs chétive chétives
 20932;diversions
@@ -11489,7 +11529,6 @@ fr_id;forms
 21223;reliques
 21225;décroissaient décroissait décroissant décroisse décroissent décroît décru décrut décrût
 21227;unanimes
-21229;chiante chiantes chiants
 21231;foudroyante foudroyantes foudroyants
 21233;capuchons
 21234;encolures
@@ -11562,7 +11601,6 @@ fr_id;forms
 21359;carillons
 21361;caveaux
 21363;achemina acheminai acheminaient acheminait acheminant achemine acheminent achemineront acheminons acheminâmes acheminèrent acheminé acheminée acheminées acheminés
-21365;vicomtes vicomtesse vicomtesses
 21367;litières
 21369;particules
 21371;janissaires
@@ -11717,7 +11755,6 @@ fr_id;forms
 21654;vaurienne vauriens
 21656;marchepieds
 21658;cylindres
-21660;grésilla grésillaient grésillait grésillant grésille grésillent grésillerait grésillé
 21662;étals
 21664;intégrale intégrales intégraux
 21666;tares
@@ -12058,7 +12095,6 @@ fr_id;forms
 22273;cabossa cabossait cabosse cabossé cabossée cabossées cabossés
 22275;
 22277;mousquetons
-22278;archiduchesse archiducs
 22280;décalages
 22281;effractions
 22282;brevets
@@ -12128,7 +12164,6 @@ fr_id;forms
 22406;sacristaine sacristaines sacristains
 22408;distillaient distillait distillant distille distillent distillera distilleront distillez distillé distillée distillées distillés
 22410;apothéoses
-22412;dynasties
 22414;cilla cillaient cillait cillant cille cillent cillerait cillèrent cillé
 22415;basiliques
 22417;saisie saisies saisis
@@ -12191,7 +12226,6 @@ fr_id;forms
 22521;statures
 22523;préposée préposées préposés
 22525;dupait dupant dupe dupent dupera duperas dupes dupez dupons dupé dupée dupés
-22527;suffisances
 22529;
 22531;truffaient truffait truffant truffe truffons truffé truffée truffées truffés
 22533;épouvantails
@@ -12949,7 +12983,6 @@ fr_id;forms
 23910;circonspecte circonspectes circonspects
 23912;hottes
 23913;débusquaient débusquait débusquant débusque débusquerait débusquerons débusquez débusquèrent débusqué débusquée débusqués
-23915;dégota dégotait dégote dégoterais dégoteras dégotez dégoté dégotée dégotées dégotés
 23916;interalliée interalliées interalliés
 23918;classements
 23920;récitations
@@ -13011,7 +13044,6 @@ fr_id;forms
 24029;
 24031;cicatrisa cicatrisait cicatrise cicatrisent cicatrisera cicatriserait cicatriseront cicatrisez cicatrisé cicatrisée cicatrisées cicatrisés
 24033;culinaires
-24035;couronnements
 24037;entraves
 24039;
 24041;momentanée momentanées momentanés
@@ -13772,7 +13804,6 @@ fr_id;forms
 25446;bastingages
 25448;ciselaient ciselait ciselions ciselé ciselée ciselées ciselés cisèle
 25450;contaminations
-25452;filous
 25454;
 25455;percussions
 25457;plumets
@@ -13865,7 +13896,6 @@ fr_id;forms
 25615;
 25617;corpulente corpulentes corpulents
 25619;divertissante divertissantes divertissants
-25621;rouspète rouspètent rouspètes rouspéta rouspétaient rouspétais rouspétait rouspétant rouspétera rouspétez
 25622;extractions
 25624;primeurs
 25626;aérations
@@ -14086,7 +14116,6 @@ fr_id;forms
 26026;flotteurs
 26027;revêches
 26028;sigles
-26029;
 26031;
 26034;réorganisa réorganisait réorganisant réorganise réorganisez réorganisé réorganisées réorganisés
 26036;mandragores
@@ -14182,7 +14211,6 @@ fr_id;forms
 26199;laminait laminant lamine lamineront lamines laminé laminée laminées laminés
 26201;mappemondes
 26203;ressurgi ressurgie ressurgirait ressurgirent ressurgiront ressurgissait ressurgissant ressurgissent ressurgit
-26204;baratinais baratinait baratine baratinent baratines baratinez baratiné baratinée baratinés
 26206;compulsait compulsant compulse compulsez compulsons compulsé compulsés
 26208;disettes
 26209;froncements
@@ -14471,11 +14499,17 @@ fr_id;forms
 26718;incontinente incontinentes incontinents
 26720;pincettes
 26722;ramifications
+26730;plomberies
+29481;
 26724;soupapes
+26875;clapets
+31598;branchements
+26886;soudures
+35254;
+34354;
 26725;culbutes
 26726;
 26728;paraphes
-26730;plomberies
 26732;pommelées pommelés
 26734;binettes
 26736;déviations
@@ -14556,14 +14590,12 @@ fr_id;forms
 26869;
 26871;harmonisaient harmonisait harmonisant harmonise harmonisent harmonisera harmonisez harmonisèrent harmonisé harmonisés
 26873;lèse lésaient lésais lésions lésons lésé lésée lésées lésés
-26875;clapets
 26877;grolles
 26878;jonques
 26880;colombiers
 26881;gaulant gaule gaulerais gaulerait gaulèrent gaulé gaulée
 26883;mollusques
 26885;
-26886;soudures
 26888;hippodromes
 26890;ecchymoses
 26891;
@@ -14868,7 +14900,6 @@ fr_id;forms
 27441;calmante calmants
 27443;
 27445;dérouillées
-27447;fanfaronne fanfaronnes fanfarons
 27449;transfuges
 27451;vielles
 27453;vétilles
@@ -14937,7 +14968,6 @@ fr_id;forms
 27566;
 27568;
 27570;
-27572;mentors
 27574;
 27576;péjoratifs péjorative péjoratives
 27578;canines
@@ -15862,7 +15892,6 @@ fr_id;forms
 29268;authentifiait authentifie authentifient authentifierait authentifiez authentifié authentifiée authentifiées authentifiés
 29269;cutters
 29271;frauduleuse frauduleuses
-29273;fanfaronnades
 29275;
 29277;anecdotiques
 29279;inextinguibles
@@ -15982,7 +16011,6 @@ fr_id;forms
 29476;proverbiale
 29478;bottiers
 29480;cajoleries
-29481;
 29483;contresignait contresigne contresigné contresignée contresignées contresignés
 29485;helléniques
 29487;questionneurs questionneuse
@@ -16327,7 +16355,6 @@ fr_id;forms
 30102;
 30104;resquilleurs resquilleuse resquilleuses
 30106;vasculaires
-30108;accorte accortes accorts
 30110;autocollants
 30112;bilieuse bilieuses
 30113;dénis
@@ -16506,7 +16533,6 @@ fr_id;forms
 30425;transbordements
 30427;tronqué tronquée tronquées
 30428;
-30429;râleurs râleuse râleuses
 30430;antimites
 30432;boulimies
 30434;lithographies
@@ -17141,7 +17167,6 @@ fr_id;forms
 31592;vendange vendangeait vendanges vendangé
 31594;émergente
 31596;badauda badaudaient badaudant badaude
-31598;branchements
 31599;calanchaient calanchais calanche calanché
 31600;
 31602;
@@ -18645,7 +18670,6 @@ fr_id;forms
 34348;traitables
 34350;
 34352;acrimonieuse acrimonieuses
-34354;
 34356;bimensuelle bimensuelles
 34358;
 34360;bouibouis
@@ -18653,7 +18677,6 @@ fr_id;forms
 34363;boursicoteurs
 34364;
 34366;calvilles
-34369;chamanes
 34371;
 34373;
 34375;câblée câblées
@@ -19135,7 +19158,6 @@ fr_id;forms
 35248;
 35250;dermites
 35252;
-35254;
 35256;graffiteurs
 35258;
 35260;

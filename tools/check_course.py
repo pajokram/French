@@ -26,6 +26,26 @@ def indexed(name):
     return rows
 
 
+def check_reading_index(terms):
+    seen = set()
+    for row in read_table("reading"):
+        key = row["fr_id"]
+        if not key.isdecimal() or int(key) <= 0 or key in seen:
+            raise ValueError(f"Ungültige oder doppelte Wort-ID in reading.csv: {key}")
+        if key in terms and terms[key]["lang"] != "fr":
+            raise ValueError(f"Keine französische Wort-ID in reading.csv: {key}")
+        seen.add(key)
+        forms = row["forms"].split()
+        if forms != sorted(set(forms)) or not all(word.isalpha() for word in forms):
+            raise ValueError(f"Ungültige Wortformen in reading.csv für Wort {key}")
+    if not seen:
+        raise ValueError("Leerer Leseindex")
+    # Local edits can add or remove words between index builds.
+    french = {key for key, term in terms.items() if term["lang"] == "fr"}
+    if french != seen:
+        print(f"Leseindex aktualisieren: {len(french - seen)} neue, {len(seen - french)} alte IDs")
+
+
 def check_sources(sentences):
     credited = set()
     for row in read_table("quellen"):
@@ -111,6 +131,7 @@ def check():
         if row["sentence"] not in sentences or row["term"] not in terms:
             raise ValueError(f"Ungültige Übungsausnahme {row}")
 
+    check_reading_index(terms)
     check_sources(sentences)
 
     counts = Counter(t["lang"] for t in terms.values())

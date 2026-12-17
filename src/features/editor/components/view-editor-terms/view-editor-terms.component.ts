@@ -27,6 +27,7 @@ import { TermLabel } from '../../../../shared/term-label';
 import { TermTranslations } from '../../../../shared/term-translations';
 import { label, languages, fold, relationKinds } from '../../../../shared/course';
 import { GapPreview } from '../gap-preview';
+import { CategoryFilter } from '../shared/category-filter';
 import { TermEditorComponent } from '../shared/term-editor/term-editor.component';
 
 type SortKey = 'id' | 'display' | 'count';
@@ -35,6 +36,7 @@ type SortKey = 'id' | 'display' | 'count';
   standalone: true,
   selector: 'app-all-terms-translations',
   imports: [
+    CategoryFilter,
     TermLabel,
     TermTranslations,
     ScrollingModule,
@@ -96,6 +98,7 @@ export class ViewEditorTermsComponent {
   }
   create(lang: string, text: string) {
     if (!text.trim()) return;
+    void this.store.categories.select('');
     const term = this.store.createTerm({
       lang: lang === 'fr' ? 'fr' : 'de',
       term_text: text.trim(),
@@ -139,12 +142,14 @@ export class ViewEditorTermsComponent {
     const language = this.languageFilter();
     const category = this.category();
     const topic = this.topic();
+    const categoryWords = this.store.categories.words();
     const eligible =
       quality === 'Ohne Übung'
         ? new Set(course.gaps.filter((g) => !g.disabled).map((g) => g.term.id))
         : null;
     const pool = !query && sort === 'display' ? this.alphabetical() : course.search(query);
     const visible = pool.filter((t) => {
+      if (categoryWords && !categoryWords.has(t.id)) return false;
       if (language !== 'all' && language !== t.lang) return false;
       if (category && category !== t.category) return false;
       if (topic && !course.topics.get(t.id)?.includes(topic)) return false;
