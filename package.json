@@ -4,6 +4,7 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
+    "dev": "bash tools/start-local.sh",
     "build": "node tools/build.cjs",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",

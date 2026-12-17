@@ -25,7 +25,11 @@ Die übrigen 1.706 Satzpaare wurden selbst verfasst oder mit KI erstellt. Die St
 | `npm start` | [localhost:4200](http://localhost:4200/) | [localhost:4200/editor](http://localhost:4200/editor) |
 | `npm start -- --port 4280` | [localhost:4280](http://localhost:4280/) | [localhost:4280/editor](http://localhost:4280/editor) |
 
-### Lokal starten
+### Frontend und Datenserver gemeinsam starten
+
+Führe im Projektordner `npm run dev` aus. In IntelliJ genügt derselbe Befehl im Feld **Skripttext**. Du brauchst Node.js ab 22.12, npm, Python ab 3.10 mit `venv` und `ffmpeg`. Das [Startskript](../tools/start-local.sh) installiert beim ersten Start die Abhängigkeiten. Mit **Strg+C** beendest du beide Dienste. Falls Port 4200 bereits belegt ist, kannst du mit `npm run dev -- --port 4280` einen anderen Frontend-Port wählen.
+
+### Dienste getrennt starten
 
 Du brauchst Node.js (z. B. Version 22.12) und npm. Führe die Befehle im Projektverzeichnis aus. `npm ci` installiert die Abhängigkeiten beim ersten Start und nach Änderungen an der Lockdatei.
 
