@@ -69,6 +69,11 @@
         <option value="id">ID</option>
       </select>
     </div>
+    <editor-audio-batch
+      kind="term"
+      [recordings]="filteredRecordings()"
+      (editRecording)="selectedTermId.set($event)"
+    />
     @if (!filteredTerms().length && !store.categories.loading() && !store.categories.failed()) {
       <p>
         {{

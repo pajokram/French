@@ -1,4 +1,4 @@
-import { inject, Injectable, signal } from '@angular/core';
+import { computed, inject, Injectable, signal } from '@angular/core';
 import { Lang } from '../../../shared/contract/contract';
 import { label } from '../../../shared/course';
 import { EditorAutosave } from './editor-autosave';
@@ -15,8 +15,37 @@ export type TTSResult = {
 export class TTSService {
   private readonly store = inject(EditorStore);
   private readonly autosave = inject(EditorAutosave);
-  readonly busy = signal(false);
+  private readonly working = signal(false);
+  private readonly batch = signal(false);
+  readonly batchActive = this.batch.asReadonly();
+  readonly busy = computed(() => this.working() || this.batch());
   readonly error = signal<string | null>(null);
+
+  startBatch() {
+    if (this.busy()) return false;
+    this.batch.set(true);
+    this.error.set(null);
+    return true;
+  }
+
+  stopBatch() {
+    this.batch.set(false);
+    this.error.set(null);
+  }
+
+  generatePreview(recording: Recording) {
+    return this.generate(recording, true);
+  }
+
+  approvePreview(recording: Recording, source: string) {
+    if (!this.batch()) return false;
+    if (this.recordingText(recording) !== source) {
+      this.error.set('Text inzwischen geändert. Bitte die Aufnahme neu generieren.');
+      return false;
+    }
+    this.store.approveRecording(recording);
+    return true;
+  }
 
   generateSentenceAudio(id: number, lang: Lang) {
     return this.generate({ kind: 'sentence', id, lang });
@@ -28,7 +57,7 @@ export class TTSService {
     return this.generate({ kind: 'term', id, lang: term.lang });
   }
 
-  private source({ kind, id, lang }: Recording) {
+  recordingText({ kind, id, lang }: Recording) {
     if (kind === 'sentence') return this.store.course().bySentence.get(id)?.[lang].text;
     const term = this.store.termById().get(id);
     return term?.lang === lang ? label(term) : undefined;
@@ -37,13 +66,13 @@ export class TTSService {
   // Confirmation only checks the local file and publishes its CSV flag.
   async confirm(recording: Recording) {
     if (this.busy() || this.store.audioStatus(recording) !== 'stale') return;
-    this.busy.set(true);
+    this.working.set(true);
     this.error.set(null);
-    const source = this.source(recording);
+    const source = this.recordingText(recording);
     try {
       if (!(await this.store.recordings.check(recording))) {
         this.error.set('Die Aufnahme ist nicht mehr vorhanden.');
-      } else if (!source?.trim() || this.source(recording) !== source) {
+      } else if (!source?.trim() || this.recordingText(recording) !== source) {
         this.error.set('Bitte prüfe den aktuellen Text und bestätige die Aufnahme erneut.');
       } else {
         this.store.approveRecording(recording);
@@ -52,18 +81,27 @@ export class TTSService {
     } catch {
       this.error.set('Die vorhandene Aufnahme konnte nicht geprüft werden.');
     } finally {
-      this.busy.set(false);
+      this.working.set(false);
     }
   }
 
-  // Only an explicit click may start synthesis. Retries apply to CSV writes only.
-  private async generate(recording: Recording): Promise<TTSResult> {
-    if (this.busy()) return { success: false, error: 'Eine Aufnahme wird bereits erstellt.' };
-    this.busy.set(true);
+  private async generate(
+    recording: Recording,
+    preview = false,
+  ): Promise<TTSResult & { source?: string }> {
+    if (this.working() || this.batch() !== preview) {
+      return { success: false, error: 'Eine Audioaktion läuft bereits.' };
+    }
+    this.working.set(true);
     this.error.set(null);
     try {
+      if (preview && this.recordingText(recording)?.trim()) {
+        // The local server replaces the MP3 in place. Save the cleared flag before it writes a take.
+        this.store.unapproveRecording(recording);
+      }
       if (!(await this.autosave.flush())) return this.failure('Änderungen noch nicht gespeichert.');
-      const source = this.source(recording);
+      if (preview && !this.batch()) return { success: false };
+      const source = this.recordingText(recording);
       if (!source?.trim()) return this.failure('Kein Text vorhanden.');
       const { kind, id, lang } = recording;
       const response = await fetch(DATA_SERVER + '/generate/' + kind, {
@@ -82,15 +120,16 @@ export class TTSService {
         return this.failure(result.error || 'Die Aufnahme konnte nicht erzeugt werden.');
       }
       this.store.recordings.remember(recording);
-      if (this.source(recording) !== source)
+      if (this.recordingText(recording) !== source)
         return this.failure('Text inzwischen geändert. Aufnahme ist veraltet.');
+      if (preview) return { ...result, source };
       this.store.approveRecording(recording);
       await this.autosave.flush();
       return result;
     } catch {
       return this.failure('Aufnahme fehlgeschlagen. Prüfe den lokalen Datenserver.');
     } finally {
-      this.busy.set(false);
+      this.working.set(false);
     }
   }
 

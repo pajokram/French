@@ -18,11 +18,13 @@ import { fold } from '../../../../../shared/course';
 import { revealRow } from '../../editor-list';
 import { EditorStore } from '../../../services/editor-store.service';
 import { EditorAudio } from '../../shared/audio-button/editor-audio';
+import { AudioBatchComponent } from '../../shared/audio-batch/audio-batch.component';
+import { Recording } from '../../../services/editor-recordings';
 
 @Component({
   standalone: true,
   selector: 'app-sentences-table',
-  imports: [ScrollingModule, CommonModule, FormsModule, EditorAudio],
+  imports: [ScrollingModule, CommonModule, FormsModule, EditorAudio, AudioBatchComponent],
   templateUrl: './sentences-table.component.html',
 })
 export class SentencePairsTableComponent {
@@ -107,6 +109,13 @@ export class SentencePairsTableComponent {
   onRowClick(id: number) {
     this.selectSentence.emit(id);
   }
+
+  readonly filteredRecordings = computed(() =>
+    this.filteredRows().flatMap(({ sentence }): Recording[] => [
+      { kind: 'sentence', id: sentence.id, lang: 'fr' },
+      { kind: 'sentence', id: sentence.id, lang: 'de' },
+    ]),
+  );
 
   // keyboard workflow (like your term table)
   private setSelectionByOffset(offset: number) {

@@ -85,17 +85,26 @@ export class EditorStore {
   }
   approveRecording(recording: Recording) {
     if (this.audioStatus(recording) !== 'stale') return;
+    this.setRecordingApproval(recording, true);
+  }
+
+  unapproveRecording(recording: Recording) {
+    if (this.audioStatus(recording) !== 'current') return;
+    this.setRecordingApproval(recording, false);
+  }
+
+  private setRecordingApproval(recording: Recording, approved: boolean) {
     const { kind, id, lang } = recording;
     if (kind === 'term') {
       this.terms.update((terms) =>
         terms.map((term) =>
-          term.id === id && term.lang === lang ? { ...term, has_audio: true } : term,
+          term.id === id && term.lang === lang ? { ...term, has_audio: approved } : term,
         ),
       );
     } else {
       const key = lang === 'fr' ? 'has_audio_fr' : 'has_audio_de';
       this.sentences.update((rows) =>
-        rows.map((row) => (row.id === id ? { ...row, [key]: true } : row)),
+        rows.map((row) => (row.id === id ? { ...row, [key]: approved } : row)),
       );
     }
   }

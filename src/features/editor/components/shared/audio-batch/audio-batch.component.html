@@ -1,0 +1,160 @@
+<div class="mb-3 text-sm text-slate-800">
+  <div
+    role="group"
+    aria-label="Audio-Automatik"
+    class="flex flex-wrap items-center gap-2 [&>button]:rounded-lg [&>button]:border [&>button]:border-slate-200 [&>button]:px-3 [&>button]:py-1.5 [&>button]:font-semibold [&>button:enabled:hover]:bg-slate-50 [&>button[aria-expanded=true]]:border-slate-400 [&>button[aria-expanded=true]]:bg-slate-100"
+  >
+    <span class="mr-1 text-xs font-semibold text-slate-600">Audio-Automatik</span>
+    <button
+      type="button"
+      [attr.aria-expanded]="expanded() && mode() === 'generate'"
+      [disabled]="!!batch()"
+      (click)="toggle('generate')"
+    >
+      Generieren
+    </button>
+    <button
+      type="button"
+      [attr.aria-expanded]="expanded() && mode() === 'review'"
+      [disabled]="!!batch()"
+      (click)="toggle('review')"
+    >
+      Kontrolle
+    </button>
+  </div>
+  @if (expanded()) {
+    <div
+      class="@container mt-2 rounded-xl border border-slate-200 bg-slate-50 p-3 [&_button:disabled]:opacity-50"
+    >
+      @if (batch(); as run) {
+        @if (current(); as recording) {
+          <p class="truncate font-semibold tabular-nums">
+            Aufnahme {{ run.index + 1 }} von {{ run.recordings.length }} ·
+            {{ recording.kind === 'sentence' ? 'Satz' : 'Vokabel' }} #{{ recording.id }} ·
+            {{ recording.lang.toUpperCase() }}
+          </p>
+          <p
+            class="mt-1 line-clamp-2 h-10 leading-5"
+            [attr.lang]="recording.lang"
+            [title]="currentText() ?? ''"
+          >
+            {{ currentText() }}
+          </p>
+          <p
+            role="status"
+            class="mt-1 h-8 overflow-y-auto wrap-anywhere text-xs leading-4 text-slate-600 tabular-nums"
+          >
+            @if (reviewingStale()) {
+              <span class="font-semibold text-amber-800">Audio veraltet · </span>
+            }
+            @switch (phase()) {
+              @case ('generating') {
+                Wird erstellt …
+              }
+              @case ('playing') {
+                Wird abgespielt …
+              }
+              @case ('waiting') {
+                {{ takeSource() ? 'Freigabe und weiter in' : 'Weiter in' }} {{ secondsLeft() }} s
+              }
+              @case ('saving') {
+                Freigabe wird gespeichert …
+              }
+              @case ('playback-error') {
+                Wiedergabe fehlgeschlagen. Klicke auf „Anhören“.
+              }
+              @case ('error') {
+                <span class="text-rose-700">
+                  {{ tts.error() ?? 'Wähle „Neu generieren“ oder „Überspringen“.' }}
+                </span>
+              }
+            }
+          </p>
+        }
+        <div
+          class="mt-2 grid grid-cols-6 gap-1.5 @min-[34rem]:grid-cols-5 [&>button]:min-h-9 [&>button]:min-w-0 [&>button]:rounded-lg [&>button]:border [&>button]:border-slate-300 [&>button]:bg-white [&>button]:p-1.5 [&>button]:text-xs [&>button]:font-semibold [&>button:enabled:hover]:bg-slate-100 @min-[34rem]:[&>button]:col-span-1"
+        >
+          <button
+            type="button"
+            class="col-span-2"
+            (click)="listen()"
+            [disabled]="phase() !== 'waiting' && phase() !== 'playback-error'"
+          >
+            Anhören
+          </button>
+          <button
+            type="button"
+            class="col-span-2"
+            (click)="retry()"
+            [disabled]="!canReview()"
+            title="Die Generierung mit Chirp 3 HD kann Kosten verursachen."
+          >
+            Neu generieren
+          </button>
+          <button type="button" class="col-span-2" (click)="skip()" [disabled]="!canReview()">
+            Überspringen
+          </button>
+          <button type="button" class="col-span-3" (click)="editCurrent()">Bearbeiten</button>
+          <button type="button" class="col-span-3" (click)="stop()">Stoppen</button>
+        </div>
+      } @else {
+        <p class="mb-2 text-xs text-slate-600">
+          @if (mode() === 'review') {
+            Spielt vorhandene Aufnahmen der gefilterten Liste ab. Bei Bedarf kannst du sie erneut
+            anhören, neu generieren oder überspringen.
+          } @else {
+            Fehlende und veraltete Aufnahmen der gefilterten Liste werden erstellt und abgespielt.
+            In der Pause kannst du neu generieren oder überspringen.
+          }
+        </p>
+        <div class="flex flex-wrap items-end gap-2">
+          @if (kind() === 'sentence') {
+            <label class="grid gap-1">
+              Sprache
+              <select
+                class="rounded-lg border border-slate-300 bg-white p-1.5"
+                [(ngModel)]="language"
+              >
+                <option value="fr">Französisch</option>
+                <option value="de">Deutsch</option>
+                <option value="both">Beide Sprachen</option>
+              </select>
+            </label>
+          }
+          <label class="grid gap-1">
+            Pause (Sekunden)
+            <input
+              type="number"
+              class="w-28 rounded-lg border border-slate-300 bg-white p-1.5"
+              min="1"
+              max="120"
+              step="1"
+              [attr.aria-invalid]="!validDelay()"
+              [(ngModel)]="delay"
+            />
+          </label>
+          @let count = candidates().length;
+          <button
+            type="button"
+            class="rounded-lg bg-neutral-950 px-3 py-2 font-semibold text-white"
+            [disabled]="tts.busy() || !validDelay() || !count"
+            [attr.title]="
+              mode() === 'generate'
+                ? 'Die Generierung mit Chirp 3 HD kann Kosten verursachen.'
+                : null
+            "
+            (click)="start()"
+          >
+            Starten · {{ count }} {{ count === 1 ? 'Aufnahme' : 'Aufnahmen' }}
+          </button>
+        </div>
+        @if (!validDelay()) {
+          <p class="mt-2 text-xs text-rose-700">Wähle eine Pause zwischen 1 und 120 Sekunden.</p>
+        }
+        @if (summary()) {
+          <p class="mt-2 text-xs text-slate-600" role="status">{{ summary() }}</p>
+        }
+      }
+    </div>
+  }
+</div>

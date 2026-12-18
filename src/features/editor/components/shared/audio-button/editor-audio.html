@@ -24,7 +24,7 @@
       (click)="toggle()"
       [title]="playLabel"
       [attr.aria-label]="playLabel"
-      [disabled]="busy"
+      [disabled]="busy || tts.batchActive()"
     >
       <mat-icon>{{ playing() ? 'stop' : 'play_arrow' }}</mat-icon>
       @if (!compact()) {

@@ -42,6 +42,9 @@ export class EditorAudio {
   private audio?: HTMLAudioElement;
 
   constructor() {
+    effect(() => {
+      if (this.tts.batchActive()) this.stop();
+    });
     effect((onCleanup) => {
       const recording = this.recording();
       const recordings = this.store.recordings;

@@ -29,6 +29,8 @@ import { label, languages, fold, relationKinds } from '../../../../shared/course
 import { GapPreview } from '../gap-preview';
 import { CategoryFilter } from '../shared/category-filter';
 import { TermEditorComponent } from '../shared/term-editor/term-editor.component';
+import { AudioBatchComponent } from '../shared/audio-batch/audio-batch.component';
+import { Recording } from '../../services/editor-recordings';
 
 type SortKey = 'id' | 'display' | 'count';
 
@@ -43,6 +45,7 @@ type SortKey = 'id' | 'display' | 'count';
     CommonModule,
     FormsModule,
     TermEditorComponent,
+    AudioBatchComponent,
     GapPreview,
   ],
   templateUrl: './view-editor-terms.component.html',
@@ -195,6 +198,10 @@ export class ViewEditorTermsComponent {
     }
     return visible;
   });
+
+  readonly filteredRecordings = computed(() =>
+    this.filteredTerms().map(({ id, lang }): Recording => ({ kind: 'term', id, lang })),
+  );
 
   // 1) Toggle: click same row closes editor
   selectTerm(termId: number) {

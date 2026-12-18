@@ -10,6 +10,12 @@
   <span class="text-xs text-neutral-600 tabular-nums">{{ filteredRows().length }} Treffer</span>
 </div>
 
+<editor-audio-batch
+  kind="sentence"
+  [recordings]="filteredRecordings()"
+  (editRecording)="selectSentence.emit($event)"
+/>
+
 <div
   class="flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border border-slate-200 text-sm"
 >

@@ -45,6 +45,8 @@
             <span class="text-rose-700">{{ autosave.error() }}</span>
           } @else if (autosave.merging()) {
             Einträge werden zusammengeführt …
+          } @else if (tts.batchActive()) {
+            Audio-Automatik läuft
           } @else if (autosave.saving() || autosave.dirty().length) {
             Speichere …
           } @else if (tts.busy()) {
@@ -57,7 +59,7 @@
     </div>
   </header>
 
-  @if (tts.error(); as message) {
+  @if (!tts.batchActive() && tts.error(); as message) {
     <div
       class="flex items-center justify-between gap-3 rounded-xl bg-rose-50 px-3 py-2 text-sm text-rose-800"
       role="alert"
