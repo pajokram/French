@@ -685,7 +685,7 @@ id;unit_id;fr;de;note;has_audio_fr;has_audio_de;image
 687;16;Il {porte|#2295} un {gilet|#1911} {jaune|#2386}.;Er {trägt|#2296} eine {gelbe|#2387} {Weste|#1912}.;;false;false;
 688;16;On {peut|#2467} {grignoter|#1913} des noix.;Man {kann|#2468} Nüsse {knabbern|#1914}.;;false;false;
 689;16;Je pourrais {grignoter|#1913} toute la journée.;Ich könnte den ganzen Tag {snacken|#1915}.;;false;false;
-690;16;Un {grand|#2317} {hêtre|#535} {pousse|#1749} devant la {maison|#2266}.;Vor dem {Haus|#2267} {wächst|#1750} eine {große|#2318} {Buche|#532}.;;false;false;
+690;16;Un {grand|#2317} {hêtre|#535} {pousse|#1749} devant la {maison|#2266}.;Vor dem {Haus|#2267} {wächst|#1750} eine {große|#2318} {Buche|#532}.;;true;true;
 691;16;Une {hirondelle|#1916} niche sous le {toit|#1010}.;Eine {Schwalbe|#1917} nistet unter dem {Dach|#1011}.;;false;false;
 692;16;Ajoute un peu d'{huile|#1918}.;Gib etwas {Öl|#1919} dazu.;;false;false;
 693;16;L'{instructrice|#1920} {explique|#2488} le geste.;Die {Ausbilderin|#1921} {erklärt|#2489} die Bewegung.;;false;false;
@@ -888,7 +888,7 @@ id;unit_id;fr;de;note;has_audio_fr;has_audio_de;image
 890;;Ils {font|#2589} trop de {bruit|#619}.;Sie {machen|#2590} zu viel {Lärm|#2261}.;;false;false;
 891;;Nous {faisons|#2589} un {gâteau|#4336}.;Wir {machen|#2590} einen {Kuchen|#4337}.;;false;false;
 892;;Tu {dis|#2200} toujours la {vérité|#3282}.;Du {sagst|#2201} immer die {Wahrheit|#3283}.;;false;false;
-893;;Que {dit|#2200} ton {frère|#2344} ?;Was {sagt|#2201} dein {Bruder|#2345}?;;false;false;
+893;;Que {dit|#2200} ton {frère|#2344} ?;Was {sagt|#2201} dein {Bruder|#2345}?;;true;true;
 894;;Vous avez {dit|#2200} merci ?;Habt ihr Danke {gesagt|#2201}?;;false;false;
 895;;Je {peux|#2467} {venir|#2209} demain.;Ich {kann|#2468} morgen {kommen|#2210}.;;false;false;
 896;;Vous {pouvez|#2467} {répéter|#218} ?;{Können|#2468} Sie das {wiederholen|#221}?;;false;false;
@@ -917,7 +917,7 @@ id;unit_id;fr;de;note;has_audio_fr;has_audio_de;image
 919;;Nous {prenons|#2595} le {bus|#3054}.;Wir {nehmen|#2596} den {Bus|#3055}.;;false;false;
 920;;Le {chien|#2307} me {suit|#2597} partout.;Der {Hund|#2308} {folgt|#2598} mir überallhin.;;false;false;
 921;;{Suivez|#2597} cette {rue|#488}.;{Folgen|#2598} Sie dieser {Straße|#487}.;;false;false;
-922;;Nous {parlons|#2438} {français|#2202} {à la maison|#18884}.;{Zu Hause|#18885} {sprechen|#2439} wir {Französisch|#2203}.;;false;false;
+922;;Nous {parlons|#2438} {français|#2202} {à la maison|#18884}.;{Zu Hause|#18885} {sprechen|#2439} wir {Französisch|#2203}.;;true;true;
 923;;Tu {parles|#2438} trop {vite|#383}.;Du {sprichst|#2439} zu {schnell|#384}.;;false;false;
 924;;Il {faut|#2593} {réserver|#2729} une {table|#2498}.;Man {muss|#2212} einen {Tisch|#2499} {reservieren|#2730}.;;false;false;
 925;;Je te {crois|#2599}.;Ich {glaube|#2600} dir.;;false;false;
@@ -997,7 +997,7 @@ id;unit_id;fr;de;note;has_audio_fr;has_audio_de;image
 999;;{Excusez|#2675} mon {retard|#1052}.;{Entschuldigen|#2676} Sie meine {Verspätung|#1053}.;;false;false;
 1000;;Je {lis|#2366} un {roman|#2538}.;Ich {lese|#2367} einen {Roman|#2539}.;;false;false;
 1001;;Que {lisez|#2366}-vous en ce moment ?;Was {lesen|#2367} Sie gerade?;;false;false;
-1002;;Il {quitte|#2677} la {maison|#2266} à huit heures.;Er {verlässt|#2678} das {Haus|#2267} um acht Uhr.;;false;false;
+1002;;Il {quitte|#2677} la {maison|#2266} à huit heures.;Er {verlässt|#2678} das {Haus|#2267} um acht Uhr.;;true;true;
 1003;;Elle {pose|#2679} une {question|#2313}.;Sie {stellt|#866} eine {Frage|#2314}.;;false;false;
 1004;;Nous allons {continuer|#2680} la {discussion|#734} demain.;Wir werden die {Diskussion|#737} morgen {fortsetzen|#2681}.;;false;false;
 1005;;Notre {équipe|#2426} a {gagné|#2682} le {match|#2568}.;Unser {Team|#2427} hat das {Spiel|#2569} {gewonnen|#2683}.;;false;false;
@@ -1197,7 +1197,7 @@ id;unit_id;fr;de;note;has_audio_fr;has_audio_de;image
 1199;;Il est {presque|#3008} {midi|#890}.;Es ist {fast|#3009} {Mittag|#1740}.;;false;false;
 1200;;{Normalement|#3010}, je viens à {vélo|#422}.;{Normalerweise|#3011} komme ich mit dem {Fahrrad|#423}.;;false;false;
 1201;;La {gare|#3061} est {loin|#3012} ?;Ist der {Bahnhof|#3062} {weit|#3013} weg?;;false;false;
-1202;;Je dors {bien|#3014} ici.;Ich schlafe hier {gut|#3015}.;;false;false;
+1202;;Je dors {bien|#3014} ici.;Ich schlafe hier {gut|#3015}.;;true;true;
 1203;;Le {bus|#3054} arrive {toujours|#2280} à midi.;Der {Bus|#3055} kommt {immer|#2281} um zwölf.;;false;false;
 1204;;Je préfère l'{autre|#3016} {couleur|#639}.;Ich mag die {andere|#3017} {Farbe|#637} lieber.;;false;false;
 1205;;C'est mon {premier|#3018} {jour|#3084} ici.;Das ist mein {erster|#3019} {Tag|#3057} hier.;;false;false;
@@ -1261,7 +1261,7 @@ id;unit_id;fr;de;note;has_audio_fr;has_audio_de;image
 1263;;Mon {téléphone|#2415} sonne.;Mein {Telefon|#2416} klingelt.;;false;false;
 1264;;Tu connais le {chemin|#3067} ?;Kennst du den {Weg|#3068}?;;false;false;
 1265;;Mon {vélo|#422} est {bleu|#2384}.;Mein {Fahrrad|#423} ist {blau|#2385}.;;false;false;
-1266;;La {maison|#2266} est {vide|#3635}.;Das {Haus|#2267} ist {leer|#3636}.;;false;false;
+1266;;La {maison|#2266} est {vide|#3635}.;Das {Haus|#2267} ist {leer|#3636}.;;true;true;
 1267;;J'ai un {rendez|#1286}-vous à huit heures.;Ich habe um acht einen {Termin|#1287}.;;false;false;
 1268;;La {fille|#3052} chante.;Das {Mädchen|#3069} singt.;;false;false;
 1269;;Je sais que l'argent n'est {pas|#3070} tout.;Ich weiß, dass Geld {nicht|#3071} alles ist.;;false;false;
@@ -1293,7 +1293,7 @@ id;unit_id;fr;de;note;has_audio_fr;has_audio_de;image
 1295;;Tu ne travailles pas {moins|#3117} que moi.;Du arbeitest nicht {weniger|#3118} als ich.;;false;false;
 1296;;Tu devrais aller prendre l'{air|#3119} frais.;Du solltest an die frische {Luft|#3120} gehen.;;false;false;
 1297;;Les {gens|#3121} ici sont accoutumés au froid.;Die {Leute|#3122} hier sind die Kälte gewohnt.;;false;false;
-1298;;J'aime cette maison {comme|#3123} elle est.;Ich mag dieses Haus so, {wie|#3106} es ist.;;false;false;
+1298;;J'aime cette maison {comme|#3123} elle est.;Ich mag dieses Haus so, {wie|#3106} es ist.;;true;true;
 1299;;Je n'ai pas d'{appétit|#5700} pour le {moment|#3124}.;Ich habe im {Moment|#3125} keinen {Appetit|#5701}.;;false;false;
 1300;;Vous avez presque {deviné|#3661} {juste|#3126}.;Sie haben fast {richtig|#3127} {geraten|#3662}.;;false;false;
 1301;;L'{amitié|#4317} est de l'{amour|#3130} avec raison.;{Freundschaft|#4318} ist {Liebe|#3131} mit Verstand.;;false;false;
@@ -1470,7 +1470,7 @@ id;unit_id;fr;de;note;has_audio_fr;has_audio_de;image
 1472;;Que pensez-vous d'eux {maintenant|#3447} ?;Was {halten|#2638} Sie jetzt von denen?;;false;false;
 1473;;Une {image|#3448} dit plus que {mille|#18737} mots.;Ein {Bild|#120} sagt mehr als {tausend|#4607} Worte.;;false;false;
 1474;;Lance la {balle|#3449} le plus loin {possible|#3228}.;Wirf den {Ball|#3450} so weit wie {möglich|#3229}!;;false;false;
-1475;;Je veux {assurer|#3451} la maison.;Ich will das Haus {versichern|#3452}.;;false;false;
+1475;;Je veux {assurer|#3451} la maison.;Ich will das Haus {versichern|#3452}.;;true;true;
 1476;;Elle portait une {ombrelle|#13692} pour {protéger|#3453} sa {peau|#3432}.;Sie trug einen {Schirm|#13693}, um ihre {Haut|#3433} zu {schützen|#3454}.;;false;false;
 1477;;Je dois {prévenir|#3455} {maman|#3134}.;Ich muss {Mama|#3135} {warnen|#3456}.;;false;false;
 1478;;Un tel {propos|#3457} est vraiment {typique|#9039} de lui.;Eine solche {Äußerung|#3458} ist wirklich {typisch|#9040} für ihn.;;false;false;
@@ -1740,7 +1740,7 @@ id;unit_id;fr;de;note;has_audio_fr;has_audio_de;image
 1742;;Le {plan|#3391} sera exécuté dans un {proche|#3963} {avenir|#3657}.;Der {Plan|#3392} wird in {nächster|#3964} {Zukunft|#3658} ausgeführt werden.;;false;false;
 1743;;L'habitude est une {seconde|#3965} {nature|#3846}.;Gewohnheit ist eine {zweite|#3966} {Natur|#3847}.;;false;false;
 1744;;Je fis {taper|#3967} la lettre par mon secrétaire.;Ich ließ meinen Sekretär den Brief {tippen|#3968}.;;false;false;
-1745;;Je veux {construire|#3969} une maison ici.;Hier möchte ich ein Haus {bauen|#3970}.;;false;false;
+1745;;Je veux {construire|#3969} une maison ici.;Hier möchte ich ein Haus {bauen|#3970}.;;true;true;
 1746;;Elle a souligné l'{importance|#3971} de l'éducation.;Sie hat die {Wichtigkeit|#3972} der Erziehung betont.;;false;false;
 1747;;Il travaillait dur pour {parvenir|#3973} à son {but|#3805}.;Er arbeitete hart, um sein {Ziel|#1388} zu {erreichen|#1172}.;;false;false;
 1748;;Il y avait une grosse {étoile|#3974} en or sur la porte.;An der Tür war ein großer, goldener {Stern|#3975}.;;false;false;
@@ -1845,7 +1845,7 @@ id;unit_id;fr;de;note;has_audio_fr;has_audio_de;image
 1847;;Il {éprouvait|#4163} {douleur|#3703} et {compassion|#8281}.;Er {verspürte|#4164} {Schmerz|#3704} und {Mitleid|#3849}.;;false;false;
 1848;;Combien de collègues voulez-vous {renvoyer|#4165} ?;Wie viele Kollegen wollen Sie {entlassen|#3832}?;;false;false;
 1849;;Aucun être humain n'est {parfait|#4166}.;Kein menschliches Wesen ist {perfekt|#4167}.;;false;false;
-1850;;Le {couple|#4168} aimerait acheter une maison.;Das {Paar|#4169} möchte ein Haus kaufen.;;false;false;
+1850;;Le {couple|#4168} aimerait acheter une maison.;Das {Paar|#4169} möchte ein Haus kaufen.;;true;true;
 1851;;Jusqu'à leurs noms, à lui et à elle, furent {désormais|#4170} oubliés dans les {phrases|#4087}.;Sogar ihre Namen, seiner und ihrer, wurden {fortan|#4171} in {Sätzen|#4088} vergessen.;;false;false;
 1852;;L'{accident|#3620} s'est produit avant mon {arrivée|#4172}.;Der {Unfall|#3621} ereignete sich vor meiner {Ankunft|#4173}.;;false;false;
 1853;;Pourquoi ne pas rester pour le {déjeuner|#4174} ?;Warum bleibt ihr nicht zum {Mittagessen|#4175}?;;false;false;
@@ -2030,7 +2030,7 @@ id;unit_id;fr;de;note;has_audio_fr;has_audio_de;image
 2032;;Je cherche un {programme|#4513} qui peut ouvrir ce fichier.;Ich suche ein {Programm|#4514}, um diese Datei zu öffnen.;;false;false;
 2033;;Tout le monde ne veut pas être {artiste|#4515}.;Nicht jeder will ein {Künstler|#4516} sein.;;false;false;
 2034;;Il est {puissant|#4517}.;Er ist {mächtig|#4518}.;;false;false;
-2035;;Tu peux essayer de le {joindre|#4519} {à la maison|#18884}.;Du kannst versuchen ihn {zu Hause|#18885} zu {erreichen|#1172}.;;false;false;
+2035;;Tu peux essayer de le {joindre|#4519} {à la maison|#18884}.;Du kannst versuchen ihn {zu Hause|#18885} zu {erreichen|#1172}.;;true;true;
 2036;;Le {sorcier|#4520} lutte contre un {dragon|#7081}.;Der {Zauberer|#4521} kämpft gegen einen {Drachen|#7082}.;;false;false;
 2037;;L'élève timide {murmura|#4522} sa réponse.;Der schüchterne Schüler {murmelte|#4523} seine Antwort.;;false;false;
 2038;;Je suis un {génie|#4524} très stable.;Ich bin ein sehr stabiles {Genie|#4525}.;;false;false;
@@ -2310,7 +2310,7 @@ id;unit_id;fr;de;note;has_audio_fr;has_audio_de;image
 2312;;La {star|#5041} portugaise ne veut pas rester sur le {banc|#5237}.;Die portugiesische {Star|#5042} will nicht auf der {Bank|#3945} bleiben.;;false;false;
 2313;;Elle s'intéresse beaucoup à son {ménage|#5043}.;Sie interessiert sich sehr für ihren {Haushalt|#2254}.;;false;false;
 2314;;La {gentillesse|#7830} est la {clef|#5044} du bonheur.;{Freundlichkeit|#7831} ist der {Schlüssel|#566} zum Glück.;;false;false;
-2315;;Mayuko est {directement|#5045} venu à la maison.;Mayuko ist {direkt|#5046} nach Hause gekommen.;;false;false;
+2315;;Mayuko est {directement|#5045} venu à la maison.;Mayuko ist {direkt|#5046} nach Hause gekommen.;;true;true;
 2316;;Notre {navire|#5047} est {gravement|#7873} endommagé.;Unser {Schiff|#3462} ist {schwer|#105} beschädigt.;;false;false;
 2317;;Il intervint en ma faveur lorsque je commis une {gaffe|#5048} grossière.;Er setzte sich für mich ein, als ich einen groben {Schnitzer|#5049} gemacht hatte.;;false;false;
 2318;;Je n'ai toujours pas trouvé d'{emploi|#5050}.;Ich habe immer noch keine {Arbeit|#101} gefunden.;;false;false;
@@ -2491,7 +2491,7 @@ id;unit_id;fr;de;note;has_audio_fr;has_audio_de;image
 2493;;Cette {infirmière|#5384} est très gentille et polie.;Die {Krankenschwester|#5385} ist sehr nett und höflich.;;false;false;
 2494;;Le nouveau {joueur|#5386} est plus rapide que ses {camarades|#3668}.;Der neue {Spieler|#5387} ist schneller als seine {Kameraden|#3669}.;;false;false;
 2495;;As-tu déjà {gonflé|#5388} un ballon aussi gros que celui-ci ?;Hast du schon einmal einen so großen Ballon wie diesen {aufgeblasen|#5389}?;;false;false;
-2496;;J'achète une maison sans faire de {crédit|#5390}.;Ich kaufe ein Haus, ohne {Kredit|#5391} zu nehmen.;;false;false;
+2496;;J'achète une maison sans faire de {crédit|#5390}.;Ich kaufe ein Haus, ohne {Kredit|#5391} zu nehmen.;;true;true;
 2497;;Ce n'est ni plus ni moins qu'{absurde|#5394}.;Das ist nicht mehr oder weniger als {absurd|#5395}.;;false;false;
 2498;;Le chemin du {cœur|#3170} passe par l'{estomac|#5396}.;Der Weg zum {Herzen|#3171} geht durch den {Magen|#5397}.;;false;false;
 2499;;Cette {auto|#5398} est un tas de {ferraille|#9161}.;Dieses {Auto|#377} ist ein Haufen {Schrott|#9162}.;;false;false;
@@ -2534,9 +2534,9 @@ id;unit_id;fr;de;note;has_audio_fr;has_audio_de;image
 2536;;Où comptes-tu aller dans cette {tenue|#5474} ?;Wohin willst du in diesem {Outfit|#5475} gehen?;;false;false;
 2537;;Je pouvais très bien jouer du {piano|#5476}.;Ich konnte sehr gut {Klavier|#5477} spielen.;;false;false;
 2538;;L'herbe est très verte en {automne|#5478}.;Im {Herbst|#5479} ist das Gras sehr grün.;;false;false;
-2539;;Les maisons d'édition {publient|#5480} des livres.;Verlage {veröffentlichen|#5481} Bücher.;;false;false;
+2539;;Les maisons d'édition {publient|#5480} des livres.;Verlage {veröffentlichen|#5481} Bücher.;;true;true;
 2540;;La {vengeance|#5484} du {ciel|#3259} est tardive mais certaine.;Die {Rache|#5485} des {Himmels|#3260} ist langsam, aber sicher.;;false;false;
-2541;;Ce {tuyau|#5486} entre dans la maison.;Dieses {Rohr|#5487} geht ins Haus.;;false;false;
+2541;;Ce {tuyau|#5486} entre dans la maison.;Dieses {Rohr|#5487} geht ins Haus.;;true;true;
 2542;;Sa {silhouette|#5488} élégante attirait tous les regards.;Ihre elegante {Silhouette|#5489} zog alle Blicke auf sich.;;false;false;
 2543;;Notre {méthode|#5490} garantit des {progrès|#5813} rapides.;Unsere {Methode|#5491} garantiert schnelle {Fortschritte|#5814}.;;false;false;
 2544;;Nous n'avons pas réussi à le {persuader|#5492}.;Es ist uns nicht gelungen, ihn zu {überreden|#5493}.;;false;false;
@@ -2604,7 +2604,7 @@ id;unit_id;fr;de;note;has_audio_fr;has_audio_de;image
 2606;;{Août|#5618} est le {huitième|#15386} mois de l'année.;Der {August|#5619} ist der {achte|#15387} Monat des Jahres.;;false;false;
 2607;;Un {bateau|#3461} est allé tout droit sur un {rocher|#5620}.;Ein {Schiff|#3462} ist gegen einen {Felsen|#5621} gefahren.;;false;false;
 2608;;Je tiens à souligner qu'il est plus aisé de gérer les {tarifs|#9873} en {bloc|#5622} plutôt que par {pays|#3218}.;Ich möchte betonen, dass es bequemer ist, die {Tarife|#9874} in einem {Block|#5623} statt nach {Ländern|#3219} zu verwalten.;;false;false;
-2609;;Notre maison est {minuscule|#5624}, mais je l'aime.;Unser Haus ist {winzig|#5625}, aber ich liebe es.;;false;false;
+2609;;Notre maison est {minuscule|#5624}, mais je l'aime.;Unser Haus ist {winzig|#5625}, aber ich liebe es.;;true;true;
 2610;;{Assis|#5626} dans son fauteuil, il laissa ses {pensées|#3641} vagabonder dans le {futur|#5276}.;In seinem Armsessel {sitzend|#5627}, ließ er seine {Gedanken|#3642} in die {Zukunft|#3658} schweifen.;;false;false;
 2611;;Elle ne s'est jamais {souciée|#5628} de moi.;Sie hat sich nie um mich {gekümmert|#5629}.;;false;false;
 2612;;Il est resté {muet|#5630} au cours de cette discussion.;Er blieb {stumm|#5631} während dieser Diskussion.;;false;false;
@@ -2654,7 +2654,7 @@ id;unit_id;fr;de;note;has_audio_fr;has_audio_de;image
 2656;;Tom a sollicité l'{asile|#5715}.;Tom beantragte {Asyl|#5716}.;;false;false;
 2657;;Je commence de travailler le premier {juillet|#5717}.;Ich werde am ersten {Juli|#5718} anfangen zu arbeiten.;;false;false;
 2658;;Je suis {responsable|#4635} de sa {protection|#5719}.;Ich bin für seinen {Schutz|#5720} {verantwortlich|#4636}.;;false;false;
-2659;;Le toit de la maison a été détruit pendant l'{orage|#5721}.;Das Dach des Hauses wurde beim {Gewitter|#5722} zerstört.;;false;false;
+2659;;Le toit de la maison a été détruit pendant l'{orage|#5721}.;Das Dach des Hauses wurde beim {Gewitter|#5722} zerstört.;;true;true;
 2660;;Les Verts ne veulent pas {constituer|#5723} une {coalition|#13934} avec ce parti.;Die Grünen wollen mit dieser Partei keine {Koalition|#13935} {bilden|#4024}.;;false;false;
 2661;;Le {garçon|#3184} caressa la jeune fille autour du {menton|#5724} et l'embrassa sur la {joue|#4055}.;Der {Junge|#3185} streichelte das Mädchen ums {Kinn|#5725} und küsste es auf die {Wangen|#4056}.;;false;false;
 2662;;C'est un {luxe|#5726} que nous ne pouvons pas nous permettre.;Das ist ein {Luxus|#5727}, den wir uns nicht erlauben können.;;false;false;
@@ -2724,7 +2724,7 @@ id;unit_id;fr;de;note;has_audio_fr;has_audio_de;image
 2726;;J'ai lu votre {annonce|#5845} dans le journal.;Ich habe Ihre {Anzeige|#5846} in der Zeitung gelesen.;;false;false;
 2727;;J'{approuve|#5849} votre {plan|#3391}.;Ich {billige|#5850} Ihren {Plan|#3392}.;;false;false;
 2728;;Je veux {fonder|#5851} une famille.;Ich möchte eine Familie {gründen|#5852}.;;false;false;
-2729;;La première {tournée|#5853} est pour la maison.;Die erste {Runde|#5854} geht aufs Haus.;;false;false;
+2729;;La première {tournée|#5853} est pour la maison.;Die erste {Runde|#5854} geht aufs Haus.;;true;true;
 2730;;Francesca a une silhouette plus pleine que beaucoup des autres modèles de l'{agence|#5855}.;Francesca hat eine fülligere Figur als viele der anderen Models der {Agentur|#5856}.;;false;false;
 2731;;Bonjour, Votre {Excellence|#5857} !;Guten Morgen, {Exzellenz|#5858}!;;false;false;
 2732;;Il pleura d'amères {larmes|#3820} de {désespoir|#5859}.;Er weinte bitterliche {Tränen|#3821} der {Verzweiflung|#5860}.;;false;false;
@@ -2772,7 +2772,7 @@ id;unit_id;fr;de;note;has_audio_fr;has_audio_de;image
 2774;;Tu dois être {conscient|#6774} de tes {responsabilités|#4825} {familiales|#5935}.;Du musst dir deiner {familiären|#5936} {Verantwortung|#4826} {bewusst|#6775} sein.;;false;false;
 2775;;Même une {poule|#4795} aveugle sait trouver du {grain|#5937}.;Auch ein blindes {Huhn|#4740} findet mal ein {Korn|#242}.;;false;false;
 2776;;Ce {chapeau|#3942} est trop {serré|#5938} pour moi.;Dieser {Hut|#3943} ist zu {eng|#5875} für mich.;;false;false;
-2777;;Cette maison-ci est trop petite pour {loger|#5939}.;Dieses Haus ist zu klein, um drin zu {wohnen|#84}.;;false;false;
+2777;;Cette maison-ci est trop petite pour {loger|#5939}.;Dieses Haus ist zu klein, um drin zu {wohnen|#84}.;;true;true;
 2778;;Je pense que cette histoire s'est {réellement|#5940} passée.;Ich glaube, diese Geschichte ist {wirklich|#3102} passiert.;;false;false;
 2779;;La {communication|#5941} change le {monde|#3095}, pas l'{information|#4145}.;{Kommunikation|#5942} verändert die {Welt|#3096}, nicht {Information|#4146}.;;false;false;
 2780;;Les rebelles se sont {emparés|#5945} de la station de radio.;Die Rebellen haben den Rundfunksender {erobert|#5946}.;;false;false;
@@ -19251,7 +19251,7 @@ id;unit_id;fr;de;note;has_audio_fr;has_audio_de;image
 19253;;S’il te plaît, prends des {biscuits|#7365} !;Bitte, nimm von den {Keksen|#7366}!;;false;false;
 19254;;Je ne suis pas {bizarre|#3499}.;Ich bin nicht {seltsam|#199}.;;false;false;
 19255;;Je n’ai pas compris la {blague|#4085}.;Ich habe den {Witz|#4086} nicht verstanden.;;false;false;
-19256;;Peinte en {blanc|#2500}, cette maison semble plus grande.;{Weiß|#2501} gestrichen sieht dieses Haus größer aus.;;false;false;
+19256;;Peinte en {blanc|#2500}, cette maison semble plus grande.;{Weiß|#2501} gestrichen sieht dieses Haus größer aus.;;true;true;
 19257;;Je ne cherche pas à vous {blesser|#8448}.;Ich versuche nicht, Sie zu {verletzen|#8449}.;;false;false;
 19258;;Le ciel est {bleu|#2384} et le soleil brille.;Der Himmel ist {blau|#2385} und die Sonne scheint.;;false;false;
 19259;;Les cheveux {blonds|#4670} ne lui vont pas du tout.;{Blonde|#4671} Haare steht ihr gar nicht gut.;;false;false;
@@ -19319,7 +19319,7 @@ id;unit_id;fr;de;note;has_audio_fr;has_audio_de;image
 19321;;Il a montré le {chemin|#3067} aux touristes.;Er hat den Touristen den {Weg|#3068} gezeigt.;;false;false;
 19322;;Ma {chemise|#4077} n’est pas encore sèche.;Mein {Hemd|#4078} ist noch nicht trocken.;;false;false;
 19323;;Ce n’est pas {cher|#3268}, pas vrai ?;Es ist nicht {teuer|#3269}, stimmt’s?;;false;false;
-19324;;Nous avons commencé à {chercher|#2631} une maison.;Wir haben begonnen, ein Haus zu {suchen|#2632}.;;false;false;
+19324;;Nous avons commencé à {chercher|#2631} une maison.;Wir haben begonnen, ein Haus zu {suchen|#2632}.;;true;true;
 19325;;Ce {cheval|#3350} a de beaux grands yeux.;Dieses {Pferd|#3351} hat schöne, große Augen.;;false;false;
 19326;;Le vieux avait les {cheveux|#3306} tout blanc.;Der Alte hatte schlohweißes {Haar|#3307}.;;false;false;
 19327;;Je passe la nuit {chez|#2939} mon ami.;Ich verbringe die Nacht {bei|#2940} meinem Freund.;;false;false;
@@ -19346,7 +19346,7 @@ id;unit_id;fr;de;note;has_audio_fr;has_audio_de;image
 19348;;Où est-ce tu as mis ta {clé|#567} ?;Wo hast du deinen {Schlüssel|#566} hingelegt?;;false;false;
 19349;;Je peindrai la {clôture|#9026} demain.;Ich werde morgen den {Zaun|#9027} streichen.;;false;false;
 19350;;Au {coin|#836}, arriva un gros camion.;Um die {Ecke|#837} kam ein großer Lastwagen.;;false;false;
-19351;;Ma maison se tient sur une {colline|#122}.;Mein Haus steht auf einem {Hügel|#121}.;;false;false;
+19351;;Ma maison se tient sur une {colline|#122}.;Mein Haus steht auf einem {Hügel|#121}.;;true;true;
 19352;;Le grand-père de notre {collègue|#1574} est décédé.;Der Großvater unseres {Kollegen|#1575} ist gestorben.;;false;false;
 19353;;J’aimerais bien être plus {comme|#3123} toi.;Ich wünschte, ich wäre mehr {wie|#3106} du.;;false;false;
 19354;;Le doute est le {commencement|#8222} de la sagesse.;Zweifel ist der Weisheit {Anfang|#988}.;;false;false;
@@ -19589,7 +19589,7 @@ id;unit_id;fr;de;note;has_audio_fr;has_audio_de;image
 19591;;Combien d’argent voudriez-vous {gagner|#2682} ?;Wie viel Geld möchten Sie {verdienen|#2684}?;;false;false;
 19592;;Ces {gants|#5170} sont trop grands pour moi.;Diese {Handschuhe|#5171} sind mir zu groß.;;false;false;
 19593;;Je vais {garder|#2669} ce livre pour moi-même.;Ich werde das Buch selbst {behalten|#2670}.;;false;false;
-19594;;Leur maison est loin de la {gare|#3061}.;Ihr Haus ist weit entfernt vom {Bahnhof|#3062}.;;false;false;
+19594;;Leur maison est loin de la {gare|#3061}.;Ihr Haus ist weit entfernt vom {Bahnhof|#3062}.;;true;true;
 19595;;Elle s’est habillée comme un {garçon|#3184}.;Sie zog sich wie ein {Junge|#3185} an.;;false;false;
 19596;;Il s’est levé du pied {gauche|#4059}.;Er ist mit dem {linken|#4060} Fuß aufgestanden.;;false;false;
 19597;;Je n’aime pas ce {genre|#3233} de romans.;Ich mag diese {Art|#3196} Romane nicht.;;false;false;
@@ -19673,7 +19673,7 @@ id;unit_id;fr;de;note;has_audio_fr;has_audio_de;image
 19675;;{Janvier|#6768} est normalement le mois le plus froid.;Der {Januar|#6769} ist normalerweise der kälteste Monat.;;false;false;
 19676;;Le {japonais|#7181} est notre langue maternelle.;{Japanisch|#7182} ist unsere Muttersprache.;;false;false;
 19677;;Quand les roses fleuriront-elles dans ton {jardin|#1608} ?;Wann blühen in deinem {Garten|#1609} die Rosen?;;false;false;
-19678;;La porte de la maison est {jaune|#2386}.;Die Tür des Hauses ist {gelb|#2387}.;;false;false;
+19678;;La porte de la maison est {jaune|#2386}.;Die Tür des Hauses ist {gelb|#2387}.;;true;true;
 19679;;Ne rien {jeter|#2703} par la fenêtre.;Nichts aus dem Fenster {werfen|#2704}.;;false;false;
 19680;;Je ne joue pas à votre {jeu|#3265}.;Ich spiele bei eurem {Spiel|#2569} nicht mit.;;false;false;
 19681;;Le {jeudi|#5438} est un jour inutile.;Der {Donnerstag|#5439} ist ein unnützer Tag.;;false;false;
@@ -19793,7 +19793,7 @@ id;unit_id;fr;de;note;has_audio_fr;has_audio_de;image
 19795;;Le bus part toutes les quinze {minutes|#2515}.;Der Bus fährt alle fünfzehn {Minuten|#2516}.;;true;true;
 19796;;Ce n’était rien de moins qu’un {miracle|#4229}.;Es war nichts Geringeres als ein {Wunder|#4230}.;;false;false;
 19797;;Elle se tenait debout devant le {miroir|#4611}.;Sie stand vor dem {Spiegel|#4612}.;;false;false;
-19798;;Ta maison est très {moderne|#401}.;Dein Haus ist sehr {modern|#403}.;;false;false;
+19798;;Ta maison est très {moderne|#401}.;Dein Haus ist sehr {modern|#403}.;;true;true;
 19799;;Qui souffrira le plus, {moi|#2977} ou toi ?;Wer wird mehr leiden, {ich|#2978} oder du?;;false;false;
 19800;;Elle est {moins|#3117} belle que sa sœur.;Sie ist {weniger|#3118} schön als ihre Schwester.;;true;true;
 19801;;Un {mois|#2511} compte entre vingt-huit et trente-et-un jours.;Ein {Monat|#2512} hat zwischen achtundzwanzig und einunddreißig Tage.;;true;true;
@@ -19818,7 +19818,7 @@ id;unit_id;fr;de;note;has_audio_fr;has_audio_de;image
 19820;;J’ai été impressionnée par sa {musique|#2315}.;Ich war beeindruckt von seiner {Musik|#2316}.;;false;false;
 19821;;Elle prit le taxi pour le {musée|#474}.;Sie nahm das Taxi zum {Museum|#475}.;;false;false;
 19822;;Elle est aussi belle que sa {mère|#2338}.;Sie ist genauso schön wie ihre {Mutter|#2339}.;;true;true;
-19823;;Il y a environ un {mètre|#3872} entre les deux maisons.;Die beiden Häuser stehen ungefähr einen {Meter|#3873} auseinander.;;false;false;
+19823;;Il y a environ un {mètre|#3872} entre les deux maisons.;Die beiden Häuser stehen ungefähr einen {Meter|#3873} auseinander.;;true;true;
 19824;;Ce {médecin|#3425} est un homme de culture.;Jener {Arzt|#3263} ist ein Mann von Bildung.;;false;false;
 19825;;Ce {médicament|#1226} soulagera votre mal de tête.;Dieses {Medikament|#1227} wird Ihre Kopfschmerzen lindern.;;false;false;
 19826;;N’y a-t-il pas d’autre {méthode|#5490} ?;Gibt es keine andere {Methode|#5491}?;;false;false;
@@ -20026,7 +20026,7 @@ id;unit_id;fr;de;note;has_audio_fr;has_audio_de;image
 20028;;C’est la {reine|#4248} des pirates.;Sie ist die {Königin|#4249} der Piraten.;;false;false;
 20029;;Leur {relation|#1480} empire de plus en plus.;Ihre {Beziehung|#1481} wird immer schlimmer.;;false;false;
 20030;;Je ne sais pas comment te {remercier|#2874}.;Ich weiß nicht, wie ich dir {danken|#2875} kann.;;false;false;
-20031;;Le {renard|#8672} se faufile autour de la maison.;Der {Fuchs|#8673} schleicht ums Haus.;;false;false;
+20031;;Le {renard|#8672} se faufile autour de la maison.;Der {Fuchs|#8673} schleicht ums Haus.;;true;true;
 20032;;Je ne pensais jamais te {rencontrer|#2705} ici.;Ich hätte nie gedacht, dich hier zu {treffen|#2706}.;;false;false;
 20033;;Ne mangez pas trop avant le {repas|#109}.;Esst nicht so viel vor dem {Essen|#110}.;;false;false;
 20034;;Prenez ce médicament après chaque {repas|#109}.;Nehmen Sie das Medikament nach jeder {Mahlzeit|#2258}.;;false;false;
@@ -20173,7 +20173,7 @@ id;unit_id;fr;de;note;has_audio_fr;has_audio_de;image
 20175;;Elle est aussi {timide|#1538} que moi.;Sie ist genauso {schüchtern|#1539} wie ich.;;false;false;
 20176;;Il n’y avait pas de {toilettes|#4083}.;Es gab keine {Toilette|#4084}.;;false;false;
 20177;;Je dois aller aux {toilettes|#18752} de toute urgence.;Ich muss dringend auf die {Toilette|#4084}.;;false;false;
-20178;;Le {toit|#1010} de la maison est rouge.;Das {Dach|#1011} des Hauses ist rot.;;false;false;
+20178;;Le {toit|#1010} de la maison est rouge.;Das {Dach|#1011} des Hauses ist rot.;;true;true;
 20179;;J’ai fait {tomber|#2654} le verre.;Ich habe das Glas {fallen|#2655} lassen.;;true;true;
 20180;;Il semble que vous ayez tous {tort|#3953}.;Sieht aus, als ob ihr alle {Unrecht|#3954} habt.;;false;false;
 20181;;Il me confond {toujours|#2280} avec ma sœur.;Er verwechselt mich {immer|#2281} mit meiner Schwester.;;true;true;
@@ -20218,7 +20218,7 @@ id;unit_id;fr;de;note;has_audio_fr;has_audio_de;image
 20220;;Cette {valise|#4110} est trop lourde pour vous.;Dieser {Koffer|#4111} ist zu schwer für Sie.;;false;false;
 20221;;Il ne voulut pas {vendre|#2720} le livre.;Er wollte das Buch nicht {verkaufen|#2721}.;;false;false;
 20222;;{Vendredi|#5156} nous avons une conférence de presse.;Wir haben am {Freitag|#5157} eine Pressekonferenz.;;false;false;
-20223;;Il n’a pas {vendu|#12757} la maison.;Er hat das Haus nicht {verkauft|#12758}.;;false;false;
+20223;;Il n’a pas {vendu|#12757} la maison.;Er hat das Haus nicht {verkauft|#12758}.;;true;true;
 20224;;Sais-tu pourquoi elle ne pouvait pas {venir|#2209} ?;Weißt du warum sie nicht {kommen|#2210} konnte?;;true;true;
 20225;;Un jour je courrai comme le {vent|#1342}.;Irgendwann werde ich wie der {Wind|#1344} rennen.;;false;false;
 20226;;Les mots ne remplissent pas le {ventre|#3767}.;Worte füllen den {Bauch|#3768} nicht.;;false;false;
