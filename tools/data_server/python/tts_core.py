@@ -99,22 +99,20 @@ def _generate_tts(text: str, lang: str, base: str) -> dict:
     if not TTS_VOICES[lang].startswith(f"{LANGUAGES[lang]}-Chirp3-HD-"):
         return {"success": False, "error": f"Bitte eine Chirp 3 HD-Stimme für {LANGUAGES[lang]} einstellen."}
     mp3_path = OUTPUT_BASE / f"{base}.mp3"
-    wav_path = OUTPUT_BASE / "wav" / f"{base}.wav"
     try:
         pcm = synthesize(text, lang, tts_client())
         if not pcm:
             raise ValueError("Google TTS hat keine Audiodaten zurückgegeben.")
         pcm = smart_trim_start(pcm, sample_rate=TTS_SAMPLE_RATE)
         # Keep the existing recording available if synthesis or conversion fails.
-        wav_path.parent.mkdir(parents=True, exist_ok=True)
-        with tempfile.TemporaryDirectory(dir=wav_path.parent) as temp:
-            wav = Path(temp) / wav_path.name
+        OUTPUT_BASE.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(prefix=".tts-", dir=OUTPUT_BASE) as temp:
+            wav = Path(temp) / f"{base}.wav"
             mp3 = Path(temp) / mp3_path.name
             save_wav(pcm, wav, TTS_SAMPLE_RATE)
             convert_to_mp3(wav, mp3)
             if not mp3.stat().st_size:
                 raise ValueError("Die MP3-Datei ist leer.")
-            wav.replace(wav_path)
             mp3.replace(mp3_path)
         return {"success": True, "path": str(mp3_path), "model": CHIRP}
     except Exception as error:

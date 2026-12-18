@@ -1,8 +1,10 @@
 """Offline tests for editor and batch TTS. No Google account or audio files required."""
 import io
 import json
+import tempfile
 import unittest
 from email.message import Message
+from pathlib import Path
 from unittest.mock import Mock, patch
 
 from google.api_core.exceptions import PermissionDenied
@@ -47,6 +49,33 @@ class ChirpTest(unittest.TestCase):
         self.assertFalse(result["success"])
         self.assertIn("denied", result["error"])
         client.return_value.synthesize_speech.assert_called_once()
+
+    def test_wav_is_temporary_and_failed_conversion_preserves_existing_mp3(self):
+        with tempfile.TemporaryDirectory() as output:
+            root = Path(output)
+            mp3 = root / "fr1.mp3"
+            mp3.write_bytes(b"existing recording")
+
+            def convert(wav, target):
+                self.assertTrue(wav.is_file())
+                target.write_bytes(b"new recording")
+
+            with (
+                patch.object(tts, "OUTPUT_BASE", root),
+                patch.object(tts, "tts_client"),
+                patch.object(tts, "synthesize", return_value=b"\x00\x00" * 24_000),
+                patch.object(tts, "convert_to_mp3", side_effect=RuntimeError("conversion failed")) as encode,
+            ):
+                failed = tts._generate_tts("Test", "fr", "fr1")
+                self.assertFalse(failed["success"])
+                self.assertEqual(mp3.read_bytes(), b"existing recording")
+                self.assertEqual(list(root.iterdir()), [mp3])
+
+                encode.side_effect = convert
+                success = tts._generate_tts("Test", "fr", "fr1")
+                self.assertTrue(success["success"])
+                self.assertEqual(mp3.read_bytes(), b"new recording")
+                self.assertEqual(list(root.iterdir()), [mp3])
 
 
 class EditorRequestTest(unittest.TestCase):
