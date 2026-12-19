@@ -2,10 +2,12 @@ import {
   Component,
   computed,
   DestroyRef,
+  ElementRef,
   inject,
   input,
   linkedSignal,
   output,
+  Renderer2,
   signal,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -33,6 +35,7 @@ interface Batch {
 export class AudioBatchComponent {
   private readonly store = inject(EditorStore);
   private readonly autosave = inject(EditorAutosave);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   readonly tts = inject(TTSService);
   readonly kind = input.required<Recording['kind']>();
   readonly recordings = input.required<readonly Recording[]>();
@@ -90,7 +93,54 @@ export class AudioBatchComponent {
   private timer?: ReturnType<typeof setTimeout>;
 
   constructor() {
-    inject(DestroyRef).onDestroy(() => this.stop());
+    const unlisten = inject(Renderer2).listen(
+      'document',
+      'keydown',
+      (event: KeyboardEvent) => this.handleShortcut(event),
+      { capture: true },
+    );
+    inject(DestroyRef).onDestroy(() => {
+      unlisten();
+      this.stop();
+    });
+  }
+
+  private handleShortcut(event: KeyboardEvent) {
+    if (
+      event.defaultPrevented ||
+      event.repeat ||
+      event.isComposing ||
+      event.altKey ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey ||
+      this.host.closest('[inert]')
+    ) {
+      return;
+    }
+
+    const target = event.target;
+    if (
+      target instanceof Element &&
+      target.closest(
+        'input, textarea, select, [contenteditable]:not([contenteditable="false"]), [role="textbox"], [role="dialog"], [role="alertdialog"], .cdk-overlay-container',
+      )
+    ) {
+      return;
+    }
+
+    const key = event.key.length === 1 ? event.key.toUpperCase() : event.key;
+    const buttons = this.host.querySelectorAll<HTMLButtonElement>(
+      'button[aria-keyshortcuts]:enabled',
+    );
+    const button = Array.from(buttons).find(
+      (candidate) => candidate.getAttribute('aria-keyshortcuts') === key,
+    );
+    if (!button) return;
+
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    button.click();
   }
 
   toggle(mode: BatchMode) {

@@ -125,6 +125,12 @@ describe('Lernweg im Editor', () => {
     expect(filter.words()?.size).toBe(0);
     await filter.select('reading');
     expect(filter.words()).toEqual(new Set([5, 6]));
+    store.sentences.update((rows) => [
+      ...rows,
+      { id: 13, fr: 'Le {pont|#5} est fermé.', de: 'Die {Brücke|#6} ist gesperrt.' },
+    ]);
+    expect(filter.words()).toEqual(new Set([5, 6]));
+    expect(store.course().readingWords.has(5)).toBeFalse();
     expect(request).toHaveBeenCalledOnceWith('/data/reading.csv', { cache: 'no-store' });
     expect(store.exportCSVs()['reading.csv']).toBeUndefined();
     await filter.select('B');

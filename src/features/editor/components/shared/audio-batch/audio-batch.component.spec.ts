@@ -229,12 +229,12 @@ describe('Audio-Automatik', () => {
     fixture.detectChanges();
 
     const [generate, review] = fixture.nativeElement.querySelectorAll('[role=group] button');
-    expect(generate.textContent.trim()).toBe('Generieren');
-    expect(review.textContent.trim()).toBe('Kontrolle');
+    expect(generate.textContent).toContain('Generieren');
+    expect(review.textContent).toContain('Kontrolle');
     generate.click();
     fixture.detectChanges();
     const start = fixture.nativeElement.querySelector('button[title]');
-    expect(start.textContent.trim()).toBe('Starten · 2 Aufnahmen');
+    expect(start.textContent).toContain('Starten · 2 Aufnahmen');
     start.click();
     flushMicrotasks();
     expect(jobs()).toEqual([{ id: 3 }]);
@@ -244,14 +244,71 @@ describe('Audio-Automatik', () => {
     expect(jobs()).toEqual([{ id: 3 }, { id: 2 }]);
     expect(edit).not.toHaveBeenCalled();
     fixture.detectChanges();
-    const editButton = [...fixture.nativeElement.querySelectorAll('button')].find(
-      (button: HTMLButtonElement) => button.textContent?.trim() === 'Bearbeiten',
-    );
+    const editButton = fixture.nativeElement.querySelector('button[aria-keyshortcuts="B"]');
     editButton.click();
     expect(edit).toHaveBeenCalledOnceWith(2);
     playing.dispatchEvent(new Event('ended'));
     tick(2000);
     expect(store.hasTermAudio('de', 2)).toBeTrue();
     expect(store.hasTermAudio('fr', 3)).toBeTrue();
+  }));
+
+  it('bedient die sichtbaren Automatikknöpfe per Tastatur und lässt Eingabefelder in Ruhe', fakeAsync(() => {
+    const edit = jasmine.createSpy('editRecording');
+    component.editRecording.subscribe(edit);
+    fixture.detectChanges();
+
+    const press = (
+      key: string,
+      options: KeyboardEventInit = {},
+      target: EventTarget = document,
+    ) => {
+      const event = new KeyboardEvent('keydown', {
+        key,
+        bubbles: true,
+        cancelable: true,
+        ...options,
+      });
+      target.dispatchEvent(event);
+      fixture.detectChanges();
+      return event;
+    };
+
+    expect(press('l').defaultPrevented).toBeFalse();
+    expect(press('k').defaultPrevented).toBeTrue();
+    expect(component.mode()).toBe('review');
+    expect(press('g', { repeat: true }).defaultPrevented).toBeFalse();
+    expect(component.mode()).toBe('review');
+    expect(press('g').defaultPrevented).toBeTrue();
+    expect(component.mode()).toBe('generate');
+
+    const pauseInput = fixture.nativeElement.querySelector('input[type="number"]');
+    expect(press('l', {}, pauseInput).defaultPrevented).toBeFalse();
+    expect(request).not.toHaveBeenCalled();
+
+    expect(press('l').defaultPrevented).toBeTrue();
+    flushMicrotasks();
+    fixture.detectChanges();
+    expect(jobs()).toEqual([{ id: 2, lang: 'fr' }]);
+    expect(press('a').defaultPrevented).toBeFalse();
+    playing.dispatchEvent(new Event('ended'));
+    fixture.detectChanges();
+
+    expect(press('a').defaultPrevented).toBeTrue();
+    expect(play).toHaveBeenCalledTimes(2);
+    expect(press('r').defaultPrevented).toBeTrue();
+    flushMicrotasks();
+    fixture.detectChanges();
+    expect(jobs()).toEqual([
+      { id: 2, lang: 'fr' },
+      { id: 2, lang: 'fr' },
+    ]);
+    expect(press('n').defaultPrevented).toBeTrue();
+    expect(press('b').defaultPrevented).toBeTrue();
+    expect(edit).toHaveBeenCalledOnceWith(1);
+    expect(press('Escape').defaultPrevented).toBeTrue();
+    flushMicrotasks();
+    expect(component.batch()).toBeNull();
+    expect(press('Escape').defaultPrevented).toBeFalse();
   }));
 });

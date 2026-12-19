@@ -162,6 +162,9 @@
         <small>Zur Wiederholung in 10 Minuten vorgemerkt.</small>
       }
       @if (!preview() && !g.wordOnly) {
+        @if (ex.row.note) {
+          <p class="text-sm text-neutral-600">{{ ex.row.note }}</p>
+        }
         <sentence-credit [sentenceId]="ex.row.id" />
       }
     </div>

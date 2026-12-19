@@ -32,13 +32,13 @@ export const stages = [
     id: 'reading',
     label: 'Lesewortschatz',
     level: 'C1+',
-    hint: 'Wortkarten mit comte, redresser, contretemps',
+    hint: 'comte, redresser, contretemps',
   },
   {
     id: 'specialist',
     label: 'Vertiefung',
     level: 'C2',
-    hint: 'Wortkarten mit soupape, filetage, pictogramme',
+    hint: 'soupape, filetage, pictogramme',
   },
 ] as const;
 
@@ -65,13 +65,10 @@ export function parsePackFilter(value: unknown): PackFilter | undefined {
 }
 
 // The index is ordered by the French lemma. A German synonym can have a different level.
-export function termStage(
-  term: TermRow,
-  wordOnly: boolean,
-  order: ReadonlyMap<number, number>,
-): Stage {
+export function termStage(term: TermRow, order: ReadonlyMap<number, number>): Stage {
   const position = order.get(term.id) ?? Infinity;
-  if (wordOnly) return position < plan.specialist.from ? 'reading' : 'specialist';
+  if (term.tags?.includes('Lesewortschatz'))
+    return position < plan.specialist.from ? 'reading' : 'specialist';
   if (term.level === 'A') return position < plan.everyday.from ? 'start' : 'everyday';
   if (term.level === 'B') return position < plan.reports.from ? 'conversation' : 'reports';
   return 'nuance';

@@ -14,7 +14,7 @@ export function frenchTerm(gap: Gap) {
 }
 
 export function stageFor(gap: Gap, order: ReadonlyMap<number, number>): Stage {
-  return termStage(frenchTerm(gap), !!gap.wordOnly, order);
+  return termStage(frenchTerm(gap), order);
 }
 
 export function filterPackGaps(

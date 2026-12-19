@@ -51,9 +51,12 @@ export class EditorCategories {
       if (level || filter === 'unassigned') {
         if (term.level === level) ids.add(term.id);
       } else if (term.lang === 'fr') {
-        const card = course.readingWords.has(term.id);
         if (collection && inCollection(term, collection)) ids.add(term.id);
-        if (order && (term.level || card) && termStage(term, card, order) === filter)
+        if (
+          order &&
+          (term.level || term.tags?.includes('Lesewortschatz')) &&
+          termStage(term, order) === filter
+        )
           ids.add(term.id);
       }
     }

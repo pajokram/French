@@ -27,15 +27,11 @@
   </div>
   @if (!filteredRows().length && !categories.loading() && !categories.failed()) {
     <p class="p-3 text-slate-600">
-      @if (categories.selected() === 'reading' || categories.selected() === 'specialist') {
-        Diese Stufe enthält nur Wortkarten. Du findest sie unter „Vokabeln“.
-      } @else {
-        {{
-          activeQuality() === 'issues'
-            ? 'Keine offenen Aufgaben in dieser Auswahl.'
-            : 'Keine passenden Sätze.'
-        }}
-      }
+      {{
+        activeQuality() === 'issues'
+          ? 'Keine offenen Aufgaben in dieser Auswahl.'
+          : 'Keine passenden Sätze.'
+      }}
     </p>
   }
   <cdk-virtual-scroll-viewport

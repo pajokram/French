@@ -71,6 +71,11 @@
       <div class="mb-3 flex items-baseline justify-between">
         <div class="text-lg font-black text-slate-900">Satz #{{ sentence.id }}</div>
       </div>
+      @if (sentence.note) {
+        <p class="mb-3 rounded-lg bg-slate-100 px-3 py-2 text-sm text-slate-700">
+          {{ sentence.note }}
+        </p>
+      }
       <div class="flex flex-col gap-3">
         <app-sentence-side-editor
           [sentenceId]="sentence.id"

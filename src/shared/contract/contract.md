@@ -42,7 +42,7 @@ Weitere Beziehungen wie Wortfamilien stehen in `term_relations.csv`. Die Felder 
 
 Für eine Wortkarte ohne Satz braucht ein französischer Eintrag das Thema `Lesewortschatz` und genau eine deutsche Übersetzung. Beide Grundformen dürfen nur Buchstaben und verbindende Bindestriche enthalten. Markiere deutsche Einträge ohne eigenen Satz ebenfalls mit `Lesewortschatz`. Artikel ergeben sich aus dem Genus. Die App erzeugt beide Übungsrichtungen und nutzt vorhandene Wortaufnahmen. Die interne negative Nummer der Karte wird nie als Satz-ID exportiert.
 
-Sobald ein verknüpftes Beispiel vorliegt, verwendet die App den Satz. Entferne dann das Thema `Lesewortschatz` bei den betreffenden Wörtern und aktualisiere den Leseindex, damit die Vokabel in ihrer Niveaugruppe einsortiert wird.
+Das Thema `Lesewortschatz` bestimmt zusammen mit dem Leseindex die Zuordnung zu den beiden späteren Lernstufen. Es bleibt beim Ergänzen von Beispielen erhalten. Die App verwendet den verknüpften Satz in derselben Stufe. Bei einer freien Übersetzung kann ein Wort im Beispielsatz verlinkt sein, auch wenn auf der Gegenseite kein einzelnes Wort passt. Für Übungsrichtungen ohne geeignete Satzlücke bleibt die Wortkarte verfügbar.
 
 ## Automatische Wortbeziehungen
 

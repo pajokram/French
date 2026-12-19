@@ -179,6 +179,27 @@ describe('Lernweg', () => {
     expect(cards[0].example.de.text).toBe('der Steg');
     expect(course.examples.has(5)).toBeFalse();
   });
+  it('behält Beispiele und übt jede Richtung der späteren Stufen mit einer passenden Lücke', () => {
+    const terms = [...sample().byId.values()].filter((term) => term.id >= 5);
+    const links = [{ fr_id: 5, de_id: 6 }];
+    const examples = [
+      { id: 8, fr: 'La {passerelle|#5} est fermée.', de: 'Der Übergang ist gesperrt.' },
+    ];
+    const extras = { relations: [], disabled: [] };
+    const first = buildCourse(terms, links, examples, extras);
+    expect(first.examples.get(5)?.[0].row.id).toBe(8);
+    expect(first.gaps.every((gap) => gap.wordOnly)).toBeTrue();
+    examples.push({ id: 9, fr: 'La {passerelle|#5} est libre.', de: '{Der Steg|#6} ist frei.' });
+    const course = buildCourse(terms, links, examples, extras);
+    const order = new Map([[5, 14500]]);
+    const exercises = filterPackGaps(course.gaps, 'specialist', order);
+    expect(exercises.map((g) => [g.term.id, !!g.wordOnly])).toEqual([
+      [5, false],
+      [6, true],
+    ]);
+    expect(filterPackGaps(course.gaps, 'nuance', order)).toEqual([]);
+  });
+
   it('lädt frühere Profile, den Lernweg und einzelne Themen ohne Verlust', () => {
     for (const level of [
       'A',
