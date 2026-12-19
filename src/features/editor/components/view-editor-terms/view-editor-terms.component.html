@@ -157,9 +157,11 @@
         <h2>Verwendung</h2>
         <button (click)="openSentence.emit(0)">+ Beispielsatz</button>
       </div>
-      @for (ex of store.course().examples.get(t.id); track ex.row.id) {
+      @for (ex of examples(); track ex.row.id) {
         <article class="border-t border-slate-200 mt-4 py-3">
-          <button (click)="openSentence.emit(ex.row.id)">Satz #{{ ex.row.id }} bearbeiten →</button>
+          <button (click)="openSentence.emit(ex.row.id)">
+            Satz #{{ ex.row.id }} · ca. {{ store.course().difficulty.forSentence(ex) }} bearbeiten →
+          </button>
           @for (lang of languages; track lang) {
             <p class="my-2 leading-7">
               @for (part of ex[lang].parts; track $index) {

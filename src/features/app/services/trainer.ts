@@ -23,9 +23,13 @@ export function vocabularyFor(course: Course, saved: ReadonlySet<number>) {
     for (const other of course.translations.get(id) ?? []) included.add(other.id);
   }
   // Match the actual cue/answer pair, not every synonym of a translation.
-  const gaps = course.gaps.filter(
-    (g) => !g.disabled && (saved.has(g.term.id) || saved.has(g.cue.id)),
-  );
+  const gaps = course
+    .practiceGaps()
+    .filter(
+      (g) =>
+        (saved.has(g.term.id) && (g.wordOnly || course.difficulty.suitable(g.example, g.term))) ||
+        (saved.has(g.cue.id) && (g.wordOnly || course.difficulty.suitable(g.example, g.cue))),
+    );
   return { words, included, gaps };
 }
 
@@ -64,16 +68,18 @@ export class Trainer implements OnDestroy {
   readonly reviews = computed(() => {
     const history = this.learning.history();
     const now = this.now();
-    return this.course().gaps.filter((g) => !g.disabled && history[g.term.id]?.due <= now);
+    return this.course()
+      .practiceGaps()
+      .filter((g) => !g.disabled && history[g.term.id]?.due <= now);
   });
   readonly vocabulary = computed(() => vocabularyFor(this.course(), this.learning.vocabulary()));
   readonly stage = computed(() => stages.find((s) => s.id === this.learning.level()));
   readonly direction = computed(() => (this.mode() === 'de-fr' ? 'fr' : 'de'));
   readonly path = computed(() => {
-    const { gaps, readingOrder } = this.course();
+    const { practiceGaps, readingOrder } = this.course();
     const lang = this.direction();
     return pathProgress(
-      gaps.filter((g) => g.term.lang === lang),
+      practiceGaps().filter((g) => g.term.lang === lang),
       readingOrder,
       this.learning.seen(),
     );
@@ -87,11 +93,11 @@ export class Trainer implements OnDestroy {
           .find((s) => s.done < s.total);
   });
   readonly packs = computed(() => {
-    const { gaps, readingOrder } = this.course();
+    const { practiceGaps, readingOrder } = this.course();
     const filter = this.learning.level();
     const ordered = this.stage() || collections.some((choice) => choice.id === filter);
     return makePacks(
-      filterPackGaps(gaps, filter, readingOrder),
+      filterPackGaps(practiceGaps(), filter, readingOrder),
       this.direction(),
       this.learning.packSeed(),
       ordered ? readingOrder : undefined,
@@ -169,7 +175,16 @@ export class Trainer implements OnDestroy {
   }
 
   wordExercises(id: number) {
-    const gaps = this.course().gaps;
+    const course = this.course();
+    const word = course.byId.get(id);
+    if (!word) return [];
+    const gaps = course
+      .practiceGaps()
+      .filter(
+        (g) =>
+          (g.term.id === id || g.cue.id === id) &&
+          (g.wordOnly || course.difficulty.suitable(g.example, word)),
+      );
     const direct = gaps.filter((g) => !g.disabled && g.term.id === id);
     return direct.length ? direct : gaps.filter((g) => !g.disabled && g.cue.id === id);
   }

@@ -56,6 +56,10 @@ export class ViewEditorTermsComponent {
   openSentence = output<number>();
   selectedTermId = this.store.selectedTerm;
   selected = computed(() => this.store.termById().get(this.selectedTermId() ?? -1));
+  readonly examples = computed(() => {
+    const term = this.selected();
+    return term ? this.store.course().examplesFor(term, true) : [];
+  });
   languages = languages;
   kinds = relationKinds;
   label = label;

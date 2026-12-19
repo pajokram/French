@@ -23,7 +23,9 @@ export class EditorStore {
   readonly course = computed(() =>
     buildCourse(this.terms(), this.links(), this.sentences(), this.extras(), this.parsed),
   );
-  readonly categories = new EditorCategories(this.course);
+  readonly categories = new EditorCategories(this.course, (reading) =>
+    this.extras.update((extras) => ({ ...extras, reading })),
+  );
   readonly selectedTerm = signal<number | null>(null);
   readonly selectedSentence = signal<number | null>(null);
 

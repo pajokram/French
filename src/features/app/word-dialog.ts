@@ -51,10 +51,19 @@ export class WordDialog {
   readonly trail = signal<number[]>([]);
   readonly word = computed(() => this.trainer.course().byId.get(this.trail().at(-1) ?? -1));
   private readonly content = viewChild<ElementRef<HTMLElement>>('content');
-  readonly examples = computed(
-    () => this.trainer.course().examples.get(this.word()?.id ?? -1) ?? [],
+  readonly showAll = linkedSignal({ source: this.word, computation: () => false });
+  readonly matching = computed(() => {
+    const term = this.word();
+    return term ? this.trainer.course().examplesFor(term) : [];
+  });
+  readonly totalExamples = computed(
+    () => this.trainer.course().examples.get(this.word()?.id ?? -1)?.length ?? 0,
   );
-  readonly exampleIndex = linkedSignal({ source: this.word, computation: () => 0 });
+  readonly examples = computed(() => {
+    const term = this.word();
+    return term && this.showAll() ? this.trainer.course().examplesFor(term, true) : this.matching();
+  });
+  readonly exampleIndex = linkedSignal({ source: this.examples, computation: () => 0 });
   readonly correctCount = computed(() => correctCount(this.trainer, this.word()?.id ?? -1));
 
   changeExample(delta: number) {

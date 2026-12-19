@@ -84,7 +84,12 @@
           @if (examples()[exampleIndex()]; as ex) {
             <section class="mt-5">
               <div class="mb-1 flex items-center justify-between gap-2">
-                <h2 class="font-bold">Beispiel</h2>
+                <h2 class="font-bold">
+                  Beispiel
+                  <span class="text-sm font-normal text-neutral-600"
+                    >· ca. {{ trainer.course().difficulty.forSentence(ex) }}</span
+                  >
+                </h2>
                 @if (examples().length > 1) {
                   <div
                     class="flex items-center gap-1 text-xs tabular-nums text-neutral-600 [&>button]:grid [&>button]:size-9 [&>button]:place-items-center [&>button]:rounded-xl [&>button:enabled]:hover:bg-neutral-100 [&>button:disabled]:opacity-30"
@@ -151,10 +156,28 @@
               </article>
               <sentence-credit [sentenceId]="ex.row.id" />
             </section>
+          } @else if (totalExamples()) {
+            <p class="mt-4 text-neutral-600">
+              Noch kein Beispielsatz bis {{ trainer.course().difficulty.forWord(t) }}.
+            </p>
           } @else if (trainer.course().readingWords.has(t.id)) {
             <p class="mt-4 text-neutral-600">Als Wortkarte ohne Beispielsatz üben.</p>
           } @else {
             <p class="mt-4 text-neutral-600">Noch kein Beispielsatz vorhanden.</p>
+          }
+
+          @if (totalExamples() > matching().length) {
+            <button
+              type="button"
+              class="mt-2 text-sm font-semibold underline"
+              (click)="showAll.set(!showAll())"
+            >
+              {{
+                showAll()
+                  ? 'Nur passende Beispiele'
+                  : 'Alle Belege anzeigen (' + totalExamples() + ')'
+              }}
+            </button>
           }
 
           @if (trainer.course().related.get(t.id); as list) {
@@ -166,8 +189,9 @@
                   (click)="open(item.term.id)"
                 >
                   <term-label class="min-w-0 flex-1 font-semibold" [term]="item.term" />
-                  <span class="text-xs text-neutral-500">{{ item.relation.kind }}</span
-                  ><mat-icon>chevron_right</mat-icon>
+                  <span class="text-xs text-neutral-500">{{ item.relation.kind }}</span><mat-icon
+                    >chevron_right</mat-icon
+                  >
                 </button>
               }
             </section>

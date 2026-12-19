@@ -70,6 +70,11 @@
     >
       <div class="mb-3 flex items-baseline justify-between">
         <div class="text-lg font-black text-slate-900">Satz #{{ sentence.id }}</div>
+        @if (sentence.fr && store.course().bySentence.get(sentence.id); as ex) {
+          <span class="text-sm text-slate-600"
+            >Satzniveau ca. {{ store.course().difficulty.forSentence(ex) }}</span
+          >
+        }
       </div>
       @if (sentence.note) {
         <p class="mb-3 rounded-lg bg-slate-100 px-3 py-2 text-sm text-slate-700">

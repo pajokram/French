@@ -1,6 +1,6 @@
 import { computed, Signal, signal } from '@angular/core';
-import { Course, readingRanks } from '../../../shared/course';
-import { loadReadingIds } from '../../../shared/course-files';
+import { Course } from '../../../shared/course';
+import { loadReading } from '../../../shared/course-files';
 import {
   collections,
   inCollection,
@@ -15,21 +15,22 @@ import { parseLevel } from '../../../shared/levels';
 export class EditorCategories {
   private readonly selection = signal<PackFilter | 'unassigned' | ''>('');
   readonly selected = this.selection.asReadonly();
-  private readonly ids = signal<number[] | undefined>(undefined);
   private readonly status = signal<'idle' | 'loading' | 'failed'>('idle');
   private readonly stage = computed(() => stages.find((s) => s.id === this.selected()));
   readonly loading = computed(() => !!this.stage() && this.status() === 'loading');
   readonly failed = computed(() => !!this.stage() && this.status() === 'failed');
-  private readonly order = computed(() => readingRanks(this.ids() ?? [], this.course().byId));
 
-  constructor(private readonly course: Signal<Course>) {}
+  constructor(
+    private readonly course: Signal<Course>,
+    private readonly setReading: (index: Map<number, string>) => void,
+  ) {}
 
   async select(value: string) {
     this.selection.set(value === 'unassigned' ? value : (parsePackFilter(value) ?? ''));
-    if (!this.stage() || this.ids() || this.status() === 'loading') return;
+    if (!this.stage() || this.course().readingOrder.size || this.status() === 'loading') return;
     this.status.set('loading');
     try {
-      this.ids.set(await loadReadingIds());
+      this.setReading(await loadReading(true));
       this.status.set('idle');
     } catch {
       this.status.set('failed');
@@ -42,11 +43,11 @@ export class EditorCategories {
     const filter = this.selected();
     if (!filter) return null;
     const ids = new Set<number>();
-    if (this.stage() && !this.ids()) return ids;
+    if (this.stage() && !this.course().readingOrder.size) return ids;
     const course = this.course();
     const collection = collections.find((item) => item.id === filter);
     const level = parseLevel(filter);
-    const order = this.stage() ? this.order() : undefined;
+    const order = this.stage() ? course.readingOrder : undefined;
     for (const term of course.byId.values()) {
       if (level || filter === 'unassigned') {
         if (term.level === level) ids.add(term.id);

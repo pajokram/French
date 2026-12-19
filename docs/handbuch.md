@@ -4,7 +4,7 @@
 
 ## Wortschatz und Quellen
 
-Der Kurs umfasst 19.838 französische Einträge, darunter 3.339 Verben, und 16.633 deutsche Einträge. Ausdrücke, reflexive Varianten und einzelne Bedeutungen zählen mit. Es gibt 20.562 zweisprachige Satzpaare. Für 8.947 französische Einträge ohne Beispielsatz gibt es eine Wortkarte mit Übersetzung. Kurze Wörter und Wendungen kannst du auch dann nachschlagen, wenn sie sich nicht als einzelne Lücke eignen.
+Der Kurs umfasst 19.838 französische Einträge, darunter 3.339 Verben, und 16.633 deutsche Einträge. Ausdrücke, reflexive Varianten und einzelne Bedeutungen zählen mit. Es gibt 20.646 zweisprachige Satzpaare. Für 8.947 französische Einträge ohne Beispielsatz gibt es eine Wortkarte mit Übersetzung. Kurze Wörter und Wendungen kannst du auch dann nachschlagen, wenn sie sich nicht als einzelne Lücke eignen.
 
 Für den erweiterten Wortschatz wurden [Lexique 3.83](https://www.lexique.org/databases/Lexique383/), [WikDict](https://www.wikdict.com/de-fr/) mit Daten aus Wiktionary sowie deutsche [Nomen](https://github.com/gambolputty/german-nouns) verwendet. Die bearbeiteten Wörterbuchdaten stehen unter [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
@@ -12,9 +12,11 @@ Beim Import diente die [deutsche Verbtabelle von viorelsfetea](https://github.co
 
 18.807 Satzpaare stammen aus [Tatoeba](https://tatoeba.org/de/downloads) unter [CC BY 2.0 FR](https://creativecommons.org/licenses/by/2.0/fr/). Davon waren 17.631 direkt miteinander verknüpft. Bei 1.176 Paaren ergab sich die Zuordnung über eine gemeinsame Übersetzung in einer weiteren Sprache. Auswahl und Wortmarkierungen erfolgten weitgehend automatisch. Besonders bei indirekten Paaren können Bedeutungen oder Anrede abweichen. Die Sätze und Übersetzungen sind nur teilweise von Hand geprüft.
 
-Die übrigen 1.755 Satzpaare wurden selbst verfasst oder mit KI erstellt. Die Stimmen sind KI-generiert. Beim Anhören werden fertige MP3-Dateien abgerufen.
+Die übrigen 1.839 Satzpaare wurden selbst verfasst oder mit KI erstellt. Die Stimmen sind KI-generiert. Beim Anhören werden fertige MP3-Dateien abgerufen.
 
 **Quellen & Lizenzen** führt von jeder Lernansicht zur [Übersicht](../src/rechtliches.html). Unter **Satzquelle** in der Wortansicht und nach dem Lösen einer Aufgabe stehen beide Tatoeba-Namen mit Links zu den Originalen. Unter **Fortschritt → Quellen (CSV)** findest du das [vollständige Verzeichnis](../public/data/quellen.csv) nach Satz-ID. Ergänze bei weiteren Importen die Einzelbelege, bevor du neue Sätze veröffentlichst. Sätze ohne Tatoeba-Eintrag behandelt die App als eigene Kursinhalte.
+
+In der Wortansicht steht beim Beispiel das geschätzte französische Satzniveau von A1 bis C2. Die Auswahl berücksichtigt Wortschatz und Satzbau. Mit **Alle Belege anzeigen** kannst du auch schwierigere Verwendungen nachlesen. Im Lernweg, bei Einzelübungen und Wiederholungen verwendet die App passende Übungssätze oder eine Wortkarte.
 
 ## Wo finde ich den Editor?
 

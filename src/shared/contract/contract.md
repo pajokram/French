@@ -38,7 +38,7 @@ Weitere Beziehungen wie Wortfamilien stehen in `term_relations.csv`. Die Felder 
 
 ## Lernweg und Wortkarten
 
-`reading.csv` enthält je französischer ID eine Zeile mit den Spalten `fr_id` und `forms`. Die Zeilenfolge bestimmt die Reihenfolge im Lernweg. Die zweite Spalte enthält zusätzliche, durch Leerzeichen getrennte Suchformen. [build_reading.py](../../../tools/build_reading.py) erzeugt die Datei aus `terms.csv` und Lexique 3.83. Der Editor lädt die Datei erst beim Filtern nach einer Lernstufe. Er verwendet nur die Reihenfolge und schreibt den Index beim Speichern der Grunddaten nicht zurück.
+`reading.csv` enthält je französischer ID eine Zeile mit den Spalten `fr_id` und `forms`. Die Zeilenfolge bestimmt die Reihenfolge im Lernweg. Die zweite Spalte enthält zusätzliche, durch Leerzeichen getrennte Suchformen. [build_reading.py](../../../tools/build_reading.py) erzeugt die Datei aus `terms.csv` und Lexique 3.83. Lern-App und Editor verwenden Reihenfolge und Wortformen auch zur Schätzung des Satzniveaus. Der Editor speichert den Index getrennt von den bearbeitbaren Kursdaten.
 
 Für eine Wortkarte ohne Satz braucht ein französischer Eintrag das Thema `Lesewortschatz` und genau eine deutsche Übersetzung. Beide Grundformen dürfen nur Buchstaben und verbindende Bindestriche enthalten. Markiere deutsche Einträge ohne eigenen Satz ebenfalls mit `Lesewortschatz`. Artikel ergeben sich aus dem Genus. Die App erzeugt beide Übungsrichtungen und nutzt vorhandene Wortaufnahmen. Die interne negative Nummer der Karte wird nie als Satz-ID exportiert.
 
@@ -63,6 +63,8 @@ id;unit_id;fr;de;note;has_audio_fr;has_audio_de;image
 - Eine Lücke erfordert ein einzelnes, abgegrenztes Wort mit mindestens drei Buchstaben. Innere Apostrophe und Bindestriche sind erlaubt. Die Ziel-ID muss genau einmal vorkommen. Auf der Gegenseite muss genau eine passende Übersetzung markiert sein.
 - In `[Variante A|Variante B]` ist die erste Variante die Anzeigefassung. Sätze mit Alternativen bleiben als Beispiele verfügbar und erzeugen keine Lücken.
 - Eine Zeile in `exercise_overrides.csv` mit `sentence` und `term` deaktiviert die Lücke für genau diesen Satz und dieses Zielwort. Der Wortverweis bleibt bestehen.
+
+Das Satzniveau wird beim Lesen der Kursdaten geschätzt. Auf französischer Seite zählen das höchste Niveau der markierten Vokabeln, erkennbare Grund- und Flexionsformen im übrigen Text sowie Länge und Struktur. Die Wortansicht zeigt zuerst Belege bis zur Stufe des französischen Zielworts. Über „Alle Belege anzeigen“ bleiben anspruchsvollere Verwendungen zugänglich. Fehlt für ein bisher übbares Wort ein passender Übungssatz, kann der Trainer eine Wortkarte aus dem Übersetzungspaar bilden. Bei Wendungen und geklammerten Zusätzen dient das längste feste Wort als Lücke.
 
 ## Pflege und Prüfung
 

@@ -11,13 +11,13 @@ async function readFile(base: string, file: string, header: string, editor: bool
   return csv;
 }
 
-// The editor only needs the ID sequence when a learning stage is selected.
-export async function loadReadingIds() {
-  const csv = await readFile('/data/', 'reading.csv', 'fr_id;forms', true);
-  const ids = parseCSV(csv).map((row) => Number(row['fr_id']));
-  if (!ids.length || ids.some((id) => !Number.isSafeInteger(id) || id < 1))
+export async function loadReading(editor: boolean) {
+  const csv = await readFile(editor ? '/data/' : 'data/', 'reading.csv', 'fr_id;forms', editor);
+  const rows = parseCSV(csv);
+  const reading = new Map(rows.map((row) => [Number(row['fr_id']), row['forms']]));
+  if (!reading.size || [...reading.keys()].some((id) => !Number.isSafeInteger(id) || id < 1))
     throw new Error('Ungültiger Leseindex');
-  return ids;
+  return reading;
 }
 
 // Load a complete snapshot before exposing any table. Only the editor retains unfinished drafts.
@@ -31,10 +31,10 @@ export async function loadCourse(mode: 'app' | 'editor' = 'app') {
     read('sentences.csv', 'id;unit_id;fr;de').then(parseSentences),
     read('term_relations.csv', 'source;target;kind').then(parseCSV),
     read('exercise_overrides.csv', 'sentence;term').then(parseCSV),
-    editor ? [] : read('reading.csv', 'fr_id;forms').then(parseCSV),
+    editor ? loadReading(true).catch(() => undefined) : loadReading(false),
   ]);
   const extras: Extras = {
-    reading: new Map(reading.map((r) => [+r['fr_id'], r['forms']])),
+    reading,
     relations: relations.map((r) => ({
       source: +r['source'],
       target: +r['target'],

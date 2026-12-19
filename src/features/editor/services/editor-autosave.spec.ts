@@ -20,7 +20,7 @@ describe('Kursdaten im lokalen Editor', () => {
     });
     const store = TestBed.inject(EditorStore);
     await store.loadAll();
-    expect(request).toHaveBeenCalledTimes(6);
+    expect(request).toHaveBeenCalledTimes(7);
     expect(request).toHaveBeenCalledWith('/sounds/index.json', { cache: 'no-store' });
     expect(store.hasTermAudio('fr', 4)).toBeTrue();
     expect(store.termById().get(4)?.level).toBe('A');

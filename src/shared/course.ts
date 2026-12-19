@@ -1,4 +1,5 @@
 import { Lang, SentenceRow, TermLinkRow, TermRow } from './contract/contract';
+import { sentenceLevels } from './sentence-level';
 import { createSearch } from './course-search';
 import { articlePrefix, fold } from './term-display';
 import {
@@ -59,22 +60,37 @@ export interface Gap {
   disabled: boolean;
 }
 
+function canUseWordCard(fr: TermRow, de: TermRow) {
+  return [fr, de].every((t) => /^\p{L}+(?:-\p{L}+)*$/u.test(t.term_text));
+}
+
 // Reading cards reuse the letter exercise. Their negative keys never enter the
 // sentence index, source list, editor exports or audio catalogue.
-function readingCard(fr: TermRow, de: TermRow): Gap[] {
+function wordCard(fr: TermRow, de: TermRow): Gap[] {
   const display = (term: TermRow) => {
-    const word = term.term_text.replace(/[{}]/g, '');
-    const ref = { id: term.id, text: word };
-    const article = articlePrefix(term);
+    // Keep usage hints and reflexive pronouns visible. The longest
+    // fixed word gives the letter exercise a single answer even in a phrase.
+    const raw = term.term_text;
+    const tokens = [...raw.matchAll(/\{[^}]*\}|\p{L}+(?:[-'’]\p{L}+)*/gu)];
+    const answer = tokens
+      .filter((m) => !m[0].startsWith('{'))
+      .sort((a, b) => b[0].length - a[0].length)[0];
+    if (!answer) return;
+    const before = articlePrefix(term) + raw.slice(0, answer.index).replace(/[{}]/g, '');
+    const after = raw.slice(answer.index + answer[0].length).replace(/[{}]/g, '');
+    const ref = { id: term.id, text: answer[0] };
     return {
-      parts: article ? [{ text: article }, ref] : [ref],
-      text: article + word,
+      parts: [{ text: before }, ref, { text: after }],
+      before,
+      after,
+      text: before + ref.text + after,
       refs: [ref],
       unlinkedCount: 0,
     };
   };
   const french = display(fr);
   const german = display(de);
+  if (!french || !german) return [];
   const row = { id: -fr.id, fr: french.text, de: german.text };
   const example = { row, fr: french, de: german };
   return [fr, de].map((term) => ({
@@ -84,8 +100,8 @@ function readingCard(fr: TermRow, de: TermRow): Gap[] {
     cue: term === fr ? de : fr,
     example,
     answer: example[term.lang].refs[0].text,
-    before: articlePrefix(term),
-    after: '',
+    before: example[term.lang].before,
+    after: example[term.lang].after,
     disabled: false,
   }));
 }
@@ -213,13 +229,47 @@ export function buildCourse(
     const partners = translations.get(fr.id);
     if (partners?.length !== 1) continue;
     const de = partners[0];
-    if (![fr, de].every((t) => /^\p{L}+(?:-\p{L}+)*$/u.test(t.term_text))) continue;
+    if (!canUseWordCard(fr, de)) continue;
     if (sentenceExercises.fr.has(fr.id) && sentenceExercises.de.has(fr.id)) continue;
-    for (const card of readingCard(fr, de)) {
+    for (const card of wordCard(fr, de)) {
       if (sentenceExercises[card.term.lang].has(fr.id)) continue;
       readingWords.add(card.term.id);
       gaps.push(card);
     }
+  }
+  const difficulty = sentenceLevels(byId, readingOrder, extras.reading, translations);
+  function examplesFor(term: TermRow, all = false) {
+    return (examples.get(term.id) ?? [])
+      .filter((example) => all || difficulty.suitable(example, term))
+      .sort(
+        (a, b) =>
+          difficulty.forSentence(a).localeCompare(difficulty.forSentence(b)) ||
+          a.fr.text.length - b.fr.text.length ||
+          a.row.id - b.row.id,
+      );
+  }
+
+  // Keep the full set of possible gaps for editing. Every learner entry point
+  // uses the same pool, including previews, saved words and scheduled reviews.
+  let practice: Gap[] | undefined;
+  function practiceGaps() {
+    if (practice) return practice;
+    const available = gaps.filter((g) => !g.disabled);
+    practice = available.filter(
+      (g) => g.wordOnly || difficulty.suitable(g.example, g.term.lang === 'fr' ? g.term : g.cue),
+    );
+    const key = (g: Gap) => (g.term.lang === 'fr' ? g.term.id : g.cue.id + '/' + g.term.id);
+    const covered = new Set(practice.map(key));
+    for (const gap of available) {
+      const target = key(gap);
+      if (covered.has(target)) continue;
+      const fr = gap.term.lang === 'fr' ? gap.term : gap.cue;
+      const de = gap.term.lang === 'de' ? gap.term : gap.cue;
+      const card = wordCard(fr, de).find((c) => c.term.id === gap.term.id);
+      if (card) practice.push(card);
+      covered.add(target);
+    }
+    return practice;
   }
   // A translation shares its partner's topics without duplicating them in the CSV.
   const topics = new Map(
@@ -240,6 +290,9 @@ export function buildCourse(
     byId,
     readingOrder,
     readingWords,
+    difficulty,
+    examplesFor,
+    practiceGaps,
     translations,
     related,
     examples,
